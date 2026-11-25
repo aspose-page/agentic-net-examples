@@ -1,0 +1,4 @@
+# Build output of .github/scripts/validate_examples.py and local runs
+.build/
+bin/
+obj/

@@ -1,0 +1,101 @@
+name: Validate Examples (PR)
+
+# Runs on every pull request into main or a release branch (named after the
+# package version, e.g. 26.10.0). Every .cs file the PR adds or changes is
+# built AND run against the Aspose.Page version in index.json; one failure
+# blocks the merge. A change to index.json, data/ or .github/ re-checks every
+# example, because it can change all of their results.
+#
+# Windows, because much of the PostScript API takes System.Drawing.Common
+# types (Bitmap, Brush, Pen, Font), which only work on Windows in .NET 6+.
+
+on:
+  pull_request:
+    branches:
+      - main
+      - "[0-9]*.[0-9]*.[0-9]*"
+  workflow_dispatch:
+
+concurrency:
+  group: validate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Build & Run changed examples
+    runs-on: windows-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The base64-encoded licence from the ASPOSE_LICENSE secret. Required:
+      # evaluation mode throws on the fifth element of a page or canvas, so
+      # correct examples would fail. GitHub does not pass secrets to pull
+      # requests from forks, so those fail here and need a maintainer re-run.
+      - name: Licence
+        shell: pwsh
+        env:
+          ASPOSE_LICENSE: ${{ secrets.ASPOSE_LICENSE }}
+        run: |
+          if ($env:ASPOSE_LICENSE) {
+            $path = Join-Path $env:RUNNER_TEMP 'Aspose.Page.lic'
+            [IO.File]::WriteAllBytes($path, [Convert]::FromBase64String($env:ASPOSE_LICENSE))
+            "ASPOSE_LICENSE_PATH=$path" >> $env:GITHUB_ENV
+            'Licence applied.'
+          } else { 'No ASPOSE_LICENSE secret.' }
+
+      - name: Build & run
+        shell: pwsh
+        env:
+          REQUIRE_LICENSE: "1"
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if ($env:BASE_SHA) {
+            python .github/scripts/validate_examples.py --base $env:BASE_SHA --head $env:HEAD_SHA
+          } else {
+            python .github/scripts/validate_examples.py --all
+          }
+          exit $LASTEXITCODE
+
+  # Every .cs path on main becomes a URL that search engines index; deleting or
+  # renaming one breaks it. Add the `allow-delete` label to bypass deliberately.
+  no-cs-deletes:
+    name: URL stability (no .cs deletes)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Refuse deleted or renamed examples
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          LABELS: ${{ toJson(github.event.pull_request.labels.*.name) }}
+        run: |
+          DELETED=$(git diff --name-only --diff-filter=DR "origin/$BASE_REF"...HEAD -- '*.cs' || true)
+          if [ -z "$DELETED" ]; then
+            echo "No .cs files deleted or renamed."
+            exit 0
+          fi
+          printf '### .cs files deleted or renamed\n\n```\n%s\n```\n' "$DELETED" >> "$GITHUB_STEP_SUMMARY"
+          if printf '%s' "$LABELS" | grep -q '"allow-delete"'; then
+            echo "allow-delete label present: permitted."
+            exit 0
+          fi
+          echo "::error::Deleting or renaming a published example breaks its URL. Keep the old path, or add the allow-delete label."
+          exit 1
