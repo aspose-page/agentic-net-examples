@@ -1,0 +1,90 @@
+---
+name: cropping
+description: C# examples for Cropping using Aspose.Page for .NET
+language: csharp
+framework: net10.0
+parent: ../AGENTS.md
+---
+
+# AGENTS -- Cropping
+
+> **Cropping** with Aspose.Page for .NET in C# -- **16** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+
+## Persona
+
+You are a C# developer working with Aspose.Page for .NET in the **Cropping** category.
+Read the root [AGENTS.md](../AGENTS.md) first for repository-wide rules and anti-patterns.
+
+## Scope
+
+- 16 standalone `.cs` examples, stored directly in this folder.
+- API families: PostScript/EPS (16).
+- 16 of 16 need Windows (PostScript/EPS rendering or `System.Drawing.Common`).
+
+## Namespaces used
+
+- `using Aspose.Page.EPS;` (16/16 files)
+- `using System;` (16/16 files)
+- `using System.IO;` (15/16 files)
+- `using Aspose.Page.EPS.Device;` (8/16 files)
+- `using System.Drawing;` (3/16 files)
+- `using Aspose.Page.EPS.XMP;` (2/16 files)
+
+## Key APIs in this category
+
+`PsDocument` (16), `ExtractEpsBoundingBox` (11), `CropEps` (11), `PsSaveOptions` (4), `SaveImageAsEps` (3), `ExtractEpsSize` (2), `PsSaveFormat` (2), `XmpValue` (2), `Save` (1), `Create` (1), `XmpMetadata` (1), `Add` (1)
+
+## Starter example
+
+The shortest verified program in this folder, [`crop-region-save-cropped-eps-document.cs`](./crop-region-save-cropped-eps-document.cs):
+
+```csharp
+using System;
+using System.IO;
+using Aspose.Page.EPS;
+using Aspose.Page.EPS.Device;
+
+class Program
+{
+    static void Main()
+    {
+        string originalPath = "original.eps";
+        string croppedPath = "cropped.eps";
+
+        // Create a simple EPS document
+        var createOptions = new PsSaveOptions();
+        createOptions.SaveFormat = PsSaveFormat.EPS;
+        var creator = new PsDocument(originalPath, createOptions);
+        creator.Save();
+
+        // Load the EPS document and crop it
+        var document = new PsDocument(originalPath);
+        // Crop rectangle: left, bottom, right, top (example values)
+        float[] cropRect = new float[] { 0f, 0f, 200f, 200f };
+        document.CropEps(croppedPath, cropRect);
+
+        Console.WriteLine($"Saved {croppedPath}");
+    }
+}
+```
+
+## Files in this folder
+
+| File | Title | Key APIs | Runs on |
+|---|---|---|---|
+| [after-cropping-extract-updated-eps-bounding](./after-cropping-extract-updated-eps-bounding.cs) | After cropping | `PsDocument`, `PsSaveOptions`, `SaveImageAsEps`, `ExtractEpsBoundingBox` | Windows |
+| [create-output-stream-invoke-cropeps-centered](./create-output-stream-invoke-cropeps-centered.cs) | Create an output stream | `PsDocument`, `ExtractEpsSize`, `CropEps` | Windows |
+| [crop-region-save-cropped-eps-document](./crop-region-save-cropped-eps-document.cs) | Crop a region | `PsSaveOptions`, `PsSaveFormat`, `PsDocument`, `Save` | Windows |
+| [define-bounding-box-20-margin-reduction](./define-bounding-box-20-margin-reduction.cs) | Define bounding box with 20% margin reduction from original | `PsDocument`, `ExtractEpsBoundingBox`, `CropEps` | Windows |
+| [define-bounding-box-isolating-left-third](./define-bounding-box-isolating-left-third.cs) | Define bounding box isolating left third of EPS image | `PsDocument`, `ExtractEpsBoundingBox`, `CropEps` | Windows |
+| [extract-eps-bounding-box-calculate-box-reducing](./extract-eps-bounding-box-calculate-box-reducing.cs) | Extract EPS bounding box | `PsDocument`, `ExtractEpsBoundingBox`, `CropEps` | Windows |
+| [extract-eps-bounding-box-create-tighter](./extract-eps-bounding-box-create-tighter.cs) | Extract EPS bounding box | `PsDocument`, `ExtractEpsBoundingBox`, `CropEps` | Windows |
+| [extract-eps-bounding-box-reduce-height](./extract-eps-bounding-box-reduce-height.cs) | Extract EPS bounding box | `PsDocument`, `ExtractEpsBoundingBox`, `CropEps` | Windows |
+| [initialize-psdocument-apply-cropeps-bounding-box-matching](./initialize-psdocument-apply-cropeps-bounding-box-matching.cs) | Initialize PsDocument | `PsSaveOptions`, `PsDocument`, `SaveImageAsEps`, `ExtractEpsSize` | Windows |
+| [initialize-psdocument-apply-cropeps-bounding-box](./initialize-psdocument-apply-cropeps-bounding-box.cs) | Initialize PsDocument | `PsDocument`, `ExtractEpsBoundingBox`, `CropEps` | Windows |
+| [initialize-psdocument-eps-apply-cropeps-bounding](./initialize-psdocument-eps-apply-cropeps-bounding.cs) | Initialize PsDocument with EPS | `PsSaveOptions`, `PsSaveFormat`, `PsDocument`, `SaveImageAsEps` | Windows |
+| [initialize-psdocument-eps-file-extract-bounding](./initialize-psdocument-eps-file-extract-bounding.cs) | Initialize a PsDocument with the EPS file | `PsDocument`, `ExtractEpsBoundingBox`, `CropEps` | Windows |
+| [load-eps-apply-cropeps-bounding-box](./load-eps-apply-cropeps-bounding-box.cs) | Load EPS | `PsDocument`, `ExtractEpsBoundingBox`, `CropEps` | Windows |
+| [load-eps-define-bounding-box-isolating](./load-eps-define-bounding-box-isolating.cs) | Load EPS | `PsDocument`, `ExtractEpsBoundingBox`, `Create`, `CropEps` | Windows |
+| [load-eps-modify-xmp-metadata-add](./load-eps-modify-xmp-metadata-add.cs) | Load EPS | `PsDocument`, `XmpValue`, `ExtractEpsBoundingBox`, `CropEps` | Windows |
+| [load-eps-modify-xmp-metadata-include](./load-eps-modify-xmp-metadata-include.cs) | Load EPS | `PsDocument`, `XmpMetadata`, `XmpValue`, `Add` | Windows |

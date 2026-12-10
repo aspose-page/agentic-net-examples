@@ -1,0 +1,28 @@
+name: Report a broken example
+description: An example does not build, crashes, or produces the wrong output
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: file
+    attributes:
+      label: Example file
+      placeholder: brushes/paint-path-visual-brush-canvas-grid.cs
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Compiler errors, the exception and stack trace, or how the output is wrong.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, .NET SDK version, Aspose.Page version, licensed or evaluation mode.
+      placeholder: Windows 11, .NET 10.0.100, Aspose.Page 26.9.0, licensed
+    validations:
+      required: true

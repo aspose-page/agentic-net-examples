@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "product": "Aspose.Page for .NET",
+  "package": "Aspose.Page",
+  "package_version": "26.9.0",
+  "framework": "net10.0",
+  "total_examples": 798,
+  "total_categories": 19,
+  "last_updated": "2026-12-10",
+  "generated_assets": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "llms": "llms.txt",
+    "index": "index.json",
+    "search_index": "search-index.json",
+    "examples_index": "examples-index.md",
+    "category_readmes": true,
+    "category_agent_guides": true
+  },
+  "readiness_signals": {
+    "standalone_examples": true,
+    "compile_and_run_validated": true,
+    "output_checked": true,
+    "pull_request_build_and_run": true,
+    "url_stability_guard": true,
+    "category_agent_guides": true,
+    "machine_readable_index": true,
+    "machine_readable_search_index": true,
+    "task_oriented_examples_index": true,
+    "platform_marked_per_example": true
+  },
+  "agentic_examples_section": "https://metrics.aspose.com/agents/sections/examples"
+}
