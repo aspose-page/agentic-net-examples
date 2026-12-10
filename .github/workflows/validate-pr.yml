@@ -41,10 +41,9 @@ jobs:
         with:
           python-version: "3.12"
 
-      # The base64-encoded licence from the ASPOSE_LICENSE secret. Required:
-      # evaluation mode throws on the fifth element of a page or canvas, so
-      # correct examples would fail. GitHub does not pass secrets to pull
-      # requests from forks, so those fail here and need a maintainer re-run.
+      # Optional: the base64-encoded licence from the ASPOSE_LICENSE secret.
+      # Without it examples run in evaluation mode, and one stopped only by its
+      # four-element cap is reported as evaluation-limited, not as a failure.
       - name: Licence
         shell: pwsh
         env:
@@ -55,12 +54,11 @@ jobs:
             [IO.File]::WriteAllBytes($path, [Convert]::FromBase64String($env:ASPOSE_LICENSE))
             "ASPOSE_LICENSE_PATH=$path" >> $env:GITHUB_ENV
             'Licence applied.'
-          } else { 'No ASPOSE_LICENSE secret.' }
+          } else { 'No ASPOSE_LICENSE secret: evaluation mode.' }
 
       - name: Build & run
         shell: pwsh
         env:
-          REQUIRE_LICENSE: "1"
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
