@@ -10,6 +10,13 @@ project as Program.cs, built, then run from a fresh directory holding a copy
 of data/ (the sample inputs examples read as data/sample.<ext>). An example
 passes when it builds and its run exits 0 within the time limit.
 
+Without a licence (ASPOSE_LICENSE_PATH unset) examples run in Aspose's
+evaluation mode, which caps a page or composite element at four children and
+throws on the fifth. A run stopped only by that cap is reported as
+*evaluation-limited*: a warning and its own summary section, not a failure.
+A build error or any other runtime error still fails. Set REQUIRE_LICENSE=1 to
+refuse to run at all without a licence.
+
 With --base/--head only the .cs files the pull request adds or modifies are
 checked, unless the PR changes the build environment (index.json, data/, this
 script or the workflow), in which case every example is checked.
@@ -35,6 +42,13 @@ PROJECT = "Example"
 RUN_TIMEOUT = int(os.environ.get("RUN_TIMEOUT", "120"))
 # A change to any of these can change the result of every example.
 ENVIRONMENT = ("index.json", "data/", ".github/")
+# Aspose.Page's evaluation-mode limit, as 26.9.0 words it:
+#   System.IndexOutOfRangeException: 4 elements maximum (for any page or
+#   composite element children collection) can be added or accessed in
+#   evaluation mode.
+EVALUATION_LIMIT = "in evaluation mode"
+
+PASSED, LIMITED, FAILED = "ok", "evaluation-limited", "failed"
 
 CSPROJ = """<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
@@ -53,9 +67,8 @@ CSPROJ = """<Project Sdk="Microsoft.NET.Sdk">
 """
 
 # Applies the licence ASPOSE_LICENSE_PATH points at, the same way the generator
-# verified the examples. Evaluation mode is not enough to judge an example: it
-# caps a page or canvas at four children and throws on the fifth, so correct
-# examples would fail.
+# verified the examples. Without one the example runs in evaluation mode; see
+# EVALUATION_LIMIT.
 BOOTSTRAP = """using System;
 using System.IO;
 using System.Runtime.CompilerServices;
@@ -124,7 +137,19 @@ def build(source: Path) -> tuple[bool, str]:
     return result.returncode == 0, "\n".join(dict.fromkeys(errors))
 
 
-def run() -> tuple[bool, str]:
+def classify(returncode: int, output: str, licensed: bool) -> str:
+    """Pass, fail, or evaluation-limited -- never a silent pass.
+
+    Only an unlicensed run can be evaluation-limited, and only when Aspose's
+    own limit message appears. An example that catches the exception and
+    exits 0 is still limited: its output is incomplete.
+    """
+    if not licensed and EVALUATION_LIMIT in output:
+        return LIMITED
+    return PASSED if returncode == 0 else FAILED
+
+
+def run(licensed: bool) -> tuple[str, str]:
     workdir = BUILD / "run"
     shutil.rmtree(workdir, ignore_errors=True)
     workdir.mkdir()
@@ -141,11 +166,16 @@ def run() -> tuple[bool, str]:
             stdin=subprocess.DEVNULL,
         )
     except subprocess.TimeoutExpired:
-        return False, f"did not finish within {RUN_TIMEOUT}s"
-    if result.returncode != 0:
-        tail = (result.stderr or result.stdout).strip().splitlines()[-15:]
-        return False, f"exit code {result.returncode}\n" + "\n".join(tail)
-    return True, ""
+        return FAILED, f"did not finish within {RUN_TIMEOUT}s"
+    output = f"{result.stdout}\n{result.stderr}"
+    status = classify(result.returncode, output, licensed)
+    if status == PASSED:
+        return status, ""
+    if status == LIMITED:
+        limit = next(line for line in output.splitlines() if EVALUATION_LIMIT in line)
+        return status, limit.strip()
+    tail = (result.stderr or result.stdout).strip().splitlines()[-15:]
+    return status, f"exit code {result.returncode}\n" + "\n".join(tail)
 
 
 def summary(lines: list[str]) -> None:
@@ -176,17 +206,18 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     licence = os.environ.get("ASPOSE_LICENSE_PATH", "")
-    if not (licence and Path(licence).is_file()):
+    licensed = bool(licence and Path(licence).is_file())
+    if not licensed:
         message = (
-            "No Aspose licence (ASPOSE_LICENSE_PATH). Evaluation mode throws on the fifth "
-            "element of a page or canvas, so examples cannot be judged without one. "
-            "Add the base64-encoded licence as the ASPOSE_LICENSE repository secret."
+            "No Aspose licence (ASPOSE_LICENSE_PATH): running in evaluation mode. "
+            "Examples that exceed its four-element cap are reported as evaluation-limited."
         )
         if os.environ.get("REQUIRE_LICENSE") == "1":
             print(f"::error::{message}")
             summary(["## Example validation", "", f"**Not run:** {message}"])
             return 1
-        print(f"warning: {message}")
+        print(f"::notice::{message}")
+    mode = "licensed" if licensed else "evaluation mode (no licence)"
 
     index = json.loads((ROOT / "index.json").read_text(encoding="utf-8"))
     version = index["package_version"]
@@ -195,31 +226,51 @@ def main(argv: list[str] | None = None) -> int:
     prepare(index)
 
     failures: list[tuple[str, str, str]] = []
+    limited: list[tuple[str, str]] = []
     started = time.monotonic()
     for n, name in enumerate(files, 1):
-        ok, detail = build(ROOT / name)
-        stage = "build"
-        if ok:
+        built, detail = build(ROOT / name)
+        stage, status = "build", PASSED if built else FAILED
+        if built:
             stage = "run"
-            ok, detail = run()
-        mark = "ok  " if ok else "FAIL"
-        print(f"[{n}/{len(files)}] {mark} {name}" + ("" if ok else f" ({stage})"))
-        if not ok:
+            status, detail = run(licensed)
+        mark = {PASSED: "ok  ", LIMITED: "EVAL", FAILED: "FAIL"}[status]
+        print(f"[{n}/{len(files)}] {mark} {name}" + ("" if status == PASSED else f" ({stage})"))
+        if status == LIMITED:
+            limited.append((name, detail))
+            print(f"::warning file={name}::evaluation-limited: {detail}")
+        elif status == FAILED:
             failures.append((name, stage, detail))
             first = detail.splitlines()[0] if detail else ""
             print(f"::error file={name}::{stage} failed: {first}")
             if detail:
                 print(detail)
 
-    passed = len(files) - len(failures)
+    passed = len(files) - len(failures) - len(limited)
     minutes = (time.monotonic() - started) / 60
-    print(f"\n{passed}/{len(files)} passed in {minutes:.1f} min")
+    print(
+        f"\n{passed} passed, {len(limited)} evaluation-limited, {len(failures)} failed "
+        f"of {len(files)} in {minutes:.1f} min, {mode}"
+    )
     lines = [
         "## Example validation",
         "",
-        f"**Aspose.Page {version}** on `{sys.platform}`: "
-        f"**{passed}/{len(files)}** built and ran ({minutes:.1f} min).",
+        f"**Aspose.Page {version}** on `{sys.platform}`, **{mode}**: "
+        f"**{passed}/{len(files)}** built and ran"
+        + (f", **{len(limited)}** stopped by the evaluation limit" if limited else "")
+        + (f", **{len(failures)}** failed" if failures else "")
+        + f" ({minutes:.1f} min).",
     ]
+    if limited:
+        lines += [
+            "",
+            f"### Evaluation-limited ({len(limited)})",
+            "",
+            "Built, and ran until Aspose's evaluation-mode cap stopped them. Not a failure, "
+            "but not fully verified: their output was not produced in full.",
+            "",
+            *[f"- `{name}`" for name, _ in limited],
+        ]
     if failures:
         lines += ["", f"### Failures ({len(failures)})", ""]
         for name, stage, detail in failures:
