@@ -1,0 +1,34 @@
+name: Request a new example
+description: Ask for an Aspose.Page for .NET example this repository does not have yet
+title: "[Example]: "
+labels: ["example-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the operation the example should demonstrate. Accepted requests
+        are queued for the next generation run.
+  - type: input
+    id: task
+    attributes:
+      label: Task
+      description: One sentence describing what the example should do.
+      placeholder: Convert a multi-page XPS document to one PNG per page.
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Document format
+      options:
+        - XPS
+        - PostScript (PS)
+        - EPS
+        - Other / several
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Why you need it
+      description: Optional context, such as the input you have and the output you want.

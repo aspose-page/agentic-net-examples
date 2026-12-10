@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Aspose.Page support forum
+    url: https://forum.aspose.com/c/page/
+    about: Questions about Aspose.Page itself, rather than these examples.
+  - name: Aspose.Page documentation
+    url: https://docs.aspose.com/page/net/
+    about: Guides and API reference.
