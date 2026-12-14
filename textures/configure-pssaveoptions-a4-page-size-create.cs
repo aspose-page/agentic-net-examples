@@ -11,48 +11,58 @@
 using System;
 using System.IO;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
+using Aspose.Page.Drawing;
 
 class Program
 {
     static void Main()
     {
-        string outputPath = "output.ps";
+        string outputPath = "textured_rectangle.ps";
+        string texturePath = Path.Combine("data", "sample.bmp");
 
-        // Configure save options for A4 page size
+        // Configure save options for A4 page size (595x842 points)
         PsSaveOptions options = new PsSaveOptions();
-        options.PageSize = PageConstants.GetSize("A4", "Portrait");
+        options.PageSize = new Aspose.Page.Drawing.Size(595, 842);
 
-        // Create output stream and PS document (single-page)
-        using (FileStream outPsStream = new FileStream(outputPath, FileMode.Create))
+        // Create output stream and PS document
+        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
+            // multipaged = false (single page)
             PsDocument document = new PsDocument(outPsStream, options, false);
 
-            document.WriteGraphicsSave();
-            document.Translate(200, 100);
+            // Open the page (size taken from options)
+            document.OpenPage();
 
-            // Use a solid brush as a simple texture substitute
-            using (SolidBrush textureBrush = new SolidBrush(Color.LightGray))
+            // Create texture brush from bitmap
+            using (Bitmap bitmap = new Bitmap(texturePath))
+            using (TextureBrush textureBrush = new TextureBrush(bitmap, WrapMode.Tile))
             {
+                // Scale texture in X direction
+                Matrix transform = new Matrix(2f, 0f, 0f, 1f, 0f, 0f);
+                textureBrush.Transform = transform;
+
+                // Set brush as current paint
                 document.SetPaint(textureBrush);
 
-                // Create a rectangle path
-                var path = new System.Drawing.Drawing2D.GraphicsPath();
-                path.AddRectangle(new RectangleF(0, 0, 200, 100));
-
-                // Fill the rectangle with the brush
-                document.Fill(path);
-
-                // Set red stroke and outline the rectangle
-                using (Pen redPen = new Pen(Color.Red, 2))
+                // Define rectangle path
+                using (GraphicsPath rectPath = new GraphicsPath())
                 {
-                    document.SetStroke(redPen);
-                    document.Draw(path);
+                    rectPath.AddRectangle(new RectangleF(100f, 100f, 300f, 200f));
+
+                    // Fill rectangle with texture
+                    document.Fill(rectPath);
+
+                    // Set red stroke and outline rectangle
+                    using (Pen redPen = new Pen(System.Drawing.Color.Red, 2f))
+                    {
+                        document.SetStroke(redPen);
+                        document.Draw(rectPath);
+                    }
                 }
             }
-
-            document.WriteGraphicsRestore();
 
             // Close page and save document
             document.ClosePage();
