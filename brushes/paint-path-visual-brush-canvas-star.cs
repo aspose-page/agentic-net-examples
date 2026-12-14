@@ -12,36 +12,37 @@ using System;
 using System.Drawing;
 using Aspose.Page.XPS;
 using Aspose.Page.XPS.XpsModel;
+using Aspose.Page.XPS.Presentation.Pdf;
 
 class Program
 {
     static void Main()
     {
         // Create a new XPS document with a default page
-        var document = new XpsDocument();
+        var doc = new XpsDocument();
 
-        // Create a canvas that will hold the star shape
-        var starCanvas = document.CreateCanvas();
+        // Build a canvas that contains a star shape
+        XpsCanvas starCanvas = doc.CreateCanvas();
 
-        // Create a star-like geometry (using a regular pentagon as a placeholder)
-        var starGeometry = document.Utils.CreateRegularInscribedNGon(5, new PointF(0, 0), 50);
+        // Star path geometry (10-point star)
+        var starGeometry = doc.CreatePathGeometry("M 25,0 L 31,18 L 50,18 L 35,29 L 41,47 L 25,36 L 9,47 L 15,29 L 0,18 L 19,18 Z");
         var starPath = starCanvas.AddPath(starGeometry);
-        var starBrush = document.CreateSolidColorBrush(Color.Yellow);
-        starPath.Fill = starBrush;
+        starPath.Fill = doc.CreateSolidColorBrush(Color.Gold);
 
-        // Create a visual brush that uses the star canvas as its visual source
-        var viewbox = new RectangleF(0, 0, 100, 100);
-        var viewport = new RectangleF(0, 0, 200, 200);
-        var visualBrush = document.CreateVisualBrush(starCanvas, viewbox, viewport);
+        // Create a visual brush from the canvas
+        var viewbox = new RectangleF(0, 0, 50, 50);
+        var viewport = new RectangleF(0, 0, 60, 60);
+        XpsVisualBrush visualBrush = doc.CreateVisualBrush(starCanvas, viewbox, viewport);
+        visualBrush.TileMode = XpsTileMode.Tile;
 
-        // Create a larger rectangle path and fill it with the visual brush
-        var rectGeometry = document.Utils.CreateRectangle(new RectangleF(0, 0, 200, 200));
-        var rectPath = document.AddPath(rectGeometry);
+        // Create a larger rectangle and fill it with the visual brush
+        var rectGeometry = doc.CreatePathGeometry("M 50,50 L 450,50 L 450,350 L 50,350 Z");
+        var rectPath = doc.AddPath(rectGeometry);
         rectPath.Fill = visualBrush;
 
         // Save the XPS document
         string outputPath = "output.xps";
-        document.Save(outputPath);
+        doc.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");
     }
 }

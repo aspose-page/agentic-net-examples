@@ -19,29 +19,47 @@ class Program
     {
         // Create a new XPS document with a default page
         var document = new XpsDocument();
-        var page = document.Page;
-        page.Width = 300;
-        page.Height = 300;
 
-        // Create a small canvas that will serve as the visual source (grid tile)
-        var tileCanvas = document.AddCanvas();
+        // Add a canvas to the active page (this will be the main drawing surface)
+        XpsCanvas pageCanvas = document.AddCanvas();
 
-        // Create a thin horizontal line as a rectangle path
-        var lineGeometry = document.Utils.CreateRectangle(new RectangleF(0, 0, 100, 1));
-        var linePath = tileCanvas.AddPath(lineGeometry);
-        linePath.Fill = document.CreateSolidColorBrush(Color.Black);
+        // -------------------------------------------------
+        // Create a small canvas that will serve as the visual for the brush (grid tile)
+        // -------------------------------------------------
+        XpsCanvas gridCanvas = document.CreateCanvas();
 
-        // Create a visual brush using the tile canvas
-        var visualBrush = document.CreateVisualBrush(
-            tileCanvas,
-            new RectangleF(0, 0, 100, 100), // viewbox
-            new RectangleF(0, 0, 100, 100)  // viewport
-        );
+        // Define a rectangle that represents the tile area
+        var tileRect = new RectangleF(0, 0, 20, 20);
+        // Create a rectangle geometry (no fill, only stroke) for the grid line
+        XpsPathGeometry tileGeometry = document.Utils.CreateRectangle(tileRect);
+        // Create a path from the geometry
+        XpsPath tilePath = document.CreatePath(tileGeometry);
+        // Create a solid color brush for the stroke (light gray)
+        var strokeBrush = document.CreateSolidColorBrush(Color.LightGray);
+        tilePath.Stroke = strokeBrush;
+        tilePath.StrokeThickness = 0.5f;
+        // Add the rectangle path to the grid canvas
+        gridCanvas.Add(tilePath);
 
-        // Create a larger rectangle and fill it with the visual brush
-        var bigGeometry = document.Utils.CreateRectangle(new RectangleF(0, 0, 300, 300));
-        var bigPath = document.AddPath(bigGeometry);
+        // -------------------------------------------------
+        // Create a visual brush from the grid canvas
+        // -------------------------------------------------
+        XpsVisualBrush visualBrush = document.CreateVisualBrush(gridCanvas, tileRect, tileRect);
+
+        // -------------------------------------------------
+        // Create a larger rectangle that will be filled with the visual brush
+        // -------------------------------------------------
+        var bigRect = new RectangleF(50, 50, 300, 200);
+        XpsPathGeometry bigGeometry = document.Utils.CreateRectangle(bigRect);
+        XpsPath bigPath = document.CreatePath(bigGeometry);
         bigPath.Fill = visualBrush;
+        // Optionally add a stroke to see the outer border
+        var borderBrush = document.CreateSolidColorBrush(Color.Black);
+        bigPath.Stroke = borderBrush;
+        bigPath.StrokeThickness = 1f;
+
+        // Add the big rectangle to the page canvas
+        pageCanvas.Add(bigPath);
 
         // Save the XPS document
         string outputPath = "output.xps";

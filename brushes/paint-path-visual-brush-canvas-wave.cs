@@ -17,33 +17,29 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document with a default page
+        // Create a new XPS document (contains a default page)
         var document = new XpsDocument();
 
-        // Add a canvas to the active page (this will hold the final shape)
-        XpsCanvas mainCanvas = document.AddCanvas();
+        // Create a canvas that will hold the wave motif
+        XpsCanvas motifCanvas = document.CreateCanvas();
 
-        // Create a secondary canvas that will contain the wave-like paths
-        XpsCanvas waveCanvas = document.CreateCanvas();
+        // Define a wave path using cubic Bezier curve
+        XpsPathGeometry waveGeometry = document.CreatePathGeometry("M 0,50 C 25,0 75,100 100,50");
+        XpsPath wavePath = motifCanvas.AddPath(waveGeometry);
+        wavePath.Stroke = document.CreateSolidColorBrush(Color.Blue);
+        wavePath.StrokeThickness = 2f;
 
-        // Create a simple wave representation using a rectangle (replace with actual wave geometry if needed)
-        // Here we use a rectangle as a placeholder for the wave path geometry
-        RectangleF waveRect = new RectangleF(0, 0, 100, 20);
-        var waveGeometry = document.Utils.CreateRectangle(waveRect);
-        var wavePath = waveCanvas.AddPath(waveGeometry);
-        wavePath.Fill = document.CreateSolidColorBrush(Color.Blue);
+        // Create a visual brush from the canvas
+        var viewbox = new RectangleF(0, 0, 100, 100);
+        var viewport = new RectangleF(0, 0, 100, 100);
+        XpsVisualBrush visualBrush = document.CreateVisualBrush(motifCanvas, viewbox, viewport);
 
-        // Create a visual brush that uses the wave canvas as its visual source
-        // The source and view rectangles are set to the same size as the wave canvas content
-        var visualBrush = document.CreateVisualBrush(waveCanvas, waveRect, waveRect);
+        // Create a rectangle that will be filled with the visual brush
+        XpsPathGeometry rectGeometry = document.CreatePathGeometry("M 50,50 L 450,50 L 450,350 L 50,350 Z");
+        XpsPath rectPath = document.AddPath(rectGeometry);
+        rectPath.Fill = visualBrush;
 
-        // Create a larger rectangle that will be filled with the visual brush
-        RectangleF targetRect = new RectangleF(0, 0, 200, 200);
-        var targetGeometry = document.Utils.CreateRectangle(targetRect);
-        var targetPath = mainCanvas.AddPath(targetGeometry);
-        targetPath.Fill = visualBrush;
-
-        // Save the XPS document to the current working directory
+        // Save the XPS document
         string outputPath = "output.xps";
         document.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");
