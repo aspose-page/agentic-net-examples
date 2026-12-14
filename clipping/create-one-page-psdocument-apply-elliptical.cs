@@ -20,39 +20,41 @@ class Program
     static void Main()
     {
         string outputPath = "ClippingEllipse.ps";
-
-        // Create save options with default values
-        PsSaveOptions options = new PsSaveOptions();
-
-        // Create a one‑page PS document
-        using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
+        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
-            PsDocument document = new PsDocument(outStream, options, false);
+            PsSaveOptions options = new PsSaveOptions();
+            // create a single-page PS document
+            PsDocument document = new PsDocument(outPsStream, options, false);
 
-            // Rectangle that will be filled (and clipped)
+            // open a page with desired size
+            document.OpenPage(600, 800);
+
+            // rectangle to be filled
             GraphicsPath rectPath = new GraphicsPath();
             rectPath.AddRectangle(new RectangleF(0, 0, 300, 200));
 
-            // Save current graphics state
-            document.WriteGraphicsSave();
-
-            // Create an elliptical clipping path from the same rectangle
+            // ellipse clipping path derived from the same rectangle
             GraphicsPath ellipsePath = new GraphicsPath();
             ellipsePath.AddEllipse(new RectangleF(0, 0, 300, 200));
+
+            // save current graphics state
+            document.WriteGraphicsSave();
+
+            // set clipping to the ellipse
             document.Clip(ellipsePath);
 
-            // Set paint to blue and fill the rectangle (clipped by ellipse)
+            // set paint to blue and fill the rectangle (clipped by ellipse)
             document.SetPaint(new SolidBrush(Color.Blue));
             document.Fill(rectPath);
 
-            // Restore graphics state (remove clipping)
+            // restore graphics state (remove clipping)
             document.WriteGraphicsRestore();
 
-            // Close the page and save the document
+            // close the page and save the document
             document.ClosePage();
             document.Save();
         }
 
-        Console.WriteLine($"Saved {outputPath}");
+        Console.WriteLine($"Saved {Path.GetFullPath("ClippingEllipse.ps")}");
     }
 }

@@ -19,7 +19,7 @@ class Program
 {
     static void Main()
     {
-        string outputPath = "ClippingEllipse_outPS.ps";
+        string outputPath = "clipping_ellipse.ps";
         using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
             PsSaveOptions options = new PsSaveOptions();
@@ -28,42 +28,36 @@ class Program
             // Save current graphics state
             document.WriteGraphicsSave();
 
-            // Translate to position the ellipse
-            document.Translate(100, 100);
-
-            // Create ellipse clipping path
-            GraphicsPath ellipsePath = new GraphicsPath();
-            ellipsePath.AddEllipse(new RectangleF(0, 0, 200, 150));
-
-            // Apply clipping by the ellipse
-            document.Clip(ellipsePath);
+            // Create an ellipse clipping path
+            GraphicsPath ellipseClip = new GraphicsPath();
+            ellipseClip.AddEllipse(new RectangleF(100, 100, 200, 150));
+            document.Clip(ellipseClip);
 
             // Set stroke for intersecting lines
-            Pen linePen = new Pen(Color.Black, 1);
+            Pen linePen = new Pen(Color.Red, 2);
             document.SetStroke(linePen);
 
             // Create intersecting lines
-            GraphicsPath linesPath = new GraphicsPath();
-            linesPath.AddLine(-50, -50, 250, 200); // diagonal
-            linesPath.AddLine(-50, 200, 250, -50); // opposite diagonal
-            linesPath.AddLine(100, -50, 100, 250); // vertical
-            linesPath.AddLine(-50, 75, 250, 75);   // horizontal
+            GraphicsPath lines = new GraphicsPath();
+            lines.AddLine(new PointF(50, 50), new PointF(350, 250));
+            lines.AddLine(new PointF(50, 250), new PointF(350, 50));
+            document.Draw(lines);
 
-            // Draw the lines (they will be clipped by the ellipse)
-            document.Draw(linesPath);
-
-            // Restore to previous graphics state (remove clipping)
+            // Restore graphics state (remove clipping)
             document.WriteGraphicsRestore();
 
-            // Draw the ellipse outline to visualize the clipping region
-            document.SetStroke(new Pen(Color.Red, 2));
-            document.Draw(ellipsePath);
+            // Draw ellipse outline to show clipping region
+            Pen outlinePen = new Pen(Color.Blue, 1);
+            document.SetStroke(outlinePen);
+            GraphicsPath ellipseOutline = new GraphicsPath();
+            ellipseOutline.AddEllipse(new RectangleF(100, 100, 200, 150));
+            document.Draw(ellipseOutline);
 
-            // Close page and save document
+            // Finish page and save document
             document.ClosePage();
             document.Save();
         }
 
-        Console.WriteLine($"Saved {outputPath}");
+        Console.WriteLine($"Saved {Path.GetFullPath("clipping_ellipse.ps")}");
     }
 }
