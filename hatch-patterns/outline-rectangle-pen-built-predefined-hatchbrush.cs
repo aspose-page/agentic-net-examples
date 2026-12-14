@@ -9,8 +9,9 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-gradient/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.Drawing;
 using System.IO;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -18,31 +19,27 @@ class Program
 {
     static void Main()
     {
-        string outputPath = "output.ps";
-
-        // Create a stream for the output file
-        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
+        string outputPath = "outlined_rectangle.ps";
+        using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
         {
-            // Initialize save options (default options are sufficient)
             PsSaveOptions options = new PsSaveOptions();
+            PsDocument document = new PsDocument(outStream, options, false);
 
-            // Create a new PS document with the output stream and options
-            PsDocument document = new PsDocument(outPsStream, options);
+            document.OpenPage(600, 800);
 
-            // Open a page (default size, origin at (0,0))
-            document.OpenPage(0, 0);
+            GraphicsPath rectPath = new GraphicsPath();
+            rectPath.AddRectangle(new RectangleF(100, 150, 300, 200));
 
-            // NOTE: The Aspose.Page EPS API does not expose direct methods such as
-            // SetLineWidth, SetStrokeColor, or DrawRectangle. Those operations can be
-            // performed using lower‑level PostScript commands via the WriteGraphics* methods
-            // or by configuring the page device dictionary. For the purpose of this
-            // example we simply create an empty page and save it.
+            HatchBrush hatch = new HatchBrush(HatchStyle.DiagonalCross, Color.Blue, Color.Yellow);
+            Pen pen = new Pen(hatch, 4);
 
-            // Close the page and save the document
+            document.SetStroke(pen);
+            document.Draw(rectPath);
+
             document.ClosePage();
             document.Save();
         }
 
-        Console.WriteLine($"Saved {outputPath}");
+        Console.WriteLine($"Saved {Path.GetFullPath(outputPath)}");
     }
 }

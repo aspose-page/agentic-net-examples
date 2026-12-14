@@ -9,6 +9,8 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-textures/
 // Verified: compiled and executed successfully (licensed)
 using System;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
@@ -19,27 +21,44 @@ class Program
     static void Main()
     {
         string outputPath = "star_hatch.ps";
-
-        // Configure save options for A4 page size (595x842 points)
-        PsSaveOptions options = new PsSaveOptions();
-        options.PageSize = new Size(595, 842);
-
-        // Create output stream for the PostScript document
-        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
+        using (FileStream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
-            // Create a PS document with the specified options
-            PsDocument document = new PsDocument(outPsStream, options, false);
+            // Create save options with A4 page size (595x842 points)
+            PsSaveOptions options = new PsSaveOptions();
+            options.PageSize = new Aspose.Page.Drawing.Size(595, 842);
 
-            // Open a page (origin at 0,0)
-            document.OpenPage(0, 0);
+            // Create a 1‑page PS document
+            PsDocument document = new PsDocument(outPsStream, options);
 
-            // (Drawing operations would go here if supported by the API)
+            // Define a star shape using a GraphicsPath
+            GraphicsPath starPath = new GraphicsPath();
+            PointF[] points = new PointF[]
+            {
+                new PointF(300, 100),
+                new PointF(350, 250),
+                new PointF(500, 250),
+                new PointF(375, 350),
+                new PointF(425, 500),
+                new PointF(300, 400),
+                new PointF(175, 500),
+                new PointF(225, 350),
+                new PointF(100, 250),
+                new PointF(250, 250)
+            };
+            starPath.AddPolygon(points);
+
+            // Set a hatch brush as current paint
+            HatchBrush hatchBrush = new HatchBrush(HatchStyle.Cross, System.Drawing.Color.Red, System.Drawing.Color.Yellow);
+            document.SetPaint(hatchBrush);
+
+            // Fill the star shape
+            document.Fill(starPath);
 
             // Close the page and save the document
             document.ClosePage();
             document.Save();
         }
 
-        Console.WriteLine($"Saved {outputPath}");
+        Console.WriteLine($"Saved {Path.GetFullPath("star_hatch.ps")}");
     }
 }

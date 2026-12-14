@@ -10,6 +10,8 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -21,13 +23,24 @@ class Program
         using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
             PsSaveOptions options = new PsSaveOptions();
+            // Create a single-page PS document
             PsDocument document = new PsDocument(outPsStream, options, false);
 
-            // Open a page (default size)
-            document.OpenPage(0, 0);
+            // Open a page with desired size (width, height)
+            document.OpenPage(600f, 800f);
 
-            // No drawing performed due to platform constraints
+            // Create a circular path
+            GraphicsPath path = new GraphicsPath();
+            path.AddEllipse(new RectangleF(200f, 200f, 200f, 200f));
 
+            // Define a hatch brush
+            HatchBrush hatchBrush = new HatchBrush(HatchStyle.DiagonalCross, Color.Blue, Color.Yellow);
+
+            // Set the brush as current paint and fill the circle
+            document.SetPaint(hatchBrush);
+            document.Fill(path);
+
+            // Close the page and save the document
             document.ClosePage();
             document.Save();
         }

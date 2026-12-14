@@ -9,30 +9,39 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-shapes/
 // Verified: compiled and executed successfully (licensed)
 using System;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
-using Aspose.Page.Drawing;
 
 class Program
 {
     static void Main()
     {
         string outputPath = "output.ps";
-        using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
+
+        // Create save options with A4 page size (595x842 points)
+        PsSaveOptions options = new PsSaveOptions();
+        options.PageSize = new Aspose.Page.Drawing.Size(595, 842);
+
+        // Create output stream for the PostScript document
+        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
-            // Set A4 page size (595 x 842 points)
-            PsSaveOptions options = new PsSaveOptions();
-            options.PageSize = new Size(595, 842);
+            // Create a 1-page PS document
+            PsDocument document = new PsDocument(outPsStream, options, false);
 
-            // Create the EPS document
-            PsDocument document = new PsDocument(outStream, options, false);
+            // Define a rectangle path
+            GraphicsPath rectPath = new GraphicsPath();
+            rectPath.AddRectangle(new RectangleF(100f, 100f, 200f, 150f));
 
-            // Open a page (origin at 0,0)
-            document.OpenPage(0, 0);
+            // Create a hatch brush and a pen using it
+            HatchBrush hatchBrush = new HatchBrush(HatchStyle.Cross, Color.Black, Color.White);
+            Pen hatchPen = new Pen(hatchBrush, 2f);
 
-            // No drawing operations are available in this API version,
-            // but the document is correctly created with the desired page size.
+            // Set the pen as current stroke and draw the rectangle outline
+            document.SetStroke(hatchPen);
+            document.Draw(rectPath);
 
             // Close the page and save the document
             document.ClosePage();
