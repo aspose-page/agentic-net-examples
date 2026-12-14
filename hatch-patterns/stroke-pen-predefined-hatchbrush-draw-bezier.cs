@@ -10,6 +10,8 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -18,23 +20,37 @@ class Program
     static void Main()
     {
         string outputPath = "output.ps";
-        PsSaveOptions options = new PsSaveOptions();
-
-        using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
+        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
-            // Create a new PostScript document with the output stream and options
-            PsDocument document = new PsDocument(outStream, options);
+            PsSaveOptions options = new PsSaveOptions();
+            // Create a 1-page PS document
+            PsDocument document = new PsDocument(outPsStream, options, false);
 
-            // Open a default page (A4 size in points)
-            document.OpenPage(595f, 842f);
+            // Open a page with arbitrary size
+            document.OpenPage(600, 800);
 
-            // No drawing operations are available in the current API surface,
-            // so we simply close the page and save the document.
+            // Create a bezier curve path
+            GraphicsPath path = new GraphicsPath();
+            // Define control points for the bezier curve
+            PointF p0 = new PointF(100, 700);
+            PointF p1 = new PointF(200, 500);
+            PointF p2 = new PointF(400, 500);
+            PointF p3 = new PointF(500, 700);
+            path.AddBezier(p0, p1, p2, p3);
 
+            // Create a hatch brush and pen
+            HatchBrush hatch = new HatchBrush(HatchStyle.DiagonalCross, Color.Blue, Color.Yellow);
+            Pen pen = new Pen(hatch, 2);
+
+            // Set the pen as current stroke and draw the path
+            document.SetStroke(pen);
+            document.Draw(path);
+
+            // Close the page and save the document
             document.ClosePage();
             document.Save();
         }
 
-        Console.WriteLine($"Saved {outputPath}");
+        Console.WriteLine($"Saved {Path.GetFullPath("output.ps")}");
     }
 }

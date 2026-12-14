@@ -9,6 +9,8 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-pages/
 // Verified: compiled and executed successfully (licensed)
 using System;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
@@ -22,17 +24,26 @@ class Program
 
         // Configure save options with A4 page size (595x842 points)
         PsSaveOptions options = new PsSaveOptions();
-        options.PageSize = new Size(595, 842); // Aspose.Page.Drawing.Size
+        options.PageSize = new Aspose.Page.Drawing.Size(595, 842);
 
-        using (Stream outStream = new FileStream(outputPath, FileMode.Create))
+        // Create output stream for the PostScript document
+        using (FileStream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
-            // Create a single‑page PS document with the configured options
-            PsDocument document = new PsDocument(outStream, options);
+            // Create a single‑page PS document with the options
+            PsDocument document = new PsDocument(outPsStream, options, false);
 
-            // No drawing operations are performed because the required
-            // HatchBrush, Font, and Pen types are not available in this version.
+            // Prepare hatch brush and pen for filling and stroking
+            HatchBrush fillBrush = new HatchBrush(HatchStyle.DiagonalCross, System.Drawing.Color.Red, System.Drawing.Color.Yellow);
+            Pen strokePen = new Pen(System.Drawing.Color.Black, 2);
 
-            // Save the document
+            // Define a font for the text
+            Font font = new Font("Arial", 96, FontStyle.Bold);
+
+            // Fill and stroke the text with the hatch pattern
+            document.FillAndStrokeText("ABC", font, 200, 300, fillBrush, strokePen);
+
+            // Close the page and save the document
+            document.ClosePage();
             document.Save();
         }
 

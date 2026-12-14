@@ -9,8 +9,9 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-gradient/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
 using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -20,24 +21,30 @@ class Program
     {
         string outputPath = "output.ps";
 
-        PsSaveOptions options = new PsSaveOptions();
+        // Create save options (default A4 size)
+        PsSaveOptions saveOptions = new PsSaveOptions();
 
-        using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
+        // Create output stream for the PS document
+        using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
         {
-            // Initialize PsDocument with a stream and save options
-            PsDocument document = new PsDocument(outStream, options, false);
+            // Create a 1‑page PS document
+            PsDocument document = new PsDocument(outStream, saveOptions, false);
 
-            // Open a page (default size)
-            document.OpenPage(0, 0);
+            // Open a page with arbitrary size
+            document.OpenPage(600, 800);
 
-            // Create a GDI+ font (allowed) and a solid pen for the outline
-            Font font = new Font("Arial", 48, FontStyle.Bold);
-            Pen pen = new Pen(Color.Blue, 5);
+            // Define a font for the text
+            using (Font font = new Font("Arial", 48, FontStyle.Bold))
+            {
+                // Create a hatch brush and a pen based on it
+                HatchBrush hatchBrush = new HatchBrush(HatchStyle.DiagonalCross, Color.Blue, Color.White);
+                Pen hatchPen = new Pen(hatchBrush, 4);
 
-            // Outline the text and add it to the document
-            document.OutlineText("Sample", font, 100, 200, pen);
+                // Outline the text using the hatch pen
+                document.OutlineText("Sample Text", font, 100, 300, hatchPen);
+            }
 
-            // Finish the page and save the document
+            // Close the page and save the document
             document.ClosePage();
             document.Save();
         }
