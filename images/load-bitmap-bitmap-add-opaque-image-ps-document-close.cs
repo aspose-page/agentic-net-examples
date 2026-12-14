@@ -10,6 +10,8 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,20 +19,38 @@ class Program
 {
     static void Main()
     {
-        string inputPath = Path.Combine("data", "sample.jpg");
         string outputPath = "output.ps";
-
-        if (!File.Exists(inputPath))
-        {
-            Console.WriteLine($"Input file not found: {inputPath}");
-            return;
-        }
+        string imagePath = Path.Combine("data", "sample.bmp");
 
         try
         {
-            PsSaveOptions options = new PsSaveOptions();
-            // Directly create a PostScript document with the image as an opaque object
-            PsDocument.SaveImageAsEps(inputPath, outputPath, options);
+            using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
+            {
+                PsSaveOptions options = new PsSaveOptions(); // default A4 size
+                // create a 1-page PS document (multipaged = false)
+                PsDocument document = new PsDocument(outPsStream, options, false);
+
+                document.WriteGraphicsSave();
+                document.Translate(100, 100);
+
+                using (Bitmap image = new Bitmap(imagePath))
+                {
+                    // simple transform: translate and scale
+                    Matrix transform = new Matrix();
+                    transform.Translate(50, 200);
+                    transform.Scale(2, 2);
+                    document.DrawImage(image, transform, Color.Empty);
+                }
+
+                document.WriteGraphicsRestore();
+
+                // close the current page before saving
+                document.ClosePage();
+
+                // save the document
+                document.Save();
+            }
+
             Console.WriteLine($"Saved {outputPath}");
         }
         catch (Exception ex)

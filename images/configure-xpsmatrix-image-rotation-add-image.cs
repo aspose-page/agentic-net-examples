@@ -12,40 +12,48 @@ using System;
 using System.Drawing;
 using Aspose.Page.XPS;
 using Aspose.Page.XPS.XpsModel;
-using Aspose.Page.XPS.Presentation.Image;
 
 class Program
 {
     static void Main()
     {
-        // Create a new empty XPS document (default page is created)
+        // Create a simple bitmap image and save it to a temporary file
+        string tempImagePath = "temp.png";
+        using (var bmp = new Bitmap(100, 100))
+        {
+            for (int y = 0; y < bmp.Height; y++)
+            {
+                for (int x = 0; x < bmp.Width; x++)
+                {
+                    bmp.SetPixel(x, y, Color.Blue);
+                }
+            }
+            bmp.Save(tempImagePath);
+        }
+
+        // Create a new empty XPS document (with a default page)
         var document = new XpsDocument();
 
-        // Add a canvas to the active page
-        var canvas = document.AddCanvas();
-
         // Define the rectangle where the image will be placed
-        var rect = new RectangleF(100, 100, 200, 200);
+        var imageRect = new RectangleF(100, 100, 200, 200);
 
-        // Create an image path (XpsPath) using a sample image
-        var imagePath = document.Utils.CreateImage("data/sample.jpg", rect, ImageMode.FitToBox);
+        // Create an XpsPath that contains the image
+        XpsPath imagePath = document.Utils.CreateImage(tempImagePath, imageRect, ImageMode.FitToBox);
 
-        // Obtain the geometry of the image path
-        var geometry = imagePath.Data;
-
-        // Create an identity matrix and rotate it 45 degrees
-        var matrix = document.CreateMatrix(1, 0, 0, 1, 0, 0);
+        // Create a matrix and rotate it (e.g., 45 degrees)
+        XpsMatrix matrix = document.CreateMatrix(1, 0, 0, 1, 0, 0);
         matrix.Rotate(45);
 
         // Apply the rotation matrix to the image geometry
-        geometry.Transform = matrix;
+        imagePath.Data.Transform = matrix;
 
-        // Add the transformed image geometry to the canvas
-        canvas.AddPath(geometry);
+        // Add the image path to the active page
+        document.AddPath(imagePath.Data);
 
         // Save the XPS document
         string outputPath = "rotated_image.xps";
         document.Save(outputPath);
+
         Console.WriteLine($"Saved {outputPath}");
     }
 }

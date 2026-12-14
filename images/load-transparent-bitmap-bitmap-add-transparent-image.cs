@@ -10,6 +10,8 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,15 +19,41 @@ class Program
 {
     static void Main()
     {
-        string outputPath = "output.ps";
-        string imagePath = Path.Combine("data", "sample.png");
+        string inputImagePath = Path.Combine("data", "sample.transparent.png");
+        string outputPsPath = "output.ps";
 
-        // Initialize save options (default page size is A4)
-        var options = new PsSaveOptions();
+        // Create save options with A4 size (595x842 points) and optional background color
+        PsSaveOptions options = new PsSaveOptions();
+        // options.BackgroundColor = Color.White; // optional
 
-        // Convert the PNG image (with transparency) directly to an EPS/PS document
-        PsDocument.SaveImageAsEps(imagePath, outputPath, options);
+        // Create output stream for the PostScript document
+        using (FileStream outPsStream = new FileStream(outputPsPath, FileMode.Create))
+        {
+            // Create a 1-page PS document
+            PsDocument document = new PsDocument(outPsStream, options, false);
 
-        Console.WriteLine($"Saved {outputPath}");
+            // Set A4 page size
+            document.SetPageSize(595f, 842f);
+
+            document.WriteGraphicsSave();
+
+            // Load transparent bitmap
+            using (Bitmap image = new Bitmap(inputImagePath))
+            {
+                // Identity matrix (no scaling/rotation), place at (0,0)
+                Matrix transform = new Matrix(1, 0, 0, 1, 0, 0);
+
+                // Add the image as a transparent image (alpha 255 means fully opaque, but method handles transparency)
+                document.DrawTransparentImage(image, transform, 255);
+            }
+
+            document.WriteGraphicsRestore();
+
+            // Close the page and save the document
+            document.ClosePage();
+            document.Save();
+        }
+
+        Console.WriteLine($"Saved {outputPsPath}");
     }
 }

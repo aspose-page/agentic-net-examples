@@ -11,7 +11,6 @@
 using System;
 using System.IO;
 using System.Drawing;
-using System.Drawing.Imaging;
 using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
@@ -20,47 +19,27 @@ class Program
 {
     static void Main()
     {
-        // Create a transparent bitmap (100x100) with semi‑transparent red pixels
-        using (Bitmap bitmap = new Bitmap(100, 100, PixelFormat.Format32bppArgb))
+        string imagePath = Path.Combine("data", "sample.transparent.png");
+        string outputPath = "output.ps";
+
+        using (Bitmap bitmap = new Bitmap(imagePath))
         {
-            for (int x = 0; x < bitmap.Width; x++)
+            PsSaveOptions saveOptions = new PsSaveOptions();
+
+            using (MemoryStream memoryStream = new MemoryStream())
             {
-                for (int y = 0; y < bitmap.Height; y++)
-                {
-                    bitmap.SetPixel(x, y, Color.FromArgb(128, 255, 0, 0));
-                }
-            }
-
-            // Prepare an in‑memory stream for the PS document
-            using (MemoryStream psStream = new MemoryStream())
-            {
-                // Create save options (default A4 size)
-                PsSaveOptions options = new PsSaveOptions();
-
-                // Initialize a PS document that writes to the memory stream
-                PsDocument document = new PsDocument(psStream, options, false);
-
-                // Begin a graphics state
+                PsDocument document = new PsDocument(memoryStream, saveOptions);
                 document.WriteGraphicsSave();
 
-                // Optional translation (positioning)
-                document.Translate(0, 0);
-
-                // Identity transform matrix
-                Matrix transform = new Matrix();
-
-                // Add the transparent image to the document
+                Matrix transform = new Matrix(1, 0, 0, 1, 100, 100);
                 document.DrawTransparentImage(bitmap, transform, 255);
 
-                // End the graphics state
                 document.WriteGraphicsRestore();
-
-                // Close the page and save the document into the stream
                 document.ClosePage();
                 document.Save();
 
-                // Write the PS data to a file
-                File.WriteAllBytes("output.ps", psStream.ToArray());
+                File.WriteAllBytes(outputPath, memoryStream.ToArray());
+                Console.WriteLine($"Saved {outputPath}");
             }
         }
     }

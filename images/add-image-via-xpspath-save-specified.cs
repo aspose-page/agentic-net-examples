@@ -12,32 +12,22 @@ using System;
 using System.Drawing;
 using Aspose.Page.XPS;
 using Aspose.Page.XPS.XpsModel;
-using Aspose.Page.XPS.Presentation.Image;
 
 class Program
 {
     static void Main()
     {
-        // Create a new empty XPS document
-        var document = new XpsDocument();
-
-        // Path to the source image (must exist in the data folder)
-        string imagePath = "data/sample.jpg";
-
-        // Define the rectangle where the image will be placed
-        var rect = new RectangleF(0, 0, 300, 200);
-
-        // Create an XpsPath that contains the image
-        XpsPath imageXpsPath = document.Utils.CreateImage(imagePath, rect, ImageMode.FitToBox);
-
-        // Add a canvas to the active page and place the image path on it
-        XpsCanvas canvas = document.AddCanvas();
-        canvas.AddPath(imageXpsPath.Data);
-
-        // Save the XPS document
+        string imagePath = "data/sample.png";
         string outputPath = "output.xps";
-        document.Save(outputPath);
 
+        var document = new XpsDocument();
+        document.AddPage(true); // create and activate a page
+
+        RectangleF rect = new RectangleF(0, 0, 300, 200);
+        XpsPath imgPath = document.Utils.CreateImage(imagePath, rect, ImageMode.FitToBox);
+        document.Add(imgPath); // add the image to the active page
+
+        document.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");
     }
 }

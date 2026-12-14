@@ -9,26 +9,43 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-textures/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
-using Aspose.Page.Drawing;
-using Aspose.Page.EPS.Device;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
+using Aspose.Page.EPS.Device;
 
 class Program
 {
     static void Main()
     {
-        string inputImagePath = Path.Combine("data", "sample.png");
-        string outputPath = "output.ps";
+        string inputPath = "data/sample.transparent.png";
+        string outputPath = "transparent_output.ps";
 
-        var options = new PsSaveOptions();
-        options.BackgroundColor = Color.FromArgb(0xFFFFFF); // white background to visualize transparency
+        // Create save options (default A4 size)
+        PsSaveOptions options = new PsSaveOptions();
 
-        using (var imageStream = File.OpenRead(inputImagePath))
-        using (var outPsStream = File.Create(outputPath))
+        // Create a new 1‑page PS document
+        PsDocument document = new PsDocument(outputPath, options, false);
+
+        // Begin a graphics state
+        document.WriteGraphicsSave();
+
+        // Load the transparent bitmap and add it as a transparent image
+        using (Bitmap bitmap = new Bitmap(inputPath))
         {
-            PsDocument.SaveImageAsEps(imageStream, outPsStream, options);
+            // Identity matrix (no transformation)
+            Matrix transform = new Matrix();
+
+            // 255 = full opacity for the mask handling (as in Aspose examples)
+            document.DrawTransparentImage(bitmap, transform, 255);
         }
+
+        // End the graphics state
+        document.WriteGraphicsRestore();
+
+        // Close the page and save the document
+        document.ClosePage();
+        document.Save();
 
         Console.WriteLine($"Saved {outputPath}");
     }
