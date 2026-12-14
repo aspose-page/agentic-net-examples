@@ -10,32 +10,34 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Linq;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.XMP;
+using Aspose.Page.EPS.Device;
 
 class Program
 {
     static void Main()
     {
-        string inputPath = "input.eps";
-        File.WriteAllText(inputPath,
-            "%!PS-Adobe-3.0 EPSF-3.0\n" +
-            "%%BoundingBox: 0 0 100 100\n" +
-            "newpath 0 0 moveto 100 0 lineto 100 100 lineto 0 100 lineto closepath stroke\n" +
-            "showpage");
+        string inputPath = Path.Combine("data", "sample.eps");
+        string outputPath = "output_modified_cropped.eps";
 
-        var document = new PsDocument(inputPath);
+        using (FileStream psStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
+        {
+            PsDocument document = new PsDocument(psStream);
 
-        var xmp = document.GetXmpMetadata();
-        xmp["xmp:CreateDate"] = new XmpValue(DateTime.UtcNow);
+            // Modify XMP metadata: add creation date
+            XmpMetadata xmp = document.GetXmpMetadata();
+            DateTime now = DateTime.UtcNow;
+            xmp.Add("xmp:CreateDate", new XmpValue(now));
 
-        int[] bboxInt = document.ExtractEpsBoundingBox();
-        Single[] bbox = new Single[bboxInt.Length];
-        for (int i = 0; i < bboxInt.Length; i++)
-            bbox[i] = bboxInt[i];
+            // Get full bounding box and crop (no actual cropping)
+            int[] bbox = document.ExtractEpsBoundingBox(); // [llx, lly, urx, ury]
+            float[] cropBox = bbox.Select(i => (float)i).ToArray();
 
-        string outputPath = "output.eps";
-        document.CropEps(outputPath, bbox);
+            // Crop and save EPS with updated metadata
+            document.CropEps(outputPath, cropBox);
+        }
 
         Console.WriteLine($"Saved {outputPath}");
     }
