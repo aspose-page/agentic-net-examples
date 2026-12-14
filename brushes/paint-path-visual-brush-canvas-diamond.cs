@@ -18,31 +18,30 @@ class Program
     static void Main()
     {
         // Create a new XPS document with a default page
-        var document = new XpsDocument();
-        var page = document.Page;
-        page.Width = 600;
-        page.Height = 800;
+        var doc = new XpsDocument();
 
-        // Create a diamond shape using a regular inscribed 4‑gon (diamond)
-        var diamondGeometry = document.Utils.CreateRegularInscribedNGon(
-            4,                     // number of sides
-            new PointF(50, 50),   // center point
-            50);                   // radius
+        // Create a canvas that will hold the diamond motif
+        XpsCanvas motifCanvas = doc.CreateCanvas();
 
-        // Add the diamond path to the page and fill it with a solid color
-        var diamondPath = document.AddPath(diamondGeometry);
-        diamondPath.Fill = document.CreateSolidColorBrush(Color.Blue);
+        // Define a diamond shape using path geometry
+        var diamondGeometry = doc.CreatePathGeometry("M 0,0 L 30,15 L 0,30 L -30,15 Z");
+        var diamondPath = motifCanvas.AddPath(diamondGeometry);
+        diamondPath.Fill = doc.CreateSolidColorBrush(Color.Cyan);
 
-        // Create a larger rectangle path
-        var rectGeometry = document.Utils.CreateRectangle(new RectangleF(150, 150, 300, 300));
+        // Create a visual brush from the canvas motif
+        var viewbox = new RectangleF(0, 0, 60, 30);
+        var viewport = new RectangleF(0, 0, 60, 30);
+        XpsVisualBrush visualBrush = doc.CreateVisualBrush(motifCanvas, viewbox, viewport);
+        visualBrush.TileMode = XpsTileMode.Tile;
 
-        // Add the rectangle path to the page and fill it with a solid color
-        var rectPath = document.AddPath(rectGeometry);
-        rectPath.Fill = document.CreateSolidColorBrush(Color.Red);
+        // Create a larger rectangle path and fill it with the visual brush
+        var rectGeometry = doc.CreatePathGeometry("M 100,100 L 500,100 L 500,400 L 100,400 Z");
+        var rectPath = doc.AddPath(rectGeometry);
+        rectPath.Fill = visualBrush;
 
         // Save the XPS document
         string outputPath = "output.xps";
-        document.Save(outputPath);
+        doc.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");
     }
 }

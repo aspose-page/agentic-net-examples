@@ -4,9 +4,9 @@
 // Tags: aspose-page, dotnet, csharp, brushes, xps, brush
 // Product: Aspose.Page for .NET 26.9.0
 // Target: net10.0
-// Source: https://docs.aspose.com/net/aspose-page-for-net-19-6-release-notes/
-// Source: https://docs.aspose.com/net/feature-list/
-// Source: https://docs.aspose.com/net/xps/working-with-visual-brush/
+// Source: https://docs.aspose.com/page/net/aspose-page-for-net-19-6-release-notes/
+// Source: https://docs.aspose.com/page/net/feature-list/
+// Source: https://docs.aspose.com/page/net/xps/working-with-visual-brush/
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.Drawing;
@@ -17,32 +17,39 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document with a default page
-        var document = new XpsDocument();
+        // Create a new XPS document (contains a default page)
+        XpsDocument doc = new XpsDocument();
 
-        // Create a canvas that will serve as the visual source
-        var visualCanvas = document.AddCanvas();
+        // Create a canvas that will hold diagonal lines (the visual brush source)
+        XpsCanvas motif = doc.CreateCanvas();
 
-        // Add a simple rectangle to the visual canvas (acts as a diagonal line placeholder)
-        var lineRect = new RectangleF(0, 0, 200, 5);
-        var lineGeometry = document.Utils.CreateRectangle(lineRect);
-        var linePath = visualCanvas.AddPath(lineGeometry);
-        linePath.Fill = document.CreateSolidColorBrush(Color.Blue);
+        // First diagonal line
+        XpsPath line1 = motif.AddPath(doc.CreatePathGeometry("M 0,0 L 100,100"));
+        line1.Stroke = doc.CreateSolidColorBrush(Color.Black);
+        line1.StrokeThickness = 2;
 
-        // Create a visual brush using the canvas as its visual content
-        var viewbox = new RectangleF(0, 0, 200, 5);
-        var viewport = new RectangleF(0, 0, 200, 5);
-        var visualBrush = document.CreateVisualBrush(visualCanvas, viewbox, viewport);
+        // Second diagonal line
+        XpsPath line2 = motif.AddPath(doc.CreatePathGeometry("M 0,100 L 100,0"));
+        line2.Stroke = doc.CreateSolidColorBrush(Color.Black);
+        line2.StrokeThickness = 2;
 
-        // Create a larger rectangle path that will be filled with the visual brush
-        var mainRect = new RectangleF(0, 0, 300, 300);
-        var mainGeometry = document.Utils.CreateRectangle(mainRect);
-        var mainPath = document.AddPath(mainGeometry);
-        mainPath.Fill = visualBrush;
+        // Create a visual brush from the canvas
+        XpsVisualBrush visualBrush = doc.CreateVisualBrush(
+            motif,
+            new RectangleF(0, 0, 100, 100),   // viewbox
+            new RectangleF(0, 0, 100, 100));  // viewport
+
+        // Optionally set tiling (if supported)
+        // visualBrush.TileMode = XpsTileMode.Tile;
+
+        // Create a rectangle that will be filled with the visual brush
+        XpsPath rectPath = doc.AddPath(
+            doc.Utils.CreateRectangle(new RectangleF(150, 150, 300, 200)));
+        rectPath.Fill = visualBrush;
 
         // Save the XPS document
-        string outputPath = "output.xps";
-        document.Save(outputPath);
-        Console.WriteLine($"Saved {outputPath}");
+        string outPath = "output.xps";
+        doc.Save(outPath);
+        Console.WriteLine($"Saved {outPath}");
     }
 }

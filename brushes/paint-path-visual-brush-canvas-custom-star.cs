@@ -11,46 +11,39 @@
 using System;
 using System.Drawing;
 using Aspose.Page.XPS;
-using Aspose.Page.XPS.Presentation.Pdf;
+using Aspose.Page.XPS.XpsModel;
 
 class Program
 {
     static void Main()
     {
         // Create a new XPS document with a default page
-        var document = new XpsDocument();
+        var doc = new XpsDocument();
+        doc.AddPage(true);
 
-        // Optionally set page size
-        var page = document.Page;
-        page.Width = 600;
-        page.Height = 800;
+        // Create a canvas that will hold the star motif
+        XpsCanvas motif = doc.CreateCanvas();
 
-        // Create a canvas that will hold the star shape
-        var starCanvas = document.CreateCanvas();
+        // Add a star path to the canvas and fill it with a solid color
+        var starPath = motif.AddPath(doc.CreatePathGeometry(
+            "M 25,0 L 31,18 L 50,18 L 35,29 L 41,47 L 25,36 L 9,47 L 15,29 L 0,18 L 19,18 Z"));
+        starPath.Fill = doc.CreateSolidColorBrush(Color.Gold);
 
-        // Create a regular inscribed pentagon (used here as a simple star-like shape)
-        var starGeometry = document.Utils.CreateRegularInscribedNGon(5, new PointF(50, 50), 40);
-        var starPath = starCanvas.AddPath(starGeometry);
-        starPath.Fill = document.CreateSolidColorBrush(Color.Yellow);
-        starPath.Stroke = document.CreateSolidColorBrush(Color.Black);
-        starPath.StrokeThickness = 1;
+        // Create a visual brush from the canvas, set tiling mode
+        var brush = doc.CreateVisualBrush(
+            motif,
+            new RectangleF(0, 0, 50, 50),   // viewbox
+            new RectangleF(0, 0, 60, 60)); // viewport
+        brush.TileMode = XpsTileMode.Tile;
 
-        // Create a visual brush using the canvas as the visual source
-        var visualBrush = document.CreateVisualBrush(
-            starCanvas,
-            new RectangleF(0, 0, 100, 100),   // viewbox
-            new RectangleF(0, 0, 100, 100)); // viewport
-
-        // Create a rectangle on the page and fill it with the visual brush
-        var rectGeometry = document.Utils.CreateRectangle(new RectangleF(150, 200, 300, 300));
-        var rectPath = document.AddPath(rectGeometry);
-        rectPath.Fill = visualBrush;
-        rectPath.Stroke = document.CreateSolidColorBrush(Color.Gray);
-        rectPath.StrokeThickness = 2;
+        // Create a rectangle that will be filled with the visual brush
+        var rectPath = doc.AddPath(doc.CreatePathGeometry(
+            "M 50,50 L 450,50 L 450,350 L 50,350 Z"));
+        rectPath.Fill = brush;
 
         // Save the XPS document
         string outputPath = "output.xps";
-        document.Save(outputPath);
+        doc.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");
     }
 }

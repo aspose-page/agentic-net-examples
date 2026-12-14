@@ -11,6 +11,7 @@
 using System;
 using System.Drawing;
 using Aspose.Page.XPS;
+using Aspose.Page.XPS.XpsModel;
 
 class Program
 {
@@ -19,21 +20,33 @@ class Program
         // Create a new XPS document with a default page
         var document = new XpsDocument();
 
-        // Create a canvas that will hold radial-like graphics (using an ellipse here)
-        var visualCanvas = document.CreateCanvas();
+        // Create a canvas that will be used as the visual for the visual brush
+        XpsCanvas visualCanvas = document.AddCanvas();
 
-        // Create an ellipse geometry and add it to the canvas
-        var ellipseGeometry = document.Utils.CreateEllipse(new PointF(100f, 100f), 80f, 80f);
-        var ellipsePath = visualCanvas.AddPath(ellipseGeometry);
-        ellipsePath.Fill = document.CreateSolidColorBrush(Color.Blue);
+        // Parameters for radial lines (thin circular segments)
+        PointF center = new PointF(100f, 100f);
+        float radius = 80f;
+        float segmentAngle = 5f; // thin slice to look like a line
+        Color lineColor = Color.Red;
 
-        // Create a visual brush from the canvas
-        var viewbox = new RectangleF(0f, 0f, 200f, 200f);
-        var viewport = new RectangleF(0f, 0f, 200f, 200f);
-        var visualBrush = document.CreateVisualBrush(visualCanvas, viewbox, viewport);
+        // Create a solid color brush for the radial lines
+        var lineBrush = document.CreateSolidColorBrush(lineColor);
 
-        // Create a rectangle path on the page and fill it with the visual brush
-        var rectGeometry = document.Utils.CreateRectangle(new RectangleF(50f, 50f, 200f, 200f));
+        // Add several radial segments to the visual canvas
+        for (float angle = 0; angle < 360; angle += 30)
+        {
+            var geometry = document.Utils.CreateCircularSegment(center, radius, angle, segmentAngle);
+            var path = visualCanvas.AddPath(geometry);
+            path.Fill = lineBrush;
+        }
+
+        // Create a visual brush from the visual canvas
+        var viewBox = new RectangleF(0, 0, 200, 200);
+        var viewPort = new RectangleF(0, 0, 200, 200);
+        var visualBrush = document.CreateVisualBrush(visualCanvas, viewBox, viewPort);
+
+        // Add a rectangle to the main page and fill it with the visual brush
+        var rectGeometry = document.Utils.CreateRectangle(new RectangleF(50, 50, 200, 200));
         var rectPath = document.AddPath(rectGeometry);
         rectPath.Fill = visualBrush;
 

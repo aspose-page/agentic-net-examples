@@ -17,40 +17,36 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document
-        var document = new XpsDocument();
+        // Create a new XPS document with a default page
+        var doc = new XpsDocument();
 
-        // Add a page to the document
-        var page = document.AddPage();
+        // Create a canvas that will hold the diagonal grid motif
+        XpsCanvas motifCanvas = doc.CreateCanvas();
 
-        // Create a canvas that will serve as the visual source (grid)
-        var gridCanvas = document.CreateCanvas();
+        // Define the size of a single tile
+        const float tileSize = 20f;
 
-        // Add a simple grid line to the visual canvas (using a thin rectangle as a line)
-        var lineGeometry = document.Utils.CreateRectangle(new RectangleF(0, 0, 1, 100));
-        var linePath = gridCanvas.AddPath(lineGeometry);
-        linePath.Fill = document.CreateSolidColorBrush(Color.Black);
-        linePath.StrokeThickness = 1;
+        // Add diagonal lines to the canvas to form an X shape
+        motifCanvas.AddPath(doc.CreatePathGeometry($"M 0,0 L {tileSize},{tileSize}"));
+        motifCanvas.AddPath(doc.CreatePathGeometry($"M {tileSize},0 L 0,{tileSize}"));
 
-        // Create a visual brush from the grid canvas
-        var visualBrush = document.CreateVisualBrush(
-            gridCanvas,
-            new RectangleF(0, 0, 100, 100),
-            new RectangleF(0, 0, 100, 100));
+        // Create a visual brush from the canvas, set viewbox and viewport to the tile size
+        XpsVisualBrush visualBrush = doc.CreateVisualBrush(
+            motifCanvas,
+            new RectangleF(0, 0, tileSize, tileSize),
+            new RectangleF(0, 0, tileSize, tileSize));
 
-        // Add a canvas to the page to hold the rectangle
-        var pageCanvas = document.AddCanvas();
+        // Tile the brush across the filled area
+        visualBrush.TileMode = XpsTileMode.Tile;
 
-        // Create a large rectangle geometry
-        var rectGeometry = document.Utils.CreateRectangle(new RectangleF(0, 0, 300, 300));
-
-        // Add the rectangle path and fill it with the visual brush
-        var rectPath = pageCanvas.AddPath(rectGeometry);
+        // Create a large rectangle path that will be filled with the visual brush
+        const float rectSize = 200f;
+        var rectPath = doc.AddPath(doc.CreatePathGeometry($"M 0,0 L {rectSize},0 L {rectSize},{rectSize} L 0,{rectSize} Z"));
         rectPath.Fill = visualBrush;
 
         // Save the XPS document
         string outputPath = "output.xps";
-        document.Save(outputPath);
+        doc.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");
     }
 }
