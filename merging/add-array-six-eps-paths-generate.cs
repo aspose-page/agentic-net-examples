@@ -18,32 +18,35 @@ class Program
 {
     static void Main()
     {
-        // Prepare a simple EPS content
-        string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 100 100\nnewpath 0 0 moveto 100 0 lineto 100 100 lineto 0 100 lineto closepath stroke\n%%EOF";
+        // Base EPS file
+        string baseEps = Path.Combine("data", "sample.eps");
+        if (!File.Exists(baseEps))
+            throw new FileNotFoundException("Base EPS not found", baseEps);
 
-        // Ensure data directory exists
-        string dataDir = "data";
-        if (!Directory.Exists(dataDir))
-            Directory.CreateDirectory(dataDir);
-
-        // Create six EPS files
+        // Array of six EPS files to merge
         string[] epsFiles = new string[6];
-        for (int i = 0; i < 6; i++)
+        string[] sampleFiles = new string[]
         {
-            string path = Path.Combine(dataDir, $"sample{i + 1}.eps");
-            File.WriteAllText(path, epsContent);
-            epsFiles[i] = path;
-        }
+            Path.Combine("data", "sample.alt.eps"),
+            Path.Combine("data", "sample.eps"),
+            Path.Combine("data", "sample.alt.eps"),
+            Path.Combine("data", "sample.eps"),
+            Path.Combine("data", "sample.alt.eps"),
+            Path.Combine("data", "sample.eps")
+        };
+        for (int i = 0; i < 6; i++)
+            epsFiles[i] = sampleFiles[i];
 
-        // Load the first EPS file
-        PsDocument document = new PsDocument(epsFiles[0]);
+        // Load the first EPS document
+        PsDocument document = new PsDocument(baseEps);
 
-        // Set PDF page size (e.g., A4: 595x842 points)
-        var pdfOptions = new PdfSaveOptions(true, new Size(595, 842));
+        // PDF save options with page size (595x842 points)
+        var pageSize = new Size(595, 842);
+        var options = new PdfSaveOptions(true, pageSize);
 
-        // Save as PDF
-        string outputPdf = "merged.pdf";
-        document.SaveAsPdf(outputPdf, pdfOptions);
+        // Merge EPS files and save as PDF
+        string outputPdf = "merged_output.pdf";
+        document.MergeToPdf(outputPdf, epsFiles, options);
 
         Console.WriteLine($"Saved {outputPdf}");
     }

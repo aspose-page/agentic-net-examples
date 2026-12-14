@@ -10,6 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Linq;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,38 +18,29 @@ class Program
 {
     static void Main()
     {
-        // Prepare a simple EPS file content
-        string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 100 100\nnewpath 0 0 moveto 100 0 lineto 100 100 lineto 0 100 closepath stroke\nshowpage";
-
-        // Create the primary EPS file
-        string primaryEps = "input.eps";
-        File.WriteAllText(primaryEps, epsContent);
-
-        // Create additional EPS files to be listed in the array
-        string[] epsFiles = new string[]
+        // Prepare four EPS files (copy existing samples if needed)
+        string[] sourceSamples = { "data/sample.eps", "data/sample.alt.eps" };
+        string[] epsFiles = new string[4];
+        for (int i = 0; i < 4; i++)
         {
-            primaryEps,
-            "input2.eps",
-            "input3.eps",
-            "input4.eps"
-        };
-
-        // Ensure all EPS files exist (use the same simple content)
-        foreach (var path in epsFiles)
-        {
-            if (!File.Exists(path))
-            {
-                File.WriteAllText(path, epsContent);
-            }
+            string src = sourceSamples[i % sourceSamples.Length];
+            string dest = $"temp{i + 1}.eps";
+            File.Copy(src, dest, true);
+            epsFiles[i] = dest;
         }
 
-        // Load the primary EPS document
-        PsDocument document = new PsDocument(primaryEps);
+        // First EPS document
+        PsDocument firstDoc = new PsDocument(epsFiles[0]);
 
-        // Convert (merge) to PDF using SaveAsPdf
+        // Other EPS files to merge
+        string[] otherFiles = epsFiles.Skip(1).ToArray();
+
+        // PDF save options
+        PdfSaveOptions options = new PdfSaveOptions();
+
+        // Merge to PDF
         string outputPdf = "merged.pdf";
-        var pdfOptions = new PdfSaveOptions();
-        document.SaveAsPdf(outputPdf, pdfOptions);
+        firstDoc.MergeToPdf(outputPdf, otherFiles, options);
 
         Console.WriteLine($"Saved {outputPdf}");
     }

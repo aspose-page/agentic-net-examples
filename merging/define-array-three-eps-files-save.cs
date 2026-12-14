@@ -17,40 +17,27 @@ class Program
 {
     static void Main()
     {
-        // Ensure data directory exists
-        string dataDir = "data";
-        Directory.CreateDirectory(dataDir);
+        // Path to the first EPS file
+        string firstEpsPath = Path.Combine("data", "sample.eps");
 
-        // Create a simple EPS file if it does not exist
-        string epsPath1 = Path.Combine(dataDir, "sample1.eps");
-        if (!File.Exists(epsPath1))
+        // Array of three EPS files to merge with the first one
+        string[] epsFilesToMerge = new string[]
         {
-            string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n" +
-                                "%%BoundingBox: 0 0 100 100\n" +
-                                "newpath 0 0 moveto 100 0 lineto 100 100 lineto 0 100 lineto closepath stroke\n" +
-                                "showpage\n" +
-                                "%%EOF";
-            File.WriteAllText(epsPath1, epsContent);
-        }
-
-        // Define an array of three EPS files (using the same file for simplicity)
-        string[] epsFiles = new string[]
-        {
-            epsPath1,
-            epsPath1,
-            epsPath1
+            Path.Combine("data", "sample.alt.eps"),
+            Path.Combine("data", "sample.eps"),
+            Path.Combine("data", "sample.alt.eps")
         };
 
-        // Load the first EPS file into a PsDocument
-        PsDocument document = new PsDocument(epsFiles[0]);
+        // Load the first EPS document
+        PsDocument document = new PsDocument(firstEpsPath);
 
         // Create PDF save options (suppress errors)
         PdfSaveOptions pdfOptions = new PdfSaveOptions(true);
 
-        // Save merged PDF (in this simple example, only the first EPS is saved)
-        string outputPdf = "merged.pdf";
-        document.SaveAsPdf(outputPdf, pdfOptions);
+        // Merge the EPS files and save as a single PDF
+        string outputPdfPath = "merged.pdf";
+        document.MergeToPdf(outputPdfPath, epsFilesToMerge, pdfOptions);
 
-        Console.WriteLine($"Saved {outputPdf}");
+        Console.WriteLine($"Saved {outputPdfPath}");
     }
 }

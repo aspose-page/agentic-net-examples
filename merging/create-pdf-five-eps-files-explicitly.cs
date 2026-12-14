@@ -11,69 +11,39 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Aspose.Page.Drawing;
+using System.Linq;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
+using Aspose.Page.Drawing;
 
 class Program
 {
     static void Main()
     {
-        // Ensure data directory exists
-        string dataDir = Path.Combine(Directory.GetCurrentDirectory(), "data");
-        Directory.CreateDirectory(dataDir);
-
-        // Create five simple EPS files
-        for (int i = 1; i <= 5; i++)
-        {
-            string epsPath = Path.Combine(dataDir, $"sample{i}.eps");
-            File.WriteAllText(epsPath, GenerateSimpleEps(i));
-        }
-
-        // Prepare list of EPS file paths
+        // Prepare five EPS input files (copy existing samples)
+        string[] sampleSources = { "data/sample.eps", "data/sample.alt.eps" };
         List<string> epsFiles = new List<string>();
-        for (int i = 1; i <= 5; i++)
+        for (int i = 0; i < 5; i++)
         {
-            epsFiles.Add(Path.Combine(dataDir, $"sample{i}.eps"));
+            string src = sampleSources[i % sampleSources.Length];
+            string dest = $"input{i + 1}.eps";
+            File.Copy(src, dest, true);
+            epsFiles.Add(dest);
         }
 
-        // Convert each EPS to PDF with custom page size 720x960 points
-        foreach (string epsPath in epsFiles)
-        {
-            // Load EPS document
-            PsDocument document = new PsDocument(epsPath);
+        // First EPS file to create the document
+        string firstEps = epsFiles[0];
+        string[] otherEps = epsFiles.Skip(1).ToArray();
 
-            // Set custom page size via PdfSaveOptions (size in points)
-            Size pageSize = new Size(720, 960);
-            PdfSaveOptions options = new PdfSaveOptions(false, pageSize);
+        // Load the first EPS document
+        PsDocument document = new PsDocument(firstEps);
 
-            // Define output PDF path
-            string pdfPath = Path.ChangeExtension(epsPath, ".pdf");
+        // Set custom page size 720x960 points for PDF output
+        PdfSaveOptions pdfOptions = new PdfSaveOptions(new Size(720, 960));
 
-            // Save as PDF
-            document.SaveAsPdf(pdfPath, options);
+        // Merge all EPS files into a single PDF
+        document.MergeToPdf("output.pdf", otherEps, pdfOptions);
 
-            Console.WriteLine($"Saved {pdfPath}");
-        }
-    }
-
-    // Generates a minimal EPS content with a simple rectangle and page number
-    static string GenerateSimpleEps(int pageNumber)
-    {
-        return $@"%!PS-Adobe-3.0 EPSF-3.0
-%%BoundingBox: 0 0 720 960
-newpath
-100 {100 + pageNumber * 10} moveto
-200 0 rlineto
-0 200 rlineto
--200 0 rlineto
-closepath
-0.5 setgray
-fill
-/Helvetica findfont 24 scalefont setfont
-100 {200 + pageNumber * 10} moveto
-({pageNumber}) show
-showpage
-";
+        Console.WriteLine("Saved output.pdf");
     }
 }

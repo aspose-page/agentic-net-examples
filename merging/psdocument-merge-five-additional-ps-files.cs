@@ -17,57 +17,40 @@ class Program
 {
     static void Main()
     {
-        // Ensure data directory exists
-        string dataDir = Path.Combine(Directory.GetCurrentDirectory(), "data");
-        Directory.CreateDirectory(dataDir);
+        // Primary PostScript file
+        string primaryPs = Path.Combine("data", "sample.ps");
 
-        // Create a base PS file
-        string basePath = Path.Combine(dataDir, "base.ps");
-        File.WriteAllText(basePath,
-            "%!PS-Adobe-3.0\n" +
-            "%%Pages: 1\n" +
-            "%%BoundingBox: 0 0 200 200\n" +
-            "newpath 0 0 moveto 100 100 lineto stroke\n" +
-            "showpage\n");
-
-        // Create five additional PS files
-        string[] additionalFiles = new string[5];
-        for (int i = 0; i < 5; i++)
+        // Additional PostScript/EPS files to merge
+        string[] additionalFiles = new string[]
         {
-            string path = Path.Combine(dataDir, $"add{i + 1}.ps");
-            File.WriteAllText(path,
-                "%!PS-Adobe-3.0\n" +
-                "%%Pages: 1\n" +
-                "%%BoundingBox: 0 0 200 200\n" +
-                $"newpath {i * 10} {i * 10} moveto {100 + i * 10} {100 + i * 10} lineto stroke\n" +
-                "showpage\n");
-            additionalFiles[i] = path;
+            Path.Combine("data", "sample.alt.ps"),
+            Path.Combine("data", "sample.eps"),
+            Path.Combine("data", "sample.alt.eps"),
+            Path.Combine("data", "sample.ps"),
+            Path.Combine("data", "sample.alt.ps")
+        };
+
+        // Create a combined PostScript file by concatenating the primary and additional files
+        string combinedPs = Path.Combine("data", "combined.ps");
+        Directory.CreateDirectory(Path.GetDirectoryName(combinedPs));
+
+        // Write primary content
+        File.WriteAllText(combinedPs, File.ReadAllText(primaryPs));
+
+        // Append each additional file's content
+        foreach (var file in additionalFiles)
+        {
+            File.AppendAllText(combinedPs, Environment.NewLine + File.ReadAllText(file));
         }
 
-        // Combine all PS files into a single stream
-        using (MemoryStream combinedStream = new MemoryStream())
-        {
-            // Write base file
-            byte[] baseBytes = File.ReadAllBytes(basePath);
-            combinedStream.Write(baseBytes, 0, baseBytes.Length);
+        // Load the combined PostScript document
+        var psDocument = new PsDocument(combinedPs);
 
-            // Append additional files
-            foreach (string file in additionalFiles)
-            {
-                byte[] bytes = File.ReadAllBytes(file);
-                combinedStream.Write(bytes, 0, bytes.Length);
-            }
+        // PDF save options (default)
+        var pdfOptions = new PdfSaveOptions();
 
-            combinedStream.Position = 0;
-
-            // Load combined PS document
-            PsDocument document = new PsDocument(combinedStream);
-
-            // Save as PDF
-            string outputPath = "output.pdf";
-            document.SaveAsPdf(outputPath, new PdfSaveOptions());
-
-            Console.WriteLine($"Saved {outputPath}");
-        }
+        // Save the merged document as PDF
+        string outputPdf = "merged.pdf";
+        psDocument.SaveAsPdf(outputPdf, pdfOptions);
     }
 }

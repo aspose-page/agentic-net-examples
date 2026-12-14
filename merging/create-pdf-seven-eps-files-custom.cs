@@ -9,7 +9,9 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-document/
 // Verified: compiled and executed successfully (licensed)
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 using Aspose.Page.Drawing;
@@ -18,23 +20,25 @@ class Program
 {
     static void Main()
     {
-        for (int i = 1; i <= 7; i++)
+        // Prepare seven EPS input files by copying existing samples
+        var sourceA = Path.Combine("data", "sample.eps");
+        var sourceB = Path.Combine("data", "sample.alt.eps");
+        var inputs = new List<string>();
+        for (int i = 0; i < 7; i++)
         {
-            string epsPath = $"eps{i}.eps";
-            if (!File.Exists(epsPath))
-            {
-                string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n" +
-                                    "%%BoundingBox: 0 0 800 1100\n" +
-                                    "newpath 0 0 moveto 800 0 lineto 800 1100 lineto 0 1100 lineto closepath stroke\n" +
-                                    "showpage\n";
-                File.WriteAllText(epsPath, epsContent);
-            }
-
-            PsDocument document = new PsDocument(epsPath);
-            PdfSaveOptions options = new PdfSaveOptions(false, new Size(800, 1100));
-            string pdfPath = $"output{i}.pdf";
-            document.SaveAsPdf(pdfPath, options);
-            Console.WriteLine($"Saved {pdfPath}");
+            string dest = $"input{i + 1}.eps";
+            string src = (i % 2 == 0) ? sourceA : sourceB;
+            File.Copy(src, dest, true);
+            inputs.Add(dest);
         }
+
+        // Set custom page size 800x1100 points via PdfSaveOptions
+        var options = new PdfSaveOptions(true, new Size(800, 1100));
+
+        // Merge EPS files into a single PDF
+        var firstDoc = new PsDocument(inputs[0]);
+        firstDoc.MergeToPdf("output.pdf", inputs.Skip(1).ToArray(), options);
+
+        Console.WriteLine("Saved output.pdf");
     }
 }

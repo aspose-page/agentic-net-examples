@@ -12,42 +12,32 @@ using System;
 using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
-using System.Drawing;
 
 class Program
 {
     static void Main()
     {
-        // Ensure data directory exists
-        string dataDir = Path.Combine(Directory.GetCurrentDirectory(), "data");
-        Directory.CreateDirectory(dataDir);
+        // Load the first EPS file
+        string firstEpsPath = Path.Combine("data", "sample.eps");
+        PsDocument document = new PsDocument(firstEpsPath);
 
-        // Create three simple EPS files
-        string[] epsFiles = new string[]
+        // Array of three EPS files to merge with the first one
+        string[] epsToMerge = new string[]
         {
-            Path.Combine(dataDir, "sample1.eps"),
-            Path.Combine(dataDir, "sample2.eps"),
-            Path.Combine(dataDir, "sample3.eps")
+            Path.Combine("data", "sample.alt.eps"),
+            Path.Combine("data", "sample.eps"),
+            Path.Combine("data", "sample.alt.eps")
         };
 
-        string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 100 100\nnewpath 0 0 moveto 100 0 lineto 100 100 lineto 0 100 lineto closepath stroke\nshowpage\n";
-
-        foreach (var path in epsFiles)
-        {
-            File.WriteAllText(path, epsContent);
-        }
-
-        // Load the first EPS file
-        PsDocument document = new PsDocument(epsFiles[0]);
-
-        // Prepare PDF save options (suppress errors)
+        // PDF save options (suppress errors)
         PdfSaveOptions options = new PdfSaveOptions(true);
 
-        // Save merged PDF (in this example we only convert the first EPS;
-        // the array demonstrates handling multiple EPS paths)
-        string outputPdf = Path.Combine(Directory.GetCurrentDirectory(), "merged.pdf");
-        document.SaveAsPdf(outputPdf, options);
+        // Output PDF path
+        string outputPdfPath = "merged.pdf";
 
-        Console.WriteLine($"Saved {outputPdf}");
+        // Merge the EPS files and save as PDF
+        document.MergeToPdf(outputPdfPath, epsToMerge, options);
+
+        Console.WriteLine($"Saved {outputPdfPath}");
     }
 }

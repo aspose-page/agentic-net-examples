@@ -17,71 +17,27 @@ class Program
 {
     static void Main()
     {
-        // Ensure data directory exists
-        string dataDir = "data";
-        Directory.CreateDirectory(dataDir);
+        // Paths to the first EPS and the output PDF
+        string firstEps = Path.Combine("data", "sample.eps");
+        string outputPdf = "merged.pdf";
 
-        // Create the first EPS file
-        string firstEpsPath = Path.Combine(dataDir, "first.eps");
-        File.WriteAllText(firstEpsPath, @"%!PS-Adobe-3.0 EPSF-3.0
-%%BoundingBox: 0 0 200 200
-newpath
-0 0 moveto
-200 0 lineto
-200 200 lineto
-0 200 lineto
-closepath
-0.5 setgray
-fill
-showpage
-");
-
-        // Create nine additional EPS files
-        string[] additionalEpsPaths = new string[9];
-        for (int i = 0; i < additionalEpsPaths.Length; i++)
+        // Prepare nine additional EPS files (copy existing samples to temporary files)
+        string[] additionalEps = new string[9];
+        for (int i = 0; i < additionalEps.Length; i++)
         {
-            string path = Path.Combine(dataDir, $"additional{i + 1}.eps");
-            additionalEpsPaths[i] = path;
-            File.WriteAllText(path, $@"%!PS-Adobe-3.0 EPSF-3.0
-%%BoundingBox: 0 0 200 200
-newpath
-{20 * i} {20 * i} moveto
-{180 - 20 * i} {20 * i} lineto
-{180 - 20 * i} {180 - 20 * i} lineto
-{20 * i} {180 - 20 * i} lineto
-closepath
-{0.1 * (i + 1)} setgray
-fill
-showpage
-");
+            string source = (i % 2 == 0) ? Path.Combine("data", "sample.alt.eps") : Path.Combine("data", "sample.eps");
+            string dest = $"temp{i}.eps";
+            File.Copy(source, dest, true);
+            additionalEps[i] = dest;
         }
 
-        // Combine EPS files into one
-        string combinedEpsPath = Path.Combine(dataDir, "combined.eps");
-        using (var writer = new StreamWriter(combinedEpsPath, false))
-        {
-            // Write the first EPS completely
-            writer.Write(File.ReadAllText(firstEpsPath));
+        // Load the first EPS document
+        PsDocument document = new PsDocument(firstEps);
 
-            // Append bodies of additional EPS files (skip the first line header)
-            foreach (var epsPath in additionalEpsPaths)
-            {
-                string[] lines = File.ReadAllLines(epsPath);
-                for (int i = 1; i < lines.Length; i++)
-                {
-                    writer.WriteLine(lines[i]);
-                }
-            }
-        }
+        // Merge the additional EPS files and save as PDF
+        Aspose.Page.EPS.Device.PdfSaveOptions options = new Aspose.Page.EPS.Device.PdfSaveOptions();
+        document.MergeToPdf(outputPdf, additionalEps, options);
 
-        // Load combined EPS with PsDocument
-        var document = new PsDocument(combinedEpsPath);
-
-        // Save as PDF
-        string outputPdfPath = "output.pdf";
-        var pdfOptions = new PdfSaveOptions();
-        document.SaveAsPdf(outputPdfPath, pdfOptions);
-
-        Console.WriteLine($"Saved {outputPdfPath}");
+        Console.WriteLine($"Saved {outputPdf}");
     }
 }

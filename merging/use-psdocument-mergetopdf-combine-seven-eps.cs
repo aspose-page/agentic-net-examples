@@ -1,0 +1,48 @@
+// Title: Use PsDocument
+// Description: Use PsDocument.MergeToPdf to combine seven EPS files into a PDF, applying page size of 800x1200 points via SaveOptions.
+// Category: Merging
+// Tags: aspose-page, dotnet, csharp, merging, eps, pdf, page
+// Product: Aspose.Page for .NET 26.9.0
+// Target: net10.0
+// Source: https://docs.aspose.com/page/net/merge/eps/
+// Source: https://docs.aspose.com/page/net/convert/eps-to-pdf/
+// Source: https://docs.aspose.com/page/net/what-is-eps-file/
+// Verified: compiled and executed successfully (licensed)
+using System;
+using System.IO;
+using System.Collections.Generic;
+using Aspose.Page.EPS;
+using Aspose.Page.EPS.Device;
+using Aspose.Page.Drawing;
+
+class Program
+{
+    static void Main()
+    {
+        // Prepare seven EPS input files
+        var inputFiles = new List<string>();
+        string sample1 = Path.Combine("data", "sample.eps");
+        string sample2 = Path.Combine("data", "sample.alt.eps");
+
+        for (int i = 0; i < 7; i++)
+        {
+            string dest = $"input{i + 1}.eps";
+            string source = (i % 2 == 0) ? sample1 : sample2;
+            File.Copy(source, dest, true);
+            inputFiles.Add(dest);
+        }
+
+        // First document
+        string firstFile = inputFiles[0];
+        var otherFiles = inputFiles.GetRange(1, inputFiles.Count - 1).ToArray();
+
+        // Create PDF save options with page size 800x1200 points
+        var options = new PdfSaveOptions(true, new Size(800, 1200));
+
+        // Merge EPS files into a single PDF
+        var document = new PsDocument(firstFile);
+        document.MergeToPdf("merged.pdf", otherFiles, options);
+
+        Console.WriteLine("Saved merged.pdf");
+    }
+}

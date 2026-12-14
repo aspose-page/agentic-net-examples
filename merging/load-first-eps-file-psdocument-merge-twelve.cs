@@ -10,6 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Collections.Generic;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,44 +18,32 @@ class Program
 {
     static void Main()
     {
-        // Ensure data directory exists
-        string dataDir = "data";
-        Directory.CreateDirectory(dataDir);
+        // Path to the first EPS file
+        string firstEpsPath = Path.Combine("data", "sample.eps");
+        if (!File.Exists(firstEpsPath))
+            throw new FileNotFoundException("First EPS file not found.", firstEpsPath);
 
-        // Simple EPS content
-        string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 100 100\nnewpath 0 0 moveto 100 0 lineto 100 100 lineto 0 100 closepath stroke\nshowpage\n";
+        // Prepare twelve additional EPS files (copy existing samples)
+        var additionalEps = new List<string>();
+        string sampleA = Path.Combine("data", "sample.eps");
+        string sampleB = Path.Combine("data", "sample.alt.eps");
 
-        // Create first EPS file
-        string firstEpsPath = Path.Combine(dataDir, "first.eps");
-        File.WriteAllText(firstEpsPath, epsContent);
-
-        // Create additional EPS files
-        string[] additionalEpsPaths = new string[12];
         for (int i = 0; i < 12; i++)
         {
-            string path = Path.Combine(dataDir, $"eps{i + 1}.eps");
-            File.WriteAllText(path, epsContent);
-            additionalEpsPaths[i] = path;
+            string tempPath = $"temp{i + 1}.eps";
+            string source = (i % 2 == 0) ? sampleA : sampleB;
+            File.Copy(source, tempPath, true);
+            additionalEps.Add(tempPath);
         }
 
-        // Combine EPS files by concatenating their contents
-        string combinedEpsPath = Path.Combine(dataDir, "combined.eps");
-        using (var writer = new StreamWriter(combinedEpsPath, false))
-        {
-            writer.Write(File.ReadAllText(firstEpsPath));
-            foreach (var epsPath in additionalEpsPaths)
-            {
-                writer.Write(File.ReadAllText(epsPath));
-            }
-        }
+        // Load the first EPS document
+        var psDoc = new PsDocument(firstEpsPath);
 
-        // Load combined EPS with PsDocument
-        var document = new PsDocument(combinedEpsPath);
+        // Merge the additional EPS files and save as PDF
+        var pdfOptions = new Aspose.Page.EPS.Device.PdfSaveOptions();
+        string outputPdf = "merged_output.pdf";
+        psDoc.MergeToPdf(outputPdf, additionalEps.ToArray(), pdfOptions);
 
-        // Save as PDF
-        string outputPdfPath = "output.pdf";
-        document.SaveAsPdf(outputPdfPath, new PdfSaveOptions());
-
-        Console.WriteLine($"Saved {outputPdfPath}");
+        Console.WriteLine($"Saved {outputPdf}");
     }
 }
