@@ -10,28 +10,17 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.Drawing;
-using System.Reflection;
 using Aspose.Page.XPS;
 using Aspose.Page.XPS.Features.EventBasedModifications;
 using Aspose.Page.XPS.Presentation.Pdf;
 
 class HeaderHandler : BeforePageSavingEventHandler
 {
-    private int _pageCounter = 0;
-
     public override void Handle(BeforeSavingEventArgs<PageAPI> args)
     {
-        _pageCounter++;
-        if (_pageCounter == 3 || _pageCounter == 5 || _pageCounter == 7)
-        {
-            // Use reflection to obtain the Page property from args
-            PropertyInfo pageProp = args.GetType().GetProperty("Page");
-            if (pageProp != null)
-            {
-                PageAPI page = pageProp.GetValue(args) as PageAPI;
-                page?.AddGlyphs("Arial", 12f, FontStyle.Regular, 10f, 10f, $"Header page {_pageCounter}");
-            }
-        }
+        PageAPI page = args.ElementAPI;
+        var glyphs = page.AddGlyphs("Arial", 14, FontStyle.Regular, 40, page.Height - 30, $"Page {args.OutputPageNumber}");
+        glyphs.Fill = page.CreateSolidColorBrush(Color.DarkBlue);
     }
 }
 
@@ -39,23 +28,15 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document
-        XpsDocument document = new XpsDocument();
-
-        // Add 7 pages (blank)
-        for (int i = 0; i < 7; i++)
-        {
-            document.AddPage(true);
-        }
-
-        // Prepare PDF save options with the custom before-page-saving handler
-        PdfSaveOptions pdfOptions = new PdfSaveOptions();
-        pdfOptions.BeforePageSavingEventHandlers.Add(new HeaderHandler());
-
-        // Save the XPS document as PDF
+        string inputPath = "data/sample.xps";
         string outputPath = "output.pdf";
-        document.SaveAsPdf(outputPath, pdfOptions);
 
+        var document = new XpsDocument(inputPath);
+        var options = new PdfSaveOptions();
+        options.PageNumbers = new int[] { 3, 5, 7 };
+        options.BeforePageSavingEventHandlers.Add(new HeaderHandler());
+
+        document.SaveAsPdf(outputPath, options);
         Console.WriteLine($"Saved {outputPath}");
     }
 }

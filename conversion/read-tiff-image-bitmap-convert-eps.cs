@@ -9,6 +9,7 @@
 // Source: https://docs.aspose.com/page/net/convert/eps-to-bmp/
 // Verified: compiled and executed successfully (licensed)
 using System;
+using System.Drawing;
 using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
@@ -20,20 +21,12 @@ class Program
         string inputPath = Path.Combine("data", "sample.tif");
         string outputPath = "output.eps";
 
-        try
+        using (Bitmap bitmap = new Bitmap(inputPath))
+        using (FileStream epsStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
         {
-            using (FileStream inStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
-            using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
-            {
-                PsDocument.SaveImageAsEps(inStream, outStream, new PsSaveOptions());
-            }
+            PsDocument.SaveImageAsEps(bitmap, epsStream, new PsSaveOptions());
+        }
 
-            Console.WriteLine($"Saved {outputPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

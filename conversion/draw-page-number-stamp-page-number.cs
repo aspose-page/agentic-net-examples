@@ -13,24 +13,14 @@ using System.Drawing;
 using Aspose.Page.XPS;
 using Aspose.Page.XPS.Presentation.Pdf;
 using Aspose.Page.XPS.Features.EventBasedModifications;
-using System.Reflection;
 
-class PageNumberHandler : BeforePageSavingEventHandler
+class Stamp : BeforePageSavingEventHandler
 {
-    private static int _pageCounter = 0;
-
     public override void Handle(BeforeSavingEventArgs<PageAPI> args)
     {
-        _pageCounter++;
-
-        // Retrieve the PageAPI instance via reflection (the property name is "Page")
-        var pageProp = args.GetType().GetProperty("Page", BindingFlags.Instance | BindingFlags.Public);
-        if (pageProp == null) return;
-        var page = pageProp.GetValue(args) as PageAPI;
-        if (page == null) return;
-
-        // Add page number glyphs near the bottom right corner
-        page.AddGlyphs("Arial", 12f, FontStyle.Regular, 500f, 20f, $"Page {_pageCounter}");
+        var page = args.ElementAPI;
+        var glyph = page.AddGlyphs("Arial", 14, FontStyle.Regular, 40, 40, $"Page {args.OutputPageNumber}");
+        glyph.Fill = page.CreateSolidColorBrush(Color.DarkBlue);
     }
 }
 
@@ -38,18 +28,14 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document with a single page
-        var document = new XpsDocument();
-        document.AddPage(true);
+        string inputPath = "data/sample.xps";
+        string outputPath = "output.pdf";
 
-        // Prepare PDF save options with the page-number handler
-        var pdfOptions = new PdfSaveOptions();
-        pdfOptions.BeforePageSavingEventHandlers.Add(new PageNumberHandler());
+        var document = new XpsDocument(inputPath);
+        var options = new PdfSaveOptions();
+        options.BeforePageSavingEventHandlers.Add(new Stamp());
 
-        // Save the XPS document as PDF
-        string pdfPath = "output.pdf";
-        document.SaveAsPdf(pdfPath, pdfOptions);
-
-        Console.WriteLine($"Saved {pdfPath}");
+        document.SaveAsPdf(outputPath, options);
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

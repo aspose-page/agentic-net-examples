@@ -14,50 +14,28 @@ using Aspose.Page.XPS;
 using Aspose.Page.XPS.Presentation.Pdf;
 using Aspose.Page.XPS.Features.EventBasedModifications;
 
+class PageNumberStamp : BeforePageSavingEventHandler
+{
+    public override void Handle(BeforeSavingEventArgs<PageAPI> args)
+    {
+        PageAPI page = args.ElementAPI;
+        var glyphs = page.AddGlyphs("Arial", 12f, FontStyle.Regular, 20f, 20f, $"Page {args.OutputPageNumber}");
+        glyphs.Fill = page.CreateSolidColorBrush(Color.DarkBlue);
+    }
+}
+
 class Program
 {
     static void Main()
     {
-        // Create a new XPS document with a single page
-        XpsDocument document = new XpsDocument();
-        document.AddPage();
+        string inputPath = System.IO.Path.Combine("data", "sample.xps");
+        string outputPath = "output.pdf";
 
-        // Add some initial content to the page
-        document.AddGlyphs("Sample Content", 24, FontStyle.Bold, 100, 200, "Arial");
+        var document = new XpsDocument(inputPath);
+        var options = new PdfSaveOptions();
+        options.BeforePageSavingEventHandlers.Add(new PageNumberStamp());
 
-        // Prepare PDF save options and attach the before-page-saving handler
-        PdfSaveOptions options = new PdfSaveOptions();
-        options.BeforePageSavingEventHandlers.Add(new PageMarkerHandler(document));
-
-        // Save the XPS document as PDF
-        string pdfPath = "output.pdf";
-        document.SaveAsPdf(pdfPath, options);
-
-        Console.WriteLine($"Saved {pdfPath}");
-    }
-
-    // Custom handler that inserts a red rectangle and page number text before each page is saved
-    private class PageMarkerHandler : BeforePageSavingEventHandler
-    {
-        private readonly XpsDocument _doc;
-
-        public PageMarkerHandler(XpsDocument doc)
-        {
-            _doc = doc;
-        }
-
-        public override void Handle(BeforeSavingEventArgs<PageAPI> args)
-        {
-            // Insert a red rectangle as a visual marker
-            RectangleF rect = new RectangleF(10, 10, 120, 30);
-            var geometry = _doc.Utils.CreateRectangle(rect);
-            var path = _doc.AddPath(geometry);
-            path.Fill = _doc.CreateSolidColorBrush(Color.Red);
-
-            // Add page number text inside the rectangle
-            int pageNumber = _doc.ActivePage + 1; // pages are zero‑based internally
-            string text = $"Page {pageNumber}";
-            _doc.AddGlyphs(text, 12, FontStyle.Regular, 15, 30, "Arial");
-        }
+        document.SaveAsPdf(outputPath, options);
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

@@ -10,6 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,31 +18,18 @@ class Program
 {
     static void Main()
     {
-        // Create a minimal 1x1 GIF image
-        string inputGifPath = "input.gif";
-        byte[] gifBytes = new byte[]
+        string inputPath = Path.Combine("data", "sample.gif");
+        string outputDir = "output";
+        string outputPath = Path.Combine(outputDir, "sample_converted.eps");
+
+        Directory.CreateDirectory(outputDir);
+
+        using (Bitmap bitmap = new Bitmap(inputPath))
         {
-            0x47,0x49,0x46,0x38,0x39,0x61, // GIF89a
-            0x01,0x00,0x01,0x00, // Width=1, Height=1
-            0x80,0x00,0x00, // GCT follows, 2 colors
-            0x00,0x00,0x00, // Black
-            0xFF,0xFF,0xFF, // White
-            0x21,0xF9,0x04,0x01,0x00,0x00,0x00,0x00, // Graphic Control Extension
-            0x2C,0x00,0x00,0x00,0x00,0x01,0x00,0x01,0x00,0x00, // Image Descriptor
-            0x02,0x02,0x44,0x01,0x00, // Image Data
-            0x3B // Trailer
-        };
-        File.WriteAllBytes(inputGifPath, gifBytes);
+            PsSaveOptions options = new PsSaveOptions();
+            PsDocument.SaveImageAsEps(bitmap, outputPath, options);
+        }
 
-        // Define output EPS path
-        string outputEpsPath = "output.eps";
-
-        // Create save options (default)
-        PsSaveOptions saveOptions = new PsSaveOptions();
-
-        // Convert GIF to EPS using the file path overload
-        PsDocument.SaveImageAsEps(inputGifPath, outputEpsPath, saveOptions);
-
-        Console.WriteLine($"Saved {outputEpsPath}");
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

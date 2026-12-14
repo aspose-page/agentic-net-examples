@@ -19,32 +19,48 @@ class Program
 {
     static void Main()
     {
-        string pngPath = Path.Combine("data", "sample.png");
+        string pngPath = "data/sample.png";
         string epsPath = "output.eps";
         string xmlPath = "metadata.xml";
 
-        // Convert PNG to EPS
-        PsDocument.SaveImageAsEps(pngPath, epsPath, new PsSaveOptions());
-
-        // Load EPS and extract XMP metadata
-        var epsDoc = new PsDocument(epsPath);
-        var xmp = epsDoc.GetXmpMetadata();
-
-        // Save metadata to XML
-        using (var writer = XmlWriter.Create(xmlPath, new XmlWriterSettings { Indent = true }))
+        // Convert PNG to EPS using streams
+        using (FileStream pngStream = new FileStream(pngPath, FileMode.Open, FileAccess.Read))
+        using (MemoryStream epsMemory = new MemoryStream())
         {
-            writer.WriteStartDocument();
-            writer.WriteStartElement("metadata");
-            foreach (var key in xmp.Keys)
+            PsDocument.SaveImageAsEps(pngStream, epsMemory, new PsSaveOptions());
+            epsMemory.Position = 0;
+
+            // Write EPS to file
+            using (FileStream epsFile = new FileStream(epsPath, FileMode.Create, FileAccess.Write))
             {
-                var value = xmp[key];
-                string stringValue = value.ToStringValue();
-                writer.WriteElementString(key.Replace(':', '_'), stringValue);
+                epsMemory.CopyTo(epsFile);
             }
-            writer.WriteEndElement();
-            writer.WriteEndDocument();
         }
 
-        Console.WriteLine($"Saved {xmlPath}");
+        // Load the generated EPS and extract XMP metadata
+        XmpMetadata xmp;
+        using (FileStream epsStream = new FileStream(epsPath, FileMode.Open, FileAccess.Read))
+        {
+            PsDocument epsDoc = new PsDocument(epsStream);
+            xmp = epsDoc.GetXmpMetadata();
+        }
+
+        // Save metadata as XML
+        XmlDocument xmlDoc = new XmlDocument();
+        XmlElement root = xmlDoc.CreateElement("XmpMetadata");
+        xmlDoc.AppendChild(root);
+
+        foreach (string key in xmp.Keys)
+        {
+            var value = xmp[key];
+            string text = value.ToStringValue();
+            XmlElement elem = xmlDoc.CreateElement(key);
+            elem.InnerText = text;
+            root.AppendChild(elem);
+        }
+
+        xmlDoc.Save(xmlPath);
+
+        Console.WriteLine($"Saved EPS to {epsPath} and metadata to {xmlPath}");
     }
 }

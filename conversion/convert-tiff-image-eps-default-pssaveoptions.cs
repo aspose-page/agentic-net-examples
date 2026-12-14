@@ -9,6 +9,7 @@
 // Source: https://docs.aspose.com/page/net/convert/eps-to-png/
 // Verified: compiled and executed successfully (licensed)
 using System;
+using System.Drawing;
 using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
@@ -20,20 +21,13 @@ class Program
         string inputPath = Path.Combine("data", "sample.tif");
         string outputPath = "output.eps";
 
-        try
+        using (Bitmap bitmap = new Bitmap(inputPath))
+        using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
         {
-            using (FileStream inputStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
-            using (FileStream outputStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
-            {
-                PsDocument.SaveImageAsEps(inputStream, outputStream, new PsSaveOptions());
-            }
+            PsSaveOptions options = new PsSaveOptions();
+            PsDocument.SaveImageAsEps(bitmap, outStream, options);
+        }
 
-            Console.WriteLine($"Saved {outputPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

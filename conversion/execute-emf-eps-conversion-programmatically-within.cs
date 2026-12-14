@@ -9,7 +9,6 @@
 // Source: https://docs.aspose.com/page/net/convert/eps-to-bmp/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,20 +16,13 @@ class Program
 {
     static void Main()
     {
-        string inputPath = Path.Combine("data", "sample.emf");
-        string outputPath = "output.eps";
+        string inputPath = "data/sample.emf";
+        string outputPath = "output_from_emf.eps";
 
         var options = new PsSaveOptions();
 
-        try
-        {
-            PsDocument.SaveImageAsEps(inputPath, outputPath, options);
-            Console.WriteLine($"Saved {outputPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+        PsDocument.SaveImageAsEps(inputPath, outputPath, options);
+
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

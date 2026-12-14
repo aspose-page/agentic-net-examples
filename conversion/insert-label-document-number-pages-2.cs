@@ -9,51 +9,39 @@
 // Source: https://docs.aspose.com/page/net/aspose-page-for-net-19-6-release-notes/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.Collections.Generic;
 using System.Drawing;
 using Aspose.Page.XPS;
 using Aspose.Page.XPS.Presentation.Pdf;
 using Aspose.Page.XPS.Features.EventBasedModifications;
+using Aspose.Page.XPS.Presentation.Pdf;
+
+class StampHandler : BeforePageSavingEventHandler
+{
+    public override void Handle(BeforeSavingEventArgs<PageAPI> args)
+    {
+        int pageNum = args.OutputPageNumber;
+        if (pageNum == 2 || pageNum == 4 || pageNum == 6)
+        {
+            PageAPI page = args.ElementAPI;
+            var glyphs = page.AddGlyphs("Arial", 12, FontStyle.Regular, 40, page.Height - 30, $"Doc {pageNum}");
+            glyphs.Fill = page.CreateSolidColorBrush(Color.DarkBlue);
+        }
+    }
+}
 
 class Program
 {
     static void Main()
     {
-        // Create a new XPS document
-        XpsDocument document = new XpsDocument();
-
-        // Add six empty pages
-        for (int i = 0; i < 6; i++)
-        {
-            document.AddPage();
-        }
-
-        // Configure PDF save options
-        PdfSaveOptions pdfOptions = new PdfSaveOptions();
-        pdfOptions.PageNumbers = new int[] { 2, 4, 6 };
-        // Add the custom event handler to the read‑only collection
-        pdfOptions.BeforePageSavingEventHandlers.Add(new InsertLabelHandler());
-
-        // Save the XPS document as PDF with the configured options
+        string inputPath = "data/sample.xps";
         string outputPath = "output.pdf";
-        document.SaveAsPdf(outputPath, pdfOptions);
 
+        var document = new XpsDocument(inputPath);
+        var options = new PdfSaveOptions();
+        options.PageNumbers = new int[] { 2, 4, 6 };
+        options.BeforePageSavingEventHandlers.Add(new StampHandler());
+
+        document.SaveAsPdf(outputPath, options);
         Console.WriteLine($"Saved {outputPath}");
-    }
-
-    // Custom event handler to insert a label before saving specified pages
-    class InsertLabelHandler : BeforePageSavingEventHandler
-    {
-        public override void Handle(BeforeSavingEventArgs<PageAPI> args)
-        {
-            // Use reflection to obtain the Page property (since it is not exposed directly)
-            var pageProp = args.GetType().GetProperty("Page");
-            if (pageProp != null)
-            {
-                var page = (PageAPI)pageProp.GetValue(args);
-                // Insert a label with the document number on the page being saved
-                page.AddGlyphs("Arial", 12f, FontStyle.Regular, 50f, 50f, "Document 1");
-            }
-        }
     }
 }

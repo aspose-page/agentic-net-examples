@@ -13,22 +13,16 @@ using System.Drawing;
 using Aspose.Page.XPS;
 using Aspose.Page.XPS.Presentation.Pdf;
 using Aspose.Page.XPS.Features.EventBasedModifications;
+using Aspose.Page.XPS.XpsModel;
 
 class HeaderHandler : BeforePageSavingEventHandler
 {
     public override void Handle(BeforeSavingEventArgs<PageAPI> args)
     {
-        // Retrieve the PageAPI instance via reflection (the property name may vary across versions)
-        var pageProp = args.GetType().GetProperty("Page");
-        if (pageProp != null)
-        {
-            var pageApi = pageProp.GetValue(args) as PageAPI;
-            if (pageApi != null)
-            {
-                // Add a simple text header to the page before it is saved.
-                pageApi.AddGlyphs("Document 1", 12f, FontStyle.Regular, 10f, 10f, "Arial");
-            }
-        }
+        PageAPI page = args.ElementAPI;
+        string header = $"Document {args.DocumentNumber}";
+        XpsGlyphs glyph = page.AddGlyphs("Arial", 14f, FontStyle.Regular, 40f, 40f, header);
+        glyph.Fill = page.CreateSolidColorBrush(Color.DarkBlue);
     }
 }
 
@@ -36,21 +30,14 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document with a default page.
-        XpsDocument document = new XpsDocument();
+        string inputPath = "data/sample.xps";
+        string outputPath = "output.pdf";
 
-        // Optionally set page size.
-        document.Page.Width = 595f;   // A4 width in points
-        document.Page.Height = 842f;  // A4 height in points
-
-        // Prepare PDF save options and attach the header handler.
-        PdfSaveOptions options = new PdfSaveOptions();
+        var document = new XpsDocument(inputPath);
+        var options = new PdfSaveOptions();
         options.BeforePageSavingEventHandlers.Add(new HeaderHandler());
 
-        // Save the XPS document as PDF.
-        string outputPath = "output.pdf";
         document.SaveAsPdf(outputPath, options);
-
         Console.WriteLine($"Saved {outputPath}");
     }
 }

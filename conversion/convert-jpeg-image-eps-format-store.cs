@@ -18,11 +18,20 @@ class Program
     static void Main()
     {
         string inputPath = Path.Combine("data", "sample.jpg");
-        string outputPath = "output.eps";
+        string outputPath = Path.Combine("output", "sample_converted.eps");
+        Directory.CreateDirectory(Path.GetDirectoryName(outputPath));
 
-        // Convert JPEG to EPS
-        PsDocument.SaveImageAsEps(inputPath, outputPath, new PsSaveOptions());
+        var options = new PsSaveOptions();
 
-        Console.WriteLine($"Saved {outputPath}");
+        try
+        {
+            PsDocument.SaveImageAsEps(inputPath, outputPath, options);
+            Console.WriteLine($"Saved {outputPath}");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+            throw;
+        }
     }
 }

@@ -10,6 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,26 +18,24 @@ class Program
 {
     static void Main()
     {
-        // A minimal 1x1 red PNG image (base64 encoded)
-        const string pngBase64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADUlEQVR4nGMAAQAABQABDQottAAAAABJRU5ErkJggg==";
-        byte[] pngBytes = Convert.FromBase64String(pngBase64);
+        string inputPath = Path.Combine("data", "sample.png");
+        string outputPath = "output.eps";
 
-        using (var pngStream = new MemoryStream(pngBytes))
-        using (var epsStream = new MemoryStream())
+        // Load PNG image into Bitmap
+        using (Bitmap bitmap = new Bitmap(inputPath))
         {
-            // Ensure the input stream is positioned at the beginning
-            pngStream.Position = 0;
+            // Prepare a memory stream to receive EPS data
+            using (MemoryStream epsStream = new MemoryStream())
+            {
+                // Save the bitmap as EPS using default save options
+                PsSaveOptions saveOptions = new PsSaveOptions();
+                PsDocument.SaveImageAsEps(bitmap, epsStream, saveOptions);
 
-            // Default options are sufficient for this example
-            var options = new PsSaveOptions();
-
-            // Convert the PNG image to EPS and write to the output stream
-            PsDocument.SaveImageAsEps(pngStream, epsStream, options);
-
-            // Save the EPS data to a file
-            string epsPath = "output.eps";
-            File.WriteAllBytes(epsPath, epsStream.ToArray());
-            Console.WriteLine($"Saved {epsPath}");
+                // Write the EPS data from the memory stream to a file
+                File.WriteAllBytes(outputPath, epsStream.ToArray());
+            }
         }
+
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

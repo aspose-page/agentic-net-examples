@@ -10,6 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,21 +18,18 @@ class Program
 {
     static void Main()
     {
+        string inputPath = Path.Combine("data", "sample.gif");
         string reportsDir = "reports";
         Directory.CreateDirectory(reportsDir);
+        string outputPath = Path.Combine(reportsDir, "sample_converted.eps");
 
-        string gifPath = Path.Combine(reportsDir, "input.gif");
-        string epsPath = Path.Combine(reportsDir, "output.eps");
+        var options = new PsSaveOptions();
 
-        // Minimal 1x1 pixel GIF (transparent)
-        string base64Gif = "R0lGODdhAQABAPAAAP///wAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==";
-        byte[] gifBytes = Convert.FromBase64String(base64Gif);
-        File.WriteAllBytes(gifPath, gifBytes);
+        using (Bitmap bitmap = new Bitmap(inputPath))
+        {
+            PsDocument.SaveImageAsEps(bitmap, outputPath, options);
+        }
 
-        PsSaveOptions options = new PsSaveOptions();
-
-        PsDocument.SaveImageAsEps(gifPath, epsPath, options);
-
-        Console.WriteLine($"Saved {epsPath}");
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

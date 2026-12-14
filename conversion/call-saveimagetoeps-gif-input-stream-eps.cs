@@ -17,24 +17,19 @@ class Program
 {
     static void Main()
     {
-        // Minimal 1x1 pixel GIF (transparent)
-        const string base64Gif = "R0lGODdhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs=";
-        byte[] gifBytes = Convert.FromBase64String(base64Gif);
+        string inputPath = Path.Combine("data", "sample.gif");
+        string outputPath = "output.eps";
 
-        // Prepare input and output streams
-        using (var inputStream = new MemoryStream(gifBytes))
-        using (var outputStream = new FileStream("output.eps", FileMode.Create, FileAccess.Write))
+        using (FileStream inputStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
+        using (FileStream outputStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
         {
-            // Create custom save options
-            var options = new PsSaveOptions();
-            // Example customizations (optional)
+            PsSaveOptions options = new PsSaveOptions();
+            // Example custom option
             options.Transparent = true;
-            options.EmbedFonts = false;
 
-            // Convert GIF to EPS
             PsDocument.SaveImageAsEps(inputStream, outputStream, options);
         }
 
-        Console.WriteLine("Saved output.eps");
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

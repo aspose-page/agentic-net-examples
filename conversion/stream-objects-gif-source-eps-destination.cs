@@ -17,32 +17,17 @@ class Program
 {
     static void Main()
     {
-        // Minimal 1x1 GIF data
-        byte[] gifData = new byte[]
-        {
-            0x47,0x49,0x46,0x38,0x39,0x61,0x01,0x00,0x01,0x00,0x80,0x00,0x00,
-            0x00,0x00,0x00,0xFF,0xFF,0xFF,0x21,0xF9,0x04,0x01,0x00,0x00,0x00,
-            0x00,0x2C,0x00,0x00,0x00,0x00,0x01,0x00,0x01,0x00,0x00,0x02,0x02,
-            0x44,0x01,0x00,0x3B
-        };
+        string inputPath = "data/sample.gif";
+        string outputPath = "output.eps";
 
-        string sourcePath = "source.gif";
-        string destPath = "output.eps";
+        var options = new PsSaveOptions();
 
-        // Write GIF data to source file
-        using (FileStream fs = new FileStream(sourcePath, FileMode.Create, FileAccess.Write))
+        using (FileStream inputStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
+        using (FileStream outputStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
         {
-            fs.Write(gifData, 0, gifData.Length);
+            PsDocument.SaveImageAsEps(inputStream, outputStream, options);
         }
 
-        // Open streams for conversion
-        using (FileStream sourceStream = new FileStream(sourcePath, FileMode.Open, FileAccess.Read))
-        using (FileStream destStream = new FileStream(destPath, FileMode.Create, FileAccess.Write))
-        {
-            PsSaveOptions options = new PsSaveOptions();
-            PsDocument.SaveImageAsEps(sourceStream, destStream, options);
-        }
-
-        Console.WriteLine($"Saved EPS to {destPath}");
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

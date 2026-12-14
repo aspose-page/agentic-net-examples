@@ -9,7 +9,7 @@
 // Source: https://docs.aspose.com/page/net/what-is-eps-file/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,12 +17,15 @@ class Program
 {
     static void Main()
     {
-        string inputPath = Path.Combine("data", "sample.jpg");
+        string inputPath = "data/sample.jpg";
         string outputPath = "output.eps";
 
-        var options = new PsSaveOptions();
+        Bitmap bitmap = new Bitmap(inputPath);
+        PsSaveOptions options = new PsSaveOptions();
 
-        PsDocument.SaveImageAsEps(inputPath, outputPath, options);
+        PsDocument.SaveImageAsEps(bitmap, outputPath, options);
+
+        bitmap.Dispose();
 
         Console.WriteLine($"Saved {outputPath}");
     }

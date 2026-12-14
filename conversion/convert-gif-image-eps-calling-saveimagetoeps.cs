@@ -9,7 +9,7 @@
 // Source: https://docs.aspose.com/page/net/what-is-eps-file/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,17 +17,13 @@ class Program
 {
     static void Main()
     {
-        string inputPath = "input.gif";
+        string inputPath = "data/sample.gif";
         string outputPath = "output.eps";
 
-        // Write a minimal 1x1 GIF image to the input file
-        byte[] gifData = Convert.FromBase64String(
-            "R0lGODdhAQABAPAAAP///wAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==");
-        File.WriteAllBytes(inputPath, gifData);
-
-        // Convert the GIF image to EPS using the overload that accepts file paths
-        PsSaveOptions options = new PsSaveOptions();
-        PsDocument.SaveImageAsEps(inputPath, outputPath, options);
+        using (Bitmap bitmap = new Bitmap(inputPath))
+        {
+            PsDocument.SaveImageAsEps(bitmap, outputPath, new PsSaveOptions());
+        }
 
         Console.WriteLine($"Saved {outputPath}");
     }
