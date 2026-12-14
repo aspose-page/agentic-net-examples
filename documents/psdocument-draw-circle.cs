@@ -9,6 +9,8 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-clips/
 // Verified: compiled and executed successfully (licensed)
 using System;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
@@ -19,28 +21,32 @@ class Program
     {
         string outputPath = "output.eps";
 
-        using (Stream outStream = new FileStream(outputPath, FileMode.Create))
-        {
-            // Create save options and set format to EPS
-            PsSaveOptions options = new PsSaveOptions();
-            options.SaveFormat = PsSaveFormat.EPS;
+        // Create save options for EPS format
+        PsSaveOptions options = new PsSaveOptions();
+        options.SaveFormat = PsSaveFormat.EPS;
 
-            // Create a single‑page EPS document
+        // Create output stream and EPS document
+        using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
+        {
+            // false = single‑page EPS
             PsDocument document = new PsDocument(outStream, options, false);
 
-            // Create a graphics path representing a circle
-            var circle = new System.Drawing.Drawing2D.GraphicsPath();
-            circle.AddEllipse(new System.Drawing.RectangleF(100, 100, 200, 200));
+            // Open a page (width, height) in points
+            document.OpenPage(500, 500);
 
-            // Set fill paint and fill the circle
-            document.SetPaint(new System.Drawing.SolidBrush(System.Drawing.Color.Blue));
-            document.Fill(circle);
+            // Define a circle as an ellipse path
+            GraphicsPath circlePath = new GraphicsPath();
+            circlePath.AddEllipse(new RectangleF(100, 100, 300, 300));
+
+            // Set fill color and fill the circle
+            document.SetPaint(new SolidBrush(Color.Blue));
+            document.Fill(circlePath);
 
             // Close the page and save the document
             document.ClosePage();
             document.Save();
         }
 
-        Console.WriteLine($"Saved {Path.GetFullPath(outputPath)}");
+        Console.WriteLine($"Saved {outputPath}");
     }
 }
