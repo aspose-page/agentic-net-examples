@@ -18,44 +18,33 @@ class Program
 {
     static void Main()
     {
-        // Prepare input EPS file
-        string dataDir = "data";
-        Directory.CreateDirectory(dataDir);
-        string epsPath = Path.Combine(dataDir, "input.eps");
-        string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n" +
-                            "%%Creator: SampleCreator\n" +
-                            "%%CreateDate: 2023-11-01T12:34:56Z\n" +
-                            "%%BoundingBox: 0 0 100 100\n" +
-                            "%%EndComments\n" +
-                            "%%EOF";
-        File.WriteAllText(epsPath, epsContent);
+        string inputPath = Path.Combine("data", "sample.eps");
+        string outputPath = "creation_date.xml";
 
-        // Load EPS document
-        using (FileStream psStream = new FileStream(epsPath, FileMode.Open, FileAccess.Read))
+        FileStream psStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read);
+        PsDocument document = new PsDocument(psStream);
+        try
         {
-            PsDocument document = new PsDocument(psStream);
             XmpMetadata xmp = document.GetXmpMetadata();
 
-            string createDate = string.Empty;
+            string createDate = null;
             if (xmp.Contains("xmp:CreateDate"))
             {
-                var value = xmp["xmp:CreateDate"];
-                if (value != null)
-                {
-                    createDate = value.ToString();
-                }
+                createDate = xmp["xmp:CreateDate"].ToStringValue();
             }
 
-            // Build XML
             XDocument xmlDoc = new XDocument(
                 new XElement("Metadata",
-                    new XElement("CreateDate", createDate)
+                    new XElement("CreateDate", createDate ?? string.Empty)
                 )
             );
 
-            string outputPath = "output.xml";
             xmlDoc.Save(outputPath);
             Console.WriteLine($"Saved {outputPath}");
+        }
+        finally
+        {
+            psStream.Close();
         }
     }
 }
