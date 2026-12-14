@@ -46,7 +46,12 @@ ENVIRONMENT = ("index.json", "data/", ".github/")
 #   System.IndexOutOfRangeException: 4 elements maximum (for any page or
 #   composite element children collection) can be added or accessed in
 #   evaluation mode.
-EVALUATION_LIMIT = "in evaluation mode"
+#
+# and, for Type 1 and Type 3 font conversion, which evaluation mode refuses
+# outright:
+#   Aspose.Page.EPS.PsConverterException: Unlicensed product doesn't allow
+#   converting fonts.
+EVALUATION_LIMITS = ("in evaluation mode", "Unlicensed product doesn't allow")
 
 PASSED, LIMITED, FAILED = "ok", "evaluation-limited", "failed"
 
@@ -68,7 +73,7 @@ CSPROJ = """<Project Sdk="Microsoft.NET.Sdk">
 
 # Applies the licence ASPOSE_LICENSE_PATH points at, the same way the generator
 # verified the examples. Without one the example runs in evaluation mode; see
-# EVALUATION_LIMIT.
+# EVALUATION_LIMITS.
 BOOTSTRAP = """using System;
 using System.IO;
 using System.Runtime.CompilerServices;
@@ -144,7 +149,7 @@ def classify(returncode: int, output: str, licensed: bool) -> str:
     own limit message appears. An example that catches the exception and
     exits 0 is still limited: its output is incomplete.
     """
-    if not licensed and EVALUATION_LIMIT in output:
+    if not licensed and any(limit in output for limit in EVALUATION_LIMITS):
         return LIMITED
     return PASSED if returncode == 0 else FAILED
 
@@ -172,7 +177,9 @@ def run(licensed: bool) -> tuple[str, str]:
     if status == PASSED:
         return status, ""
     if status == LIMITED:
-        limit = next(line for line in output.splitlines() if EVALUATION_LIMIT in line)
+        limit = next(
+            line for line in output.splitlines() if any(m in line for m in EVALUATION_LIMITS)
+        )
         return status, limit.strip()
     tail = (result.stderr or result.stdout).strip().splitlines()[-15:]
     return status, f"exit code {result.returncode}\n" + "\n".join(tail)
