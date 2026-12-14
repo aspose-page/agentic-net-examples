@@ -1,0 +1,660 @@
+{
+  "category": "Graphics",
+  "folder": "graphics",
+  "nuget_package": "Aspose.Page",
+  "nuget_version": "26.9.0",
+  "tfm": "net10.0",
+  "last_updated": "2026-12-14",
+  "total_examples": 30,
+  "examples": {
+    "combine-green-circle-red-stroked-pentagon": {
+      "title": "Combine a green circle",
+      "filename": "combine-green-circle-red-stroked-pentagon.cs",
+      "description": "Create XpsDocument, combine a green circle and a red‑stroked pentagon on the same page, and save composite.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps",
+        "page"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateSolidColorBrush",
+        "CreateCircle",
+        "CreateRegularInscribedNGon"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "construct-xpsdocument-overlay-black-segment-onto": {
+      "title": "Construct an XpsDocument",
+      "filename": "construct-xpsdocument-overlay-black-segment-onto.cs",
+      "description": "Construct an XpsDocument, overlay a black segment onto the existing sector, and save combined.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsPathGeometry",
+        "XpsPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "create-circumscribed-hexagon-around-green-circle": {
+      "title": "Create a circumscribed hexagon around a green circle",
+      "filename": "create-circumscribed-hexagon-around-green-circle.cs",
+      "description": "Build an XpsDocument, create a circumscribed hexagon around a green circle, apply a magenta stroke, and save hexagonAroundCircle.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateCircle",
+        "AddPath",
+        "CreateSolidColorBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "create-ellipse-centered-point-inscribe-defined": {
+      "title": "Create an ellipse centered at point",
+      "filename": "create-ellipse-centered-point-inscribe-defined.cs",
+      "description": "Generate an XpsDocument, create an ellipse centered at point, inscribe it in the defined rectangle, and save ellipse.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateEllipse",
+        "AddCanvas",
+        "AddPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "create-ellipse-inside-rectangle-apply-green": {
+      "title": "Create an ellipse inside a rectangle",
+      "filename": "create-ellipse-inside-rectangle-apply-green.cs",
+      "description": "Build XpsDocument, create an ellipse inside a rectangle, apply green fill, and save ellipseInRect.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddPage",
+        "CreateRectangle",
+        "CreateEllipse"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "define-rectangle-path-coordinates-fill-green": {
+      "title": "Define a rectangle path at coordinates",
+      "filename": "define-rectangle-path-coordinates-fill-green.cs",
+      "description": "Create an XpsDocument, define a rectangle path at coordinates, fill it with a green brush, and save rectangle.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsPathGeometry",
+        "XpsSolidColorBrush",
+        "XpsPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "draw-0-90-sector-red-stroke": {
+      "title": "Draw a 0‑to‑90° sector with red stroke",
+      "filename": "draw-0-90-sector-red-stroke.cs",
+      "description": "Create XpsDocument, draw a 0‑to‑90° sector with red stroke, fill with 30% opacity green brush, and save sectorOpacity.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreatePieSlice",
+        "AddPath",
+        "CreateSolidColorBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "draw-circumscribed-hexagon-around-circle-fill": {
+      "title": "Draw a circumscribed hexagon around a circle",
+      "filename": "draw-circumscribed-hexagon-around-circle-fill.cs",
+      "description": "Build XpsDocument, draw a circumscribed hexagon around a circle, fill hexagon with green brush, and save hexagonFilled.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsPage",
+        "XpsCanvas",
+        "XpsSolidColorBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "draw-ellipse-200-200-radii-100": {
+      "title": "Draw a ellipse at (200",
+      "filename": "draw-ellipse-200-200-radii-100.cs",
+      "description": "Create XpsDocument, draw a ellipse at (200,200) with radii 100 and 50, apply green fill, and save centeredEllipse.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsPathGeometry",
+        "XpsCanvas",
+        "XpsPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "draw-ellipse-magenta-stroke-75-opacity": {
+      "title": "Draw an ellipse with a magenta stroke",
+      "filename": "draw-ellipse-magenta-stroke-75-opacity.cs",
+      "description": "Create an XpsDocument, draw an ellipse with a magenta stroke and 75% opacity, and save ellipseOpacity.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddCanvas",
+        "CreateEllipse",
+        "AddPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "draw-green-circle-80-opacity-draw": {
+      "title": "Draw a green circle with 80% opacity",
+      "filename": "draw-green-circle-80-opacity-draw.cs",
+      "description": "Create XpsDocument, draw a green circle with 80% opacity, then draw a red stroked pentagon inside, and save transparentCirclePentagon.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddCanvas",
+        "CreateCircle",
+        "AddPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "draw-green-circle-draw-circumscribed-hexagon": {
+      "title": "Draw a green circle",
+      "filename": "draw-green-circle-draw-circumscribed-hexagon.cs",
+      "description": "Build XpsDocument, draw a green circle, then draw a circumscribed hexagon with magenta stroke, and save circleHexagonComposite.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateCircle",
+        "AddPath",
+        "CreateSolidColorBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "draw-green-circle-draw-pentagon-inside": {
+      "title": "Draw a green circle",
+      "filename": "draw-green-circle-draw-pentagon-inside.cs",
+      "description": "Create XpsDocument, draw a green circle, then draw a pentagon inside it with red stroke, and save circlePentagon.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateSolidColorBrush",
+        "CreateCircle",
+        "CreatePath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "draw-pentagon-inscribed-green-circle-apply": {
+      "title": "Draw a pentagon inscribed in a green circle",
+      "filename": "draw-pentagon-inscribed-green-circle-apply.cs",
+      "description": "Generate an XpsDocument, draw a pentagon inscribed in a green circle, apply a red stroke, and save pentagonInCircle.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateSolidColorBrush",
+        "CreateCircle",
+        "CreatePath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "draw-pentagon-inside-circle-draw-circumscribed": {
+      "title": "Draw a pentagon inside a circle",
+      "filename": "draw-pentagon-inside-circle-draw-circumscribed.cs",
+      "description": "Create XpsDocument, draw a pentagon inside a circle, then draw a circumscribed hexagon with strokes, and save layeredPolygons.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddPage",
+        "CreateCircle",
+        "AddPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "draw-pentagon-red-stroke-fill-interior": {
+      "title": "Draw a pentagon with red stroke",
+      "filename": "draw-pentagon-red-stroke-fill-interior.cs",
+      "description": "Create XpsDocument, draw a pentagon with red stroke, fill interior with green brush, and save filledPentagon.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsPathGeometry",
+        "XpsPath",
+        "AddPage"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "draw-red-stroked-pentagon-inside-circle": {
+      "title": "Draw a red‑stroked pentagon inside a circle",
+      "filename": "draw-red-stroked-pentagon-inside-circle.cs",
+      "description": "Create XpsDocument, draw a red‑stroked pentagon inside a circle, add a circumscribed hexagon with magenta stroke, and save layeredShapes.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddPage",
+        "AddCanvas",
+        "CreateCircle"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "draw-sector-30-120-degrees-red": {
+      "title": "Draw a sector from 30 to 120 degrees with a red stroke",
+      "filename": "draw-sector-30-120-degrees-red.cs",
+      "description": "Build an XpsDocument, draw a sector from 30 to 120 degrees with a red stroke, and save sector.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsPathGeometry",
+        "XpsPath",
+        "CreatePieSlice"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "first-page-size-draw-solid-green": {
+      "title": "Set the first page size",
+      "filename": "first-page-size-draw-solid-green.cs",
+      "description": "Create a new XpsDocument, set the first page size, draw a solid green circle, and save output.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps",
+        "page"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateCircle",
+        "AddCanvas",
+        "AddPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "initialize-xpsdocument-size-draw-rectangle-green": {
+      "title": "Initialize an XpsDocument",
+      "filename": "initialize-xpsdocument-size-draw-rectangle-green.cs",
+      "description": "Initialize an XpsDocument, set size, draw a rectangle with a green brush and 50% opacity, and save transparentRect.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsPage",
+        "XpsPathGeometry",
+        "XpsPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "rectangle-path-fill-green-brush-add-image": {
+      "title": "Rectangle path",
+      "filename": "rectangle-path-fill-green-brush-add-image.cs",
+      "description": "Create XpsDocument, rectangle path, fill with green brush, add image brush with fit width, and save rectGreenImage.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps",
+        "image",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "ImageMode",
+        "AddPage",
+        "CreateSolidColorBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "rectangle-path-fill-green-brush-add": {
+      "title": "Rectangle path",
+      "filename": "rectangle-path-fill-green-brush-add.cs",
+      "description": "Create XpsDocument, rectangle path, fill with green brush, add image brush with fit width, and save rectImage.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps",
+        "image",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsPathGeometry",
+        "XpsPath",
+        "ImageMode"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "xpsdocument-add-image-brush-path-fit": {
+      "title": "XpsDocument",
+      "filename": "xpsdocument-add-image-brush-path-fit.cs",
+      "description": "XpsDocument, add image brush to a path with fit width, draw a circle overlapping image, and save imageAndCircle.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps",
+        "image",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "ImageMode",
+        "CreateImage",
+        "CreateCircle"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "xpsdocument-add-path-apply-image-brush": {
+      "title": "XpsDocument",
+      "filename": "xpsdocument-add-path-apply-image-brush.cs",
+      "description": "XpsDocument, add a path, apply image brush with fit width, overlay a red‑stroked pentagon, and save imageWithShape.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps",
+        "image",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsPath",
+        "ImageMode",
+        "XpsPathGeometry"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "xpsdocument-define-path-apply-image-brush": {
+      "title": "XpsDocument",
+      "filename": "xpsdocument-define-path-apply-image-brush.cs",
+      "description": "XpsDocument, define a path, apply image brush with fit width, draw a segment over image, and save imageWithSegment.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps",
+        "image",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddCanvas",
+        "CreateRectangle",
+        "AddPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "xpsdocument-draw-hexagon-around-circle-apply": {
+      "title": "XpsDocument",
+      "filename": "xpsdocument-draw-hexagon-around-circle-apply.cs",
+      "description": "XpsDocument, draw a hexagon around a circle, apply stroke, draw a segment inside the hexagon, and save hexagonWithSegment.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddPage",
+        "CreateCircle",
+        "AddPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "xpsdocument-draw-pentagon-inscribed-circle-draw": {
+      "title": "XpsDocument",
+      "filename": "xpsdocument-draw-pentagon-inscribed-circle-draw.cs",
+      "description": "XpsDocument, draw a pentagon inscribed in a circle, draw a circumscribed hexagon with distinct strokes, and save nestedPolygons.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateRegularInscribedNGon",
+        "CreatePath",
+        "CreateSolidColorBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "xpsdocument-draw-rectangle-50-50-300x200": {
+      "title": "XpsDocument",
+      "filename": "xpsdocument-draw-rectangle-50-50-300x200.cs",
+      "description": "XpsDocument, draw a rectangle at (50,50) 300x200, apply stroke, overlay an image with fit width, and save rectWithImage.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsPathGeometry",
+        "XpsPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "xpsdocument-draw-rectangle-add-pentagon-inside": {
+      "title": "XpsDocument",
+      "filename": "xpsdocument-draw-rectangle-add-pentagon-inside.cs",
+      "description": "XpsDocument, draw a rectangle, add a pentagon inside it with shape utilities, apply red stroke, and save rectPentagon.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps",
+        "shape"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateRectangle",
+        "AddPath",
+        "CreateSolidColorBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "xpsdocument-draw-sector-45-135-degrees": {
+      "title": "XpsDocument",
+      "filename": "xpsdocument-draw-sector-45-135-degrees.cs",
+      "description": "XpsDocument, draw a sector from 45 to 135 degrees with stroke, overlay a black segment, and save sectorWithSegment.xps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "graphics",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddPage",
+        "CreateCircularSegment",
+        "AddPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    }
+  }
+}

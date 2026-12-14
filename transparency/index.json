@@ -1,0 +1,629 @@
+{
+  "category": "Transparency",
+  "folder": "transparency",
+  "nuget_package": "Aspose.Page",
+  "nuget_version": "26.9.0",
+  "tfm": "net10.0",
+  "last_updated": "2026-12-14",
+  "total_examples": 29,
+  "examples": {
+    "add-bitmap-supplied-alpha-mask-transparent": {
+      "title": "Add a bitmap with a supplied alpha mask using the transparent-image drawing operation",
+      "filename": "add-bitmap-supplied-alpha-mask-transparent.cs",
+      "description": "Create a PS document, add a bitmap with a supplied alpha mask using the transparent-image drawing operation, close the page, and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "image",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-images-through-documented-transparency-aware": {
+      "title": "Add images through the documented transparency-aware drawing operation",
+      "filename": "add-images-through-documented-transparency-aware.cs",
+      "description": "Create a PS document, add images through the documented transparency-aware drawing operation, close the page, and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-multiple-transparent-images-transparent-image": {
+      "title": "Add multiple transparent images using the transparent-image drawing operation",
+      "filename": "add-multiple-transparent-images-transparent-image.cs",
+      "description": "Create a PS document, add multiple transparent images using the transparent-image drawing operation, close the page, and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "image",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-transparent-object-xpspath-combined-xpspathgeometry-hexagon": {
+      "title": "Add a transparent object using XpsPath combined with XpsPathGeometry of a hexagon",
+      "filename": "add-transparent-object-xpspath-combined-xpspathgeometry-hexagon.cs",
+      "description": "Load an XPS document, add a transparent object using XpsPath combined with XpsPathGeometry of a hexagon, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsPathGeometry",
+        "XpsCanvas",
+        "XpsPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-transparent-object-xpspath-combined-xpspathgeometry": {
+      "title": "Add a transparent object using XpsPath combined with XpsPathGeometry",
+      "filename": "add-transparent-object-xpspath-combined-xpspathgeometry.cs",
+      "description": "Load an XPS document, add a transparent object using XpsPath combined with XpsPathGeometry, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateRectangle",
+        "AddPath",
+        "CreateSolidColorBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-transparent-png-image-via-transparent": {
+      "title": "Add a transparent PNG image via the transparent-image drawing operation",
+      "filename": "add-transparent-png-image-via-transparent.cs",
+      "description": "Create a PS document, add a transparent PNG image via the transparent-image drawing operation, close the page, and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "image",
+        "png",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-transparent-xpspath-geometry-cloned-polygon": {
+      "title": "Add a transparent XpsPath using geometry cloned from a polygon",
+      "filename": "add-transparent-xpspath-geometry-cloned-polygon.cs",
+      "description": "Load an XPS document, add a transparent XpsPath using geometry cloned from a polygon, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddPage",
+        "Save",
+        "CreateRegularInscribedNGon"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "apply-image-based-opacity-mask-rectangular": {
+      "title": "Apply an image‑based opacity mask to a rectangular path",
+      "filename": "apply-image-based-opacity-mask-rectangular.cs",
+      "description": "Load an XPS document, apply an image‑based opacity mask to a rectangular path, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsPathGeometry",
+        "XpsPath",
+        "XpsImageBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "apply-image-opacity-mask-creating-vignette": {
+      "title": "Apply an image opacity mask creating a vignette effect on a path",
+      "filename": "apply-image-opacity-mask-creating-vignette.cs",
+      "description": "Load an XPS document, apply an image opacity mask creating a vignette effect on a path, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "ImageMode",
+        "CreateRectangle",
+        "AddPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "apply-opacitymask-path-representing-logo-save": {
+      "title": "Apply OpacityMask to a path representing a logo",
+      "filename": "apply-opacitymask-path-representing-logo-save.cs",
+      "description": "Load an XPS document, apply OpacityMask to a path representing a logo, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsPathGeometry",
+        "XpsPath",
+        "CreateRectangle"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "apply-opacitymask-path-texture-brush-save": {
+      "title": "Apply OpacityMask to a path containing a texture brush",
+      "filename": "apply-opacitymask-path-texture-brush-save.cs",
+      "description": "Load an XPS document, apply OpacityMask to a path containing a texture brush, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "xps",
+        "brush",
+        "texture"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsPathGeometry",
+        "XpsPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "apply-opacitymask-path-tiled-brush-pattern": {
+      "title": "Apply OpacityMask to a path containing a tiled brush pattern",
+      "filename": "apply-opacitymask-path-tiled-brush-pattern.cs",
+      "description": "Load an XPS document, apply OpacityMask to a path containing a tiled brush pattern, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsPathGeometry",
+        "XpsPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "apply-pseudo-transparency-several-vector-shapes": {
+      "title": "Apply pseudo‑transparency to several vector shapes",
+      "filename": "apply-pseudo-transparency-several-vector-shapes.cs",
+      "description": "Create a PS document, apply pseudo‑transparency to several vector shapes, close the page, and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "GradientBrush",
+        "AddRectangle"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "apply-pseudo-transparency-vector-rectangle-blending": {
+      "title": "Apply pseudo‑transparency to a vector rectangle by blending RGB with Alpha",
+      "filename": "apply-pseudo-transparency-vector-rectangle-blending.cs",
+      "description": "Create a PS document, apply pseudo‑transparency to a vector rectangle by blending RGB with Alpha, close the page, and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "clone-geometry-existing-xpspath-create-transparent": {
+      "title": "Clone geometry from an existing XpsPath to create a transparent path",
+      "filename": "clone-geometry-existing-xpspath-create-transparent.cs",
+      "description": "Load an XPS document, clone geometry from an existing XpsPath to create a transparent path, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateRectangle",
+        "AddPath",
+        "CreateSolidColorBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "create-alpha-capable-bitmap-add-transparent": {
+      "title": "Create an alpha-capable bitmap",
+      "filename": "create-alpha-capable-bitmap-add-transparent.cs",
+      "description": "Create a PS document, create an alpha-capable bitmap, add with the transparent-image drawing operation, close the page, and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "image",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-xpspath-geometry-opacitymask-property-image": {
+      "title": "Create an XpsPath with geometry",
+      "filename": "create-xpspath-geometry-opacitymask-property-image.cs",
+      "description": "Load an XPS document, create an XpsPath with geometry and set its OpacityMask property with image, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "ImageMode",
+        "CreateRectangle",
+        "CreatePath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "draw-images-omitting-fully-transparent-source": {
+      "title": "Draw images while omitting fully transparent source bitmaps",
+      "filename": "draw-images-omitting-fully-transparent-source.cs",
+      "description": "Create a PS document, draw images while omitting fully transparent source bitmaps, close the page, and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "embed-transparent-bmp-image-transparent-image": {
+      "title": "Embed a transparent BMP image using the transparent-image drawing operation",
+      "filename": "embed-transparent-bmp-image-transparent-image.cs",
+      "description": "Create a PS document, embed a transparent BMP image using the transparent-image drawing operation and set its position, close the page, and save the…",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "image",
+        "bmp",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "embed-transparent-image-transparent-image-drawing": {
+      "title": "Embed a transparent image using the transparent-image drawing operation",
+      "filename": "embed-transparent-image-transparent-image-drawing.cs",
+      "description": "Create a PS document, embed a transparent image using the transparent-image drawing operation and adjust its scaling factor, close the page, and save…",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "image",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "embed-transparent-tiff-image-transparent-image": {
+      "title": "Embed a transparent TIFF image using the transparent-image drawing operation",
+      "filename": "embed-transparent-tiff-image-transparent-image.cs",
+      "description": "Create a PS document, embed a transparent TIFF image using the transparent-image drawing operation and align to page margin, close the page, and save…",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "image",
+        "tiff",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "flip-transparent-bitmap-horizontally-cross-platform": {
+      "title": "Flip a transparent bitmap horizontally with the cross-platform drawing backend before addi",
+      "filename": "flip-transparent-bitmap-horizontally-cross-platform.cs",
+      "description": "Create a PS document, flip a transparent bitmap horizontally with the cross-platform drawing backend before adding, close the page, and save the PS f…",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "opacitymask-path-gradient-fill-save": {
+      "title": "Set OpacityMask on a path containing a gradient fill",
+      "filename": "opacitymask-path-gradient-fill-save.cs",
+      "description": "Load an XPS document, set OpacityMask on a path containing a gradient fill, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "xps",
+        "gradient"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsPage",
+        "XpsCanvas",
+        "XpsPathGeometry"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "opacitymask-path-solid-color-brush-save": {
+      "title": "Set OpacityMask on a path containing a solid color brush",
+      "filename": "opacitymask-path-solid-color-brush-save.cs",
+      "description": "Load an XPS document, set OpacityMask on a path containing a solid color brush, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsPathGeometry",
+        "XpsPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "rotate-transparent-bitmap-cross-platform-drawing": {
+      "title": "Rotate a transparent bitmap using the cross-platform drawing backend matrix before adding",
+      "filename": "rotate-transparent-bitmap-cross-platform-drawing.cs",
+      "description": "Create a PS document, rotate a transparent bitmap using the cross-platform drawing backend matrix before adding, close the page, and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "simulate-semi-transparent-shading-vector-ellipse": {
+      "title": "Simulate semi‑transparent shading on a vector ellipse using pseudo‑transparency",
+      "filename": "simulate-semi-transparent-shading-vector-ellipse.cs",
+      "description": "Create a PS document, simulate semi‑transparent shading on a vector ellipse using pseudo‑transparency, close the page, and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "translate-transparent-image-cross-platform-drawing": {
+      "title": "Translate a transparent image using the cross-platform drawing backend matrix",
+      "filename": "translate-transparent-image-cross-platform-drawing.cs",
+      "description": "Create a PS document, translate a transparent image using the cross-platform drawing backend matrix, close the page, and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "image",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "use-blue-hue-image-opacity-mask": {
+      "title": "Use a blue‑hue image as opacity mask for a rectangular path",
+      "filename": "use-blue-hue-image-opacity-mask.cs",
+      "description": "Load an XPS document, use a blue‑hue image as opacity mask for a rectangular path, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "Save",
+        "CreateRectangle",
+        "AddPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "use-red-tinted-image-opacity-mask": {
+      "title": "Use a red‑tinted image as opacity mask for a rectangular path",
+      "filename": "use-red-tinted-image-opacity-mask.cs",
+      "description": "Load an XPS document, use a red‑tinted image as opacity mask for a rectangular path, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transparency",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "ImageFormat",
+        "XpsDocument",
+        "Save",
+        "CreateRectangle"
+      ],
+      "family": "XPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    }
+  }
+}

@@ -1,0 +1,576 @@
+{
+  "category": "Transformations",
+  "folder": "transformations",
+  "nuget_package": "Aspose.Page",
+  "nuget_version": "26.9.0",
+  "tfm": "net10.0",
+  "last_updated": "2026-12-14",
+  "total_examples": 28,
+  "examples": {
+    "apply-rotation-transformation-scaling-orange-paint": {
+      "title": "Apply rotation transformation",
+      "filename": "apply-rotation-transformation-scaling-orange-paint.cs",
+      "description": "Apply rotation transformation, then scaling, set orange paint, fill rectangle, restore graphics state, close page, and save document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "apply-scaling-transformation-translation-returning-left": {
+      "title": "Apply scaling transformation",
+      "filename": "apply-scaling-transformation-translation-returning-left.cs",
+      "description": "Apply scaling transformation, then translation returning left and bottom, set current paint to red, fill rectangle, and save document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "apply-shearing-transformation-translation-200-units": {
+      "title": "Apply shearing transformation",
+      "filename": "apply-shearing-transformation-translation-200-units.cs",
+      "description": "Apply shearing transformation, then translation of 200 units down, fill rectangle, restore graphics state, and save document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "apply-shearing-transformation-within-saved-graphics": {
+      "title": "Apply shearing transformation within saved graphics state",
+      "filename": "apply-shearing-transformation-within-saved-graphics.cs",
+      "description": "Apply shearing transformation within saved graphics state, fill rectangle using RectangleF, restore graphics state, and save document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "apply-translation-200-units-down-fill": {
+      "title": "Apply translation of 200 units down",
+      "filename": "apply-translation-200-units-down-fill.cs",
+      "description": "Apply translation of 200 units down, fill rectangle using RectangleF, and save the document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsPathGeometry",
+        "XpsMatrix",
+        "XpsPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "apply-translation-200-units-down-scaling": {
+      "title": "Apply translation of 200 units down",
+      "filename": "apply-translation-200-units-down-scaling.cs",
+      "description": "Apply translation of 200 units down, then scaling, set orange paint, fill rectangle, restore graphics state, and save document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "apply-translation-250-units-right-current": {
+      "title": "Apply translation of 250 units right",
+      "filename": "apply-translation-250-units-right-current.cs",
+      "description": "Apply translation of 250 units right, set current paint color to green, fill rectangle, then save document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddPage",
+        "AddCanvas",
+        "CreateRectangle"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "apply-translation-250-units-right-shearing": {
+      "title": "Apply translation of 250 units right",
+      "filename": "apply-translation-250-units-right-shearing.cs",
+      "description": "Apply translation of 250 units right, then shearing, set current paint to blue, fill rectangle, and save document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "apply-translation-returning-left-200-units": {
+      "title": "Apply translation returning left",
+      "filename": "apply-translation-returning-left-200-units.cs",
+      "description": "Apply translation returning left and 200 units down, fill rectangle, restore graphics state, and save document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-output-stream-initialize-psdocument-save-state": {
+      "title": "Create output stream",
+      "filename": "create-output-stream-initialize-psdocument-save-state.cs",
+      "description": "Create output stream, initialize PsDocument, save state, apply rotation, set paint to green, fill rectangle, close page, save document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-output-stream-initialize-psdocument-save": {
+      "title": "Create output stream",
+      "filename": "create-output-stream-initialize-psdocument-save.cs",
+      "description": "Create output stream, initialize PsDocument, save graphics state, apply translation, fill rectangle, restore state, save document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-output-stream-start-psdocument-save": {
+      "title": "Create output stream",
+      "filename": "create-output-stream-start-psdocument-save.cs",
+      "description": "Create output stream, start PsDocument, save state, apply shearing transformation, set blue paint, fill rectangle, restore state, save document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-pssaveoptions-default-values-apply-rotation": {
+      "title": "Create PsSaveOptions with default values",
+      "filename": "create-pssaveoptions-default-values-apply-rotation.cs",
+      "description": "Create PsSaveOptions with default values, apply rotation, set current paint to red, fill rectangle, close page, and save document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-pssaveoptions-default-values-apply-scaling": {
+      "title": "Create PsSaveOptions with default values",
+      "filename": "create-pssaveoptions-default-values-apply-scaling.cs",
+      "description": "Create PsSaveOptions with default values, apply scaling transformation, fill rectangle, close page, and save document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-pssaveoptions-default-values-apply-translation": {
+      "title": "Create PsSaveOptions with default values",
+      "filename": "create-pssaveoptions-default-values-apply-translation.cs",
+      "description": "Create PsSaveOptions with default values, apply translation, fill rectangle with orange paint, close page, and save document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "current-paint-color-red-apply-shearing": {
+      "title": "Set current paint color to red",
+      "filename": "current-paint-color-red-apply-shearing.cs",
+      "description": "Set current paint color to red, apply shearing transformation, fill rectangle, and save the document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-psdocument-write-graphics-save-apply": {
+      "title": "Initialize PsDocument",
+      "filename": "initialize-psdocument-write-graphics-save-apply.cs",
+      "description": "Initialize PsDocument, write graphics save, apply rotation transformation, set orange paint color, fill rectangle, write graphics restore, save docum…",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "orange-color-current-paint-apply-scaling": {
+      "title": "Set orange color as current paint",
+      "filename": "orange-color-current-paint-apply-scaling.cs",
+      "description": "Set orange color as current paint, apply scaling transformation, fill rectangle defined with RectangleF, and save document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "output-stream-save-graphics-state-apply": {
+      "title": "With output stream",
+      "filename": "output-stream-save-graphics-state-apply.cs",
+      "description": "Create PsDocument with output stream, save graphics state, apply scaling transformation, fill rectangle, restore graphics state, save document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "paint-color-blue-apply-translation-250": {
+      "title": "Set paint color to blue",
+      "filename": "paint-color-blue-apply-translation-250.cs",
+      "description": "Set paint color to blue, apply translation of 250 units right, fill rectangle defined with RectangleF, and save document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddPage",
+        "CreateSolidColorBrush",
+        "CreateRectangle"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "use-graphicspath-define-shape-apply-rotation": {
+      "title": "Use GraphicsPath to define shape",
+      "filename": "use-graphicspath-define-shape-apply-rotation.cs",
+      "description": "Use GraphicsPath to define shape, apply rotation transformation, fill shape, and save document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations",
+        "shape"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "use-rectanglef-define-rectangle-apply-rotation": {
+      "title": "Use RectangleF to define rectangle",
+      "filename": "use-rectanglef-define-rectangle-apply-rotation.cs",
+      "description": "Use RectangleF to define rectangle, apply rotation, set current paint color to green, fill rectangle, and save document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsPathGeometry",
+        "XpsPath",
+        "CreateRectangle"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "use-rectanglef-define-rectangle-apply-translation": {
+      "title": "Use RectangleF to define rectangle",
+      "filename": "use-rectanglef-define-rectangle-apply-translation.cs",
+      "description": "Use RectangleF to define rectangle, apply translation transformation, fill rectangle with orange color, save document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "use-writegraphicssave-begin-graphics-state-apply": {
+      "title": "Use WriteGraphicsSave to begin graphics state",
+      "filename": "use-writegraphicssave-begin-graphics-state-apply.cs",
+      "description": "Use WriteGraphicsSave to begin graphics state, apply scaling, apply rotation, fill rectangle, WriteGraphicsRestore, and save document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "use-writegraphicssave-writegraphicsrestore-isolate-rotation-transformation": {
+      "title": "Use WriteGraphicsSave",
+      "filename": "use-writegraphicssave-writegraphicsrestore-isolate-rotation-transformation.cs",
+      "description": "Use WriteGraphicsSave and WriteGraphicsRestore to isolate rotation transformation on a rectangle, then save document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "use-writegraphicssave-writegraphicsrestore-isolate-translation-shearing": {
+      "title": "Use WriteGraphicsSave",
+      "filename": "use-writegraphicssave-writegraphicsrestore-isolate-translation-shearing.cs",
+      "description": "Use WriteGraphicsSave and WriteGraphicsRestore to isolate translation and shearing transformations on a rectangle, then save document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "write-graphics-save-apply-rotation-shearing": {
+      "title": "Write graphics save",
+      "filename": "write-graphics-save-apply-rotation-shearing.cs",
+      "description": "Create PsDocument, write graphics save, apply rotation and shearing, fill rectangle, write graphics restore, close page, and save document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "write-graphics-save-apply-translation-scaling": {
+      "title": "Write graphics save",
+      "filename": "write-graphics-save-apply-translation-scaling.cs",
+      "description": "Create PsDocument, write graphics save, apply translation and scaling, fill rectangle, write graphics restore, and save document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "transformations"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    }
+  }
+}

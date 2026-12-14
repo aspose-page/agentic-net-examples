@@ -1,0 +1,44 @@
+name: Feature request
+description: Suggest an improvement to the repository, its documentation or its agent guidance
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For improvements to the repository as a whole: documentation, agent guidance,
+        manifests, tooling. To ask for a new example, use "Request a new example";
+        to report a broken one, use "Bug report".
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: The use case behind the request.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: The change you would like to see. Sketches and open questions are welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which area does this touch?
+      multiple: true
+      options:
+        - Example code (a specific category)
+        - Root AGENTS.md
+        - Per-category AGENTS.md
+        - README or other documentation
+        - Manifests (index.json, llms.txt, sitemap.xml, agent.json)
+        - Sample input files in data/
+        - Other
+    validations:
+      required: true

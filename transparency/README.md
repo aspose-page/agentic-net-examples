@@ -1,9 +1,9 @@
 # Transparency
 
-> **Transparency** with Aspose.Page for .NET in C# -- **30** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Transparency** with Aspose.Page for .NET in C# -- **29** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 - Category folder: `transparency/`
-- Examples: 30
+- Examples: 29
 - NuGet: `Aspose.Page 26.9.0`, target `net10.0`
 - Agent guide: [AGENTS.md](./AGENTS.md)
 
@@ -15,7 +15,6 @@
 | [Add images through the documented transparency-aware drawing operation](./add-images-through-documented-transparency-aware.cs) | Create a PS document, add images through the documented transparency-aware drawing operation, close the page, and save… | Windows |
 | [Add multiple transparent images using the transparent-image drawing operation](./add-multiple-transparent-images-transparent-image.cs) | Create a PS document, add multiple transparent images using the transparent-image drawing operation, close the page, an… | Windows |
 | [Add a transparent object using XpsPath combined with XpsPathGeometry of a hexagon](./add-transparent-object-xpspath-combined-xpspathgeometry-hexagon.cs) | Load an XPS document, add a transparent object using XpsPath combined with XpsPathGeometry of a hexagon, then save. | Any OS |
-| [Add a transparent object using XpsPath combined with XpsPathGeometry of a star](./add-transparent-object-xpspath-combined-xpspathgeometry-star.cs) | Load an XPS document, add a transparent object using XpsPath combined with XpsPathGeometry of a star, then save. | Any OS |
 | [Add a transparent object using XpsPath combined with XpsPathGeometry](./add-transparent-object-xpspath-combined-xpspathgeometry.cs) | Load an XPS document, add a transparent object using XpsPath combined with XpsPathGeometry, then save. | Any OS |
 | [Add a transparent PNG image via the transparent-image drawing operation](./add-transparent-png-image-via-transparent.cs) | Create a PS document, add a transparent PNG image via the transparent-image drawing operation, close the page, and save… | Windows |
 | [Add a transparent XpsPath using geometry cloned from a polygon](./add-transparent-xpspath-geometry-cloned-polygon.cs) | Load an XPS document, add a transparent XpsPath using geometry cloned from a polygon, then save. | Any OS |
@@ -39,7 +38,7 @@
 | [Rotate a transparent bitmap using the cross-platform drawing backend matrix before adding](./rotate-transparent-bitmap-cross-platform-drawing.cs) | Create a PS document, rotate a transparent bitmap using the cross-platform drawing backend matrix before adding, close… | Windows |
 | [Simulate semi‑transparent shading on a vector ellipse using pseudo‑transparency](./simulate-semi-transparent-shading-vector-ellipse.cs) | Create a PS document, simulate semi‑transparent shading on a vector ellipse using pseudo‑transparency, close the page,… | Windows |
 | [Translate a transparent image using the cross-platform drawing backend matrix](./translate-transparent-image-cross-platform-drawing.cs) | Create a PS document, translate a transparent image using the cross-platform drawing backend matrix, close the page, an… | Windows |
-| [Use a blue‑hue image as opacity mask for a rectangular path](./use-blue-hue-image-opacity-mask.cs) | Load an XPS document, use a blue‑hue image as opacity mask for a rectangular path, then save. | Any OS |
-| [Use a red‑tinted image as opacity mask for a rectangular path](./use-red-tinted-image-opacity-mask.cs) | Load an XPS document, use a red‑tinted image as opacity mask for a rectangular path, then save. | Any OS |
+| [Use a blue‑hue image as opacity mask for a rectangular path](./use-blue-hue-image-opacity-mask.cs) | Load an XPS document, use a blue‑hue image as opacity mask for a rectangular path, then save. | Windows |
+| [Use a red‑tinted image as opacity mask for a rectangular path](./use-red-tinted-image-opacity-mask.cs) | Load an XPS document, use a red‑tinted image as opacity mask for a rectangular path, then save. | Windows |
 
 [Back to all categories](../README.md)

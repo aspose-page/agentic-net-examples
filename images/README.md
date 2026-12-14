@@ -1,9 +1,9 @@
 # Images
 
-> **Images** with Aspose.Page for .NET in C# -- **54** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Images** with Aspose.Page for .NET in C# -- **56** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 - Category folder: `images/`
-- Examples: 54
+- Examples: 56
 - NuGet: `Aspose.Page 26.9.0`, target `net10.0`
 - Agent guide: [AGENTS.md](./AGENTS.md)
 
@@ -31,7 +31,7 @@
 | [Add three tiled images using XpsTileMode](./add-three-tiled-images-xpstilemode-tile.cs) | Create a new XPS document, add three tiled images using XpsTileMode.Tile with distinct XpsMatrix scales, and save. | Any OS |
 | [Configure the image brush viewbox](./configure-image-brush-viewbox-viewport.cs) | Create an XPS document, configure the image brush viewbox and viewport, and save the XPS file. | Any OS |
 | [Configure XpsMatrix for image placement](./configure-xpsmatrix-image-placement-add-image.cs) | Create a new XPS document, configure XpsMatrix for image placement, add image via XpsPath, and save. | Any OS |
-| [Configure XpsMatrix for image rotation](./configure-xpsmatrix-image-rotation-add-image.cs) | Create a new XPS document, configure XpsMatrix for image rotation, add image via XpsPath, and save. | Any OS |
+| [Configure XpsMatrix for image rotation](./configure-xpsmatrix-image-rotation-add-image.cs) | Create a new XPS document, configure XpsMatrix for image rotation, add image via XpsPath, and save. | Windows |
 | [Configure XpsMatrix for image scaling](./configure-xpsmatrix-image-scaling-add-image.cs) | Create a new XPS document, configure XpsMatrix for image scaling, add image via XpsPath, and save. | Any OS |
 | [Configure XpsMatrix for image skew](./configure-xpsmatrix-image-skew-add-image.cs) | Create a new XPS document, configure XpsMatrix for image skew, add image via XpsPath, and save. | Any OS |
 | [Configure XpsMatrix for image translation](./configure-xpsmatrix-image-translation-add-image.cs) | Create a new XPS document, configure XpsMatrix for image translation, add image via XpsPath, and save. | Any OS |
@@ -51,10 +51,12 @@
 | [Load a bitmap using System](./load-bitmap-system-drawing-bitmap-add.cs) | Load a bitmap using System.Drawing.Bitmap, add as an opaque image to a PS document, and save with default options. | Windows |
 | [Load a fully transparent bitmap using Bitmap](./load-fully-transparent-bitmap-bitmap-add.cs) | Load a fully transparent bitmap using Bitmap, add it to a PS document, and save with default options. | Windows |
 | [Load a fully transparent bitmap using System](./load-fully-transparent-bitmap-system-drawing.cs) | Load a fully transparent bitmap using System.Drawing.Bitmap, add it to a PS document, and save with default options. | Windows |
+| [Load a transparent bitmap using Bitmap](./load-transparent-bitmap-bitmap-add-transparent-image-ps-document-close.cs) | Load a transparent bitmap using Bitmap, add as a transparent image to a PS document, then close the page before saving. | Windows |
 | [Load a transparent bitmap using Bitmap](./load-transparent-bitmap-bitmap-add-transparent-image-ps-document.cs) | Load a transparent bitmap using Bitmap, add as a transparent image to a PS document, and save to a file path. | Windows |
 | [Load a transparent bitmap using Bitmap](./load-transparent-bitmap-bitmap-add-transparent-image-ps.cs) | Load a transparent bitmap using Bitmap, add as a transparent image to a PS document, and save to a memory stream. | Windows |
 | [Load a transparent bitmap using Bitmap](./load-transparent-bitmap-bitmap-add-transparent-image.cs) | Load a transparent bitmap using Bitmap, add as a transparent image to a PS document, and save with A4 size options. | Windows |
 | [Load a transparent bitmap using Bitmap](./load-transparent-bitmap-bitmap-add-transparent.cs) | Load a transparent bitmap using Bitmap, add as a transparent image to a PS document, and save with default options. | Windows |
+| [Load a transparent bitmap using System](./load-transparent-bitmap-system-drawing-bitmap-add-transparent-image-ps.cs) | Load a transparent bitmap using System.Drawing.Bitmap, add as a transparent image to a PS document, then close the page… | Windows |
 | [Load a transparent bitmap using System](./load-transparent-bitmap-system-drawing-bitmap-add-transparent-image.cs) | Load a transparent bitmap using System.Drawing.Bitmap, add as a transparent image to a PS document, and save to a file… | Windows |
 | [Load a transparent bitmap using System](./load-transparent-bitmap-system-drawing-bitmap-add-transparent.cs) | Load a transparent bitmap using System.Drawing.Bitmap, add as a transparent image to a PS document, and save to a memor… | Windows |
 | [Load a transparent bitmap using System](./load-transparent-bitmap-system-drawing-bitmap-add.cs) | Load a transparent bitmap using System.Drawing.Bitmap, add as a transparent image to a PS document, and save with A4 si… | Windows |

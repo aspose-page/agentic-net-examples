@@ -1,9 +1,9 @@
 # Text
 
-> **Text** with Aspose.Page for .NET in C# -- **70** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Text** with Aspose.Page for .NET in C# -- **69** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 - Category folder: `text/`
-- Examples: 70
+- Examples: 69
 - NuGet: `Aspose.Page 26.9.0`, target `net10.0`
 - Agent guide: [AGENTS.md](./AGENTS.md)
 
@@ -44,6 +44,7 @@
 | [Add text on first page](./add-text-first-page-close-page.cs) | Create a PsDocument, add text on first page, close page, add text on second page with different font, and save PS file. | Windows |
 | [Add text on first page with default brush](./add-text-first-page-default-brush.cs) | Create an XpsDocument, add text on first page with default brush, set BidiLevel to 1 on second page, and save XPS file. | Any OS |
 | [Add text on first page with red brush](./add-text-first-page-red-brush.cs) | Create an XpsDocument, add text on first page with red brush, add second page text with green brush, and save XPS docum… | Any OS |
+| [Add text](./add-text-page-size-a4-via.cs) | Create a PsDocument, add text, then set page size to A4 via PsSaveOptions, and save PS file. | Windows |
 | [Add text using System](./add-text-system-drawing-font-embed.cs) | Create a PsDocument, add text using System.Drawing.Font, then embed custom font folder, and save PS file. | Windows |
 | [Add text on two pages using different fill brushes](./add-text-two-pages-different-fill.cs) | Create an XPS document, add text on two pages using different fill brushes, and save the XPS file. | Any OS |
 | [Add text using XpsGlyphs](./add-text-xpsglyphs-add-additional-glyphs.cs) | Create an XpsDocument, add text using XpsGlyphs, then add additional glyphs with custom positions, and save XPS output. | Any OS |
@@ -65,7 +66,6 @@
 | [Add text using XpsGlyphs](./add-text-xpsglyphs-fill-xpssolidcolorbrush-purple.cs) | Create an XpsDocument, add text using XpsGlyphs, fill with XpsSolidColorBrush purple, then save XPS file. | Any OS |
 | [Add text using XpsGlyphs](./add-text-xpsglyphs-fill-xpssolidcolorbrush-red.cs) | Create an XpsDocument, add text using XpsGlyphs, fill with XpsSolidColorBrush red, and save XPS file. | Any OS |
 | [Add text using XpsGlyphs](./add-text-xpsglyphs-keep-default-bidilevel.cs) | Create an XpsDocument, add text using XpsGlyphs, keep default BidiLevel (0), then save XPS document. | Any OS |
-| [Add text using XpsGlyphs](./add-text-xpsglyphs-replace-system-drawing.cs) | Create an XpsDocument, add text using XpsGlyphs, replace System.Drawing.FontStyle with FontStyle on Linux, and save XPS… | Any OS |
 | [Add text using XpsGlyphs](./add-text-xpsglyphs-use-documented-glyph.cs) | Create an XpsDocument, add text using XpsGlyphs, use documented glyph origin coordinates, then save XPS document. | Any OS |
 | [Add text using XpsGlyphs](./add-text-xpsglyphs-use-glyph-origin-coordinates-position.cs) | Create an XpsDocument, add text using XpsGlyphs, then use glyph origin coordinates to position text, and save XPS docum… | Any OS |
 | [Add text using XpsGlyphs](./add-text-xpsglyphs-use-glyph-origin-coordinates-precise.cs) | Create an XpsDocument, add text using XpsGlyphs, then use glyph origin coordinates for precise placement, and save XPS… | Any OS |
@@ -74,7 +74,6 @@
 | [Add text using XpsGlyphs](./add-text-xpsglyphs-use-system-drawing.cs) | Create an XpsDocument, add text using XpsGlyphs, use System.Drawing.Color for brush, and save XPS file. | Any OS |
 | [With an italic font](./italic-font-add-glyph-text-save.cs) | Create an XPS document with an italic font, add glyph text, and save the XPS file locally. | Any OS |
 | [With an italic font](./italic-font-add-text-save-ps.cs) | Create a PS document with an italic font, add text, and save the PS file locally. | Windows |
-| [On Linux](./linux-replace-system-drawing-fontstyle-fontstyle.cs) | Create a PsDocument on Linux, replace System.Drawing.FontStyle with FontStyle, add text, and save PS file. | Windows |
 | [On macOS](./macos-replace-system-drawing-fontstyle-fontstyle.cs) | Create an XpsDocument on macOS, replace System.Drawing.FontStyle with FontStyle, add text, and save XPS file. | Any OS |
 | [Set page size A4 using PsSaveOptions](./page-size-a4-pssaveoptions-add-system.cs) | Create a PsDocument, set page size A4 using PsSaveOptions, add system font text, and save PS file. | Windows |
 | [Place individual glyph runs at origins calculated from custom advances](./place-individual-glyph-runs-origins-calculated.cs) | Create an XPS document, place individual glyph runs at origins calculated from custom advances, and save the XPS file. | Any OS |

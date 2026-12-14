@@ -1,9 +1,9 @@
 # Clipping
 
-> **Clipping** with Aspose.Page for .NET in C# -- **28** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Clipping** with Aspose.Page for .NET in C# -- **25** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 - Category folder: `clipping/`
-- Examples: 28
+- Examples: 25
 - NuGet: `Aspose.Page 26.9.0`, target `net10.0`
 - Agent guide: [AGENTS.md](./AGENTS.md)
 
@@ -28,12 +28,9 @@
 | [With an output stream](./output-stream-apply-rectangle-clipping-path.cs) | Create a PsDocument with an output stream, apply a rectangle clipping path, draw a filled triangle, then close the page… | Windows |
 | [Set paint after clipping to a semi‑transparent color](./paint-after-clipping-semi-transparent-color.cs) | Set paint after clipping to a semi‑transparent color, draw overlapping rectangles, and save the PS file. | Windows |
 | [Set paint in the current graphics state after clipping](./paint-current-graphics-state-after-clipping.cs) | Set paint in the current graphics state after clipping, draw a gradient‑filled rectangle, and save the PS document. | Windows |
-| [Replace System](./replace-system-drawing-drawing2d-graphicspath-graphicspath.cs) | Replace System.Drawing.Drawing2D.GraphicsPath with GraphicsPath for clipping, render a purple ellipse, and save. | Windows |
 | [Replace System](./replace-system-drawing-rectangle-rectangle-clipping.cs) | Replace System.Drawing.Rectangle with Rectangle to set clipping bounds, draw a cyan shape, and save. | Windows |
 | [Use Clip method to restrict drawing of a star shape within an elliptical clipping region](./use-clip-method-restrict-drawing-star.cs) | Use Clip method to restrict drawing of a star shape within an elliptical clipping region, then save. | Windows |
 | [Use Clip method to restrict drawing of text inside a circular region](./use-clip-method-restrict-drawing-text.cs) | Use Clip method to restrict drawing of text inside a circular region, then save the document. | Windows |
-| [Use the cross-platform drawing backend on Linux to create a rectangle clipping path](./use-cross-platform-drawing-backend-linux.cs) | Use the cross-platform drawing backend on Linux to create a rectangle clipping path, fill with solid color, and save. | Any OS |
-| [Use the cross-platform drawing backend namespace on non‑Windows to define a rectangle clip](./use-cross-platform-drawing-backend-namespace.cs) | Use the cross-platform drawing backend namespace on non‑Windows to define a rectangle clipping path, fill magenta, and… | Any OS |
 | [Use GraphicsPath to define a custom polygon clipping path](./use-graphicspath-define-custom-polygon-clipping.cs) | Use GraphicsPath to define a custom polygon clipping path, fill with teal, and save. | Windows |
 | [Use GraphicsPath to define a star-shaped clipping path](./use-graphicspath-define-star-shaped-clipping.cs) | Use GraphicsPath to define a star-shaped clipping path, render a filled circle inside, and save. | Windows |
 | [Use System](./use-system-drawing-define-circular-graphicspath.cs) | Use System.Drawing to define a circular GraphicsPath from a RectangleF, set clipping, draw a red circle, and save. | Windows |

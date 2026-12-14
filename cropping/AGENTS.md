@@ -26,13 +26,14 @@ Read the root [AGENTS.md](../AGENTS.md) first for repository-wide rules and anti
 - `using Aspose.Page.EPS;` (16/16 files)
 - `using System;` (16/16 files)
 - `using System.IO;` (15/16 files)
-- `using Aspose.Page.EPS.Device;` (8/16 files)
+- `using Aspose.Page.EPS.Device;` (10/16 files)
 - `using System.Drawing;` (3/16 files)
 - `using Aspose.Page.EPS.XMP;` (2/16 files)
+- `using System.Linq;` (1/16 files)
 
 ## Key APIs in this category
 
-`PsDocument` (16), `ExtractEpsBoundingBox` (11), `CropEps` (11), `PsSaveOptions` (4), `SaveImageAsEps` (3), `ExtractEpsSize` (2), `PsSaveFormat` (2), `XmpValue` (2), `Save` (1), `Create` (1), `XmpMetadata` (1), `Add` (1)
+`PsDocument` (16), `ExtractEpsBoundingBox` (11), `CropEps` (10), `PsSaveOptions` (4), `SaveImageAsEps` (3), `ExtractEpsSize` (2), `PsSaveFormat` (2), `XmpMetadata` (2), `XmpValue` (2), `Save` (1), `Create` (1), `Add` (1)
 
 ## Starter example
 
@@ -86,5 +87,5 @@ class Program
 | [initialize-psdocument-eps-file-extract-bounding](./initialize-psdocument-eps-file-extract-bounding.cs) | Initialize a PsDocument with the EPS file | `PsDocument`, `ExtractEpsBoundingBox`, `CropEps` | Windows |
 | [load-eps-apply-cropeps-bounding-box](./load-eps-apply-cropeps-bounding-box.cs) | Load EPS | `PsDocument`, `ExtractEpsBoundingBox`, `CropEps` | Windows |
 | [load-eps-define-bounding-box-isolating](./load-eps-define-bounding-box-isolating.cs) | Load EPS | `PsDocument`, `ExtractEpsBoundingBox`, `Create`, `CropEps` | Windows |
-| [load-eps-modify-xmp-metadata-add](./load-eps-modify-xmp-metadata-add.cs) | Load EPS | `PsDocument`, `XmpValue`, `ExtractEpsBoundingBox`, `CropEps` | Windows |
-| [load-eps-modify-xmp-metadata-include](./load-eps-modify-xmp-metadata-include.cs) | Load EPS | `PsDocument`, `XmpMetadata`, `XmpValue`, `Add` | Windows |
+| [load-eps-modify-xmp-metadata-add](./load-eps-modify-xmp-metadata-add.cs) | Load EPS | `PsDocument`, `XmpMetadata`, `XmpValue`, `Add` | Windows |
+| [load-eps-modify-xmp-metadata-include](./load-eps-modify-xmp-metadata-include.cs) | Load EPS | `PsDocument`, `XmpMetadata`, `XmpValue`, `ExtractEpsBoundingBox` | Windows |

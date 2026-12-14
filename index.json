@@ -5,10 +5,10 @@
   "tfm": "net10.0",
   "platform": "net",
   "framework": "net10.0",
-  "total_examples": 798,
+  "total_examples": 924,
   "total_categories": 19,
-  "last_updated": "2026-12-10",
-  "validation": "built and executed with a licensed Aspose.Page before publishing",
+  "last_updated": "2026-12-14",
+  "validation": "built and executed with a licensed Aspose.Page, and checked against its task, before publishing",
   "categories": [
     {
       "name": "brushes",
@@ -149,9 +149,9 @@
           "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing crosshatch paths, and save XPS output.",
           "apis": [
             "XpsDocument",
-            "XpsCanvas",
-            "XpsPathGeometry",
-            "XpsPath"
+            "CreateCanvas",
+            "CreateRectangle",
+            "CreatePath"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -191,9 +191,9 @@
           "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing custom-star paths, and save XPS output.",
           "apis": [
             "XpsDocument",
-            "CreateCanvas",
-            "CreateRegularInscribedNGon",
-            "AddPath"
+            "XpsCanvas",
+            "XpsTileMode",
+            "AddPage"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -254,8 +254,8 @@
           "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing diagonal-cross paths, and save XPS output.",
           "apis": [
             "XpsDocument",
+            "XpsTileMode",
             "CreateCanvas",
-            "CreateRectangle",
             "AddPath"
           ],
           "family": "XPS",
@@ -275,9 +275,9 @@
           "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing diagonal-grid paths, and save XPS output.",
           "apis": [
             "XpsDocument",
-            "AddPage",
-            "CreateCanvas",
-            "CreateRectangle"
+            "XpsCanvas",
+            "XpsVisualBrush",
+            "XpsTileMode"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -297,8 +297,8 @@
           "apis": [
             "XpsDocument",
             "XpsCanvas",
-            "AddCanvas",
-            "CreateRectangle"
+            "XpsVisualBrush",
+            "XpsTileMode"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -317,9 +317,9 @@
           "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing diagonal-line paths, and save XPS output.",
           "apis": [
             "XpsDocument",
-            "AddCanvas",
-            "CreateRectangle",
-            "AddPath"
+            "XpsCanvas",
+            "XpsPath",
+            "XpsVisualBrush"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -338,9 +338,9 @@
           "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing diamond paths, and save XPS output.",
           "apis": [
             "XpsDocument",
-            "CreateRegularInscribedNGon",
-            "AddPath",
-            "CreateSolidColorBrush"
+            "XpsCanvas",
+            "XpsVisualBrush",
+            "XpsTileMode"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -359,9 +359,9 @@
           "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing grid-line tile paths, and save XPS output.",
           "apis": [
             "XpsDocument",
-            "AddCanvas",
-            "CreateRectangle",
-            "AddPath"
+            "XpsCanvas",
+            "XpsPathGeometry",
+            "XpsPath"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -485,9 +485,9 @@
           "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing multi-page grid paths, and save XPS output.",
           "apis": [
             "XpsDocument",
+            "AddPage",
             "CreateCanvas",
-            "CreateRectangle",
-            "AddPath"
+            "CreateRectangle"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -529,8 +529,8 @@
           "apis": [
             "XpsDocument",
             "XpsCanvas",
-            "XpsPathGeometry",
-            "XpsPath"
+            "XpsSolidColorBrush",
+            "XpsVisualBrush"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -571,9 +571,9 @@
           "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing radial-line paths, and save XPS output.",
           "apis": [
             "XpsDocument",
-            "CreateCanvas",
-            "CreateEllipse",
-            "AddPath"
+            "XpsCanvas",
+            "AddCanvas",
+            "CreateSolidColorBrush"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -613,9 +613,9 @@
           "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing rectangular-grid paths, and save XPS output.",
           "apis": [
             "XpsDocument",
-            "XpsCanvas",
-            "XpsPathGeometry",
-            "XpsPath"
+            "AddPage",
+            "CreateCanvas",
+            "CreateRectangle"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -634,9 +634,9 @@
           "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing repeated multi-page motif paths, and save XPS output.",
           "apis": [
             "XpsDocument",
-            "CreateCanvas",
-            "CreateSolidColorBrush",
-            "CreateCircle"
+            "XpsCanvas",
+            "XpsVisualBrush",
+            "XpsTileMode"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -656,9 +656,9 @@
           "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing star paths, and save XPS output.",
           "apis": [
             "XpsDocument",
-            "CreateCanvas",
-            "CreateRegularInscribedNGon",
-            "AddPath"
+            "XpsCanvas",
+            "XpsVisualBrush",
+            "XpsTileMode"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -699,8 +699,8 @@
           "apis": [
             "XpsDocument",
             "XpsCanvas",
-            "AddCanvas",
-            "CreateCanvas"
+            "XpsPathGeometry",
+            "XpsPath"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -739,7 +739,7 @@
     {
       "name": "clipping",
       "title": "Clipping",
-      "file_count": 28,
+      "file_count": 25,
       "readme": "clipping/README.md",
       "agents": "clipping/AGENTS.md",
       "files": [
@@ -1086,25 +1086,6 @@
           ]
         },
         {
-          "file": "replace-system-drawing-drawing2d-graphicspath-graphicspath.cs",
-          "title": "Replace System",
-          "description": "Replace System.Drawing.Drawing2D.GraphicsPath with GraphicsPath for clipping, render a purple ellipse, and save.",
-          "apis": [
-            "PsSaveOptions",
-            "PsDocument",
-            "AddEllipse",
-            "Save"
-          ],
-          "family": "PostScript/EPS",
-          "runs_on": "Windows",
-          "tags": [
-            "aspose-page",
-            "dotnet",
-            "csharp",
-            "clipping"
-          ]
-        },
-        {
           "file": "replace-system-drawing-rectangle-rectangle-clipping.cs",
           "title": "Replace System",
           "description": "Replace System.Drawing.Rectangle with Rectangle to set clipping bounds, draw a cyan shape, and save.",
@@ -1162,44 +1143,6 @@
             "csharp",
             "clipping",
             "text"
-          ]
-        },
-        {
-          "file": "use-cross-platform-drawing-backend-linux.cs",
-          "title": "Use the cross-platform drawing backend on Linux to create a rectangle clipping path",
-          "description": "Use the cross-platform drawing backend on Linux to create a rectangle clipping path, fill with solid color, and save.",
-          "apis": [
-            "XpsDocument",
-            "AddPage",
-            "CreateRectangle",
-            "CreateSolidColorBrush"
-          ],
-          "family": "XPS",
-          "runs_on": "Any OS",
-          "tags": [
-            "aspose-page",
-            "dotnet",
-            "csharp",
-            "clipping"
-          ]
-        },
-        {
-          "file": "use-cross-platform-drawing-backend-namespace.cs",
-          "title": "Use the cross-platform drawing backend namespace on non‑Windows to define a rectangle clip",
-          "description": "Use the cross-platform drawing backend namespace on non‑Windows to define a rectangle clipping path, fill magenta, and save.",
-          "apis": [
-            "XpsDocument",
-            "XpsPathGeometry",
-            "XpsPath",
-            "XpsSolidColorBrush"
-          ],
-          "family": "XPS",
-          "runs_on": "Any OS",
-          "tags": [
-            "aspose-page",
-            "dotnet",
-            "csharp",
-            "clipping"
           ]
         },
         {
@@ -1302,7 +1245,7 @@
     {
       "name": "conversion",
       "title": "Conversion",
-      "file_count": 227,
+      "file_count": 288,
       "readme": "conversion/README.md",
       "agents": "conversion/AGENTS.md",
       "files": [
@@ -1312,8 +1255,8 @@
           "description": "Add a comment document number to page via a BeforePageSavingEventHandler, then convert XPS to PDF and save.",
           "apis": [
             "BeforePageSavingEventHandler",
-            "XpsPage",
             "PageAPI",
+            "XpsGlyphs",
             "XpsDocument"
           ],
           "family": "XPS",
@@ -1335,9 +1278,9 @@
           "description": "Add a footer with the absolute page number in Handle, then convert XPS to PDF and save.",
           "apis": [
             "XpsDocument",
-            "XpsPage",
-            "PdfSaveOptions",
-            "AddPage"
+            "XpsCanvas",
+            "XpsGlyphs",
+            "PdfSaveOptions"
           ],
           "family": "XPS",
           "runs_on": "Windows",
@@ -1382,8 +1325,54 @@
           "apis": [
             "BeforePageSavingEventHandler",
             "PageAPI",
+            "XpsGlyphs",
+            "XpsDocument"
+          ],
+          "family": "XPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "xps",
+            "pdf",
+            "convert",
+            "page"
+          ]
+        },
+        {
+          "file": "add-header-output-page-number-beforepagesavingeventhandler.cs",
+          "title": "Add a header using the output page number in a BeforePageSavingEventHandler",
+          "description": "Add a header using the output page number in a BeforePageSavingEventHandler, then convert XPS to PDF and save.",
+          "apis": [
+            "BeforePageSavingEventHandler",
+            "PageAPI",
             "XpsDocument",
             "PdfSaveOptions"
+          ],
+          "family": "XPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "xps",
+            "pdf",
+            "convert",
+            "page"
+          ]
+        },
+        {
+          "file": "add-header-page-number-1-3.cs",
+          "title": "Add a header with page number to 1‑3 via a BeforePageSavingEventHandler",
+          "description": "Add a header with page number to 1‑3 via a BeforePageSavingEventHandler, then convert XPS to PDF and save.",
+          "apis": [
+            "BeforePageSavingEventHandler",
+            "PageAPI",
+            "XpsGlyphs",
+            "XpsDocument"
           ],
           "family": "XPS",
           "runs_on": "Windows",
@@ -1405,8 +1394,8 @@
           "apis": [
             "BeforePageSavingEventHandler",
             "PageAPI",
-            "XpsDocument",
-            "PdfSaveOptions"
+            "XpsPathGeometry",
+            "XpsPath"
           ],
           "family": "XPS",
           "runs_on": "Windows",
@@ -1427,9 +1416,9 @@
           "description": "Add a hyperlink on page to last page via a BeforePageSavingEventHandler, then convert XPS to PDF and output.",
           "apis": [
             "BeforePageSavingEventHandler",
-            "PageAPI",
             "XpsDocument",
-            "PdfSaveOptions"
+            "PageAPI",
+            "XpsPathGeometry"
           ],
           "family": "XPS",
           "runs_on": "Windows",
@@ -1455,6 +1444,29 @@
             "PdfSaveOptions"
           ],
           "family": "XPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "xps",
+            "pdf",
+            "convert",
+            "page"
+          ]
+        },
+        {
+          "file": "add-watermark-each-page-overriding-handle.cs",
+          "title": "Add a watermark to each page by overriding Handle in a BeforePageSavingEventHandler",
+          "description": "Add a watermark to each page by overriding Handle in a BeforePageSavingEventHandler, then convert XPS to PDF and save.",
+          "apis": [
+            "BeforePageSavingEventHandler",
+            "PageAPI",
+            "XpsDocument",
+            "PdfSaveOptions"
+          ],
+          "family": "XPS + PostScript/EPS",
           "runs_on": "Windows",
           "tags": [
             "aspose-page",
@@ -1536,6 +1548,27 @@
           ]
         },
         {
+          "file": "additionalfontsfolders-export-document-png.cs",
+          "title": "Set AdditionalFontsFolders",
+          "description": "Load an XPS file, set AdditionalFontsFolders, and export the document as PNG.",
+          "apis": [
+            "XpsDocument",
+            "XpsLoadOptions",
+            "PngSaveOptions",
+            "SmoothingMode"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "xps",
+            "png"
+          ]
+        },
+        {
           "file": "additionalfontsfolders-export-pdf.cs",
           "title": "Set AdditionalFontsFolders",
           "description": "Load an EPS file, set AdditionalFontsFolders, and export to PDF.",
@@ -1557,6 +1590,27 @@
           ]
         },
         {
+          "file": "additionalfontsfolders-missing-fonts.cs",
+          "title": "Set AdditionalFontsFolders for missing fonts",
+          "description": "Load an EPS file, set AdditionalFontsFolders for missing fonts, and save as PNG.",
+          "apis": [
+            "PsDocument",
+            "ImageSaveOptions",
+            "ImageFormat",
+            "SaveAsImagesBytes"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "eps",
+            "png"
+          ]
+        },
+        {
           "file": "additionalfontsfolders-save-converted-image-png.cs",
           "title": "Set AdditionalFontsFolders",
           "description": "Load a PS file, set AdditionalFontsFolders, and save the converted image as PNG.",
@@ -1574,6 +1628,70 @@
             "conversion",
             "image",
             "png"
+          ]
+        },
+        {
+          "file": "apply-additionalfontsfolders-convert-tiff-imagesaveoptions.cs",
+          "title": "Apply AdditionalFontsFolders",
+          "description": "Load an XPS document, apply AdditionalFontsFolders, and convert to TIFF using ImageSaveOptions.",
+          "apis": [
+            "XpsDocument",
+            "TiffSaveOptions",
+            "SmoothingMode",
+            "CreateDirectory"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "xps",
+            "tiff",
+            "convert"
+          ]
+        },
+        {
+          "file": "apply-default-imagesaveoptions-export-result-tiff.cs",
+          "title": "Apply default ImageSaveOptions",
+          "description": "Load an EPS file, apply default ImageSaveOptions, and export the result to TIFF.",
+          "apis": [
+            "PsDocument",
+            "ImageSaveOptions",
+            "ImageFormat",
+            "SaveAsImagesBytes"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "eps",
+            "tiff"
+          ]
+        },
+        {
+          "file": "apply-imagesaveoptions-additionalfontsfolders.cs",
+          "title": "Apply ImageSaveOptions with AdditionalFontsFolders",
+          "description": "Load an EPS file, apply ImageSaveOptions with AdditionalFontsFolders, and save as TIFF.",
+          "apis": [
+            "PsDocument",
+            "ImageSaveOptions",
+            "ImageFormat",
+            "SaveAsImage"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "eps",
+            "tiff"
           ]
         },
         {
@@ -1603,9 +1721,9 @@
           "description": "Apply a watermark output page number to pages via a BeforePageSavingEventHandler, then convert XPS to PDF and store.",
           "apis": [
             "BeforePageSavingEventHandler",
-            "XpsDocument",
             "PageAPI",
-            "PdfSaveOptions"
+            "XpsGlyphs",
+            "XpsDocument"
           ],
           "family": "XPS",
           "runs_on": "Windows",
@@ -1618,6 +1736,28 @@
             "pdf",
             "convert",
             "page"
+          ]
+        },
+        {
+          "file": "attach-custom-beforepagesavingeventhandler-inserts-navigation-hyperlinks.cs",
+          "title": "Attach a custom BeforePageSavingEventHandler that inserts navigation hyperlinks",
+          "description": "Load an XPS file, attach a custom BeforePageSavingEventHandler that inserts navigation hyperlinks, then convert to PDF and save.",
+          "apis": [
+            "BeforePageSavingEventHandler",
+            "PageAPI",
+            "XpsPathGeometry",
+            "XpsPath"
+          ],
+          "family": "XPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "xps",
+            "pdf",
+            "convert"
           ]
         },
         {
@@ -1665,14 +1805,72 @@
           ]
         },
         {
+          "file": "batch-convert-eps-files-png-applying.cs",
+          "title": "Batch convert EPS files to PNG while applying AdditionalFontsFolders for missing fonts",
+          "description": "Batch convert EPS files to PNG while applying AdditionalFontsFolders for missing fonts.",
+          "apis": [
+            "PsDocument",
+            "ImageSaveOptions",
+            "ImageFormat",
+            "CreateDirectory"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "eps",
+            "png",
+            "convert"
+          ]
+        },
+        {
           "file": "batch-convert-gif-files-one-pssaveoptions.cs",
           "title": "Batch convert GIF files using one PsSaveOptions configuration",
           "description": "Batch convert GIF files using one PsSaveOptions configuration and the stream overload of SaveImageToEps for all files.",
           "apis": [
             "PsSaveOptions",
             "PsDocument",
-            "Create",
             "SaveImageAsEps"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "convert"
+          ]
+        },
+        {
+          "file": "batch-convert-local-outline-bitmap-type3.cs",
+          "title": "Batch convert local outline",
+          "description": "Batch convert local outline and bitmap Type3 font files to TTF and save the converted fonts.",
+          "apis": [
+            "PsDocument",
+            "CreateDirectory"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "convert",
+            "font"
+          ]
+        },
+        {
+          "file": "batch-convert-local-type1-pfb-files.cs",
+          "title": "Batch convert local Type1 PFB files to TTF",
+          "description": "Batch convert local Type1 PFB files to TTF and save the converted fonts in an output directory.",
+          "apis": [
+            "PsDocument",
+            "CreateDirectory"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -1727,13 +1925,94 @@
           ]
         },
         {
+          "file": "batch-convert-multiple-ps-files-png.cs",
+          "title": "Batch convert multiple PS files to PNG while using default ImageSaveOptions settings",
+          "description": "Batch convert multiple PS files to PNG while using default ImageSaveOptions settings.",
+          "apis": [
+            "PsDocument",
+            "ImageSaveOptions",
+            "SaveAsImagesBytes"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "png",
+            "convert"
+          ]
+        },
+        {
+          "file": "batch-convert-multiple-xps-files-bmp.cs",
+          "title": "Batch convert multiple XPS files to BMP while using default ImageSaveOptions",
+          "description": "Batch convert multiple XPS files to BMP while using default ImageSaveOptions.",
+          "apis": [
+            "XpsDocument",
+            "BmpSaveOptions",
+            "CreateDirectory",
+            "SaveAsImage"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "xps",
+            "bmp",
+            "convert"
+          ]
+        },
+        {
+          "file": "batch-convert-type1-fonts-subdirectory-ttf.cs",
+          "title": "Batch convert Type1 fonts from a subdirectory to TTF",
+          "description": "Batch convert Type1 fonts from a subdirectory to TTF and save each result in an output directory.",
+          "apis": [
+            "PsDocument",
+            "CreateDirectory"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "convert"
+          ]
+        },
+        {
+          "file": "batch-load-local-xps-files-xpsdocument.cs",
+          "title": "Batch load local XPS files with XpsDocument",
+          "description": "Batch load local XPS files with XpsDocument, render each to BMP using image save options, and save the BMP files.",
+          "apis": [
+            "XpsDocument",
+            "XpsLoadOptions",
+            "BmpSaveOptions",
+            "SaveAsImageBytes"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "xps",
+            "image",
+            "bmp"
+          ]
+        },
+        {
           "file": "batch-process-emf-files-creating-single.cs",
           "title": "Batch process EMF files by creating a single PsSaveOptions object",
           "description": "Batch process EMF files by creating a single PsSaveOptions object and reusing it for each SaveImageToEps call.",
           "apis": [
             "PsSaveOptions",
             "PsDocument",
-            "CreateDirectory",
             "SaveImageAsEps"
           ],
           "family": "PostScript/EPS",
@@ -1772,8 +2051,8 @@
           "title": "Call SaveImageToEps using a Bitmap",
           "description": "Call SaveImageToEps using a Bitmap and string path to convert a BMP image to EPS.",
           "apis": [
-            "PsDocument",
             "PsSaveOptions",
+            "PsDocument",
             "SaveImageAsEps"
           ],
           "family": "PostScript/EPS",
@@ -1835,8 +2114,8 @@
           "title": "Call SaveImageToEps with a string output path to convert a JPG image to EPS",
           "description": "Call SaveImageToEps with a string output path to convert a JPG image to EPS.",
           "apis": [
-            "PsSaveOptions",
             "PsDocument",
+            "PsSaveOptions",
             "SaveImageAsEps"
           ],
           "family": "PostScript/EPS",
@@ -1909,6 +2188,26 @@
             "csharp",
             "conversion",
             "eps",
+            "pdf"
+          ]
+        },
+        {
+          "file": "configure-pdfsaveoptions-select-odd-pages-add.cs",
+          "title": "Configure PdfSaveOptions to select odd pages",
+          "description": "Configure PdfSaveOptions to select odd pages and add a watermark to each via a BeforePageSavingEventHandler, then generate PDF.",
+          "apis": [
+            "BeforePageSavingEventHandler",
+            "PageAPI",
+            "XpsDocument",
+            "PdfSaveOptions"
+          ],
+          "family": "XPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
             "pdf"
           ]
         },
@@ -2003,8 +2302,8 @@
           "title": "Configure PsSaveOptions",
           "description": "Configure PsSaveOptions and convert a TIFF image to EPS, saving via Bitmap and stream.",
           "apis": [
-            "PsDocument",
             "PsSaveOptions",
+            "PsDocument",
             "SaveImageAsEps"
           ],
           "family": "PostScript/EPS",
@@ -2018,6 +2317,25 @@
             "image",
             "tiff",
             "convert"
+          ]
+        },
+        {
+          "file": "convert-bitmap-based-type3-font-local.cs",
+          "title": "Convert a bitmap-based Type3 font from a local source path to TTF",
+          "description": "Convert a bitmap-based Type3 font from a local source path to TTF and save it in an output directory.",
+          "apis": [
+            "PsDocument",
+            "CreateDirectory"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "convert",
+            "font"
           ]
         },
         {
@@ -2300,6 +2618,28 @@
           ]
         },
         {
+          "file": "convert-first-last-pages-adding-header.cs",
+          "title": "Convert the first",
+          "description": "Convert the first and last pages, adding a header with page position via a BeforePageSavingEventHandler, then save PDF.",
+          "apis": [
+            "BeforePageSavingEventHandler",
+            "PageAPI",
+            "XpsDocument",
+            "PdfSaveOptions"
+          ],
+          "family": "XPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "pdf",
+            "convert",
+            "page"
+          ]
+        },
+        {
           "file": "convert-gif-bitmap-eps-output-stream.cs",
           "title": "Convert a GIF Bitmap to EPS using an output stream together with a custom PsSaveOptions",
           "description": "Convert a GIF Bitmap to EPS using an output stream together with a custom PsSaveOptions.",
@@ -2345,8 +2685,8 @@
           "title": "Convert a GIF image to EPS by calling SaveImageToEps overload with Bitmap source",
           "description": "Convert a GIF image to EPS by calling SaveImageToEps overload with Bitmap source and file path output.",
           "apis": [
-            "PsSaveOptions",
             "PsDocument",
+            "PsSaveOptions",
             "SaveImageAsEps"
           ],
           "family": "PostScript/EPS",
@@ -2430,8 +2770,9 @@
           "title": "Convert a JPEG image to EPS format",
           "description": "Convert a JPEG image to EPS format and store the EPS output in a folder.",
           "apis": [
-            "PsDocument",
             "PsSaveOptions",
+            "PsDocument",
+            "CreateDirectory",
             "SaveImageAsEps"
           ],
           "family": "PostScript/EPS",
@@ -2575,6 +2916,63 @@
             "image",
             "jpg",
             "convert"
+          ]
+        },
+        {
+          "file": "convert-local-type1-font-file-ttf.cs",
+          "title": "Convert a local Type1 font file to TTF",
+          "description": "Convert a local Type1 font file to TTF and save the converted font in an output directory.",
+          "apis": [
+            "PsDocument",
+            "CreateDirectory"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "convert",
+            "font"
+          ]
+        },
+        {
+          "file": "convert-local-type1-font-ttf-rename.cs",
+          "title": "Convert a local Type1 font to TTF",
+          "description": "Convert a local Type1 font to TTF, then rename the saved file by appending '_converted' to its base name.",
+          "apis": [
+            "PsDocument",
+            "CreateDirectory"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "convert",
+            "font"
+          ]
+        },
+        {
+          "file": "convert-local-type3-font-ttf-rename.cs",
+          "title": "Convert a local Type3 font to TTF",
+          "description": "Convert a local Type3 font to TTF, then rename the saved file by appending '_ttf' to its base name.",
+          "apis": [
+            "PsDocument",
+            "CreateDirectory"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "convert",
+            "font"
           ]
         },
         {
@@ -2756,8 +3154,8 @@
           "title": "Convert a TIFF image to EPS using a Bitmap object as source",
           "description": "Convert a TIFF image to EPS using a Bitmap object as source and a string path for output.",
           "apis": [
-            "PsSaveOptions",
             "PsDocument",
+            "PsSaveOptions",
             "SaveImageAsEps"
           ],
           "family": "PostScript/EPS",
@@ -2778,8 +3176,8 @@
           "title": "Convert a TIFF image to EPS using default PsSaveOptions with Bitmap input",
           "description": "Convert a TIFF image to EPS using default PsSaveOptions with Bitmap input and stream output.",
           "apis": [
-            "PsDocument",
             "PsSaveOptions",
+            "PsDocument",
             "SaveImageAsEps"
           ],
           "family": "PostScript/EPS",
@@ -2862,6 +3260,44 @@
           ]
         },
         {
+          "file": "convert-type1-font-c-net-api.cs",
+          "title": "Convert a Type1 font using C#",
+          "description": "Convert a Type1 font using C# .NET API and output the TTF file to a folder named 'ConvertedFonts'.",
+          "apis": [
+            "PsDocument",
+            "CreateDirectory"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "convert",
+            "font"
+          ]
+        },
+        {
+          "file": "convert-type1-font-local-source-path.cs",
+          "title": "Convert a Type1 font from a local source path",
+          "description": "Convert a Type1 font from a local source path and save the TTF in the selected output directory.",
+          "apis": [
+            "PsDocument",
+            "CreateDirectory"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "convert",
+            "font"
+          ]
+        },
+        {
           "file": "convert-type3-font-c-net-api.cs",
           "title": "Convert a Type3 font using C#",
           "description": "Convert a Type3 font using C# .NET API and save the resulting TTF into a directory called 'ConvertedFonts'.",
@@ -2882,13 +3318,69 @@
           ]
         },
         {
+          "file": "convert-type3-font-local-path-write.cs",
+          "title": "Convert a Type3 font from a local path",
+          "description": "Convert a Type3 font from a local path and write the resulting TTF to an output FileStream.",
+          "apis": [
+            "PsDocument"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "convert",
+            "font"
+          ]
+        },
+        {
+          "file": "convert-type3-font-local-source-path.cs",
+          "title": "Convert a Type3 font from a local source path",
+          "description": "Convert a Type3 font from a local source path and save the TTF in the selected output directory.",
+          "apis": [
+            "PsDocument",
+            "CreateDirectory"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "convert",
+            "font"
+          ]
+        },
+        {
+          "file": "convert-vector-based-type3-font-local.cs",
+          "title": "Convert a vector-based Type3 font from a local source path to TTF",
+          "description": "Convert a vector-based Type3 font from a local source path to TTF and save it in an output directory.",
+          "apis": [
+            "PsDocument",
+            "CreateDirectory"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "convert",
+            "font"
+          ]
+        },
+        {
           "file": "create-bitmap-bmp-file-save-eps.cs",
           "title": "Create a Bitmap from a BMP file",
           "description": "Create a Bitmap from a BMP file and save EPS output using a string destination.",
           "apis": [
-            "PsDocument",
             "PsSaveOptions",
-            "SaveImageAsEps"
+            "PsDocument",
+            "Save"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -2946,8 +3438,8 @@
           "title": "Create a Bitmap from a JPG file",
           "description": "Create a Bitmap from a JPG file and convert to EPS using default PsSaveOptions.",
           "apis": [
-            "PsSaveOptions",
             "PsDocument",
+            "PsSaveOptions",
             "SaveImageAsEps"
           ],
           "family": "PostScript/EPS",
@@ -2988,8 +3480,8 @@
           "title": "Create a Bitmap from a PNG file",
           "description": "Create a Bitmap from a PNG file and convert to EPS using default PsSaveOptions.",
           "apis": [
-            "PsSaveOptions",
             "PsDocument",
+            "PsSaveOptions",
             "SaveImageAsEps"
           ],
           "family": "PostScript/EPS",
@@ -3009,9 +3501,9 @@
           "title": "Create a Bitmap from a TIFF file",
           "description": "Create a Bitmap from a TIFF file and save EPS output using an output stream.",
           "apis": [
-            "PsDocument",
             "PsSaveOptions",
-            "SaveImageAsEps"
+            "PsDocument",
+            "Save"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -3032,6 +3524,29 @@
             "PsSaveOptions",
             "PsDocument",
             "SaveImageAsEps"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "eps",
+            "image",
+            "bmp",
+            "convert"
+          ]
+        },
+        {
+          "file": "create-default-pssaveoptions-open-bmp-image.cs",
+          "title": "Create default PsSaveOptions",
+          "description": "Create default PsSaveOptions, open a BMP image, convert to EPS, embed XMP metadata, and save EPS to a path.",
+          "apis": [
+            "PsSaveOptions",
+            "PsDocument",
+            "XmpMetadata",
+            "XmpValue"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -3316,6 +3831,28 @@
           ]
         },
         {
+          "file": "eps-file-additionalfontsfolders-convert-tiff.cs",
+          "title": "From an EPS file",
+          "description": "Create a PsDocument from an EPS file, set AdditionalFontsFolders, and convert to TIFF.",
+          "apis": [
+            "PsDocument",
+            "ImageSaveOptions",
+            "ImageFormat",
+            "SaveAsImage"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "eps",
+            "tiff",
+            "convert"
+          ]
+        },
+        {
           "file": "eps-file-additionalfontsfolders.cs",
           "title": "From an EPS file",
           "description": "Create a PsDocument from an EPS file, set AdditionalFontsFolders, and save as PNG.",
@@ -3382,7 +3919,7 @@
             "PsSaveOptions",
             "PsSaveFormat",
             "PsDocument",
-            "SaveImageAsEps"
+            "Save"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -3499,6 +4036,28 @@
           ]
         },
         {
+          "file": "image-resolution-150-dpi-save-rendered.cs",
+          "title": "Set image resolution to 150 DPI",
+          "description": "Load an EPS file, set image resolution to 150 DPI, and save the rendered PNG image.",
+          "apis": [
+            "PsDocument",
+            "ImageSaveOptions",
+            "ImageFormat",
+            "SaveAsImage"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "eps",
+            "image",
+            "png"
+          ]
+        },
+        {
           "file": "imagesaveoptions-default-settings-save-jpg.cs",
           "title": "Set ImageSaveOptions with default settings",
           "description": "Load an EPS file, set ImageSaveOptions with default settings, and save as JPG.",
@@ -3536,6 +4095,28 @@
             "dotnet",
             "csharp",
             "conversion",
+            "png"
+          ]
+        },
+        {
+          "file": "imagesaveoptions-resolution-600-dpi-save-rendered.cs",
+          "title": "Set ImageSaveOptions",
+          "description": "Load an EPS file, set ImageSaveOptions.Resolution to 600 DPI, and save the rendered PNG image.",
+          "apis": [
+            "PsDocument",
+            "ImageSaveOptions",
+            "ImageFormat",
+            "SaveAsImagesBytes"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "eps",
+            "image",
             "png"
           ]
         },
@@ -3647,14 +4228,36 @@
           ]
         },
         {
+          "file": "insert-document-number-page-label-during.cs",
+          "title": "Insert its document number into a page label during conversion",
+          "description": "Load an XPS file, insert its document number into a page label during conversion, and save PDF output.",
+          "apis": [
+            "XpsDocument",
+            "PdfSaveOptions",
+            "AddGlyphs",
+            "SaveAsPdf"
+          ],
+          "family": "XPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "xps",
+            "pdf",
+            "page"
+          ]
+        },
+        {
           "file": "insert-label-document-number-pages-2.cs",
           "title": "Insert a label with the document number on pages 2",
           "description": "Insert a label with the document number on pages 2,4,6 using PdfSaveOptions.PageNumbers and a BeforePageSavingEventHandler, then generate PDF.",
           "apis": [
-            "XpsDocument",
-            "PdfSaveOptions",
             "BeforePageSavingEventHandler",
-            "PageAPI"
+            "PageAPI",
+            "XpsDocument",
+            "PdfSaveOptions"
           ],
           "family": "XPS",
           "runs_on": "Windows",
@@ -3671,10 +4274,56 @@
           "title": "Insert a marker using the relative page number in a BeforePageSavingEventHandler",
           "description": "Insert a marker using the relative page number in a BeforePageSavingEventHandler, then convert XPS to PDF and save.",
           "apis": [
-            "XpsDocument",
-            "PdfSaveOptions",
             "BeforePageSavingEventHandler",
-            "PageAPI"
+            "PageAPI",
+            "XpsDocument",
+            "PdfSaveOptions"
+          ],
+          "family": "XPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "xps",
+            "pdf",
+            "convert",
+            "page"
+          ]
+        },
+        {
+          "file": "insert-navigation-hyperlink-first-page-beforepagesavingeventhandler.cs",
+          "title": "Insert a navigation hyperlink on the first page using a BeforePageSavingEventHandler",
+          "description": "Insert a navigation hyperlink on the first page using a BeforePageSavingEventHandler, then convert XPS to PDF and save.",
+          "apis": [
+            "BeforePageSavingEventHandler",
+            "PageAPI",
+            "XpsPathGeometry",
+            "XpsPath"
+          ],
+          "family": "XPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "xps",
+            "pdf",
+            "convert",
+            "page"
+          ]
+        },
+        {
+          "file": "insert-title-overlay-first-page-via.cs",
+          "title": "Insert a title overlay on the first page via a BeforePageSavingEventHandler",
+          "description": "Insert a title overlay on the first page via a BeforePageSavingEventHandler, then convert XPS to PDF and save.",
+          "apis": [
+            "BeforePageSavingEventHandler",
+            "PageAPI",
+            "XpsDocument",
+            "PdfSaveOptions"
           ],
           "family": "XPS",
           "runs_on": "Windows",
@@ -3755,7 +4404,6 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
             "SaveAsPdf"
           ],
           "family": "PostScript/EPS",
@@ -3767,6 +4415,71 @@
             "conversion",
             "eps",
             "pdf"
+          ]
+        },
+        {
+          "file": "iterate-over-eps-files-apply-additionalfontsfolders.cs",
+          "title": "Iterate over EPS files",
+          "description": "Iterate over EPS files, apply AdditionalFontsFolders, and batch convert each to TIFF.",
+          "apis": [
+            "PsDocument",
+            "ImageSaveOptions",
+            "ImageFormat",
+            "CreateDirectory"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "eps",
+            "tiff",
+            "convert"
+          ]
+        },
+        {
+          "file": "iterate-over-folder-eps-files-load.cs",
+          "title": "Iterate over a folder of EPS files",
+          "description": "Iterate over a folder of EPS files, load each with PsDocument, and batch convert to JPG.",
+          "apis": [
+            "PsDocument",
+            "ImageSaveOptions",
+            "ImageFormat",
+            "SaveAsImage"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "eps",
+            "jpg",
+            "convert"
+          ]
+        },
+        {
+          "file": "iterate-over-xps-files-load-each.cs",
+          "title": "Iterate over XPS files",
+          "description": "Iterate over XPS files, load each with XpsDocument, and batch convert to PNG while using default settings.",
+          "apis": [
+            "XpsDocument",
+            "PngSaveOptions",
+            "SaveAsImageBytes"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "xps",
+            "png",
+            "convert"
           ]
         },
         {
@@ -3916,6 +4629,28 @@
           ]
         },
         {
+          "file": "load-emf-image-convert-eps-bitmap.cs",
+          "title": "Load EMF image",
+          "description": "Load EMF image, convert to EPS using Bitmap source overload, and store EPS file in a temporary directory.",
+          "apis": [
+            "PsSaveOptions",
+            "PsDocument",
+            "CreateDirectory",
+            "SaveImageAsEps"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "eps",
+            "image",
+            "convert"
+          ]
+        },
+        {
           "file": "load-emf-image-memory-write-eps.cs",
           "title": "Load an EMF image into memory",
           "description": "Load an EMF image into memory and write EPS data directly to a FileStream without intermediate files.",
@@ -4003,8 +4738,8 @@
           "title": "Load a GIF image into a Bitmap",
           "description": "Load a GIF image into a Bitmap and write the EPS result to a specified file path.",
           "apis": [
-            "PsSaveOptions",
             "PsDocument",
+            "PsSaveOptions",
             "SaveImageAsEps"
           ],
           "family": "PostScript/EPS",
@@ -4044,8 +4779,8 @@
           "title": "Load GIF image",
           "description": "Load GIF image, convert to EPS using Bitmap overload default PsSaveOptions, and place EPS output into a folder.",
           "apis": [
-            "PsDocument",
             "PsSaveOptions",
+            "PsDocument",
             "CreateDirectory",
             "SaveImageAsEps"
           ],
@@ -4068,6 +4803,7 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
+            "CreateDirectory",
             "SaveImageAsEps"
           ],
           "family": "PostScript/EPS",
@@ -4171,6 +4907,29 @@
           ]
         },
         {
+          "file": "load-jpg-image-convert-eps-modify.cs",
+          "title": "Load a JPG image",
+          "description": "Load a JPG image, convert to EPS, modify its XMP metadata, and save the EPS to a path.",
+          "apis": [
+            "PsSaveOptions",
+            "PsDocument",
+            "XmpMetadata",
+            "XmpValue"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "eps",
+            "image",
+            "jpg",
+            "convert"
+          ]
+        },
+        {
           "file": "load-jpg-image-file-path-string.cs",
           "title": "Load a JPG image from a file path string",
           "description": "Load a JPG image from a file path string and save EPS output to a file path string.",
@@ -4217,8 +4976,8 @@
           "title": "Load a JPG image via FileStream",
           "description": "Load a JPG image via FileStream, convert to EPS, embed XMP metadata, and write the EPS to a FileStream.",
           "apis": [
-            "PsDocument",
             "PsSaveOptions",
+            "PsDocument",
             "XmpMetadata",
             "XmpValue"
           ],
@@ -4302,6 +5061,28 @@
           ]
         },
         {
+          "file": "load-multi-page-xps-file-transform.cs",
+          "title": "Load a multi-page XPS file",
+          "description": "Load a multi-page XPS file, transform first-page content using XPS element transforms, and save PDF output.",
+          "apis": [
+            "XpsDocument",
+            "XpsPage",
+            "XpsMatrix",
+            "XpsContentElement"
+          ],
+          "family": "XPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "xps",
+            "pdf",
+            "page"
+          ]
+        },
+        {
           "file": "load-png-bitmap-convert-image-content.cs",
           "title": "Load a PNG bitmap",
           "description": "Load a PNG bitmap, convert its image content to EPS, and save the EPS output stream.",
@@ -4309,6 +5090,52 @@
             "PsSaveOptions",
             "PsDocument",
             "SaveImageAsEps"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "eps",
+            "image",
+            "png",
+            "convert"
+          ]
+        },
+        {
+          "file": "load-png-convert-eps-pssaveoptions-open.cs",
+          "title": "Load a PNG",
+          "description": "Load a PNG, convert to EPS with PsSaveOptions, then open the EPS to add XMP metadata and save.",
+          "apis": [
+            "PsDocument",
+            "PsSaveOptions",
+            "XmpMetadata",
+            "SaveImageAsEps"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "eps",
+            "png",
+            "convert",
+            "metadata"
+          ]
+        },
+        {
+          "file": "load-png-image-convert-eps-embed.cs",
+          "title": "Load a PNG image",
+          "description": "Load a PNG image, convert to EPS, embed XMP metadata, and save the EPS to a different location.",
+          "apis": [
+            "PsSaveOptions",
+            "PsDocument",
+            "XmpMetadata",
+            "XmpValue"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -4394,8 +5221,8 @@
           "apis": [
             "PsDocument",
             "PsSaveOptions",
-            "SaveImageAsEps",
-            "Create"
+            "XmpMetadata",
+            "SaveImageAsEps"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -4568,10 +5395,10 @@
           "title": "Load a TIFF stream",
           "description": "Load a TIFF stream, convert to EPS, extract XMP metadata, and save the metadata as an XML file.",
           "apis": [
-            "PsSaveOptions",
             "PsDocument",
+            "PsSaveOptions",
             "XmpMetadata",
-            "SaveImageAsEps"
+            "XmpValue"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -4584,6 +5411,99 @@
             "tiff",
             "convert",
             "metadata"
+          ]
+        },
+        {
+          "file": "load-type1-font-file-convert-truetype.cs",
+          "title": "Load a Type1 font file",
+          "description": "Load a Type1 font file, convert to TrueType TTF, and save the TTF using a file path.",
+          "apis": [
+            "PsDocument",
+            "CreateDirectory"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "convert",
+            "font"
+          ]
+        },
+        {
+          "file": "load-type1-font-used-postscript-document.cs",
+          "title": "Load a Type1 font used in a PostScript document",
+          "description": "Load a Type1 font used in a PostScript document, convert to TTF, and save alongside the PS file.",
+          "apis": [
+            "PsDocument",
+            "CreateDirectory"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "postscript",
+            "convert",
+            "font"
+          ]
+        },
+        {
+          "file": "load-type1-pfb-file-convert-truetype.cs",
+          "title": "Load a Type1",
+          "description": "Load a Type1 .PFB file, convert it to TrueType TTF, and save the TTF output.",
+          "apis": [
+            "PsDocument",
+            "CreateDirectory"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "convert"
+          ]
+        },
+        {
+          "file": "load-type3-font-file-convert-truetype.cs",
+          "title": "Load a Type3 font file",
+          "description": "Load a Type3 font file, convert to TrueType TTF, and store the TTF using a FileStream.",
+          "apis": [
+            "PsDocument"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "convert",
+            "font"
+          ]
+        },
+        {
+          "file": "load-type3-font-path-convert-ttf.cs",
+          "title": "Load a Type3 font from a path",
+          "description": "Load a Type3 font from a path, convert to TTF, and save the TTF using a string file path.",
+          "apis": [
+            "PsDocument"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "convert",
+            "font"
           ]
         },
         {
@@ -4614,8 +5534,8 @@
           "apis": [
             "XpsDocument",
             "XpsLoadOptions",
-            "PdfSaveOptions",
-            "AddPage"
+            "XpsPage",
+            "PdfSaveOptions"
           ],
           "family": "XPS",
           "runs_on": "Windows",
@@ -4732,6 +5652,29 @@
           ]
         },
         {
+          "file": "open-jpg-file-convert-eps-reopen.cs",
+          "title": "Open a JPG file",
+          "description": "Open a JPG file, convert to EPS, then reopen the EPS to edit its XMP metadata and save.",
+          "apis": [
+            "PsDocument",
+            "PsSaveOptions",
+            "XmpMetadata",
+            "XmpValue"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "eps",
+            "jpg",
+            "convert",
+            "metadata"
+          ]
+        },
+        {
           "file": "open-jpg-image-stream-convert-eps.cs",
           "title": "Open a JPG image stream",
           "description": "Open a JPG image stream, convert to EPS using PsSaveOptions, and save EPS to a specified file path.",
@@ -4776,13 +5719,49 @@
           ]
         },
         {
+          "file": "pdfsaveoptions-pagenumbers-list-annotate-selected-pages.cs",
+          "title": "Set PdfSaveOptions",
+          "description": "Set PdfSaveOptions.PageNumbers to a list and annotate selected pages with a label using a BeforePageSavingEventHandler, then generate PDF.",
+          "apis": [
+            "BeforePageSavingEventHandler",
+            "PageAPI",
+            "PdfSaveOptions",
+            "XpsDocument"
+          ],
+          "family": "XPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "pdf"
+          ]
+        },
+        {
+          "file": "perform-type1-ttf-conversion-c-net.cs",
+          "title": "Perform Type1 to TTF conversion using C#",
+          "description": "Perform Type1 to TTF conversion using C# .NET API and output the resulting TTF to a user‑specified folder.",
+          "apis": [
+            "PsDocument",
+            "CreateDirectory"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion"
+          ]
+        },
+        {
           "file": "perform-type3-ttf-conversion-c-net.cs",
           "title": "Perform Type3 to TTF conversion using C#",
           "description": "Perform Type3 to TTF conversion using C# .NET API and store the TTF in a designated output directory.",
           "apis": [
             "PsDocument",
-            "CreateDirectory",
-            "ExtractEpsBoundingBox"
+            "CreateDirectory"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -4821,8 +5800,8 @@
           "apis": [
             "BeforePageSavingEventHandler",
             "PageAPI",
-            "XpsDocument",
-            "PdfSaveOptions"
+            "XpsGlyphs",
+            "XpsDocument"
           ],
           "family": "XPS",
           "runs_on": "Windows",
@@ -5061,6 +6040,27 @@
           ]
         },
         {
+          "file": "psdocument-configure-imagesaveoptions-save-bmp.cs",
+          "title": "Using PsDocument",
+          "description": "Load an EPS file using PsDocument, configure ImageSaveOptions, and save as BMP.",
+          "apis": [
+            "PsDocument",
+            "ImageSaveOptions",
+            "ImageFormat",
+            "SaveAsImage"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "eps",
+            "bmp"
+          ]
+        },
+        {
           "file": "psdocument-enable-convertfontstottf-save-options-save-png.cs",
           "title": "With PsDocument",
           "description": "Load a PS file with PsDocument, enable ConvertFontsToTTF in save options, and save PNG output using image save options.",
@@ -5097,6 +6097,29 @@
             "csharp",
             "conversion",
             "pdf"
+          ]
+        },
+        {
+          "file": "read-bmp-image-stream-convert-eps.cs",
+          "title": "Read a BMP image stream",
+          "description": "Read a BMP image stream, convert to EPS, add XMP metadata, and write the EPS to a path.",
+          "apis": [
+            "PsDocument",
+            "PsSaveOptions",
+            "XmpMetadata",
+            "XmpValue"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "eps",
+            "image",
+            "bmp",
+            "convert"
           ]
         },
         {
@@ -5178,6 +6201,29 @@
           ]
         },
         {
+          "file": "read-jpg-image-bitmap-convert-eps.cs",
+          "title": "Read a JPG image into a Bitmap",
+          "description": "Read a JPG image into a Bitmap, convert to EPS, embed XMP metadata, and write EPS to a path.",
+          "apis": [
+            "PsDocument",
+            "PsSaveOptions",
+            "XmpMetadata",
+            "XmpValue"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "eps",
+            "image",
+            "jpg",
+            "convert"
+          ]
+        },
+        {
           "file": "read-jpg-image-stream-convert-eps.cs",
           "title": "Read a JPG image stream",
           "description": "Read a JPG image stream, convert to EPS, extract XMP metadata, and save the metadata as a separate XML file.",
@@ -5246,6 +6292,52 @@
           ]
         },
         {
+          "file": "read-png-bitmap-convert-eps-embed.cs",
+          "title": "Read a PNG into a Bitmap",
+          "description": "Read a PNG into a Bitmap, convert to EPS, embed XMP metadata, and write EPS to a path.",
+          "apis": [
+            "PsDocument",
+            "PsSaveOptions",
+            "XmpMetadata",
+            "XmpValue"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "eps",
+            "png",
+            "convert",
+            "metadata"
+          ]
+        },
+        {
+          "file": "read-png-file-convert-eps-add.cs",
+          "title": "Read a PNG file",
+          "description": "Read a PNG file, convert to EPS, add XMP metadata, and save the EPS using a file path.",
+          "apis": [
+            "PsDocument",
+            "PsSaveOptions",
+            "XmpMetadata",
+            "XmpValue"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "eps",
+            "png",
+            "convert",
+            "metadata"
+          ]
+        },
+        {
           "file": "read-png-image-via-filestream-convert.cs",
           "title": "Read a PNG image via FileStream",
           "description": "Read a PNG image via FileStream, convert to EPS with default PsSaveOptions, and write EPS to a file.",
@@ -5265,6 +6357,29 @@
             "image",
             "png",
             "convert"
+          ]
+        },
+        {
+          "file": "read-png-via-filestream-convert-eps.cs",
+          "title": "Read a PNG via FileStream",
+          "description": "Read a PNG via FileStream, convert to EPS, remove XMP metadata entry, and write the EPS to a file.",
+          "apis": [
+            "PsDocument",
+            "PsSaveOptions",
+            "XmpMetadata",
+            "SaveImageAsEps"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "eps",
+            "png",
+            "convert",
+            "metadata"
           ]
         },
         {
@@ -5668,6 +6783,26 @@
           ]
         },
         {
+          "file": "select-even-numbered-pages-pdfsaveoptions-add.cs",
+          "title": "Select even-numbered pages with PdfSaveOptions",
+          "description": "Select even-numbered pages with PdfSaveOptions and add a watermark to each via a BeforePageSavingEventHandler, then save PDF.",
+          "apis": [
+            "BeforePageSavingEventHandler",
+            "PageAPI",
+            "XpsDocument",
+            "PdfSaveOptions"
+          ],
+          "family": "XPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "pdf"
+          ]
+        },
+        {
           "file": "select-pages-3-5-7-add.cs",
           "title": "Select pages 3",
           "description": "Select pages 3,5,7 and add a header indicating position via a BeforePageSavingEventHandler, then save PDF.",
@@ -5706,6 +6841,28 @@
             "conversion",
             "image",
             "tiff"
+          ]
+        },
+        {
+          "file": "shear-page-content-xps-element-transforms.cs",
+          "title": "Shear page content using XPS element transforms",
+          "description": "Load an XPS file, shear page content using XPS element transforms, and save the rendered PNG output.",
+          "apis": [
+            "XpsDocument",
+            "XpsPage",
+            "XpsContentElement",
+            "PngSaveOptions"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "xps",
+            "png",
+            "page"
           ]
         },
         {
@@ -5811,14 +6968,36 @@
           ]
         },
         {
+          "file": "subclass-beforepagesavingeventhandler-override-handle-add-watermark.cs",
+          "title": "Subclass BeforePageSavingEventHandler",
+          "description": "Subclass BeforePageSavingEventHandler, override Handle to add a watermark to each page during XPS to PDF conversion, then save.",
+          "apis": [
+            "BeforePageSavingEventHandler",
+            "PageAPI",
+            "XpsDocument",
+            "PdfSaveOptions"
+          ],
+          "family": "XPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "xps",
+            "pdf",
+            "page"
+          ]
+        },
+        {
           "file": "use-pdfsaveoptions-pagenumbers-convert-pages-2.cs",
           "title": "Use PdfSaveOptions",
           "description": "Use PdfSaveOptions.PageNumbers to convert pages 2‑5, add navigation hyperlinks via a BeforePageSavingEventHandler, then save the PDF.",
           "apis": [
             "BeforePageSavingEventHandler",
             "PageAPI",
-            "XpsDocument",
-            "PdfSaveOptions"
+            "XpsGlyphs",
+            "XpsPageLinkTarget"
           ],
           "family": "XPS",
           "runs_on": "Windows",
@@ -5957,6 +7136,29 @@
           ]
         },
         {
+          "file": "xps-file-convert-png-documented-image.cs",
+          "title": "From an XPS file",
+          "description": "Create a XpsDocument from an XPS file and convert to PNG using documented image save options.",
+          "apis": [
+            "XpsDocument",
+            "XpsLoadOptions",
+            "PngSaveOptions",
+            "SmoothingMode"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "xps",
+            "image",
+            "png",
+            "convert"
+          ]
+        },
+        {
           "file": "xpsdocument-configure-documented-save-options-save-bmp.cs",
           "title": "With XpsDocument",
           "description": "Load a XPS file with XpsDocument, configure the documented save options, and save BMP output using image save options.",
@@ -5979,14 +7181,36 @@
           ]
         },
         {
+          "file": "xpsdocument-configure-documented-save-options-save-jpg.cs",
+          "title": "With XpsDocument",
+          "description": "Load a XPS file with XpsDocument, configure the documented save options, and save JPG output using image save options.",
+          "apis": [
+            "XpsDocument",
+            "JpegSaveOptions",
+            "SmoothingMode",
+            "SaveAsImageBytes"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "conversion",
+            "xps",
+            "image",
+            "jpg"
+          ]
+        },
+        {
           "file": "xpsdocument-configure-documented-save-options-save-png.cs",
           "title": "With XpsDocument",
           "description": "Load a XPS file with XpsDocument, configure the documented save options, and save PNG output using PngSaveOptions.",
           "apis": [
             "XpsDocument",
             "PngSaveOptions",
-            "Save",
-            "CreateDirectory"
+            "SmoothingMode",
+            "SaveAsImage"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -6399,9 +7623,9 @@
           "description": "Load EPS, modify XMP metadata to add creation date, then crop using bounding box that retains full content.",
           "apis": [
             "PsDocument",
+            "XmpMetadata",
             "XmpValue",
-            "ExtractEpsBoundingBox",
-            "CropEps"
+            "Add"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -6424,7 +7648,7 @@
             "PsDocument",
             "XmpMetadata",
             "XmpValue",
-            "Add"
+            "ExtractEpsBoundingBox"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -6615,8 +7839,8 @@
           "apis": [
             "PsSaveOptions",
             "PageConstants",
-            "PsDocument",
-            "Save"
+            "Margins",
+            "PsDocument"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -6652,8 +7876,7 @@
           "title": "Edit structural comments to add custom tags",
           "description": "Load an EPS file, edit structural comments to add custom tags, and save the EPS.",
           "apis": [
-            "PsDocument",
-            "CreateDirectory"
+            "PsDocument"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -7083,6 +8306,7 @@
           "description": "Create an EPS document using PsDocument, add a text annotation, and save the EPS file.",
           "apis": [
             "PsSaveOptions",
+            "PsSaveFormat",
             "PsDocument",
             "Save"
           ],
@@ -7223,6 +8447,7 @@
           "description": "Create an EPS document using PsDocument, embed vector graphics, and save the EPS file.",
           "apis": [
             "PsSaveOptions",
+            "PsSaveFormat",
             "PsDocument",
             "Save"
           ],
@@ -7323,7 +8548,7 @@
     {
       "name": "gradients",
       "title": "Gradients",
-      "file_count": 34,
+      "file_count": 40,
       "readme": "gradients/README.md",
       "agents": "gradients/AGENTS.md",
       "files": [
@@ -7431,9 +8656,9 @@
           "description": "Create an XpsDocument, apply a vertical XpsGradientBrush to stacked rectangles, then save.",
           "apis": [
             "XpsDocument",
-            "XpsPage",
             "XpsGradientStop",
-            "AddPage"
+            "XpsLinearGradientBrush",
+            "XpsPathGeometry"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -7530,8 +8755,8 @@
           "apis": [
             "XpsDocument",
             "XpsGradientStop",
-            "AddCanvas",
-            "CreateRectangle"
+            "AddRange",
+            "CreateGradientStop"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -7550,8 +8775,8 @@
           "apis": [
             "XpsDocument",
             "XpsGradientStop",
-            "AddCanvas",
-            "CreateEllipse"
+            "CreateGradientStop",
+            "AddRange"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -7583,6 +8808,27 @@
           ]
         },
         {
+          "file": "draw-line-pen-gradient-brush-save.cs",
+          "title": "Draw a line with a Pen using a gradient brush",
+          "description": "Create a PsDocument, draw a line with a Pen using a gradient brush, then save.",
+          "apis": [
+            "PsSaveOptions",
+            "PsDocument",
+            "AddLine",
+            "Save"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "gradients",
+            "gradient",
+            "brush"
+          ]
+        },
+        {
           "file": "fill-circle-two-color-pathgradientbrush-save.cs",
           "title": "Fill a circle with a two‑color PathGradientBrush",
           "description": "Generate a PsDocument, fill a circle with a two‑color PathGradientBrush, then save.",
@@ -7590,7 +8836,7 @@
             "PsSaveOptions",
             "PsDocument",
             "AddEllipse",
-            "AddRectangle"
+            "Save"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -7609,7 +8855,7 @@
             "PsSaveOptions",
             "PsDocument",
             "AddPolygon",
-            "AddRectangle"
+            "Save"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -7641,6 +8887,46 @@
             "gradients",
             "gradient",
             "brush"
+          ]
+        },
+        {
+          "file": "fill-rectangle-linear-gradient-brush-current.cs",
+          "title": "Fill a rectangle with a linear gradient brush",
+          "description": "Create a PsDocument, fill a rectangle with a linear gradient brush, set as current stroke, and save.",
+          "apis": [
+            "PsSaveOptions",
+            "PsDocument",
+            "AddRectangle",
+            "Save"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "gradients",
+            "gradient",
+            "brush"
+          ]
+        },
+        {
+          "file": "fill-rectangle-six-color-radial-pathgradientbrush.cs",
+          "title": "Fill a rectangle using a six‑color radial PathGradientBrush",
+          "description": "Create a PsDocument, fill a rectangle using a six‑color radial PathGradientBrush, and save.",
+          "apis": [
+            "PsDocument",
+            "PsSaveOptions",
+            "AddRectangle",
+            "Save"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "gradients"
           ]
         },
         {
@@ -7690,6 +8976,49 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
+            "AddBezier",
+            "Save"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "gradients",
+            "gradient",
+            "brush"
+          ]
+        },
+        {
+          "file": "gradient-brush-stroke-draw-polyline-save.cs",
+          "title": "Set gradient brush as stroke",
+          "description": "Create a PsDocument, set gradient brush as stroke, draw a polyline, and save.",
+          "apis": [
+            "PsSaveOptions",
+            "PsDocument",
+            "AddLines",
+            "Save"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "gradients",
+            "gradient",
+            "brush"
+          ]
+        },
+        {
+          "file": "gradient-brush-stroke-draw-rectangle-border.cs",
+          "title": "Set gradient brush as stroke",
+          "description": "Generate a PsDocument, set gradient brush as stroke, draw a rectangle border, and save.",
+          "apis": [
+            "PsSaveOptions",
+            "PsDocument",
+            "AddRectangle",
             "Save"
           ],
           "family": "PostScript/EPS",
@@ -7711,6 +9040,25 @@
             "PsSaveOptions",
             "PsDocument",
             "AddEllipse",
+            "Save"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "gradients"
+          ]
+        },
+        {
+          "file": "instantiate-psdocument-create-pathgradientbrush-three-colors.cs",
+          "title": "Instantiate a PsDocument",
+          "description": "Instantiate a PsDocument, create a PathGradientBrush with three colors, fill a hexagon, then save.",
+          "apis": [
+            "PsSaveOptions",
+            "PsDocument",
+            "AddPolygon",
             "Save"
           ],
           "family": "PostScript/EPS",
@@ -7864,9 +9212,9 @@
           "description": "Instantiate an XpsDocument, combine gradient stops for teal and pink via AddRange, fill rectangle, and save.",
           "apis": [
             "XpsDocument",
-            "XpsPage",
-            "XpsGradientStop",
-            "AddPage"
+            "XpsPathGeometry",
+            "XpsPath",
+            "XpsGradientStop"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -8095,8 +9443,8 @@
           "apis": [
             "XpsDocument",
             "AddPage",
-            "AddCanvas",
-            "CreateRectangle"
+            "CreateRectangle",
+            "CreateEllipse"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -8156,9 +9504,9 @@
           "description": "Build XpsDocument, draw a circumscribed hexagon around a circle, fill hexagon with green brush, and save hexagonFilled.xps.",
           "apis": [
             "XpsDocument",
-            "AddPage",
-            "AddCanvas",
-            "CreateCircle"
+            "XpsPage",
+            "XpsCanvas",
+            "XpsSolidColorBrush"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -8259,7 +9607,7 @@
             "XpsDocument",
             "CreateSolidColorBrush",
             "CreateCircle",
-            "AddPath"
+            "CreatePath"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -8338,9 +9686,9 @@
           "description": "Create XpsDocument, draw a red‑stroked pentagon inside a circle, add a circumscribed hexagon with magenta stroke, and save layeredShapes.xps.",
           "apis": [
             "XpsDocument",
-            "XpsCanvas",
-            "XpsPathGeometry",
-            "XpsPath"
+            "AddPage",
+            "AddCanvas",
+            "CreateCircle"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -8422,7 +9770,7 @@
             "XpsDocument",
             "ImageMode",
             "AddPage",
-            "AddCanvas"
+            "CreateSolidColorBrush"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -8442,9 +9790,9 @@
           "description": "Create XpsDocument, rectangle path, fill with green brush, add image brush with fit width, and save rectImage.xps.",
           "apis": [
             "XpsDocument",
-            "ImageMode",
-            "CreateRectangle",
-            "CreatePath"
+            "XpsPathGeometry",
+            "XpsPath",
+            "ImageMode"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -8508,9 +9856,9 @@
           "description": "XpsDocument, define a path, apply image brush with fit width, draw a segment over image, and save imageWithSegment.xps.",
           "apis": [
             "XpsDocument",
-            "XpsPath",
-            "ImageMode",
-            "XpsPathGeometry"
+            "AddCanvas",
+            "CreateRectangle",
+            "AddPath"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -8550,9 +9898,9 @@
           "description": "XpsDocument, draw a pentagon inscribed in a circle, draw a circumscribed hexagon with distinct strokes, and save nestedPolygons.xps.",
           "apis": [
             "XpsDocument",
-            "AddPage",
-            "AddCanvas",
-            "CreateRegularInscribedNGon"
+            "CreateRegularInscribedNGon",
+            "CreatePath",
+            "CreateSolidColorBrush"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -8631,7 +9979,7 @@
     {
       "name": "hatch-patterns",
       "title": "Hatch Patterns",
-      "file_count": 32,
+      "file_count": 33,
       "readme": "hatch-patterns/README.md",
       "agents": "hatch-patterns/AGENTS.md",
       "files": [
@@ -8676,12 +10024,33 @@
           ]
         },
         {
+          "file": "configure-pssaveoptions-a4-page-size-create.cs",
+          "title": "Configure PsSaveOptions with A4 page size",
+          "description": "Configure PsSaveOptions with A4 page size, create a PsDocument, fill text with a predefined HatchBrush, and save.",
+          "apis": [
+            "PsSaveOptions",
+            "PsDocument",
+            "Save"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "hatch-patterns",
+            "text",
+            "page"
+          ]
+        },
+        {
           "file": "configure-pssaveoptions-a4-page-size-fill.cs",
           "title": "Configure PsSaveOptions for A4 page size",
           "description": "Create a PsDocument, configure PsSaveOptions for A4 page size, fill star shape using a predefined HatchBrush, and save.",
           "apis": [
             "PsSaveOptions",
             "PsDocument",
+            "AddPolygon",
             "Save"
           ],
           "family": "PostScript/EPS",
@@ -8721,6 +10090,7 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
+            "AddEllipse",
             "Save"
           ],
           "family": "PostScript/EPS",
@@ -8910,6 +10280,7 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
+            "AddPolygon",
             "Save"
           ],
           "family": "PostScript/EPS",
@@ -8929,6 +10300,7 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
+            "AddRectangle",
             "Save"
           ],
           "family": "PostScript/EPS",
@@ -9063,7 +10435,7 @@
             "PsSaveOptions",
             "PsDocument",
             "AddPolygon",
-            "AddEllipse"
+            "Save"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -9081,6 +10453,7 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
+            "AddRectangle",
             "Save"
           ],
           "family": "PostScript/EPS",
@@ -9099,6 +10472,7 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
+            "AddRectangle",
             "Save"
           ],
           "family": "PostScript/EPS",
@@ -9137,6 +10511,7 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
+            "AddPolygon",
             "Save"
           ],
           "family": "PostScript/EPS",
@@ -9155,6 +10530,7 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
+            "AddBezier",
             "Save"
           ],
           "family": "PostScript/EPS",
@@ -9230,6 +10606,7 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
+            "AddPolygon",
             "Save"
           ],
           "family": "PostScript/EPS",
@@ -9246,7 +10623,7 @@
     {
       "name": "images",
       "title": "Images",
-      "file_count": 54,
+      "file_count": 56,
       "readme": "images/README.md",
       "agents": "images/AGENTS.md",
       "files": [
@@ -9321,7 +10698,7 @@
             "XpsDocument",
             "XpsPath",
             "ImageMode",
-            "XpsCanvas"
+            "AddPage"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -9670,12 +11047,12 @@
           "description": "Create a new XPS document, configure XpsMatrix for image rotation, add image via XpsPath, and save.",
           "apis": [
             "XpsDocument",
+            "XpsPath",
             "ImageMode",
-            "AddCanvas",
-            "CreateImage"
+            "XpsMatrix"
           ],
           "family": "XPS",
-          "runs_on": "Any OS",
+          "runs_on": "Windows",
           "tags": [
             "aspose-page",
             "dotnet",
@@ -9692,7 +11069,7 @@
           "apis": [
             "XpsDocument",
             "ImageMode",
-            "AddCanvas",
+            "AddPage",
             "CreateImage"
           ],
           "family": "XPS",
@@ -9817,9 +11194,9 @@
           "description": "Create a new XPS document, create XpsImageBrush with image source, set tile mode to None, apply to XpsPath, and save.",
           "apis": [
             "XpsDocument",
-            "XpsImage",
-            "XpsImageBrush",
-            "XpsPath"
+            "XpsPathGeometry",
+            "XpsPath",
+            "CreateImageBrush"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -9839,7 +11216,7 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
-            "SaveImageAsEps"
+            "Save"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -9859,7 +11236,7 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
-            "SaveImageAsEps"
+            "Save"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -9897,7 +11274,7 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
-            "SaveImageAsEps"
+            "Save"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -9916,7 +11293,7 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
-            "SaveImageAsEps"
+            "Save"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -9935,7 +11312,7 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
-            "SaveImageAsEps"
+            "Save"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -9955,7 +11332,7 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
-            "SaveImageAsEps"
+            "Save"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -9993,7 +11370,7 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
-            "SaveImageAsEps"
+            "Save"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10012,7 +11389,7 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
-            "SaveImageAsEps"
+            "Save"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10049,7 +11426,7 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
-            "SaveImageAsEps"
+            "Save"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10061,14 +11438,33 @@
           ]
         },
         {
+          "file": "load-transparent-bitmap-bitmap-add-transparent-image-ps-document-close.cs",
+          "title": "Load a transparent bitmap using Bitmap",
+          "description": "Load a transparent bitmap using Bitmap, add as a transparent image to a PS document, then close the page before saving.",
+          "apis": [
+            "PsSaveOptions",
+            "PsDocument",
+            "Save"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "images",
+            "image",
+            "page"
+          ]
+        },
+        {
           "file": "load-transparent-bitmap-bitmap-add-transparent-image-ps-document.cs",
           "title": "Load a transparent bitmap using Bitmap",
           "description": "Load a transparent bitmap using Bitmap, add as a transparent image to a PS document, and save to a file path.",
           "apis": [
             "PsSaveOptions",
             "PsDocument",
-            "Create",
-            "SaveImageAsEps"
+            "Save"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10106,7 +11502,7 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
-            "SaveImageAsEps"
+            "Save"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10125,7 +11521,7 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
-            "SaveImageAsEps"
+            "Save"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10135,6 +11531,26 @@
             "csharp",
             "images",
             "image"
+          ]
+        },
+        {
+          "file": "load-transparent-bitmap-system-drawing-bitmap-add-transparent-image-ps.cs",
+          "title": "Load a transparent bitmap using System",
+          "description": "Load a transparent bitmap using System.Drawing.Bitmap, add as a transparent image to a PS document, then close the page before saving.",
+          "apis": [
+            "PsSaveOptions",
+            "PsDocument",
+            "Save"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "images",
+            "image",
+            "page"
           ]
         },
         {
@@ -10201,7 +11617,7 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
-            "SaveImageAsEps"
+            "Save"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10219,9 +11635,9 @@
           "description": "Create an XPS document, scale an image-filled path with an XPS matrix, and save the XPS file.",
           "apis": [
             "XpsDocument",
-            "XpsPage",
-            "XpsCanvas",
-            "XpsPath"
+            "XpsMatrix",
+            "XpsPath",
+            "ImageMode"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -10282,9 +11698,9 @@
           "description": "Create a new XPS document, set XpsTileMode.Tile, configure XpsMatrix for skew, add image via XpsPath, and save.",
           "apis": [
             "XpsDocument",
-            "XpsImageBrush",
-            "XpsMatrix",
-            "XpsPath"
+            "XpsTileMode",
+            "AddCanvas",
+            "CreateImageBrush"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -10344,7 +11760,7 @@
     {
       "name": "merging",
       "title": "Merging",
-      "file_count": 67,
+      "file_count": 108,
       "readme": "merging/README.md",
       "agents": "merging/AGENTS.md",
       "files": [
@@ -10355,7 +11771,8 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "SaveAsPdf"
+            "Add",
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10375,8 +11792,7 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10397,8 +11813,7 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10418,7 +11833,130 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "SaveAsPdf"
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf"
+          ]
+        },
+        {
+          "file": "combine-eight-eps-files-ps-files.cs",
+          "title": "Combine eight EPS files",
+          "description": "Combine eight EPS files and PS files into a PDF using PsDocument.MergeToPdf, and save the merged PDF file.",
+          "apis": [
+            "PsDocument",
+            "PdfSaveOptions",
+            "Add",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf"
+          ]
+        },
+        {
+          "file": "combine-eps-files-two-ps-files.cs",
+          "title": "Combine EPS files",
+          "description": "Combine EPS files and two PS files into a PDF using PsDocument.MergeToPdf, and save the merged PDF file.",
+          "apis": [
+            "PsDocument",
+            "PdfSaveOptions",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf"
+          ]
+        },
+        {
+          "file": "combine-five-eps-files-ps-file.cs",
+          "title": "Combine five EPS files",
+          "description": "Combine five EPS files and PS file into a PDF using PsDocument.MergeToPdf, and save the merged PDF file.",
+          "apis": [
+            "PsDocument",
+            "PdfSaveOptions",
+            "Add",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf"
+          ]
+        },
+        {
+          "file": "combine-five-eps-files-single-pdf.cs",
+          "title": "Combine five EPS files into a single PDF using default dimensions",
+          "description": "Combine five EPS files into a single PDF using default dimensions, and save the merged PDF file.",
+          "apis": [
+            "PsDocument",
+            "PdfSaveOptions",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf"
+          ]
+        },
+        {
+          "file": "combine-ps-files-five-eps-files.cs",
+          "title": "Combine PS files",
+          "description": "Combine PS files and five EPS files into a PDF using PsDocument.MergeToPdf, and save the merged PDF file.",
+          "apis": [
+            "PdfSaveOptions",
+            "PsDocument",
+            "Add",
+            "AddRange"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf"
+          ]
+        },
+        {
+          "file": "combine-ps-files-three-eps-files.cs",
+          "title": "Combine PS files",
+          "description": "Combine PS files and three EPS files into a PDF using PsDocument.MergeToPdf, and save the merged PDF file.",
+          "apis": [
+            "PsDocument",
+            "PdfSaveOptions",
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10453,6 +11991,47 @@
           ]
         },
         {
+          "file": "combine-two-eps-files-ps-files.cs",
+          "title": "Combine two EPS files",
+          "description": "Combine two EPS files and PS files into a PDF using PsDocument.MergeToPdf, and save the merged PDF file.",
+          "apis": [
+            "PsDocument",
+            "PdfSaveOptions",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf"
+          ]
+        },
+        {
+          "file": "combine-two-ps-files-three-eps.cs",
+          "title": "Combine two PS files",
+          "description": "Combine two PS files and three EPS files into a single PDF using PsDocument.MergeToPdf without custom page size.",
+          "apis": [
+            "PsDocument",
+            "PdfSaveOptions",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf",
+            "page"
+          ]
+        },
+        {
           "file": "convert-array-postscript-files-single-pdf-document.cs",
           "title": "Convert an array of PostScript files to a single PDF document using PdfSaveOptions with cu",
           "description": "Convert an array of PostScript files to a single PDF document using PdfSaveOptions with custom page size defined.",
@@ -10480,9 +12059,9 @@
           "title": "Convert an array of PostScript files to a single PDF document using PdfSaveOptions without",
           "description": "Convert an array of PostScript files to a single PDF document using PdfSaveOptions without specifying a page size.",
           "apis": [
-            "PdfSaveOptions",
             "PsDocument",
-            "SaveAsPdf"
+            "PdfSaveOptions",
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10504,8 +12083,7 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10527,7 +12105,6 @@
           "apis": [
             "XpsDocument",
             "PdfSaveOptions",
-            "Save",
             "MergeToPdf"
           ],
           "family": "XPS",
@@ -10547,10 +12124,32 @@
           "title": "Create a PDF from eight EPS files",
           "description": "Create a PDF from eight EPS files, setting custom page size to 850x1100 points via SaveOptions before saving.",
           "apis": [
-            "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "PsDocument",
+            "Add",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf",
+            "page"
+          ]
+        },
+        {
+          "file": "create-pdf-five-eps-files-custom.cs",
+          "title": "Create a PDF from five EPS files",
+          "description": "Create a PDF from five EPS files, setting custom page size to 700x900 points before saving.",
+          "apis": [
+            "PdfSaveOptions",
+            "PsDocument",
+            "Add",
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10571,8 +12170,72 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "Add"
+            "Add",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf",
+            "page"
+          ]
+        },
+        {
+          "file": "create-pdf-four-eps-files-explicitly-custom.cs",
+          "title": "Create a PDF from four EPS files",
+          "description": "Create a PDF from four EPS files, explicitly setting custom page size to 700x950 points before saving.",
+          "apis": [
+            "PsDocument",
+            "PdfSaveOptions",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf",
+            "page"
+          ]
+        },
+        {
+          "file": "create-pdf-four-eps-files-explicitly.cs",
+          "title": "Create a PDF from four EPS files",
+          "description": "Create a PDF from four EPS files, explicitly setting custom page size to 500x700 points before saving.",
+          "apis": [
+            "PdfSaveOptions",
+            "PsDocument",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf",
+            "page"
+          ]
+        },
+        {
+          "file": "create-pdf-nine-eps-files-explicitly.cs",
+          "title": "Create a PDF from nine EPS files",
+          "description": "Create a PDF from nine EPS files, explicitly setting custom page size to 850x1100 points before saving.",
+          "apis": [
+            "PdfSaveOptions",
+            "PsDocument",
+            "Add",
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10591,9 +12254,10 @@
           "title": "Create a PDF from seven EPS files",
           "description": "Create a PDF from seven EPS files, setting custom page size to 800x1100 points via SaveOptions before saving.",
           "apis": [
-            "PsDocument",
             "PdfSaveOptions",
-            "SaveAsPdf"
+            "PsDocument",
+            "Add",
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10614,8 +12278,7 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10630,14 +12293,35 @@
           ]
         },
         {
+          "file": "create-pdf-six-ps-files-explicitly.cs",
+          "title": "Create a PDF from six PS files",
+          "description": "Create a PDF from six PS files, explicitly setting custom page size to 720x960 points before saving.",
+          "apis": [
+            "PdfSaveOptions",
+            "PsDocument",
+            "Add",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "pdf",
+            "page"
+          ]
+        },
+        {
           "file": "create-pdf-six-ps-files-specifying.cs",
           "title": "Create a PDF from six PS files",
           "description": "Create a PDF from six PS files, specifying custom page size of 900x1200 points via SaveOptions.",
           "apis": [
-            "PsSaveOptions",
-            "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory"
+            "PsDocument",
+            "Add",
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10657,8 +12341,90 @@
           "apis": [
             "PdfSaveOptions",
             "PsDocument",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf",
+            "page"
+          ]
+        },
+        {
+          "file": "create-pdf-three-eps-files-explicitly.cs",
+          "title": "Create a PDF from three EPS files",
+          "description": "Create a PDF from three EPS files, explicitly setting custom page size to 720x960 points before saving.",
+          "apis": [
+            "PdfSaveOptions",
+            "PsDocument",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf",
+            "page"
+          ]
+        },
+        {
+          "file": "create-pdf-three-ps-files-explicitly.cs",
+          "title": "Create a PDF from three PS files",
+          "description": "Create a PDF from three PS files, explicitly setting custom page size to 650x900 points before saving.",
+          "apis": [
+            "PdfSaveOptions",
+            "PsDocument",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "pdf",
+            "page"
+          ]
+        },
+        {
+          "file": "create-pdf-two-ps-files-explicitly.cs",
+          "title": "Create a PDF from two PS files",
+          "description": "Create a PDF from two PS files, explicitly setting custom page size to 600x800 points before saving.",
+          "apis": [
+            "PsDocument",
+            "PdfSaveOptions",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "pdf",
+            "page"
+          ]
+        },
+        {
+          "file": "define-array-five-eps-files-generate.cs",
+          "title": "Define an array of five EPS files",
+          "description": "Load an EPS file, define an array of five EPS files, and generate merged PDF with page size.",
+          "apis": [
+            "PsDocument",
+            "PdfSaveOptions",
+            "Add",
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10679,8 +12445,7 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10700,7 +12465,7 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "SaveAsPdf"
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10740,8 +12505,7 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10755,14 +12519,34 @@
           ]
         },
         {
+          "file": "initialize-psdocument-ps-file-merge-ps-files-save-pdf.cs",
+          "title": "Initialize a PsDocument with the PS file",
+          "description": "Initialize a PsDocument with the PS file, merge PS files, and save PDF with custom page size.",
+          "apis": [
+            "PsDocument",
+            "PdfSaveOptions",
+            "SaveAsPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "pdf",
+            "merge",
+            "page"
+          ]
+        },
+        {
           "file": "initialize-psdocument-ps-file-merge-ps-files-save.cs",
           "title": "Initialize a PsDocument with the PS file",
           "description": "Initialize a PsDocument with the PS file, merge PS files, and save result as PDF with default settings.",
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10797,14 +12581,34 @@
           ]
         },
         {
+          "file": "initialize-psdocument-ps-file-merge-ps.cs",
+          "title": "Initialize a PsDocument with the PS file",
+          "description": "Initialize a PsDocument with the PS file and merge PS files into one PDF using custom page size.",
+          "apis": [
+            "PsDocument",
+            "PdfSaveOptions",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "pdf",
+            "merge",
+            "page"
+          ]
+        },
+        {
           "file": "load-first-eps-file-define-string.cs",
           "title": "Load first EPS file",
           "description": "Load first EPS file, define a string array of three additional EPS files, and save merged PDF.",
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10824,7 +12628,7 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "SaveAsPdf"
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10844,8 +12648,8 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "Add",
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10866,8 +12670,7 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10888,8 +12691,8 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "Add",
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10910,8 +12713,7 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10973,8 +12775,7 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -10993,8 +12794,7 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -11050,14 +12850,58 @@
           ]
         },
         {
+          "file": "merge-five-eps-files-pdf-page-size.cs",
+          "title": "Merge five EPS files into a PDF using page size of 700x950 points",
+          "description": "Merge five EPS files into a PDF using page size of 700x950 points, and save the merged PDF file.",
+          "apis": [
+            "PsDocument",
+            "PdfSaveOptions",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf",
+            "merge",
+            "page"
+          ]
+        },
+        {
+          "file": "merge-five-eps-files-pdf-page.cs",
+          "title": "Merge five EPS files into a PDF with page size of 720x960 points",
+          "description": "Merge five EPS files into a PDF with page size of 720x960 points, and save the merged PDF file.",
+          "apis": [
+            "PsDocument",
+            "PdfSaveOptions",
+            "Add",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf",
+            "merge",
+            "page"
+          ]
+        },
+        {
           "file": "merge-five-eps-files-pdf-save.cs",
           "title": "Merge five EPS files into a PDF",
           "description": "Merge five EPS files into a PDF, and save the merged PDF file.",
           "apis": [
-            "PdfSaveOptions",
             "PsDocument",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "PdfSaveOptions",
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -11072,14 +12916,34 @@
           ]
         },
         {
+          "file": "merge-five-ps-files-pdf-custom.cs",
+          "title": "Merge five PS files into a PDF",
+          "description": "Merge five PS files into a PDF, setting custom page size to 560x800 points via SaveOptions before saving.",
+          "apis": [
+            "PdfSaveOptions",
+            "PsDocument",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "pdf",
+            "merge",
+            "page"
+          ]
+        },
+        {
           "file": "merge-five-ps-files-pdf-save.cs",
           "title": "Merge five PS files into a PDF",
           "description": "Merge five PS files into a PDF, and save the merged PDF file.",
           "apis": [
-            "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "PsDocument",
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -11099,8 +12963,8 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "Add",
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -11122,8 +12986,7 @@
           "apis": [
             "PdfSaveOptions",
             "PsDocument",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -11133,6 +12996,50 @@
             "csharp",
             "merging",
             "eps",
+            "pdf",
+            "merge",
+            "page"
+          ]
+        },
+        {
+          "file": "merge-four-eps-files-pdf-page.cs",
+          "title": "Merge four EPS files into a PDF using page size of 650x900 points",
+          "description": "Merge four EPS files into a PDF using page size of 650x900 points, and save the merged PDF file.",
+          "apis": [
+            "PsDocument",
+            "PdfSaveOptions",
+            "Add",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf",
+            "merge",
+            "page"
+          ]
+        },
+        {
+          "file": "merge-four-ps-files-pdf-custom.cs",
+          "title": "Merge four PS files into a PDF",
+          "description": "Merge four PS files into a PDF, setting custom page size to 560x800 points via SaveOptions before saving.",
+          "apis": [
+            "PsDocument",
+            "PdfSaveOptions",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
             "pdf",
             "merge",
             "page"
@@ -11290,6 +13197,29 @@
           ]
         },
         {
+          "file": "merge-nine-eps-files-pdf-page.cs",
+          "title": "Merge nine EPS files into a PDF using page size of 950x1300 points",
+          "description": "Merge nine EPS files into a PDF using page size of 950x1300 points, and save the merged PDF file.",
+          "apis": [
+            "PdfSaveOptions",
+            "PsDocument",
+            "Add",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf",
+            "merge",
+            "page"
+          ]
+        },
+        {
           "file": "merge-several-xps-files-save-one.cs",
           "title": "Merge several XPS files",
           "description": "Merge several XPS files and save one XPS document without requesting a custom merge page size.",
@@ -11423,6 +13353,116 @@
           ]
         },
         {
+          "file": "merge-six-eps-files-pdf-default.cs",
+          "title": "Merge six EPS files into a PDF using default page size",
+          "description": "Merge six EPS files into a PDF using default page size, and save the merged PDF file.",
+          "apis": [
+            "PdfSaveOptions",
+            "PsDocument",
+            "Add",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf",
+            "merge",
+            "page"
+          ]
+        },
+        {
+          "file": "merge-six-ps-files-pdf-save.cs",
+          "title": "Merge six PS files into a PDF",
+          "description": "Merge six PS files into a PDF, and save the merged PDF file.",
+          "apis": [
+            "PsDocument",
+            "PdfSaveOptions",
+            "Add",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "pdf",
+            "merge"
+          ]
+        },
+        {
+          "file": "merge-three-eps-files-pdf-custom.cs",
+          "title": "Merge three EPS files into a PDF",
+          "description": "Merge three EPS files into a PDF, setting custom page size to 800x1000 points before saving.",
+          "apis": [
+            "PdfSaveOptions",
+            "PsDocument",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf",
+            "merge",
+            "page"
+          ]
+        },
+        {
+          "file": "merge-three-eps-files-pdf-page-size.cs",
+          "title": "Merge three EPS files into a PDF with page size of 650x900 points",
+          "description": "Merge three EPS files into a PDF with page size of 650x900 points, and save the merged PDF file.",
+          "apis": [
+            "PsDocument",
+            "PdfSaveOptions",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf",
+            "merge",
+            "page"
+          ]
+        },
+        {
+          "file": "merge-three-eps-files-pdf-page.cs",
+          "title": "Merge three EPS files into a PDF with page size of 595x842 points",
+          "description": "Merge three EPS files into a PDF with page size of 595x842 points, and save the merged PDF file.",
+          "apis": [
+            "PsDocument",
+            "PdfSaveOptions",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf",
+            "merge",
+            "page"
+          ]
+        },
+        {
           "file": "merge-three-ps-files-pdf-custom.cs",
           "title": "Merge three PS files into a PDF",
           "description": "Merge three PS files into a PDF, setting custom page size to 560x800 points via SaveOptions before saving.",
@@ -11448,10 +13488,51 @@
           "title": "Merge three PS files into a PDF document",
           "description": "Merge three PS files into a PDF document, setting custom page size to 550x750 points via SaveOptions.",
           "apis": [
+            "PdfSaveOptions",
+            "PsDocument",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "pdf",
+            "merge",
+            "page"
+          ]
+        },
+        {
+          "file": "merge-three-ps-files-two-eps.cs",
+          "title": "Merge three PS files",
+          "description": "Merge three PS files and two EPS files into a PDF, and save the merged PDF file.",
+          "apis": [
+            "PdfSaveOptions",
+            "PsDocument",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf",
+            "merge"
+          ]
+        },
+        {
+          "file": "merge-two-ps-files-pdf-explicitly.cs",
+          "title": "Merge two PS files into a PDF",
+          "description": "Merge two PS files into a PDF, explicitly setting custom page size to 650x900 points via SaveOptions.",
+          "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -11493,8 +13574,7 @@
           "apis": [
             "XpsDocument",
             "PdfSaveOptions",
-            "MergeToPdf",
-            "AddPage"
+            "MergeToPdf"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -11620,9 +13700,9 @@
           "title": "With PsDocument",
           "description": "Load EPS file with PsDocument, merge seven additional EPS files listed in a string array, and save PDF.",
           "apis": [
-            "PdfSaveOptions",
             "PsDocument",
-            "SaveAsPdf"
+            "PdfSaveOptions",
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -11702,14 +13782,122 @@
           ]
         },
         {
-          "file": "use-psdocument-mergetopdf-combine-three-ps.cs",
+          "file": "use-psdocument-mergetopdf-combine-eight-eps-files.cs",
           "title": "Use PsDocument",
-          "description": "Use PsDocument.MergeToPdf to combine three PS files and EPS file into a PDF with size of 650x900 points.",
+          "description": "Use PsDocument.MergeToPdf to combine eight EPS files into a PDF, applying page size of 900x1200 points via SaveOptions.",
+          "apis": [
+            "PdfSaveOptions",
+            "PsDocument",
+            "Add",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf",
+            "page"
+          ]
+        },
+        {
+          "file": "use-psdocument-mergetopdf-combine-eight-eps.cs",
+          "title": "Use PsDocument",
+          "description": "Use PsDocument.MergeToPdf to combine eight EPS files into a PDF, applying custom page size of 1000x1400 points.",
+          "apis": [
+            "PdfSaveOptions",
+            "PsDocument",
+            "Add",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf",
+            "page"
+          ]
+        },
+        {
+          "file": "use-psdocument-mergetopdf-combine-five-ps.cs",
+          "title": "Use PsDocument",
+          "description": "Use PsDocument.MergeToPdf to combine five PS files and two EPS files into a PDF, using default page size.",
           "apis": [
             "PsDocument",
-            "PsSaveOptions",
             "PdfSaveOptions",
-            "CreateDirectory"
+            "Add",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf",
+            "page"
+          ]
+        },
+        {
+          "file": "use-psdocument-mergetopdf-combine-seven-eps.cs",
+          "title": "Use PsDocument",
+          "description": "Use PsDocument.MergeToPdf to combine seven EPS files into a PDF, applying page size of 800x1200 points via SaveOptions.",
+          "apis": [
+            "PdfSaveOptions",
+            "PsDocument",
+            "Add",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf",
+            "page"
+          ]
+        },
+        {
+          "file": "use-psdocument-mergetopdf-combine-six-ps.cs",
+          "title": "Use PsDocument",
+          "description": "Use PsDocument.MergeToPdf to combine six PS files into a PDF, specifying custom page size of 850x1100 points.",
+          "apis": [
+            "PdfSaveOptions",
+            "PsDocument",
+            "Add",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "pdf",
+            "page"
+          ]
+        },
+        {
+          "file": "use-psdocument-mergetopdf-combine-three-ps-files-eps.cs",
+          "title": "Use PsDocument",
+          "description": "Use PsDocument.MergeToPdf to combine three PS files and EPS files into a PDF with size of 720x960 points.",
+          "apis": [
+            "PdfSaveOptions",
+            "PsDocument",
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -11723,14 +13911,96 @@
           ]
         },
         {
+          "file": "use-psdocument-mergetopdf-combine-three-ps-files-three.cs",
+          "title": "Use PsDocument",
+          "description": "Use PsDocument.MergeToPdf to combine three PS files and three EPS files into a PDF, using default page size.",
+          "apis": [
+            "PsDocument",
+            "PdfSaveOptions",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf",
+            "page"
+          ]
+        },
+        {
+          "file": "use-psdocument-mergetopdf-combine-three-ps-files.cs",
+          "title": "Use PsDocument",
+          "description": "Use PsDocument.MergeToPdf to combine three PS files and one EPS file into a PDF with default page size.",
+          "apis": [
+            "PsDocument",
+            "PdfSaveOptions",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf",
+            "page"
+          ]
+        },
+        {
+          "file": "use-psdocument-mergetopdf-combine-three-ps.cs",
+          "title": "Use PsDocument",
+          "description": "Use PsDocument.MergeToPdf to combine three PS files and EPS file into a PDF with size of 650x900 points.",
+          "apis": [
+            "PsDocument",
+            "PdfSaveOptions",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf"
+          ]
+        },
+        {
+          "file": "use-psdocument-mergetopdf-combine-two-ps.cs",
+          "title": "Use PsDocument",
+          "description": "Use PsDocument.MergeToPdf to combine two PS files and five EPS files into a PDF, using default page size.",
+          "apis": [
+            "PsDocument",
+            "PdfSaveOptions",
+            "MergeToPdf"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "merging",
+            "eps",
+            "pdf",
+            "page"
+          ]
+        },
+        {
           "file": "use-psdocument-mergetopdf-merge-two-eps.cs",
           "title": "Use PsDocument",
           "description": "Use PsDocument.MergeToPdf to merge two EPS files and one PS file into a PDF, and save the merged PDF file.",
           "apis": [
-            "PdfSaveOptions",
             "PsDocument",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "PdfSaveOptions",
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -11821,7 +14091,6 @@
           "apis": [
             "PsDocument",
             "XmpMetadata",
-            "CreateDirectory",
             "Save"
           ],
           "family": "PostScript/EPS",
@@ -12235,8 +14504,6 @@
           "description": "Create a fresh XpsDocument, add a page with InsertPage, then add another page with true flag, save.",
           "apis": [
             "XpsDocument",
-            "AddDocument",
-            "AddPage",
             "Save"
           ],
           "family": "XPS",
@@ -12570,10 +14837,70 @@
     {
       "name": "print-tickets",
       "title": "Print Tickets",
-      "file_count": 4,
+      "file_count": 25,
       "readme": "print-tickets/README.md",
       "agents": "print-tickets/AGENTS.md",
       "files": [
+        {
+          "file": "add-both-inputbin-outputbin-features-jobprintticket.cs",
+          "title": "Add both InputBin",
+          "description": "Load an XPS file, add both InputBin and OutputBin features to JobPrintTicket, and save XPS.",
+          "apis": [
+            "XpsDocument",
+            "InputBin",
+            "JobInputBin",
+            "OutputBin"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "print-tickets",
+            "xps"
+          ]
+        },
+        {
+          "file": "add-inputbin-outputbin-pageorientation-features-jobprintticket.cs",
+          "title": "Add InputBin",
+          "description": "Load an XPS document, add InputBin, OutputBin, and PageOrientation features to JobPrintTicket, and save XPS.",
+          "apis": [
+            "XpsDocument",
+            "InputBin",
+            "JobInputBin",
+            "OutputBin"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "print-tickets",
+            "xps"
+          ]
+        },
+        {
+          "file": "add-job-input-bin-feature-automatic.cs",
+          "title": "Add a job input-bin feature with automatic bin selection",
+          "description": "Load an XPS file, add a job input-bin feature with automatic bin selection, and save updated XPS output.",
+          "apis": [
+            "XpsDocument",
+            "JobPrintTicket",
+            "JobInputBin",
+            "InputBin"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "print-tickets",
+            "xps"
+          ]
+        },
         {
           "file": "assign-job-level-print-ticket-jobprintticket.cs",
           "title": "Assign a new job-level print ticket to JobPrintTicket",
@@ -12595,13 +14922,114 @@
           ]
         },
         {
+          "file": "attach-document-level-print-ticket-automatic.cs",
+          "title": "Attach a document-level print ticket with automatic input-bin selection",
+          "description": "Load an XPS file, attach a document-level print ticket with automatic input-bin selection, and save the XPS file.",
+          "apis": [
+            "XpsDocument",
+            "DocumentInputBin",
+            "InputBin",
+            "DocumentPrintTicket"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "print-tickets",
+            "xps"
+          ]
+        },
+        {
+          "file": "attach-document-level-print-ticket-through.cs",
+          "title": "Attach a document-level print ticket through SetDocumentPrintTicket",
+          "description": "Load an XPS file, attach a document-level print ticket through SetDocumentPrintTicket, and save updated XPS output.",
+          "apis": [
+            "XpsDocument",
+            "DocumentPrintTicket",
+            "IDocumentPrintTicketItem",
+            "Save"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "print-tickets",
+            "xps"
+          ]
+        },
+        {
+          "file": "clone-inputbin-inputbinoption-add-bintype-feeddirection.cs",
+          "title": "Clone InputBin",
+          "description": "Load an XPS document, clone InputBin.InputBinOption, add BinType and FeedDirection properties, add to JobPrintTicket, and save XPS.",
+          "apis": [
+            "XpsDocument",
+            "InputBin",
+            "JobInputBin",
+            "JobPrintTicket"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "print-tickets",
+            "xps"
+          ]
+        },
+        {
+          "file": "clone-inputbin-inputbinoption-add-feeddirection-property.cs",
+          "title": "Clone InputBin",
+          "description": "Load an XPS document, clone InputBin.InputBinOption, add FeedDirection property, add InputBin feature to JobPrintTicket, and save XPS.",
+          "apis": [
+            "XpsDocument",
+            "InputBin",
+            "JobInputBin",
+            "JobPrintTicket"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "print-tickets",
+            "xps"
+          ]
+        },
+        {
+          "file": "color-settings-jobprintticket-add-outputbin-feature.cs",
+          "title": "Set color settings on JobPrintTicket",
+          "description": "Load an XPS document, set color settings on JobPrintTicket, then add OutputBin feature, and save XPS.",
+          "apis": [
+            "XpsDocument",
+            "JobPrintTicket",
+            "PageOutputColor",
+            "JobOutputBin"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "print-tickets",
+            "xps"
+          ]
+        },
+        {
           "file": "configure-automatically-selected-job-input-bin.cs",
           "title": "Configure an automatically selected job input bin",
           "description": "Load an XPS file, configure an automatically selected job input bin, and save the XPS document locally.",
           "apis": [
             "XpsDocument",
-            "AddPage",
-            "Save"
+            "InputBin",
+            "JobInputBin",
+            "JobPrintTicket"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -12619,9 +15047,49 @@
           "description": "Load an XPS file, configure color settings on JobPrintTicket, attach the ticket, and save the XPS.",
           "apis": [
             "XpsDocument",
-            "IJobPrintTicketItem",
+            "PageOutputColor",
             "JobPrintTicket",
-            "AddPage"
+            "IJobPrintTicketItem"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "print-tickets",
+            "xps"
+          ]
+        },
+        {
+          "file": "configure-duplex-mode-job-level-print.cs",
+          "title": "Configure duplex mode on its job-level print ticket",
+          "description": "Load an XPS file, configure duplex mode on its job-level print ticket, and save the XPS document.",
+          "apis": [
+            "XpsDocument",
+            "JobDuplexAllDocumentsContiguously",
+            "Duplex",
+            "JobPrintTicket"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "print-tickets",
+            "xps"
+          ]
+        },
+        {
+          "file": "configure-inputbin-bintype-feeddirection-configure-outputbin.cs",
+          "title": "Configure InputBin with BinType",
+          "description": "Load an XPS document, configure InputBin with BinType and FeedDirection, configure OutputBin with BinType, and save XPS.",
+          "apis": [
+            "XpsDocument",
+            "InputBin",
+            "JobInputBin",
+            "OutputBin"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -12640,7 +15108,67 @@
           "apis": [
             "XpsDocument",
             "PageOrientation",
-            "PageOrientationOption",
+            "JobPrintTicket",
+            "IJobPrintTicketItem"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "print-tickets",
+            "xps"
+          ]
+        },
+        {
+          "file": "construct-pageorientation-feature-pageorientation-pageorientationoption-add.cs",
+          "title": "Construct a PageOrientation feature using PageOrientation",
+          "description": "Load an XPS file, construct a PageOrientation feature using PageOrientation.PageOrientationOption, add it to JobPrintTicket, and save XPS.",
+          "apis": [
+            "XpsDocument",
+            "PageOrientation",
+            "JobPrintTicket",
+            "IJobPrintTicketItem"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "print-tickets",
+            "xps"
+          ]
+        },
+        {
+          "file": "copy-each-available-page-print-ticket.cs",
+          "title": "Copy each available page print ticket onto a new XPS page",
+          "description": "Load an XPS file, copy each available page print ticket onto a new XPS page, and save separate XPS documents.",
+          "apis": [
+            "XpsDocument",
+            "AddPage",
+            "Save"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "print-tickets",
+            "xps",
+            "page"
+          ]
+        },
+        {
+          "file": "create-outputbin-feature-both-outputbin-bintype.cs",
+          "title": "Create OutputBin feature",
+          "description": "Load an XPS file, create OutputBin feature, set both OutputBin.BinType and OutputBin.MediaSheetCapacity, add to JobPrintTicket, and save XPS.",
+          "apis": [
+            "XpsDocument",
+            "OutputBin",
+            "JobOutputBin",
             "JobPrintTicket"
           ],
           "family": "XPS",
@@ -12651,6 +15179,169 @@
             "csharp",
             "print-tickets",
             "xps"
+          ]
+        },
+        {
+          "file": "create-outputbin-feature-outputbin-bintype-add.cs",
+          "title": "Create an OutputBin feature",
+          "description": "Load an XPS file, create an OutputBin feature, set OutputBin.BinType, add it to JobPrintTicket, and save XPS.",
+          "apis": [
+            "XpsDocument",
+            "OutputBin",
+            "JobOutputBin",
+            "JobPrintTicket"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "print-tickets",
+            "xps"
+          ]
+        },
+        {
+          "file": "create-outputbin-feature-outputbin-mediasheetcapacity-add.cs",
+          "title": "Create an OutputBin feature",
+          "description": "Load an XPS document, create an OutputBin feature, set OutputBin.MediaSheetCapacity, add it to JobPrintTicket, and save XPS.",
+          "apis": [
+            "XpsDocument",
+            "OutputBin",
+            "JobOutputBin",
+            "JobPrintTicket"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "print-tickets",
+            "xps"
+          ]
+        },
+        {
+          "file": "duplex-mode-color-settings-jobprintticket.cs",
+          "title": "Set duplex mode",
+          "description": "Load an XPS file, set duplex mode and color settings on JobPrintTicket, and save XPS.",
+          "apis": [
+            "XpsDocument",
+            "JobDuplexAllDocumentsContiguously",
+            "Duplex",
+            "PageOutputColor"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "print-tickets",
+            "xps"
+          ]
+        },
+        {
+          "file": "duplex-mode-jobprintticket-add-inputbin-feature.cs",
+          "title": "Set duplex mode on JobPrintTicket",
+          "description": "Load an XPS file, set duplex mode on JobPrintTicket, then add InputBin feature, and save XPS.",
+          "apis": [
+            "XpsDocument",
+            "JobDuplexAllDocumentsContiguously",
+            "Duplex",
+            "JobPrintTicket"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "print-tickets",
+            "xps"
+          ]
+        },
+        {
+          "file": "duplex-mode-jobprintticket-attach-ticket.cs",
+          "title": "Set duplex mode on JobPrintTicket",
+          "description": "Load an XPS document, set duplex mode on JobPrintTicket, attach the ticket, and save the XPS.",
+          "apis": [
+            "XpsDocument",
+            "Duplex",
+            "JobDuplexAllDocumentsContiguously",
+            "JobPrintTicket"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "print-tickets",
+            "xps"
+          ]
+        },
+        {
+          "file": "page-orientation-job-level-duplex-features.cs",
+          "title": "Set page orientation",
+          "description": "Load an XPS file, set page orientation and job-level duplex features at their appropriate ticket levels, and save XPS output.",
+          "apis": [
+            "XpsDocument",
+            "Duplex",
+            "JobDuplexAllDocumentsContiguously",
+            "JobPrintTicket"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "print-tickets",
+            "xps",
+            "page"
+          ]
+        },
+        {
+          "file": "retrieve-first-document-s-first-page.cs",
+          "title": "Retrieve the first document's first-page print ticket",
+          "description": "Load an XPS file, retrieve the first document's first-page print ticket, attach it to a new XPS page, and save XPS output.",
+          "apis": [
+            "XpsDocument",
+            "PagePrintTicket",
+            "AddPage",
+            "Save"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "print-tickets",
+            "xps",
+            "page"
+          ]
+        },
+        {
+          "file": "retrieve-page-2-print-ticket-via.cs",
+          "title": "Retrieve page 2 print ticket via GetPagePrintTicket",
+          "description": "Load an XPS document, retrieve page 2 print ticket via GetPagePrintTicket, modify its PageOrientation, reattach, and save XPS.",
+          "apis": [
+            "XpsDocument",
+            "PagePrintTicket",
+            "PageOrientation",
+            "IPagePrintTicketItem"
+          ],
+          "family": "XPS",
+          "runs_on": "Any OS",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "print-tickets",
+            "xps",
+            "page"
           ]
         }
       ]
@@ -12725,7 +15416,7 @@
     {
       "name": "shapes",
       "title": "Shapes",
-      "file_count": 27,
+      "file_count": 29,
       "readme": "shapes/README.md",
       "agents": "shapes/AGENTS.md",
       "files": [
@@ -12925,6 +15616,26 @@
           ]
         },
         {
+          "file": "apply-custom-pssaveoptions-page-size-draw.cs",
+          "title": "Apply custom PsSaveOptions for page size",
+          "description": "Generate a PS document, apply custom PsSaveOptions for page size, draw a filled rectangle, and save.",
+          "apis": [
+            "PsSaveOptions",
+            "PsDocument",
+            "AddRectangle",
+            "Save"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "shapes",
+            "page"
+          ]
+        },
+        {
           "file": "build-one-page-psdocument-draw-ellipse.cs",
           "title": "Build a one‑page PsDocument",
           "description": "Build a one‑page PsDocument, draw an ellipse with fill paint, then close page and export.",
@@ -12992,6 +15703,25 @@
             "PsSaveOptions",
             "PsDocument",
             "AddEllipse",
+            "Save"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "shapes"
+          ]
+        },
+        {
+          "file": "create-output-stream-configure-pssaveoptions-custom.cs",
+          "title": "Create an output stream",
+          "description": "Create an output stream, configure PsSaveOptions with custom settings, add a rectangle, and save file.",
+          "apis": [
+            "PsSaveOptions",
+            "PsDocument",
+            "AddRectangle",
             "Save"
           ],
           "family": "PostScript/EPS",
@@ -13260,7 +15990,7 @@
     {
       "name": "text",
       "title": "Text",
-      "file_count": 70,
+      "file_count": 69,
       "readme": "text/README.md",
       "agents": "text/AGENTS.md",
       "files": [
@@ -13460,12 +16190,11 @@
           "title": "Add multiple pages",
           "description": "Create a PsDocument, add multiple pages, each with glyphs having custom advances, close pages, and save PS file.",
           "apis": [
-            "XpsDocument",
             "PsSaveOptions",
-            "AddDocument",
-            "AddPage"
+            "PsDocument",
+            "Save"
           ],
-          "family": "XPS + PostScript/EPS",
+          "family": "PostScript/EPS",
           "runs_on": "Windows",
           "tags": [
             "aspose-page",
@@ -13757,7 +16486,7 @@
             "XpsDocument",
             "AddPage",
             "CreateSolidColorBrush",
-            "CreateFont"
+            "CreateGlyphs"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -13912,12 +16641,32 @@
           ]
         },
         {
+          "file": "add-text-page-size-a4-via.cs",
+          "title": "Add text",
+          "description": "Create a PsDocument, add text, then set page size to A4 via PsSaveOptions, and save PS file.",
+          "apis": [
+            "PsSaveOptions",
+            "PsDocument",
+            "Save"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "text",
+            "page"
+          ]
+        },
+        {
           "file": "add-text-system-drawing-font-embed.cs",
           "title": "Add text using System",
           "description": "Create a PsDocument, add text using System.Drawing.Font, then embed custom font folder, and save PS file.",
           "apis": [
             "PsSaveOptions",
             "PsDocument",
+            "CreateDirectory",
             "Save"
           ],
           "family": "PostScript/EPS",
@@ -13936,9 +16685,9 @@
           "description": "Create an XPS document, add text on two pages using different fill brushes, and save the XPS file.",
           "apis": [
             "XpsDocument",
-            "XpsPage",
-            "XpsCanvas",
-            "XpsSolidColorBrush"
+            "AddPage",
+            "AddCanvas",
+            "CreateSolidColorBrush"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -14185,9 +16934,9 @@
           "description": "Create an XpsDocument, add text using XpsGlyphs, set BidiLevel to 1 for right‑to‑left script, and save XPS file.",
           "apis": [
             "XpsDocument",
-            "CreateSolidColorBrush",
-            "CreateFont",
-            "CreateGlyphs"
+            "AddPage",
+            "AddCanvas",
+            "CreateSolidColorBrush"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -14329,26 +17078,6 @@
             "XpsFont",
             "XpsGlyphs",
             "XpsCanvas"
-          ],
-          "family": "XPS",
-          "runs_on": "Any OS",
-          "tags": [
-            "aspose-page",
-            "dotnet",
-            "csharp",
-            "text",
-            "xps"
-          ]
-        },
-        {
-          "file": "add-text-xpsglyphs-replace-system-drawing.cs",
-          "title": "Add text using XpsGlyphs",
-          "description": "Create an XpsDocument, add text using XpsGlyphs, replace System.Drawing.FontStyle with FontStyle on Linux, and save XPS file.",
-          "apis": [
-            "XpsDocument",
-            "CreateSolidColorBrush",
-            "CreateFont",
-            "CreateGlyphs"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -14522,32 +17251,14 @@
           ]
         },
         {
-          "file": "linux-replace-system-drawing-fontstyle-fontstyle.cs",
-          "title": "On Linux",
-          "description": "Create a PsDocument on Linux, replace System.Drawing.FontStyle with FontStyle, add text, and save PS file.",
-          "apis": [
-            "PsSaveOptions",
-            "PsDocument",
-            "Save"
-          ],
-          "family": "PostScript/EPS",
-          "runs_on": "Windows",
-          "tags": [
-            "aspose-page",
-            "dotnet",
-            "csharp",
-            "text"
-          ]
-        },
-        {
           "file": "macos-replace-system-drawing-fontstyle-fontstyle.cs",
           "title": "On macOS",
           "description": "Create an XpsDocument on macOS, replace System.Drawing.FontStyle with FontStyle, add text, and save XPS file.",
           "apis": [
             "XpsDocument",
-            "CreateFont",
+            "CreateSolidColorBrush",
             "CreateGlyphs",
-            "CreateSolidColorBrush"
+            "Add"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -14643,8 +17354,8 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
-            "ExternalFontCache",
-            "Save"
+            "DrFont",
+            "ExternalFontCache"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -14660,7 +17371,7 @@
     {
       "name": "textures",
       "title": "Textures",
-      "file_count": 28,
+      "file_count": 27,
       "readme": "textures/README.md",
       "agents": "textures/AGENTS.md",
       "files": [
@@ -14861,9 +17572,9 @@
           "description": "Configure PsSaveOptions for A4 page size, then create a PsDocument and save the textured rectangle.",
           "apis": [
             "PsSaveOptions",
-            "PageConstants",
             "PsDocument",
-            "AddRectangle"
+            "AddRectangle",
+            "Save"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -14998,6 +17709,29 @@
             "textures",
             "text",
             "brush"
+          ]
+        },
+        {
+          "file": "illustrating-texture-brush-usage-both-shape.cs",
+          "title": "Illustrating texture brush usage for both shape filling",
+          "description": "Generate a PS file illustrating texture brush usage for both shape filling and text outlining.",
+          "apis": [
+            "PsSaveOptions",
+            "PsDocument",
+            "AddRectangle",
+            "Save"
+          ],
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
+          "tags": [
+            "aspose-page",
+            "dotnet",
+            "csharp",
+            "textures",
+            "text",
+            "shape",
+            "brush",
+            "texture"
           ]
         },
         {
@@ -15170,27 +17904,6 @@
           ]
         },
         {
-          "file": "use-cross-platform-drawing-backend-namespace.cs",
-          "title": "Use the cross-platform drawing backend namespace to create a TextureBrush on non‑Windows p",
-          "description": "Create a PS document, use the cross-platform drawing backend namespace to create a TextureBrush on non‑Windows platforms and fill a shape, then close…",
-          "apis": [
-            "PsSaveOptions",
-            "PsDocument",
-            "AddRectangle",
-            "Save"
-          ],
-          "family": "PostScript/EPS",
-          "runs_on": "Windows",
-          "tags": [
-            "aspose-page",
-            "dotnet",
-            "csharp",
-            "textures",
-            "page",
-            "shape"
-          ]
-        },
-        {
           "file": "use-hatchbrush-fill-rectangle-overlay-text.cs",
           "title": "Use a HatchBrush to fill a rectangle",
           "description": "Create a PS document, use a HatchBrush to fill a rectangle, then overlay text outlined with a texture brush, then close the page and save the PS file.",
@@ -15232,35 +17945,13 @@
             "textures",
             "page"
           ]
-        },
-        {
-          "file": "use-texturebrush-fill-shape-non-windows.cs",
-          "title": "Use TextureBrush to fill a shape on non‑Windows platforms",
-          "description": "Create a PS document, use TextureBrush to fill a shape on non‑Windows platforms, ensuring cross‑platform texture rendering, then close the page and s…",
-          "apis": [
-            "PsSaveOptions",
-            "PsDocument",
-            "AddRectangle",
-            "Save"
-          ],
-          "family": "PostScript/EPS",
-          "runs_on": "Windows",
-          "tags": [
-            "aspose-page",
-            "dotnet",
-            "csharp",
-            "textures",
-            "page",
-            "shape",
-            "texture"
-          ]
         }
       ]
     },
     {
       "name": "transformations",
       "title": "Transformations",
-      "file_count": 30,
+      "file_count": 28,
       "readme": "transformations/README.md",
       "agents": "transformations/AGENTS.md",
       "files": [
@@ -15281,25 +17972,6 @@
             "csharp",
             "transformations",
             "page"
-          ]
-        },
-        {
-          "file": "apply-scaling-transformation-rotation-within-same.cs",
-          "title": "Apply scaling transformation",
-          "description": "Apply scaling transformation, then rotation within same graphics state, fill rectangle, restore state, and save document.",
-          "apis": [
-            "XpsDocument",
-            "XpsPathGeometry",
-            "XpsPath",
-            "XpsSolidColorBrush"
-          ],
-          "family": "XPS",
-          "runs_on": "Any OS",
-          "tags": [
-            "aspose-page",
-            "dotnet",
-            "csharp",
-            "transformations"
           ]
         },
         {
@@ -15440,13 +18112,13 @@
           "title": "Apply translation returning left",
           "description": "Apply translation returning left and 200 units down, fill rectangle, restore graphics state, and save document.",
           "apis": [
-            "XpsDocument",
-            "AddCanvas",
-            "CreateRectangle",
-            "CreateSolidColorBrush"
+            "PsSaveOptions",
+            "PsDocument",
+            "AddRectangle",
+            "Save"
           ],
-          "family": "XPS",
-          "runs_on": "Any OS",
+          "family": "PostScript/EPS",
+          "runs_on": "Windows",
           "tags": [
             "aspose-page",
             "dotnet",
@@ -15667,25 +18339,6 @@
           ]
         },
         {
-          "file": "translate-200-units-down-apply-scaling.cs",
-          "title": "Translate 200 units down",
-          "description": "Translate 200 units down, apply scaling and rotation, fill rectangle with green paint, restore graphics state, and save document.",
-          "apis": [
-            "XpsDocument",
-            "AddPage",
-            "CreateRectangle",
-            "CreateMatrix"
-          ],
-          "family": "XPS",
-          "runs_on": "Any OS",
-          "tags": [
-            "aspose-page",
-            "dotnet",
-            "csharp",
-            "transformations"
-          ]
-        },
-        {
           "file": "use-graphicspath-define-shape-apply-rotation.cs",
           "title": "Use GraphicsPath to define shape",
           "description": "Use GraphicsPath to define shape, apply rotation transformation, fill shape, and save document.",
@@ -15844,7 +18497,7 @@
     {
       "name": "transparency",
       "title": "Transparency",
-      "file_count": 30,
+      "file_count": 29,
       "readme": "transparency/README.md",
       "agents": "transparency/AGENTS.md",
       "files": [
@@ -15913,29 +18566,9 @@
           "description": "Load an XPS document, add a transparent object using XpsPath combined with XpsPathGeometry of a hexagon, then save.",
           "apis": [
             "XpsDocument",
-            "XpsCanvas",
             "XpsPathGeometry",
+            "XpsCanvas",
             "XpsPath"
-          ],
-          "family": "XPS",
-          "runs_on": "Any OS",
-          "tags": [
-            "aspose-page",
-            "dotnet",
-            "csharp",
-            "transparency",
-            "xps"
-          ]
-        },
-        {
-          "file": "add-transparent-object-xpspath-combined-xpspathgeometry-star.cs",
-          "title": "Add a transparent object using XpsPath combined with XpsPathGeometry of a star",
-          "description": "Load an XPS document, add a transparent object using XpsPath combined with XpsPathGeometry of a star, then save.",
-          "apis": [
-            "XpsDocument",
-            "AddPage",
-            "CreateRectangle",
-            "CreatePath"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -16014,9 +18647,9 @@
           "description": "Load an XPS document, apply an image‑based opacity mask to a rectangular path, then save.",
           "apis": [
             "XpsDocument",
-            "CreateRectangle",
-            "AddPath",
-            "CreateSolidColorBrush"
+            "XpsPathGeometry",
+            "XpsPath",
+            "XpsImageBrush"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -16056,9 +18689,9 @@
           "description": "Load an XPS document, apply OpacityMask to a path representing a logo, then save.",
           "apis": [
             "XpsDocument",
-            "CreateRectangle",
-            "AddPath",
-            "CreateSolidColorBrush"
+            "XpsPathGeometry",
+            "XpsPath",
+            "CreateRectangle"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -16076,9 +18709,9 @@
           "description": "Load an XPS document, apply OpacityMask to a path containing a texture brush, then save.",
           "apis": [
             "XpsDocument",
-            "AddCanvas",
-            "CreateRectangle",
-            "CreateImageBrush"
+            "XpsCanvas",
+            "XpsPathGeometry",
+            "XpsPath"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -16098,9 +18731,9 @@
           "description": "Load an XPS document, apply OpacityMask to a path containing a tiled brush pattern, then save.",
           "apis": [
             "XpsDocument",
+            "XpsCanvas",
             "XpsPathGeometry",
-            "XpsPath",
-            "AddPage"
+            "XpsPath"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -16159,9 +18792,9 @@
           "description": "Load an XPS document, clone geometry from an existing XpsPath to create a transparent path, then save.",
           "apis": [
             "XpsDocument",
-            "XpsPathGeometry",
             "CreateRectangle",
-            "AddPath"
+            "AddPath",
+            "CreateSolidColorBrush"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -16200,8 +18833,8 @@
           "apis": [
             "XpsDocument",
             "ImageMode",
-            "AddPage",
-            "AddCanvas"
+            "CreateRectangle",
+            "CreatePath"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -16240,7 +18873,6 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
-            "CreateInstance",
             "Save"
           ],
           "family": "PostScript/EPS",
@@ -16321,9 +18953,9 @@
           "description": "Load an XPS document, set OpacityMask on a path containing a gradient fill, then save.",
           "apis": [
             "XpsDocument",
-            "AddCanvas",
-            "CreateRectangle",
-            "AddPath"
+            "XpsPage",
+            "XpsCanvas",
+            "XpsPathGeometry"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -16342,9 +18974,9 @@
           "description": "Load an XPS document, set OpacityMask on a path containing a solid color brush, then save.",
           "apis": [
             "XpsDocument",
-            "AddCanvas",
-            "CreateSolidColorBrush",
-            "CreateRectangle"
+            "XpsCanvas",
+            "XpsPathGeometry",
+            "XpsPath"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -16422,12 +19054,12 @@
           "description": "Load an XPS document, use a blue‑hue image as opacity mask for a rectangular path, then save.",
           "apis": [
             "XpsDocument",
-            "XpsPage",
-            "XpsPathGeometry",
-            "XpsPath"
+            "Save",
+            "CreateRectangle",
+            "AddPath"
           ],
           "family": "XPS",
-          "runs_on": "Any OS",
+          "runs_on": "Windows",
           "tags": [
             "aspose-page",
             "dotnet",
@@ -16442,13 +19074,13 @@
           "title": "Use a red‑tinted image as opacity mask for a rectangular path",
           "description": "Load an XPS document, use a red‑tinted image as opacity mask for a rectangular path, then save.",
           "apis": [
+            "ImageFormat",
             "XpsDocument",
             "Save",
-            "CreateRectangle",
-            "AddPath"
+            "CreateRectangle"
           ],
           "family": "XPS",
-          "runs_on": "Any OS",
+          "runs_on": "Windows",
           "tags": [
             "aspose-page",
             "dotnet",

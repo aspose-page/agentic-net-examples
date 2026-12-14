@@ -1,0 +1,845 @@
+{
+  "category": "Gradients",
+  "folder": "gradients",
+  "nuget_package": "Aspose.Page",
+  "nuget_version": "26.9.0",
+  "tfm": "net10.0",
+  "last_updated": "2026-12-14",
+  "total_examples": 40,
+  "examples": {
+    "apply-diagonal-xpsgradientbrush-rectangle": {
+      "title": "Apply a diagonal XpsGradientBrush to a rectangle",
+      "filename": "apply-diagonal-xpsgradientbrush-rectangle.cs",
+      "description": "Generate an XpsDocument, apply a diagonal XpsGradientBrush to a rectangle, then save output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsPathGeometry",
+        "XpsPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "apply-horizontal-xpsgradientbrush-multiple-rectangles-save": {
+      "title": "Apply a horizontal XpsGradientBrush to multiple rectangles",
+      "filename": "apply-horizontal-xpsgradientbrush-multiple-rectangles-save.cs",
+      "description": "Generate an XpsDocument, apply a horizontal XpsGradientBrush to multiple rectangles, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsGradientStop",
+        "CreateGradientStop",
+        "CreateLinearGradientBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "apply-horizontal-xpsgradientbrush-text-block-path": {
+      "title": "Apply a horizontal XpsGradientBrush to a text block path",
+      "filename": "apply-horizontal-xpsgradientbrush-text-block-path.cs",
+      "description": "Create an XpsDocument, apply a horizontal XpsGradientBrush to a text block path, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients",
+        "text"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsFont",
+        "XpsGradientStop"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "apply-lineargradientbrush-rectangle": {
+      "title": "Apply a LinearGradientBrush to a rectangle",
+      "filename": "apply-lineargradientbrush-rectangle.cs",
+      "description": "Create a PsDocument, apply a LinearGradientBrush to a rectangle, and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "apply-six-color-radial-gradient-brush": {
+      "title": "Apply a six‑color radial gradient brush to an ellipse",
+      "filename": "apply-six-color-radial-gradient-brush.cs",
+      "description": "Generate a PsDocument, apply a six‑color radial gradient brush to an ellipse, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients",
+        "gradient",
+        "brush"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "AddRectangle"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "apply-vertical-xpsgradientbrush-stacked-rectangles-save": {
+      "title": "Apply a vertical XpsGradientBrush to stacked rectangles",
+      "filename": "apply-vertical-xpsgradientbrush-stacked-rectangles-save.cs",
+      "description": "Create an XpsDocument, apply a vertical XpsGradientBrush to stacked rectangles, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsGradientStop",
+        "XpsLinearGradientBrush",
+        "XpsPathGeometry"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "assign-diagonal-xpsgradientbrush-xpspath-save": {
+      "title": "Assign a diagonal XpsGradientBrush to an XpsPath",
+      "filename": "assign-diagonal-xpsgradientbrush-xpspath-save.cs",
+      "description": "Generate an XpsDocument, assign a diagonal XpsGradientBrush to an XpsPath, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsGradientStop",
+        "CreateRectangle",
+        "CreatePath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "combine-five-xpsgradientstop-objects-via-addrange": {
+      "title": "Combine five XpsGradientStop objects via AddRange",
+      "filename": "combine-five-xpsgradientstop-objects-via-addrange.cs",
+      "description": "Generate an XpsDocument, combine five XpsGradientStop objects via AddRange, apply to rectangle, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsGradientStop",
+        "CreateGradientStop",
+        "AddRange"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "define-cyan-magenta-gradient-stops-add": {
+      "title": "Define cyan",
+      "filename": "define-cyan-magenta-gradient-stops-add.cs",
+      "description": "Generate an XpsDocument, define cyan and magenta gradient stops, add them, fill a polygon, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients",
+        "gradient"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsGradientStop",
+        "CreateRectangle",
+        "CreatePath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "define-diagonal-gradient-stops-assign-xpspath": {
+      "title": "Define diagonal gradient stops",
+      "filename": "define-diagonal-gradient-stops-assign-xpspath.cs",
+      "description": "Create an XpsDocument, define diagonal gradient stops, assign to XpsPath, fill a star shape, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients",
+        "gradient",
+        "shape"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsGradientStop",
+        "AddPage",
+        "CreateGradientStop"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "define-green-yellow-gradient-stops-add": {
+      "title": "Define green",
+      "filename": "define-green-yellow-gradient-stops-add.cs",
+      "description": "Create an XpsDocument, define green and yellow gradient stops, add via AddRange, fill rectangle, save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients",
+        "gradient"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsGradientStop",
+        "AddRange",
+        "CreateGradientStop"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "define-orange-purple-gradient-stops-add": {
+      "title": "Define orange",
+      "filename": "define-orange-purple-gradient-stops-add.cs",
+      "description": "Generate an XpsDocument, define orange and purple gradient stops, add via AddRange, fill ellipse, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients",
+        "gradient"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsGradientStop",
+        "CreateGradientStop",
+        "AddRange"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "define-red-blue-xpsgradientstop-objects-add": {
+      "title": "Define red",
+      "filename": "define-red-blue-xpsgradientstop-objects-add.cs",
+      "description": "Create a new XpsDocument, define red and blue XpsGradientStop objects, add them, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsGradientStop",
+        "AddPage",
+        "AddCanvas"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "draw-line-pen-gradient-brush-save": {
+      "title": "Draw a line with a Pen using a gradient brush",
+      "filename": "draw-line-pen-gradient-brush-save.cs",
+      "description": "Create a PsDocument, draw a line with a Pen using a gradient brush, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients",
+        "gradient",
+        "brush"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddLine",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "fill-circle-two-color-pathgradientbrush-save": {
+      "title": "Fill a circle with a two‑color PathGradientBrush",
+      "filename": "fill-circle-two-color-pathgradientbrush-save.cs",
+      "description": "Generate a PsDocument, fill a circle with a two‑color PathGradientBrush, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "fill-complex-polygon-six-color-radial": {
+      "title": "Fill a complex polygon with a six‑color radial gradient brush",
+      "filename": "fill-complex-polygon-six-color-radial.cs",
+      "description": "Generate a PsDocument, fill a complex polygon with a six‑color radial gradient brush, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients",
+        "gradient",
+        "brush"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddPolygon",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "fill-polygon-two-color-radial-gradient": {
+      "title": "Fill a polygon with a two‑color radial gradient brush",
+      "filename": "fill-polygon-two-color-radial-gradient.cs",
+      "description": "Create a PsDocument, fill a polygon with a two‑color radial gradient brush, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients",
+        "gradient",
+        "brush"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddPolygon",
+        "AddRectangle"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "fill-rectangle-linear-gradient-brush-current": {
+      "title": "Fill a rectangle with a linear gradient brush",
+      "filename": "fill-rectangle-linear-gradient-brush-current.cs",
+      "description": "Create a PsDocument, fill a rectangle with a linear gradient brush, set as current stroke, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients",
+        "gradient",
+        "brush"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "fill-rectangle-six-color-radial-pathgradientbrush": {
+      "title": "Fill a rectangle using a six‑color radial PathGradientBrush",
+      "filename": "fill-rectangle-six-color-radial-pathgradientbrush.cs",
+      "description": "Create a PsDocument, fill a rectangle using a six‑color radial PathGradientBrush, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "fill-rectangle-two-color-radial-gradient": {
+      "title": "Fill a rectangle with a two‑color radial gradient brush",
+      "filename": "fill-rectangle-two-color-radial-gradient.cs",
+      "description": "Create a PsDocument, fill a rectangle with a two‑color radial gradient brush, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients",
+        "gradient",
+        "brush"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "fill-rectangle-vertical-xpsgradientbrush": {
+      "title": "Fill a rectangle with a vertical XpsGradientBrush",
+      "filename": "fill-rectangle-vertical-xpsgradientbrush.cs",
+      "description": "Create an XpsDocument, fill a rectangle with a vertical XpsGradientBrush, and save the file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsGradientStop",
+        "AddPage",
+        "CreateLinearGradientBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "gradient-brush-current-stroke-draw-bezier": {
+      "title": "Set gradient brush as current stroke",
+      "filename": "gradient-brush-current-stroke-draw-bezier.cs",
+      "description": "Create a PsDocument, set gradient brush as current stroke, draw a bezier curve, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients",
+        "gradient",
+        "brush"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddBezier",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "gradient-brush-stroke-draw-polyline-save": {
+      "title": "Set gradient brush as stroke",
+      "filename": "gradient-brush-stroke-draw-polyline-save.cs",
+      "description": "Create a PsDocument, set gradient brush as stroke, draw a polyline, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients",
+        "gradient",
+        "brush"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddLines",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "gradient-brush-stroke-draw-rectangle-border": {
+      "title": "Set gradient brush as stroke",
+      "filename": "gradient-brush-stroke-draw-rectangle-border.cs",
+      "description": "Generate a PsDocument, set gradient brush as stroke, draw a rectangle border, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients",
+        "gradient",
+        "brush"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "instantiate-psdocument-create-lineargradientbrush-custom-start": {
+      "title": "Instantiate a PsDocument",
+      "filename": "instantiate-psdocument-create-lineargradientbrush-custom-start.cs",
+      "description": "Instantiate a PsDocument, create a LinearGradientBrush with custom start and end colors, fill ellipse, save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "instantiate-psdocument-create-pathgradientbrush-three-colors": {
+      "title": "Instantiate a PsDocument",
+      "filename": "instantiate-psdocument-create-pathgradientbrush-three-colors.cs",
+      "description": "Instantiate a PsDocument, create a PathGradientBrush with three colors, fill a hexagon, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddPolygon",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "instantiate-psdocument-gradient-brush-current-stroke": {
+      "title": "Instantiate a PsDocument",
+      "filename": "instantiate-psdocument-gradient-brush-current-stroke.cs",
+      "description": "Instantiate a PsDocument, set a gradient brush as current stroke, outline text, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients",
+        "text",
+        "gradient",
+        "brush"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "instantiate-psdocument-use-lineargradientbrush-fill-rounded": {
+      "title": "Instantiate a PsDocument",
+      "filename": "instantiate-psdocument-use-lineargradientbrush-fill-rounded.cs",
+      "description": "Instantiate a PsDocument, use a LinearGradientBrush to fill a rounded rectangle, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddArc",
+        "AddLine"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "instantiate-psdocument-use-lineargradientbrush-fill-triangle": {
+      "title": "Instantiate a PsDocument",
+      "filename": "instantiate-psdocument-use-lineargradientbrush-fill-triangle.cs",
+      "description": "Instantiate a PsDocument, use a LinearGradientBrush to fill a triangle, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "GradientBrush",
+        "AddPolygon"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "instantiate-psdocument-use-pathgradientbrush-custom-colors": {
+      "title": "Instantiate a PsDocument",
+      "filename": "instantiate-psdocument-use-pathgradientbrush-custom-colors.cs",
+      "description": "Instantiate a PsDocument, use a PathGradientBrush with custom colors to fill a star shape, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients",
+        "shape"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "AddPolygon",
+        "AddRectangle"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "instantiate-xpsdocument-apply-horizontal-xpsgradientbrush-rectangle": {
+      "title": "Instantiate an XpsDocument",
+      "filename": "instantiate-xpsdocument-apply-horizontal-xpsgradientbrush-rectangle.cs",
+      "description": "Instantiate an XpsDocument, apply a horizontal XpsGradientBrush to a rectangle, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsPage",
+        "XpsPathGeometry",
+        "XpsPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "instantiate-xpsdocument-apply-vertical-xpsgradientbrush-large": {
+      "title": "Instantiate an XpsDocument",
+      "filename": "instantiate-xpsdocument-apply-vertical-xpsgradientbrush-large.cs",
+      "description": "Instantiate an XpsDocument, apply a vertical XpsGradientBrush to a large rectangle, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsPathGeometry",
+        "XpsPath",
+        "XpsLinearGradientBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "instantiate-xpsdocument-assign-horizontal-xpsgradientbrush-multiple": {
+      "title": "Instantiate an XpsDocument",
+      "filename": "instantiate-xpsdocument-assign-horizontal-xpsgradientbrush-multiple.cs",
+      "description": "Instantiate an XpsDocument, assign a horizontal XpsGradientBrush to multiple XpsPath objects, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsGradientStop",
+        "CreateRectangle",
+        "CreateGradientStop"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "instantiate-xpsdocument-combine-gradient-stops-teal": {
+      "title": "Instantiate an XpsDocument",
+      "filename": "instantiate-xpsdocument-combine-gradient-stops-teal.cs",
+      "description": "Instantiate an XpsDocument, combine gradient stops for teal and pink via AddRange, fill rectangle, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients",
+        "gradient"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsPathGeometry",
+        "XpsPath",
+        "XpsGradientStop"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "instantiate-xpsdocument-combine-three-xpsgradientstop-objects": {
+      "title": "Instantiate XpsDocument",
+      "filename": "instantiate-xpsdocument-combine-three-xpsgradientstop-objects.cs",
+      "description": "Instantiate XpsDocument, combine three XpsGradientStop objects via AddRange, assign to path, save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsGradientStop",
+        "AddCanvas",
+        "CreateGradientStop"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "instantiate-xpsdocument-define-four-xpsgradientstop-objects": {
+      "title": "Instantiate an XpsDocument",
+      "filename": "instantiate-xpsdocument-define-four-xpsgradientstop-objects.cs",
+      "description": "Instantiate an XpsDocument, define four XpsGradientStop objects, add via AddRange, fill a circle, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsGradientStop",
+        "AddRange",
+        "CreateGradientStop"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "outline-paragraph-pen-linear-gradient-brush": {
+      "title": "Outline a paragraph using a Pen with a linear gradient brush",
+      "filename": "outline-paragraph-pen-linear-gradient-brush.cs",
+      "description": "Generate a PsDocument, outline a paragraph using a Pen with a linear gradient brush, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients",
+        "gradient",
+        "brush"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "outline-text-gradient-pen-derived-pathgradientbrush": {
+      "title": "Outline text with a gradient pen derived from a PathGradientBrush",
+      "filename": "outline-text-gradient-pen-derived-pathgradientbrush.cs",
+      "description": "Create a PsDocument, outline text with a gradient pen derived from a PathGradientBrush, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients",
+        "text",
+        "gradient"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "outline-text-pen-radial-gradient-brush": {
+      "title": "Outline text using a Pen with a radial gradient brush",
+      "filename": "outline-text-pen-radial-gradient-brush.cs",
+      "description": "Create a PsDocument, outline text using a Pen with a radial gradient brush, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients",
+        "text",
+        "gradient",
+        "brush"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "use-pathgradientbrush-six-colors-fill-complex": {
+      "title": "Use a PathGradientBrush with six colors to fill a complex path",
+      "filename": "use-pathgradientbrush-six-colors-fill-complex.cs",
+      "description": "Create a PsDocument, use a PathGradientBrush with six colors to fill a complex path, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "gradients"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddPolygon",
+        "AddRectangle"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    }
+  }
+}

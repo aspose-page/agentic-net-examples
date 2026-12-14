@@ -25,20 +25,19 @@ Read the root [AGENTS.md](../AGENTS.md) first for repository-wide rules and anti
 
 - `using System;` (44/44 files)
 - `using Aspose.Page.EPS;` (42/44 files)
-- `using Aspose.Page.EPS.Device;` (41/44 files)
-- `using System.IO;` (38/44 files)
-- `using System.Drawing;` (17/44 files)
+- `using Aspose.Page.EPS.Device;` (40/44 files)
+- `using System.IO;` (37/44 files)
+- `using System.Drawing;` (19/44 files)
+- `using System.Drawing.Drawing2D;` (4/44 files)
 - `using Aspose.Page.XPS;` (2/44 files)
-- `using System.Drawing.Drawing2D;` (2/44 files)
 - `using System.IO.Compression;` (2/44 files)
 - `using Aspose.Page;` (1/44 files)
 - `using Aspose.Page.Drawing;` (1/44 files)
-- `using System.Collections.Generic;` (1/44 files)
-- `using System.Linq;` (1/44 files)
+- `using System.Text;` (1/44 files)
 
 ## Key APIs in this category
 
-`PsDocument` (41), `PsSaveOptions` (40), `Save` (33), `PageConstants` (12), `PsSaveFormat` (11), `AddRectangle` (6), `Margins` (5), `AddEllipse` (3), `XpsDocument` (2), `AddPage` (2), `CreateDirectory` (1), `Add` (1)
+`PsDocument` (41), `PsSaveOptions` (40), `Save` (32), `PsSaveFormat` (13), `PageConstants` (12), `Margins` (6), `AddRectangle` (6), `AddEllipse` (3), `XpsDocument` (2), `AddPage` (2), `Add` (1), `AddLine` (1)
 
 ## Starter example
 
@@ -79,9 +78,9 @@ class Program
 | [default-margins-add-three-pages-multipaged](./default-margins-add-three-pages-multipaged.cs) | With default margins | `PsSaveOptions`, `PsDocument`, `Save` | Windows |
 | [default-settings-ensuring-remains-single-page](./default-settings-ensuring-remains-single-page.cs) | Using default settings | `PsSaveOptions`, `PsSaveFormat`, `PsDocument`, `Save` | Windows |
 | [define-eps-document-letter-page-size](./define-eps-document-letter-page-size.cs) | Define an EPS document with Letter page size using PageConstants | `PsSaveOptions`, `PageConstants`, `Margins`, `PsDocument` | Windows |
-| [define-ps-document-a3-landscape-size](./define-ps-document-a3-landscape-size.cs) | Define a PS document with A3 landscape size using PageSize | `PsSaveOptions`, `PageConstants`, `PsDocument`, `Save` | Windows |
+| [define-ps-document-a3-landscape-size](./define-ps-document-a3-landscape-size.cs) | Define a PS document with A3 landscape size using PageSize | `PsSaveOptions`, `PageConstants`, `Margins`, `PsDocument` | Windows |
 | [define-ps-document-letter-page-size](./define-ps-document-letter-page-size.cs) | Define a PS document with Letter page size via PageConstants | `PsSaveOptions`, `PageConstants`, `PsDocument`, `Save` | Windows |
-| [edit-structural-comments-add-custom-tags](./edit-structural-comments-add-custom-tags.cs) | Edit structural comments to add custom tags | `PsDocument`, `CreateDirectory` | Windows |
+| [edit-structural-comments-add-custom-tags](./edit-structural-comments-add-custom-tags.cs) | Edit structural comments to add custom tags | `PsDocument` | Windows |
 | [edit-structural-comments-include-revision-number](./edit-structural-comments-include-revision-number.cs) | Edit structural comments to include revision number | `PsDocument` | Windows |
 | [explicitly-saveformat-ps-save-resulting-file](./explicitly-saveformat-ps-save-resulting-file.cs) | Explicitly set SaveFormat to PS | `PsSaveOptions`, `PsSaveFormat`, `PsDocument`, `Save` | Windows |
 | [extract-document-parts-write-part-names](./extract-document-parts-write-part-names.cs) | Extract document parts | `XpsDocument`, `AddPage`, `Save`, `Add` | Any OS |
@@ -103,14 +102,14 @@ class Program
 | [page-size-letter-orientation-portrait](./page-size-letter-orientation-portrait.cs) | Set page size to Letter | `PsSaveOptions`, `PsDocument`, `Save` | Windows |
 | [portrait-orientation-pageconstants-default-a4-size](./portrait-orientation-pageconstants-default-a4-size.cs) | With portrait orientation using PageConstants | `PsSaveOptions`, `PageConstants`, `PsDocument`, `Save` | Windows |
 | [psdocument-add-gradient-fill-save-stream](./psdocument-add-gradient-fill-save-stream.cs) | Using PsDocument | `PsSaveOptions`, `PsDocument`, `AddRectangle`, `Save` | Windows |
-| [psdocument-add-text-annotation](./psdocument-add-text-annotation.cs) | Using PsDocument | `PsSaveOptions`, `PsDocument`, `Save` | Windows |
+| [psdocument-add-text-annotation](./psdocument-add-text-annotation.cs) | Using PsDocument | `PsSaveOptions`, `PsSaveFormat`, `PsDocument`, `Save` | Windows |
 | [psdocument-draw-circle](./psdocument-draw-circle.cs) | Using PsDocument | `PsSaveOptions`, `PsSaveFormat`, `PsDocument`, `AddEllipse` | Windows |
 | [psdocument-draw-line-chart-save-stream](./psdocument-draw-line-chart-save-stream.cs) | Using PsDocument | `PsSaveOptions`, `PsDocument`, `AddLine`, `Save` | Windows |
 | [psdocument-draw-overlapping-shapes-save-stream](./psdocument-draw-overlapping-shapes-save-stream.cs) | Using PsDocument | `PsSaveOptions`, `PsDocument`, `AddRectangle`, `AddEllipse` | Windows |
 | [psdocument-draw-rectangle-save-stream](./psdocument-draw-rectangle-save-stream.cs) | Using PsDocument | `PsSaveOptions`, `PsDocument`, `AddRectangle`, `Save` | Windows |
 | [psdocument-draw-text-custom-font-save](./psdocument-draw-text-custom-font-save.cs) | Using PsDocument | `PsSaveOptions`, `PsSaveFormat`, `PsDocument`, `Save` | Windows |
 | [psdocument-embed-bitmap-image](./psdocument-embed-bitmap-image.cs) | Using PsDocument | `PsSaveOptions`, `PsSaveFormat`, `PsDocument`, `SaveImageAsEps` | Windows |
-| [psdocument-embed-vector-graphics](./psdocument-embed-vector-graphics.cs) | Using PsDocument | `PsSaveOptions`, `PsDocument`, `Save` | Windows |
+| [psdocument-embed-vector-graphics](./psdocument-embed-vector-graphics.cs) | Using PsDocument | `PsSaveOptions`, `PsSaveFormat`, `PsDocument`, `Save` | Windows |
 | [psdocument-insert-text-save-stream](./psdocument-insert-text-save-stream.cs) | Using PsDocument | `PsSaveOptions`, `PsDocument`, `Save` | Windows |
 | [rename-xps-file-extension-zip-extract](./rename-xps-file-extension-zip-extract.cs) | Rename an XPS file extension to | `XpsDocument`, `AddPage`, `Save`, `ExtractToDirectory` | Any OS |
 | [saveformat-eps-save-eps-file-respecting](./saveformat-eps-save-eps-file-respecting.cs) | Set SaveFormat to EPS | `PsSaveOptions`, `PsSaveFormat`, `PsDocument`, `Save` | Windows |
