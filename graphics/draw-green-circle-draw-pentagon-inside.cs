@@ -11,7 +11,6 @@
 using System;
 using System.Drawing;
 using Aspose.Page.XPS;
-using Aspose.Page.XPS.XpsModel;
 
 class Program
 {
@@ -20,24 +19,32 @@ class Program
         // Create a new XPS document with a default page
         var document = new XpsDocument();
 
-        // Brushes
-        var greenBrush = document.CreateSolidColorBrush(Color.Green);
-        var redBrush = document.CreateSolidColorBrush(Color.Red);
-
-        // Geometry parameters
+        // Define circle parameters
         var center = new PointF(200f, 200f);
         float radius = 100f;
 
-        // Create and add a green filled circle
+        // Create green solid brush
+        var greenBrush = document.CreateSolidColorBrush(Color.Green);
+
+        // Create circle geometry and path
         var circleGeometry = document.Utils.CreateCircle(center, radius);
-        var circlePath = document.AddPath(circleGeometry);
+        var circlePath = document.CreatePath(circleGeometry);
         circlePath.Fill = greenBrush;
 
-        // Create and add a pentagon (regular inscribed 5‑gon) with red stroke
+        // Add circle to the document
+        document.Add(circlePath);
+
+        // Create red solid brush for pentagon stroke
+        var redBrush = document.CreateSolidColorBrush(Color.Red);
+
+        // Create pentagon geometry (inscribed in the same circle)
         var pentagonGeometry = document.Utils.CreateRegularInscribedNGon(5, center, radius);
-        var pentagonPath = document.AddPath(pentagonGeometry);
+        var pentagonPath = document.CreatePath(pentagonGeometry);
         pentagonPath.Stroke = redBrush;
         pentagonPath.StrokeThickness = 2f;
+
+        // Add pentagon to the document
+        document.Add(pentagonPath);
 
         // Save the XPS document
         string outputPath = "circlePentagon.xps";

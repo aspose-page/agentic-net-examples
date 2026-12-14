@@ -12,35 +12,33 @@ using System;
 using System.Drawing;
 using Aspose.Page.XPS;
 using Aspose.Page.XPS.XpsModel;
+using Aspose.Page.XPS.Features.EventBasedModifications;
 
 class Program
 {
     static void Main()
     {
-        // Create a new XPS document with a default page
-        XpsDocument document = new XpsDocument();
+        // Create a new empty XPS document
+        var document = new XpsDocument();
 
-        // Define the image to use (must exist in the data folder)
-        string imagePath = "data/sample.jpg";
+        // Add a canvas to the active page
+        var canvas = document.AddCanvas();
 
-        // Define the rectangle where the image will be placed
-        RectangleF imageRect = new RectangleF(0, 0, 600, 400);
+        // Define the image area (fit width)
+        var imageRect = new RectangleF(0, 0, 300, 200);
 
-        // Create an XpsPath that contains the image (using default ImageMode)
-        XpsPath imageXpsPath = document.Utils.CreateImage(imagePath, imageRect, default(ImageMode));
+        // Create a rectangle geometry for the image area
+        var rectGeometry = document.Utils.CreateRectangle(imageRect);
 
-        // Add the image path to the document and assign its fill brush
-        XpsPath addedImagePath = document.AddPath(imageXpsPath.Data);
-        addedImagePath.Fill = imageXpsPath.Fill;
+        // Add the rectangle path to the canvas and fill it with an image brush
+        var imagePath = canvas.AddPath(rectGeometry);
+        imagePath.Fill = document.CreateImageBrush("data/sample.png", imageRect, imageRect);
 
-        // Create a thin rectangle geometry to act as a segment (line) over the image
-        RectangleF segmentRect = new RectangleF(100, 200, 400, 2); // thin horizontal line
-        XpsPathGeometry segmentGeometry = document.Utils.CreateRectangle(segmentRect);
-
-        // Add the segment geometry to the document
-        XpsPath segmentPath = document.AddPath(segmentGeometry);
-        // Set stroke thickness for the segment (default stroke color will be used)
-        segmentPath.StrokeThickness = 2;
+        // Create a simple line geometry (segment) over the image
+        var lineGeometry = document.CreatePathGeometry("M 0,0 L 300,0");
+        var linePath = canvas.AddPath(lineGeometry);
+        linePath.Stroke = document.CreateSolidColorBrush(Color.Red);
+        linePath.StrokeThickness = 2f;
 
         // Save the XPS document
         string outputPath = "imageWithSegment.xps";
