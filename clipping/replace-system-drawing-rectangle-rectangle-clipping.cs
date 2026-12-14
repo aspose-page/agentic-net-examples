@@ -9,9 +9,9 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-gradient/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -25,31 +25,34 @@ class Program
             PsSaveOptions options = new PsSaveOptions();
             PsDocument document = new PsDocument(outPsStream, options, false);
 
-            // Save the current graphics state
+            // Create a rectangle path for clipping and drawing
+            Rectangle rect = new Rectangle(0, 0, 300, 200);
+            GraphicsPath rectPath = new GraphicsPath();
+            rectPath.AddRectangle(rect);
+
+            // Save graphics state
             document.WriteGraphicsSave();
 
-            // Define clipping bounds using System.Drawing.Rectangle
-            Rectangle clipRect = new Rectangle(0, 0, 300, 200);
-            GraphicsPath clipPath = new GraphicsPath();
-            clipPath.AddRectangle(clipRect);
+            // Set clipping to the rectangle bounds
+            document.Clip(rectPath);
 
-            // Apply clipping
-            document.Clip(clipPath);
-
-            // Set cyan paint
+            // Set cyan paint and fill the rectangle (clipped)
             document.SetPaint(new SolidBrush(Color.Cyan));
+            document.Fill(rectPath);
 
-            // Fill the same rectangle (clipped)
-            document.Fill(clipPath);
-
-            // Restore the previous graphics state (remove clipping)
+            // Restore graphics state (remove clipping)
             document.WriteGraphicsRestore();
 
-            // Close the page and save the document
+            // Draw the rectangle outline in black for reference
+            Pen pen = new Pen(Color.Black, 2);
+            document.SetStroke(pen);
+            document.Draw(rectPath);
+
+            // Close page and save
             document.ClosePage();
             document.Save();
         }
 
-        Console.WriteLine($"Saved {outputPath}");
+        Console.WriteLine($"Saved {Path.GetFullPath("output.ps")}");
     }
 }

@@ -11,6 +11,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
@@ -20,43 +21,26 @@ class Program
     static void Main()
     {
         string outputPath = "output.ps";
-
-        // Create save options with default values
-        PsSaveOptions options = new PsSaveOptions();
-
-        // Create a PS document with a single page
         using (FileStream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
+            PsSaveOptions options = new PsSaveOptions();
             PsDocument document = new PsDocument(outPsStream, options, false);
 
             // Define a rectangular clipping path
-            var clipPath = new System.Drawing.Drawing2D.GraphicsPath();
-            clipPath.AddRectangle(new RectangleF(0, 0, 300, 200));
-
-            // Save current graphics state
-            document.WriteGraphicsSave();
-
-            // Apply clipping
+            GraphicsPath clipPath = new GraphicsPath();
+            clipPath.AddRectangle(new RectangleF(100, 100, 400, 300));
             document.Clip(clipPath);
 
-            // Set stroke for the diagonal line
-            using (Pen pen = new Pen(Color.Blue, 2))
-            {
-                document.SetStroke(pen);
+            // Set stroke for drawing
+            Pen pen = new Pen(Color.Black, 2);
+            document.SetStroke(pen);
 
-                // Create a diagonal line path
-                var linePath = new System.Drawing.Drawing2D.GraphicsPath();
-                linePath.StartFigure();
-                linePath.AddLine(0, 0, 300, 200);
+            // Draw a diagonal line inside the clipping rectangle
+            GraphicsPath linePath = new GraphicsPath();
+            linePath.AddLine(100, 100, 500, 400);
+            document.Draw(linePath);
 
-                // Draw the line (it will be clipped by the rectangle)
-                document.Draw(linePath);
-            }
-
-            // Restore previous graphics state (remove clipping)
-            document.WriteGraphicsRestore();
-
-            // Close the page and save the document
+            // Finish page and save the document
             document.ClosePage();
             document.Save();
         }

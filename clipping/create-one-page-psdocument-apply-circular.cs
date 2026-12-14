@@ -11,6 +11,7 @@
 using System;
 using System.IO;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -18,50 +19,48 @@ class Program
 {
     static void Main()
     {
-        string outputPath = "ClippingSquares.ps";
+        string outputPath = "output.ps";
         using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
             PsSaveOptions options = new PsSaveOptions();
             PsDocument document = new PsDocument(outPsStream, options, false);
 
-            // Save current graphics state
-            document.WriteGraphicsSave();
-
             // Create circular clipping path
-            var circlePath = new System.Drawing.Drawing2D.GraphicsPath();
-            circlePath.AddEllipse(new RectangleF(50, 50, 200, 200));
+            GraphicsPath circlePath = new GraphicsPath();
+            circlePath.AddEllipse(new RectangleF(100, 100, 200, 200));
+
+            // Save graphics state and apply clip
+            document.WriteGraphicsSave();
             document.Clip(circlePath);
 
-            // Define squares with different colors
-            var squares = new (float X, float Y, float Size, Color Color)[]
+            // Fill multiple colored squares inside the clip
+            var squares = new (RectangleF rect, Color color)[]
             {
-                (80, 80, 40, Color.Red),
-                (140, 80, 40, Color.Green),
-                (80, 140, 40, Color.Blue),
-                (140, 140, 40, Color.Orange)
+                (new RectangleF(110, 110, 80, 80), Color.Red),
+                (new RectangleF(210, 110, 80, 80), Color.Green),
+                (new RectangleF(110, 210, 80, 80), Color.Blue),
+                (new RectangleF(210, 210, 80, 80), Color.Yellow)
             };
 
-            foreach (var sq in squares)
+            foreach (var (rect, color) in squares)
             {
-                // Set paint color
-                document.SetPaint(new SolidBrush(sq.Color));
-
-                // Create rectangle path for the square
-                var rectPath = new System.Drawing.Drawing2D.GraphicsPath();
-                rectPath.AddRectangle(new RectangleF(sq.X, sq.Y, sq.Size, sq.Size));
-
-                // Fill the square (clipped by the circle)
-                document.Fill(rectPath);
+                GraphicsPath squarePath = new GraphicsPath();
+                squarePath.AddRectangle(rect);
+                document.SetPaint(new SolidBrush(color));
+                document.Fill(squarePath);
             }
 
-            // Restore to previous graphics state (remove clipping)
+            // Restore graphics state (remove clipping)
             document.WriteGraphicsRestore();
 
-            // Close the page and save the document
+            // Draw the clipping circle outline
+            document.SetStroke(new Pen(Color.Black, 2));
+            document.Draw(circlePath);
+
             document.ClosePage();
             document.Save();
         }
 
-        Console.WriteLine($"Saved {Path.GetFullPath("ClippingSquares.ps")}");
+        Console.WriteLine($"Saved {Path.GetFullPath("output.ps")}");
     }
 }
