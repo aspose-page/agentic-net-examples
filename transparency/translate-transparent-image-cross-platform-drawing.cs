@@ -14,33 +14,29 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
-using AsposeColor = Aspose.Page.Drawing.Color;
 
 class Program
 {
     static void Main()
     {
         string outputPath = "output.ps";
-        using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
+
+        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
             PsSaveOptions options = new PsSaveOptions();
-            options.BackgroundColor = AsposeColor.FromArgb(255, 255, 255);
 
-            PsDocument document = new PsDocument(outStream, options, false);
-
+            PsDocument document = new PsDocument(outPsStream, options, false);
             document.WriteGraphicsSave();
 
-            using (Bitmap image = new Bitmap("data/sample.png"))
+            using (Bitmap image = new Bitmap("data/sample.transparent.png"))
             {
-                Matrix transform = new Matrix();
-                transform.Translate(100f, 50f);
-                document.DrawTransparentImage(image, transform, 255);
+                Matrix matrix = new Matrix();
+                matrix.Translate(100f, 50f);
+                document.DrawTransparentImage(image, matrix, 255);
             }
 
             document.WriteGraphicsRestore();
-
             document.ClosePage();
-
             document.Save();
         }
 

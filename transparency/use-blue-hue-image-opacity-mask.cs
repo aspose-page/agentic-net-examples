@@ -11,36 +11,48 @@
 using System;
 using System.Drawing;
 using Aspose.Page.XPS;
-using Aspose.Page.XPS.XpsModel;
 
 class Program
 {
     static void Main()
     {
-        // Create a new XPS document
-        var document = new XpsDocument();
+        // Load existing XPS document
+        using var doc = new XpsDocument("data/sample.xps");
 
-        // Add a page to the document
-        XpsPage page = document.AddPage();
+        // Create a blue mask image without using GDI+ drawing
+        string maskImagePath = "blueMask.png";
+        int imgWidth = 100;
+        int imgHeight = 100;
+        using (var bmp = new Bitmap(imgWidth, imgHeight))
+        {
+            for (int y = 0; y < imgHeight; y++)
+            {
+                for (int x = 0; x < imgWidth; x++)
+                {
+                    bmp.SetPixel(x, y, Color.Blue);
+                }
+            }
+            bmp.Save(maskImagePath);
+        }
 
-        // Define a rectangle geometry
-        RectangleF rect = new RectangleF(100, 100, 300, 200);
-        XpsPathGeometry rectGeometry = document.Utils.CreateRectangle(rect);
+        // Create rectangle geometry
+        var rectGeometry = doc.Utils.CreateRectangle(new RectangleF(100, 100, 200, 150));
 
-        // Create a path for the rectangle and add it to the document (active page)
-        XpsPath rectPath = document.AddPath(rectGeometry);
-        rectPath.Fill = document.CreateSolidColorBrush(Color.Red);
+        // Add rectangle path to the active page
+        var rectPath = doc.AddPath(rectGeometry);
 
-        // Create an image brush to be used as opacity mask (blue‑hue image)
-        string imagePath = "data/sample.png";
-        XpsImageBrush maskBrush = document.CreateImageBrush(imagePath, rect, rect);
+        // Set a solid fill for the rectangle
+        rectPath.Fill = doc.CreateSolidColorBrush(Color.Red);
 
-        // Apply the opacity mask to the rectangle path
+        // Create an image brush from the blue mask image
+        var maskBrush = doc.CreateImageBrush(maskImagePath, new RectangleF(0, 0, 1, 1), new RectangleF(0, 0, 1, 1));
+
+        // Apply the image as an opacity mask
         rectPath.OpacityMask = maskBrush;
 
-        // Save the XPS document
+        // Save the modified XPS document
         string outputPath = "output.xps";
-        document.Save(outputPath);
+        doc.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");
     }
 }

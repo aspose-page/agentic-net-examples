@@ -9,9 +9,9 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-pages/
 // Verified: compiled and executed successfully (licensed)
 using System;
+using System.IO;
 using System.Drawing;
 using System.Drawing.Drawing2D;
-using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 using Aspose.Page.Drawing;
@@ -21,41 +21,35 @@ class Program
     static void Main()
     {
         string outputPath = "output.ps";
-        string imagePath = Path.Combine("data", "sample.png");
 
-        // Create save options and set a background color to see transparency effect
-        PsSaveOptions options = new PsSaveOptions();
-        options.BackgroundColor = Aspose.Page.Drawing.Color.FromArgb(200, 200, 200);
-
-        // Create the PS document with an output stream
-        using (FileStream outPsStream = new FileStream(outputPath, FileMode.Create))
+        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
-            PsDocument document = new PsDocument(outPsStream, options, false);
+            var options = new PsSaveOptions();
+            options.BackgroundColor = Aspose.Page.Drawing.Color.FromArgb(0xFFFFFF);
+
+            var document = new PsDocument(outPsStream, options, false);
 
             document.WriteGraphicsSave();
-            document.Translate(20, 100);
 
-            // First transparent image
-            using (Bitmap img1 = new Bitmap(imagePath))
+            using (Bitmap img1 = new Bitmap("data/sample.transparent.png"))
             {
-                Matrix matrix1 = new Matrix(1, 0, 0, 1, 100, 0);
+                var matrix1 = new Matrix(1, 0, 0, 1, 100, 0);
                 document.DrawTransparentImage(img1, matrix1, 255);
             }
 
-            // Second transparent image at a different position
-            using (Bitmap img2 = new Bitmap(imagePath))
+            using (Bitmap img2 = new Bitmap("data/sample.transparent.tif"))
             {
-                Matrix matrix2 = new Matrix(1, 0, 0, 1, 300, 0);
+                var matrix2 = new Matrix(1, 0, 0, 1, 300, 0);
                 document.DrawTransparentImage(img2, matrix2, 255);
             }
 
             document.WriteGraphicsRestore();
 
-            // Close the page and save the document
             document.ClosePage();
+
             document.Save();
         }
 
-        Console.WriteLine($"Saved {outputPath}");
+        Console.WriteLine($"Saved {Path.GetFullPath(outputPath)}");
     }
 }

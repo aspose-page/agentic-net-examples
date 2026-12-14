@@ -17,30 +17,38 @@ class Program
 {
     static void Main()
     {
+        string inputPath = "data/sample.xps";
+        string maskImagePath = "data/sample.transparent.png";
+        string outputPath = "output.xps";
+
         try
         {
-            // Create a new XPS document with a default page
-            var document = new XpsDocument();
+            // Load existing XPS document
+            var document = new XpsDocument(inputPath);
 
-            // Define a rectangle geometry
-            var rect = new RectangleF(100, 100, 200, 150);
-            var rectGeometry = document.Utils.CreateRectangle(rect);
+            // Activate the first page
+            document.SelectActivePage(1);
 
-            // Add the rectangle path to the document
-            var rectPath = document.AddPath(rectGeometry);
-            rectPath.Fill = document.CreateSolidColorBrush(Color.Blue);
+            // Create a rectangle geometry (200x200 at position 100,100)
+            RectangleF rect = new RectangleF(100f, 100f, 200f, 200f);
+            XpsPathGeometry rectGeometry = document.Utils.CreateRectangle(rect);
 
-            // Create an image brush from a sample image to use as opacity mask
-            string imagePath = "data/sample.png";
-            var viewbox = new RectangleF(0, 0, 1, 1);
-            var viewport = rect; // match the rectangle size
-            var imageBrush = document.CreateImageBrush(imagePath, viewbox, viewport);
+            // Add the rectangle path to the active page
+            XpsPath rectPath = document.AddPath(rectGeometry);
 
-            // Apply the image brush as an opacity mask
-            rectPath.OpacityMask = imageBrush;
+            // Fill the rectangle with a solid color
+            rectPath.Fill = document.CreateSolidColorBrush(Color.FromArgb(255, 0, 120, 215));
 
-            // Save the XPS document
-            string outputPath = "output.xps";
+            // Create an image brush from the mask image
+            // Viewbox and viewport are set to the size of the image (assumed 100x100 for simplicity)
+            RectangleF viewbox = new RectangleF(0f, 0f, 100f, 100f);
+            RectangleF viewport = new RectangleF(0f, 0f, 100f, 100f);
+            XpsImageBrush maskBrush = document.CreateImageBrush(maskImagePath, viewbox, viewport);
+
+            // Apply the image brush as an opacity mask to the rectangle path
+            rectPath.OpacityMask = maskBrush;
+
+            // Save the modified XPS document
             document.Save(outputPath);
             Console.WriteLine($"Saved {outputPath}");
         }

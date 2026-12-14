@@ -14,24 +14,24 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
+using Aspose.Page.Drawing;
 
 class Program
 {
     static void Main()
     {
-        string dataDir = "data";
-        string imagePath = Path.Combine(dataDir, "sample.png");
         string outputPath = "output.ps";
+        string imagePath = Path.Combine("data", "sample.transparent.png");
+
+        PsSaveOptions options = new PsSaveOptions();
+        options.BackgroundColor = Aspose.Page.Drawing.Color.FromArgb(200, 200, 200);
 
         using (FileStream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
-            var options = new PsSaveOptions();
-            // optional: set background color if desired
-            // options.BackgroundColor = Color.FromArgb(211, 8, 48);
-
-            var document = new PsDocument(outPsStream, options, false);
+            PsDocument document = new PsDocument(outPsStream, options, false);
 
             document.WriteGraphicsSave();
+
             document.Translate(20, 100);
 
             using (Bitmap image = new Bitmap(imagePath))
@@ -41,6 +41,7 @@ class Program
             }
 
             document.WriteGraphicsRestore();
+
             document.ClosePage();
             document.Save();
         }

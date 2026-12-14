@@ -10,6 +10,9 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-textures/
 // Verified: compiled and executed successfully (licensed)
 using System;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.Drawing.Drawing2D;
 using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
@@ -18,66 +21,54 @@ class Program
 {
     static void Main()
     {
-        const string outputPath = "output.ps";
+        string outputPath = "output.ps";
 
-        // Base64‑encoded 1×1 transparent PNG
-        const string transparentPngBase64 =
-            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+XK6cAAAAASUVORK5CYII=";
-
-        // Write the PNG to a temporary file
-        string tempImagePath = Path.Combine(Path.GetTempPath(), "transparent.png");
-        File.WriteAllBytes(tempImagePath, Convert.FromBase64String(transparentPngBase64));
-
-        // Create output stream for PS document
-        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+        // Create a transparent BMP image in memory
+        int imgWidth = 200;
+        int imgHeight = 200;
+        using (Bitmap bmp = new Bitmap(imgWidth, imgHeight, PixelFormat.Format32bppArgb))
         {
-            // Create save options (default A4 size)
-            var options = new PsSaveOptions();
-
-            // Create a 1‑page PS document
-            var document = new PsDocument(outPsStream, options, false);
-
-            document.WriteGraphicsSave();
-
-            // Position the image at (200, 150)
-            document.Translate(200f, 150f);
-
-            // Load the image via reflection to avoid compile‑time reference to System.Drawing
-            Type bitmapType = Type.GetType("System.Drawing.Bitmap, System.Drawing.Common");
-            if (bitmapType == null)
-                throw new InvalidOperationException("System.Drawing.Common is not available.");
-
-            using (IDisposable image = (IDisposable)Activator.CreateInstance(bitmapType, tempImagePath))
+            // Fill with semi‑transparent red
+            for (int y = 0; y < imgHeight; y++)
             {
-                // Create an identity matrix via reflection (required by DrawTransparentImage)
-                Type matrixType = Type.GetType("System.Drawing.Drawing2D.Matrix, System.Drawing.Common");
-                if (matrixType == null)
-                    throw new InvalidOperationException("System.Drawing.Drawing2D.Matrix type not found.");
-
-                object matrix = Activator.CreateInstance(matrixType); // identity matrix
-
-                // Invoke DrawTransparentImage(image, matrix, 255)
-                var method = typeof(PsDocument).GetMethod(
-                    "DrawTransparentImage",
-                    new[] { bitmapType, matrixType, typeof(int) });
-
-                if (method == null)
-                    throw new MissingMethodException("DrawTransparentImage method not found.");
-
-                method.Invoke(document, new object[] { image, matrix, 255 });
+                for (int x = 0; x < imgWidth; x++)
+                {
+                    // 128 alpha (50% transparent), red color
+                    bmp.SetPixel(x, y, Color.FromArgb(128, 255, 0, 0));
+                }
             }
 
-            document.WriteGraphicsRestore();
+            // Save options for the PS document
+            PsSaveOptions psOptions = new PsSaveOptions();
 
-            // Close the page and save the document
-            document.ClosePage();
-            document.Save();
-        }
+            // Create the PS document writing to a file stream
+            using (FileStream outPsStream = new FileStream(outputPath, FileMode.Create))
+            {
+                // false = single‑page document
+                PsDocument document = new PsDocument(outPsStream, psOptions, false);
 
-        // Clean up temporary image file
-        if (File.Exists(tempImagePath))
-        {
-            File.Delete(tempImagePath);
+                // Save current graphics state
+                document.WriteGraphicsSave();
+
+                // Translate to desired position (e.g., 100, 100)
+                document.Translate(100f, 100f);
+
+                // Create a transformation matrix for the image (no scaling, just position)
+                Matrix imgMatrix = new Matrix(1, 0, 0, 1, 0, 0);
+
+                // Add the transparent image to the document
+                // The third parameter is the alpha threshold (255 means use full alpha channel)
+                document.DrawTransparentImage(bmp, imgMatrix, 255);
+
+                // Restore graphics state
+                document.WriteGraphicsRestore();
+
+                // Close the page
+                document.ClosePage();
+
+                // Save the PS document
+                document.Save();
+            }
         }
 
         Console.WriteLine($"Saved {outputPath}");

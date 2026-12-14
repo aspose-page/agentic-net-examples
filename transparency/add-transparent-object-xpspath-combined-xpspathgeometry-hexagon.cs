@@ -17,28 +17,23 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document (empty)
-        var document = new XpsDocument();
+        // Load existing XPS document
+        var document = new XpsDocument("data/sample.xps");
 
-        // Add a canvas to the active page
+        // Create a regular inscribed hexagon geometry
+        PointF center = new PointF(200f, 200f);
+        float radius = 80f;
+        XpsPathGeometry hexagon = document.Utils.CreateRegularInscribedNGon(6, center, radius);
+
+        // Add a canvas to the active page and create a path with the hexagon geometry
         XpsCanvas canvas = document.AddCanvas();
+        XpsPath path = canvas.AddPath(hexagon);
 
-        // Create a regular inscribed hexagon geometry (6 sides) centered at (200,200) with radius 100
-        XpsPathGeometry hexGeometry = document.Utils.CreateRegularInscribedNGon(6, new PointF(200, 200), 100f);
+        // Create a semi‑transparent blue brush and assign it as the fill
+        var transparentBlue = document.CreateSolidColorBrush(Color.FromArgb(128, Color.Blue));
+        path.Fill = transparentBlue;
 
-        // Create a path from the geometry
-        XpsPath hexPath = document.CreatePath(hexGeometry);
-
-        // Set a semi-transparent red fill (alpha 128 out of 255)
-        hexPath.Fill = document.CreateSolidColorBrush(Color.FromArgb(128, 255, 0, 0));
-
-        // No stroke
-        hexPath.Stroke = null;
-
-        // Add the path to the canvas
-        canvas.Add(hexPath);
-
-        // Save the XPS document
+        // Save the modified XPS document
         string outputPath = "output.xps";
         document.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");
