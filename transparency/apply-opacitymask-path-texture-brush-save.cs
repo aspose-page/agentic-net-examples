@@ -17,33 +17,41 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document with a default page
-        var document = new XpsDocument();
-
-        // Get the active page and set its size
-        var page = document.Page;
-        page.Width = 600;
-        page.Height = 400;
-
-        // Create a canvas and add it to the active page
-        var canvas = document.AddCanvas();
+        // Load existing XPS document
+        var doc = new XpsDocument("data/sample.xps");
+        // Select the first page (pages are 1‑based)
+        doc.SelectActivePage(1);
+        // Add a canvas to the active page
+        XpsCanvas canvas = doc.AddCanvas();
 
         // Define a rectangle geometry
-        var rect = new RectangleF(100, 100, 300, 200);
-        var geometry = document.Utils.CreateRectangle(rect);
+        RectangleF rect = new RectangleF(100, 100, 200, 150);
+        XpsPathGeometry geometry = doc.Utils.CreateRectangle(rect);
 
-        // Create an image brush (texture) from a sample image
-        var textureBrush = document.CreateImageBrush("data/sample.jpg", rect, rect);
+        // Add a path with the rectangle geometry
+        XpsPath path = canvas.AddPath(geometry);
 
-        // Create a path using the rectangle geometry and set its fill to the texture brush
-        var path = canvas.AddPath(geometry);
+        // Create a texture brush from an image file
+        XpsImageBrush textureBrush = doc.CreateImageBrush(
+            "data/sample.png",
+            new RectangleF(0, 0, 1, 1),   // viewbox
+            new RectangleF(0, 0, 1, 1));  // viewport
+
+        // Apply the texture brush as fill
         path.Fill = textureBrush;
 
-        // Note: OpacityMask property is not available in the provided API surface.
+        // Create an opacity mask brush from a transparent image
+        XpsImageBrush maskBrush = doc.CreateImageBrush(
+            "data/sample.transparent.png",
+            new RectangleF(0, 0, 1, 1),
+            new RectangleF(0, 0, 1, 1));
 
-        // Save the XPS document
+        // Apply the opacity mask to the path
+        path.OpacityMask = maskBrush;
+
+        // Save the modified XPS document
         string outputPath = "output.xps";
-        document.Save(outputPath);
+        doc.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");
     }
 }

@@ -21,35 +21,24 @@ class Program
     static void Main()
     {
         string outputPath = "output.ps";
-
-        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
+        using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
         {
-            var saveOptions = new PsSaveOptions();
+            PsSaveOptions options = new PsSaveOptions();
+            PsDocument document = new PsDocument(outStream, options);
 
-            // Create a 1‑page PS document
-            var document = new PsDocument(outPsStream, saveOptions, false);
-
-            // Save current graphics state
             document.WriteGraphicsSave();
+            // Align to page margin (e.g., 50 units from left and bottom)
+            document.Translate(50f, 50f);
 
-            // Align image to page margin (e.g., 50 points from left and top)
-            float margin = 50f;
-            document.Translate(margin, margin);
-
-            // Load transparent TIFF image
-            using (Bitmap image = new Bitmap("data/sample.tif"))
+            using (Bitmap image = new Bitmap("data/sample.transparent.tif"))
             {
-                // Identity transformation matrix
-                var matrix = new Matrix();
-
-                // Add the image as a transparent image (mask)
+                // Identity matrix; image will be placed at the current origin (margin)
+                Matrix matrix = new Matrix();
+                // 255 indicates full opacity threshold for transparent handling
                 document.DrawTransparentImage(image, matrix, 255);
             }
 
-            // Restore graphics state
             document.WriteGraphicsRestore();
-
-            // Close the page and save the document
             document.ClosePage();
             document.Save();
         }

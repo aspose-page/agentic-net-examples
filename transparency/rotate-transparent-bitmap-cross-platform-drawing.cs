@@ -20,32 +20,35 @@ class Program
     static void Main()
     {
         string outputPath = "rotated_transparent.ps";
-        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
+        string inputImagePath = Path.Combine("data", "sample.transparent.png");
+
+        PsSaveOptions options = new PsSaveOptions();
+
+        using (FileStream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
-            PsSaveOptions options = new PsSaveOptions();
-            // Create a 1‑page PS document
             PsDocument document = new PsDocument(outPsStream, options, false);
 
             document.WriteGraphicsSave();
 
-            // Load a transparent bitmap from the data folder
-            using (Bitmap image = new Bitmap("data/sample.png"))
+            using (Bitmap image = new Bitmap(inputImagePath))
             {
-                // Create a rotation matrix (45 degrees)
                 Matrix matrix = new Matrix();
+                // Rotate 45 degrees around the origin
                 matrix.Rotate(45);
+                // Optionally translate to position (e.g., 100,100)
+                matrix.Translate(100, 100, MatrixOrder.Append);
 
-                // Add the transparent image with the rotation applied
+                // Add the transparent image with full opacity (255)
                 document.DrawTransparentImage(image, matrix, 255);
             }
 
             document.WriteGraphicsRestore();
 
-            // Close the page and save the document
             document.ClosePage();
+
             document.Save();
         }
 
-        Console.WriteLine($"Saved {Path.GetFullPath(outputPath)}");
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

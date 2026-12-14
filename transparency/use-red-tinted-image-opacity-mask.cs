@@ -10,7 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.Drawing;
-using System.IO;
+using System.Drawing.Imaging;
 using Aspose.Page.XPS;
 using Aspose.Page.XPS.XpsModel;
 
@@ -18,32 +18,42 @@ class Program
 {
     static void Main()
     {
-        // Ensure a source XPS file exists (create a minimal one if needed)
-        string sourcePath = "data/source.xps";
-        if (!File.Exists(sourcePath))
+        // Create a red‑tinted image to be used as opacity mask
+        string maskPath = "mask.png";
+        using (Bitmap bmp = new Bitmap(100, 100))
         {
-            var tempDoc = new XpsDocument();
-            tempDoc.Save(sourcePath);
+            for (int y = 0; y < 100; y++)
+            {
+                for (int x = 0; x < 100; x++)
+                {
+                    int alpha = (int)(255f * x / 99f); // gradient left‑to‑right
+                    bmp.SetPixel(x, y, Color.FromArgb(alpha, 255, 0, 0));
+                }
+            }
+            bmp.Save(maskPath, ImageFormat.Png);
         }
 
-        // Load the existing XPS document
-        var document = new XpsDocument(sourcePath);
+        // Load existing XPS document
+        using (var doc = new XpsDocument("data/sample.xps"))
+        {
+            // Create a rectangle geometry
+            var rectGeom = doc.Utils.CreateRectangle(new RectangleF(100, 100, 200, 200));
 
-        // Get the active page (default page is already present)
-        var page = document.Page;
+            // Create the rectangle path and add it to the document (active page)
+            var rectPath = doc.CreatePath(rectGeom);
+            doc.Add(rectPath);
+            rectPath.Fill = doc.CreateSolidColorBrush(Color.Red);
 
-        // Create a rectangle geometry
-        var rectGeometry = document.Utils.CreateRectangle(new RectangleF(100, 100, 300, 200));
+            // Create an image brush from the mask image and assign it as opacity mask
+            var viewbox = new RectangleF(0, 0, 100, 100);
+            var viewport = new RectangleF(0, 0, 100, 100);
+            var opacityBrush = doc.CreateImageBrush(maskPath, viewbox, viewport);
+            rectPath.OpacityMask = opacityBrush;
 
-        // Add the rectangle path to the page
-        var rectPath = document.AddPath(rectGeometry);
-
-        // Set a solid red fill for the rectangle
-        rectPath.Fill = document.CreateSolidColorBrush(Color.Red);
-
-        // Save the modified XPS document
-        string outputPath = "output.xps";
-        document.Save(outputPath);
-        Console.WriteLine($"Saved {outputPath}");
+            // Save the modified XPS document
+            string outPath = "output.xps";
+            doc.Save(outPath);
+            Console.WriteLine($"Saved {outPath}");
+        }
     }
 }

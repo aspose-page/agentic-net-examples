@@ -17,40 +17,33 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document
-        var document = new XpsDocument();
-
-        // Add a default page
-        document.AddPage();
-
-        // Define rectangle area for the shape
-        var rect = new RectangleF(100, 100, 300, 200);
-
-        // Create a tiled image brush
-        var tileBrush = document.CreateImageBrush(
-            "data/sample.png",
-            new RectangleF(0, 0, 100, 100),   // viewbox
-            new RectangleF(0, 0, 100, 100)); // viewport (tiled)
-
-        // Create an opacity mask brush from another image
-        var maskBrush = document.CreateImageBrush(
-            "data/sample.tif",
-            new RectangleF(0, 0, 100, 100),
-            new RectangleF(0, 0, 100, 100));
-
-        // Create rectangle geometry using the utility method
-        XpsPathGeometry rectGeometry = document.Utils.CreateRectangle(rect);
-
-        // Create a path from the geometry
-        XpsPath rectPath = document.CreatePath(rectGeometry);
-        rectPath.Fill = tileBrush;
-        rectPath.OpacityMask = maskBrush;
-
-        // Add the path to the document
-        document.Add(rectPath);
-
-        // Save the XPS document
+        string inputPath = "data/sample.xps";
         string outputPath = "output.xps";
+
+        // Load existing XPS document
+        var document = new XpsDocument(inputPath);
+
+        // Create a canvas on the active page
+        XpsCanvas canvas = document.AddCanvas();
+
+        // Define rectangle geometry
+        RectangleF rect = new RectangleF(100, 100, 200, 200);
+        XpsPathGeometry geometry = document.Utils.CreateRectangle(rect);
+
+        // Add path to the canvas
+        XpsPath path = canvas.AddPath(geometry);
+
+        // Create a tiled image brush for fill
+        RectangleF viewbox = new RectangleF(0, 0, 100, 100);
+        RectangleF viewport = new RectangleF(0, 0, 100, 100);
+        XpsImageBrush tiledBrush = document.CreateImageBrush("data/sample.png", viewbox, viewport);
+        path.Fill = tiledBrush;
+
+        // Create an image brush to use as opacity mask
+        XpsImageBrush maskBrush = document.CreateImageBrush("data/sample.transparent.png", viewbox, viewport);
+        path.OpacityMask = maskBrush;
+
+        // Save the modified XPS document
         document.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");
     }

@@ -17,49 +17,39 @@ class Program
 {
     static void Main()
     {
-        try
-        {
-            // Create a new XPS document with a default page
-            var document = new XpsDocument();
+        string inputPath = "data/sample.xps";
+        string outputPath = "output.xps";
 
-            // Set page size (optional)
-            var page = document.Page;
-            page.Width = 600;
-            page.Height = 800;
+        // Load existing XPS document
+        var document = new XpsDocument(inputPath);
 
-            // Add a canvas to the page
-            var canvas = document.AddCanvas();
+        // Get the active page (optional, just for reference)
+        XpsPage page = document.Page;
 
-            // Define a rectangle geometry
-            var rect = new RectangleF(100, 100, 300, 200);
-            var geometry = document.Utils.CreateRectangle(rect);
+        // Create a canvas and add it to the active page
+        XpsCanvas canvas = document.AddCanvas();
 
-            // Add the rectangle as a path to the canvas
-            var path = canvas.AddPath(geometry);
+        // Define a rectangle geometry
+        RectangleF rect = new RectangleF(100, 100, 200, 100);
+        XpsPathGeometry rectGeometry = document.Utils.CreateRectangle(rect);
 
-            // Create a linear gradient brush for the fill
-            var gradientBrush = document.CreateLinearGradientBrush(
-                new PointF(rect.Left, rect.Top),
-                new PointF(rect.Right, rect.Bottom));
+        // Add the rectangle path to the canvas
+        XpsPath rectPath = canvas.AddPath(rectGeometry);
 
-            // Assign the gradient brush to the path fill
-            path.Fill = gradientBrush;
+        // Create a linear gradient brush (horizontal gradient)
+        XpsLinearGradientBrush gradientBrush = document.CreateLinearGradientBrush(
+            new PointF(rect.Left, rect.Top),
+            new PointF(rect.Right, rect.Top));
 
-            // Create a semi‑transparent solid color brush to use as opacity mask
-            var maskBrush = document.CreateSolidColorBrush(Color.FromArgb(128, Color.Black));
+        // Assign the gradient brush as the fill of the rectangle
+        rectPath.Fill = gradientBrush;
 
-            // Set the opacity mask on the path
-            path.OpacityMask = maskBrush;
+        // Set an opacity mask (using a semi‑transparent solid color brush)
+        var opacityMaskBrush = document.CreateSolidColorBrush(Color.FromArgb(128, Color.White));
+        rectPath.OpacityMask = opacityMaskBrush;
 
-            // Save the XPS document
-            string outputPath = "output.xps";
-            document.Save(outputPath);
-            Console.WriteLine($"Saved {outputPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+        // Save the modified XPS document
+        document.Save(outputPath);
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

@@ -11,36 +11,33 @@
 using System;
 using System.Drawing;
 using Aspose.Page.XPS;
-using Aspose.Page.XPS.XpsModel;
 
 class Program
 {
     static void Main()
     {
-        // Create a new XPS document with a default page
-        var document = new XpsDocument();
+        // Load existing XPS document
+        var doc = new XpsDocument("data/sample.xps");
+        // Ensure the first page is active (pages are 1‑based)
+        doc.SelectActivePage(1);
 
-        // Create a rectangle geometry
-        var rectGeometry = document.Utils.CreateRectangle(new RectangleF(100, 100, 200, 100));
+        // Create a solid rectangle geometry using utils
+        var rectGeometry = doc.Utils.CreateRectangle(new RectangleF(100, 100, 200, 150));
 
-        // Add the original path to the document
-        var originalPath = document.AddPath(rectGeometry);
-        originalPath.Fill = document.CreateSolidColorBrush(Color.Red);
-        originalPath.Stroke = document.CreateSolidColorBrush(Color.Black);
-        originalPath.StrokeThickness = 2;
+        // Add the original rectangle path (opaque blue) to the page
+        var originalPath = doc.AddPath(rectGeometry);
+        originalPath.Fill = doc.CreateSolidColorBrush(Color.Blue);
 
-        // Clone the geometry of the original path
-        var clonedGeometry = (XpsPathGeometry)originalPath.Data.Clone();
+        // Clone the geometry from the original path
+        var clonedGeometry = originalPath.Data.Clone();
 
-        // Add a new path with the cloned geometry and make it transparent
-        var transparentPath = document.AddPath(clonedGeometry);
-        transparentPath.Fill = document.CreateSolidColorBrush(Color.FromArgb(0, 255, 0, 0)); // fully transparent
-        transparentPath.Stroke = document.CreateSolidColorBrush(Color.Blue);
-        transparentPath.StrokeThickness = 2;
+        // Add a new path with the cloned geometry and set a semi‑transparent fill
+        var transparentPath = doc.AddPath(clonedGeometry);
+        transparentPath.Fill = doc.CreateSolidColorBrush(Color.FromArgb(128, Color.Red));
 
-        // Save the XPS document
+        // Save the modified document
         string outputPath = "output.xps";
-        document.Save(outputPath);
+        doc.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");
     }
 }
