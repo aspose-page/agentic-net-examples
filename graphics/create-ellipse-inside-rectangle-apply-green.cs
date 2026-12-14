@@ -11,33 +11,35 @@
 using System;
 using System.Drawing;
 using Aspose.Page.XPS;
-using Aspose.Page.XPS.XpsModel;
 
 class Program
 {
     static void Main()
     {
-        // Create a new XPS document with a default page
+        // Create a new XPS document
         var document = new XpsDocument();
-        var page = document.AddPage();
 
-        // Add a canvas to the page
-        var canvas = document.AddCanvas();
+        // Add a page and make it active
+        document.AddPage(true);
 
-        // Define a rectangle
-        var rect = new RectangleF(100, 100, 200, 150);
+        // Define a rectangle geometry
+        RectangleF rect = new RectangleF(100, 100, 300, 200);
         var rectGeometry = document.Utils.CreateRectangle(rect);
-        var rectPath = canvas.AddPath(rectGeometry);
-        // Optional: set rectangle stroke
-        rectPath.Stroke = document.CreateSolidColorBrush(Color.Black);
-        rectPath.StrokeThickness = 1;
 
-        // Define an ellipse inside the rectangle
-        var center = new PointF(200, 175); // center of the rectangle
-        var ellipseGeometry = document.Utils.CreateEllipse(center, 80, 50);
-        var ellipsePath = canvas.AddPath(ellipseGeometry);
-        // Apply green fill to the ellipse
-        ellipsePath.Fill = document.CreateSolidColorBrush(Color.Green);
+        // Define an ellipse geometry that fits inside the rectangle
+        PointF center = new PointF(250, 200); // center of the rectangle
+        var ellipseGeometry = document.Utils.CreateEllipse(center, 100, 50); // radiusX, radiusY
+
+        // Create a solid green brush
+        var greenBrush = document.CreateSolidColorBrush(Color.Green);
+
+        // Create and add rectangle path
+        var rectPath = document.AddPath(rectGeometry);
+        rectPath.Fill = greenBrush;
+
+        // Create and add ellipse path
+        var ellipsePath = document.AddPath(ellipseGeometry);
+        ellipsePath.Fill = greenBrush;
 
         // Save the XPS document
         string outputPath = "ellipseInRect.xps";

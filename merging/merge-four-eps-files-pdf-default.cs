@@ -10,6 +10,8 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Linq;
+using System.Collections.Generic;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,46 +19,30 @@ class Program
 {
     static void Main()
     {
-        // Ensure data directory exists
-        string dataDir = Path.Combine(Directory.GetCurrentDirectory(), "data");
-        Directory.CreateDirectory(dataDir);
+        // Prepare four EPS input files
+        var sourceA = "data/sample.eps";
+        var sourceB = "data/sample.alt.eps";
+        var inputs = new List<string>();
 
-        // Create four simple EPS files
-        string[] epsFiles = new string[]
+        for (int i = 0; i < 4; i++)
         {
-            Path.Combine(dataDir, "eps1.eps"),
-            Path.Combine(dataDir, "eps2.eps"),
-            Path.Combine(dataDir, "eps3.eps"),
-            Path.Combine(dataDir, "eps4.eps")
-        };
-
-        string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 100 100\nnewpath 0 0 moveto 100 0 lineto 100 100 lineto 0 100 closepath stroke\nshowpage\n";
-
-        foreach (var file in epsFiles)
-        {
-            File.WriteAllText(file, epsContent);
+            string dest = $"input{i + 1}.eps";
+            string src = (i % 2 == 0) ? sourceA : sourceB;
+            File.Copy(src, dest, true);
+            inputs.Add(dest);
         }
 
-        // Combine EPS files into a single EPS file
-        string combinedEpsPath = Path.Combine(dataDir, "combined.eps");
-        using (var writer = new StreamWriter(combinedEpsPath, false))
-        {
-            foreach (var epsFile in epsFiles)
-            {
-                writer.WriteLine(File.ReadAllText(epsFile));
-            }
-        }
+        // Output PDF path
+        string outputPdf = "merged.pdf";
 
-        // Load the combined EPS document
-        PsDocument combinedDocument = new PsDocument(combinedEpsPath);
+        // Open the first EPS document
+        var firstDoc = new PsDocument(inputs[0]);
 
-        // PDF save options with default settings
-        PdfSaveOptions pdfOptions = new PdfSaveOptions();
+        // Merge the remaining EPS files into a single PDF
+        var otherFiles = inputs.Skip(1).ToArray();
+        var pdfOptions = new PdfSaveOptions(); // default options, default page size
+        firstDoc.MergeToPdf(outputPdf, otherFiles, pdfOptions);
 
-        // Save the combined EPS as a single PDF
-        string outputPdfPath = Path.Combine(dataDir, "merged.pdf");
-        combinedDocument.SaveAsPdf(outputPdfPath, pdfOptions);
-
-        Console.WriteLine("Saved merged.pdf");
+        Console.WriteLine($"Saved {outputPdf}");
     }
 }

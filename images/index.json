@@ -1,0 +1,1195 @@
+{
+  "category": "Images",
+  "folder": "images",
+  "nuget_package": "Aspose.Page",
+  "nuget_version": "26.9.0",
+  "tfm": "net10.0",
+  "last_updated": "2026-12-14",
+  "total_examples": 56,
+  "examples": {
+    "add-image-filled-path-save-xps": {
+      "title": "Add an image-filled path",
+      "filename": "add-image-filled-path-save-xps.cs",
+      "description": "Create an XPS document, add an image-filled path, save the XPS file, and then dispose of the document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "ImageMode",
+        "CreateImage",
+        "AddPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-image-via-xpspath-save-custom": {
+      "title": "Add an image via XpsPath",
+      "filename": "add-image-via-xpspath-save-custom.cs",
+      "description": "Create a new XPS document, add an image via XpsPath, and save to a custom output stream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "ImageMode",
+        "AddCanvas",
+        "CreateImage"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-image-via-xpspath-save-default": {
+      "title": "Add an image via XpsPath",
+      "filename": "add-image-via-xpspath-save-default.cs",
+      "description": "Create a new XPS document, add an image via XpsPath, and save with default options.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsPath",
+        "ImageMode",
+        "XpsCanvas"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-image-via-xpspath-save-specified": {
+      "title": "Add an image via XpsPath",
+      "filename": "add-image-via-xpspath-save-specified.cs",
+      "description": "Create a new XPS document, add an image via XpsPath, and save to a specified file path.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsPath",
+        "ImageMode",
+        "AddPage"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-image-xpspath-xpsimagebrush-combine-xpsmatrix-rotation": {
+      "title": "Add an image using XpsPath with XpsImageBrush",
+      "filename": "add-image-xpspath-xpsimagebrush-combine-xpsmatrix-rotation.cs",
+      "description": "Create a new XPS document, add an image using XpsPath with XpsImageBrush, combine with XpsMatrix rotation, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateImage",
+        "CreateImageBrush",
+        "CreateMatrix"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-image-xpspath-xpsimagebrush-combine-xpsmatrix-scaling": {
+      "title": "Add an image using XpsPath with XpsImageBrush",
+      "filename": "add-image-xpspath-xpsimagebrush-combine-xpsmatrix-scaling.cs",
+      "description": "Create a new XPS document, add an image using XpsPath with XpsImageBrush, combine with XpsMatrix scaling, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateImage",
+        "CreateImageBrush",
+        "CreateRectangle"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-image-xpspath-xpsimagebrush-combine-xpsmatrix-skew": {
+      "title": "Add an image using XpsPath with XpsImageBrush",
+      "filename": "add-image-xpspath-xpsimagebrush-combine-xpsmatrix-skew.cs",
+      "description": "Create a new XPS document, add an image using XpsPath with XpsImageBrush, combine with XpsMatrix skew, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsImage",
+        "XpsImageBrush",
+        "XpsPathGeometry"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-image-xpspath-xpsimagebrush-combine-xpsmatrix": {
+      "title": "Add an image using XpsPath with XpsImageBrush",
+      "filename": "add-image-xpspath-xpsimagebrush-combine-xpsmatrix.cs",
+      "description": "Create a new XPS document, add an image using XpsPath with XpsImageBrush, combine with XpsMatrix translation, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateImage",
+        "CreateImageBrush",
+        "CreateMatrix"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-image-xpspath-xpsimagebrush-configure-opacity": {
+      "title": "Add an image using XpsPath with XpsImageBrush",
+      "filename": "add-image-xpspath-xpsimagebrush-configure-opacity.cs",
+      "description": "Create a new XPS document, add an image using XpsPath with XpsImageBrush, configure opacity, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsImage",
+        "XpsImageBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-image-xpspath-xpsimagebrush-configure-tile": {
+      "title": "Add an image using XpsPath with XpsImageBrush",
+      "filename": "add-image-xpspath-xpsimagebrush-configure-tile.cs",
+      "description": "Create a new XPS document, add an image using XpsPath with XpsImageBrush, configure tile mode to None, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsImage",
+        "XpsImageBrush",
+        "XpsTileMode"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-image-xpspath-xpsimagebrush-xpstilemode-tile": {
+      "title": "Add an image using XpsPath with XpsImageBrush",
+      "filename": "add-image-xpspath-xpsimagebrush-xpstilemode-tile.cs",
+      "description": "Create a new XPS document, add an image using XpsPath with XpsImageBrush, then set XpsTileMode.Tile, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsTileMode",
+        "AddPage",
+        "CreateImage"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-multiple-images-via-xpspath-distinct-xpsimagebrush": {
+      "title": "Add multiple images via XpsPath with distinct XpsImageBrush settings",
+      "filename": "add-multiple-images-via-xpspath-distinct-xpsimagebrush.cs",
+      "description": "Create a new XPS document, add multiple images via XpsPath with distinct XpsImageBrush settings, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateImage",
+        "CreateImageBrush",
+        "CreateRectangle"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-multiple-images-via-xpspath-distinct": {
+      "title": "Add multiple images via XpsPath with distinct XpsMatrix placements",
+      "filename": "add-multiple-images-via-xpspath-distinct.cs",
+      "description": "Create a new XPS document, add multiple images via XpsPath with distinct XpsMatrix placements, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsPage",
+        "XpsCanvas",
+        "XpsPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-multiple-tiled-images-xpstilemode-tile": {
+      "title": "Add multiple tiled images using XpsTileMode",
+      "filename": "add-multiple-tiled-images-xpstilemode-tile.cs",
+      "description": "Create a new XPS document, add multiple tiled images using XpsTileMode.Tile and distinct XpsMatrix values, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsTileMode",
+        "AddPage",
+        "AddCanvas"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-three-images-xpspath-distinct-xpsimagebrush": {
+      "title": "Add three images using XpsPath with distinct XpsImageBrush settings",
+      "filename": "add-three-images-xpspath-distinct-xpsimagebrush.cs",
+      "description": "Create a new XPS document, add three images using XpsPath with distinct XpsImageBrush settings, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateImage",
+        "CreateImageBrush",
+        "CreateRectangle"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-three-images-xpspath-distinct-xpsmatrix": {
+      "title": "Add three images using XpsPath with distinct XpsMatrix placements",
+      "filename": "add-three-images-xpspath-distinct-xpsmatrix.cs",
+      "description": "Create a new XPS document, add three images using XpsPath with distinct XpsMatrix placements, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsPath",
+        "ImageMode"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-three-tiled-images-xpstilemode-tile-distinct": {
+      "title": "Add three tiled images using XpsTileMode",
+      "filename": "add-three-tiled-images-xpstilemode-tile-distinct.cs",
+      "description": "Create a new XPS document, add three tiled images using XpsTileMode.Tile with distinct XpsMatrix translations, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsTileMode",
+        "AddCanvas",
+        "CreateImageBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-three-tiled-images-xpstilemode-tile": {
+      "title": "Add three tiled images using XpsTileMode",
+      "filename": "add-three-tiled-images-xpstilemode-tile.cs",
+      "description": "Create a new XPS document, add three tiled images using XpsTileMode.Tile with distinct XpsMatrix scales, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsTileMode",
+        "AddCanvas",
+        "CreateImageBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "configure-image-brush-viewbox-viewport": {
+      "title": "Configure the image brush viewbox",
+      "filename": "configure-image-brush-viewbox-viewport.cs",
+      "description": "Create an XPS document, configure the image brush viewbox and viewport, and save the XPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsImageBrush",
+        "AddCanvas"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "configure-xpsmatrix-image-placement-add-image": {
+      "title": "Configure XpsMatrix for image placement",
+      "filename": "configure-xpsmatrix-image-placement-add-image.cs",
+      "description": "Create a new XPS document, configure XpsMatrix for image placement, add image via XpsPath, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "ImageMode",
+        "CreateImage",
+        "CreateMatrix"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "configure-xpsmatrix-image-rotation-add-image": {
+      "title": "Configure XpsMatrix for image rotation",
+      "filename": "configure-xpsmatrix-image-rotation-add-image.cs",
+      "description": "Create a new XPS document, configure XpsMatrix for image rotation, add image via XpsPath, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsPath",
+        "ImageMode",
+        "XpsMatrix"
+      ],
+      "family": "XPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "configure-xpsmatrix-image-scaling-add-image": {
+      "title": "Configure XpsMatrix for image scaling",
+      "filename": "configure-xpsmatrix-image-scaling-add-image.cs",
+      "description": "Create a new XPS document, configure XpsMatrix for image scaling, add image via XpsPath, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "ImageMode",
+        "AddPage",
+        "CreateImage"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "configure-xpsmatrix-image-skew-add-image": {
+      "title": "Configure XpsMatrix for image skew",
+      "filename": "configure-xpsmatrix-image-skew-add-image.cs",
+      "description": "Create a new XPS document, configure XpsMatrix for image skew, add image via XpsPath, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsPath",
+        "ImageMode",
+        "XpsMatrix"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "configure-xpsmatrix-image-translation-add-image": {
+      "title": "Configure XpsMatrix for image translation",
+      "filename": "configure-xpsmatrix-image-translation-add-image.cs",
+      "description": "Create a new XPS document, configure XpsMatrix for image translation, add image via XpsPath, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "ImageMode",
+        "CreateImage",
+        "CreateMatrix"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "create-xpsimagebrush-image-source-apply-xpspath": {
+      "title": "Create XpsImageBrush with image source",
+      "filename": "create-xpsimagebrush-image-source-apply-xpspath.cs",
+      "description": "Create a new XPS document, create XpsImageBrush with image source, apply to XpsPath, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsImage",
+        "XpsImageBrush",
+        "CreateImage"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "create-xpsimagebrush-image-source-combine-xpsmatrix": {
+      "title": "Create XpsImageBrush with image source",
+      "filename": "create-xpsimagebrush-image-source-combine-xpsmatrix.cs",
+      "description": "Create a new XPS document, create XpsImageBrush with image source, combine with XpsMatrix, apply to XpsPath, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateImage",
+        "CreateImageBrush",
+        "CreateMatrix"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "create-xpsimagebrush-image-source-opacity-apply": {
+      "title": "Create XpsImageBrush with image source",
+      "filename": "create-xpsimagebrush-image-source-opacity-apply.cs",
+      "description": "Create a new XPS document, create XpsImageBrush with image source, set opacity, apply to XpsPath, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsImage",
+        "XpsImageBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "create-xpsimagebrush-image-source-tile-mode": {
+      "title": "Create XpsImageBrush with image source",
+      "filename": "create-xpsimagebrush-image-source-tile-mode.cs",
+      "description": "Create a new XPS document, create XpsImageBrush with image source, set tile mode to None, apply to XpsPath, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsPathGeometry",
+        "XpsPath",
+        "CreateImageBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "load-bitmap-bitmap-add-opaque-image-ps-document-close": {
+      "title": "Load a bitmap using Bitmap",
+      "filename": "load-bitmap-bitmap-add-opaque-image-ps-document-close.cs",
+      "description": "Load a bitmap using Bitmap, add as an opaque image to a PS document, then close the page before saving.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "image",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-bitmap-bitmap-add-opaque-image-ps-document-save": {
+      "title": "Load a bitmap using Bitmap",
+      "filename": "load-bitmap-bitmap-add-opaque-image-ps-document-save.cs",
+      "description": "Load a bitmap using Bitmap, add as an opaque image to a PS document, and save to a file path.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "image"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-bitmap-bitmap-add-opaque-image-ps-document": {
+      "title": "Load a bitmap using Bitmap",
+      "filename": "load-bitmap-bitmap-add-opaque-image-ps-document.cs",
+      "description": "Load a bitmap using Bitmap, add as an opaque image to a PS document, and save to a memory stream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "image"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-bitmap-bitmap-add-opaque-image-ps": {
+      "title": "Load a bitmap using Bitmap",
+      "filename": "load-bitmap-bitmap-add-opaque-image-ps.cs",
+      "description": "Load a bitmap using Bitmap, add as an opaque image to a PS document, and save with A4 size options.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "image"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-bitmap-bitmap-add-opaque-image": {
+      "title": "Load a bitmap using Bitmap",
+      "filename": "load-bitmap-bitmap-add-opaque-image.cs",
+      "description": "Load a bitmap using Bitmap, add as an opaque image to a PS document, and save with default options.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "image"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-bitmap-system-drawing-bitmap-add-opaque-image-ps-document": {
+      "title": "Load a bitmap using System",
+      "filename": "load-bitmap-system-drawing-bitmap-add-opaque-image-ps-document.cs",
+      "description": "Load a bitmap using System.Drawing.Bitmap, add as an opaque image to a PS document, then close the page before saving.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "image",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-bitmap-system-drawing-bitmap-add-opaque-image-ps": {
+      "title": "Load a bitmap using System",
+      "filename": "load-bitmap-system-drawing-bitmap-add-opaque-image-ps.cs",
+      "description": "Load a bitmap using System.Drawing.Bitmap, add as an opaque image to a PS document, and save to a file path.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "image"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-bitmap-system-drawing-bitmap-add-opaque-image": {
+      "title": "Load a bitmap using System",
+      "filename": "load-bitmap-system-drawing-bitmap-add-opaque-image.cs",
+      "description": "Load a bitmap using System.Drawing.Bitmap, add as an opaque image to a PS document, and save to a memory stream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "image"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-bitmap-system-drawing-bitmap-add-opaque": {
+      "title": "Load a bitmap using System",
+      "filename": "load-bitmap-system-drawing-bitmap-add-opaque.cs",
+      "description": "Load a bitmap using System.Drawing.Bitmap, add as an opaque image to a PS document, and save with A4 size options.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "image"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-bitmap-system-drawing-bitmap-add": {
+      "title": "Load a bitmap using System",
+      "filename": "load-bitmap-system-drawing-bitmap-add.cs",
+      "description": "Load a bitmap using System.Drawing.Bitmap, add as an opaque image to a PS document, and save with default options.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "image"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-fully-transparent-bitmap-bitmap-add": {
+      "title": "Load a fully transparent bitmap using Bitmap",
+      "filename": "load-fully-transparent-bitmap-bitmap-add.cs",
+      "description": "Load a fully transparent bitmap using Bitmap, add it to a PS document, and save with default options.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-fully-transparent-bitmap-system-drawing": {
+      "title": "Load a fully transparent bitmap using System",
+      "filename": "load-fully-transparent-bitmap-system-drawing.cs",
+      "description": "Load a fully transparent bitmap using System.Drawing.Bitmap, add it to a PS document, and save with default options.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-transparent-bitmap-bitmap-add-transparent-image-ps-document-close": {
+      "title": "Load a transparent bitmap using Bitmap",
+      "filename": "load-transparent-bitmap-bitmap-add-transparent-image-ps-document-close.cs",
+      "description": "Load a transparent bitmap using Bitmap, add as a transparent image to a PS document, then close the page before saving.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "image",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-transparent-bitmap-bitmap-add-transparent-image-ps-document": {
+      "title": "Load a transparent bitmap using Bitmap",
+      "filename": "load-transparent-bitmap-bitmap-add-transparent-image-ps-document.cs",
+      "description": "Load a transparent bitmap using Bitmap, add as a transparent image to a PS document, and save to a file path.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "image"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-transparent-bitmap-bitmap-add-transparent-image-ps": {
+      "title": "Load a transparent bitmap using Bitmap",
+      "filename": "load-transparent-bitmap-bitmap-add-transparent-image-ps.cs",
+      "description": "Load a transparent bitmap using Bitmap, add as a transparent image to a PS document, and save to a memory stream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "image"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-transparent-bitmap-bitmap-add-transparent-image": {
+      "title": "Load a transparent bitmap using Bitmap",
+      "filename": "load-transparent-bitmap-bitmap-add-transparent-image.cs",
+      "description": "Load a transparent bitmap using Bitmap, add as a transparent image to a PS document, and save with A4 size options.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "image"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-transparent-bitmap-bitmap-add-transparent": {
+      "title": "Load a transparent bitmap using Bitmap",
+      "filename": "load-transparent-bitmap-bitmap-add-transparent.cs",
+      "description": "Load a transparent bitmap using Bitmap, add as a transparent image to a PS document, and save with default options.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "image"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-transparent-bitmap-system-drawing-bitmap-add-transparent-image-ps": {
+      "title": "Load a transparent bitmap using System",
+      "filename": "load-transparent-bitmap-system-drawing-bitmap-add-transparent-image-ps.cs",
+      "description": "Load a transparent bitmap using System.Drawing.Bitmap, add as a transparent image to a PS document, then close the page before saving.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "image",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-transparent-bitmap-system-drawing-bitmap-add-transparent-image": {
+      "title": "Load a transparent bitmap using System",
+      "filename": "load-transparent-bitmap-system-drawing-bitmap-add-transparent-image.cs",
+      "description": "Load a transparent bitmap using System.Drawing.Bitmap, add as a transparent image to a PS document, and save to a file path.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "image"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-transparent-bitmap-system-drawing-bitmap-add-transparent": {
+      "title": "Load a transparent bitmap using System",
+      "filename": "load-transparent-bitmap-system-drawing-bitmap-add-transparent.cs",
+      "description": "Load a transparent bitmap using System.Drawing.Bitmap, add as a transparent image to a PS document, and save to a memory stream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "image"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-transparent-bitmap-system-drawing-bitmap-add": {
+      "title": "Load a transparent bitmap using System",
+      "filename": "load-transparent-bitmap-system-drawing-bitmap-add.cs",
+      "description": "Load a transparent bitmap using System.Drawing.Bitmap, add as a transparent image to a PS document, and save with A4 size options.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "image"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-transparent-bitmap-system-drawing-bitmap": {
+      "title": "Load a transparent bitmap using System",
+      "filename": "load-transparent-bitmap-system-drawing-bitmap.cs",
+      "description": "Load a transparent bitmap using System.Drawing.Bitmap, add as a transparent image to a PS document, and save with default options.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "image"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "scale-image-filled-path-xps-matrix": {
+      "title": "Scale an image-filled path with an XPS matrix",
+      "filename": "scale-image-filled-path-xps-matrix.cs",
+      "description": "Create an XPS document, scale an image-filled path with an XPS matrix, and save the XPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsMatrix",
+        "XpsPath",
+        "ImageMode"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "xpstilemode-tile-configure-xpsmatrix-rotation-add": {
+      "title": "Set XpsTileMode",
+      "filename": "xpstilemode-tile-configure-xpsmatrix-rotation-add.cs",
+      "description": "Create a new XPS document, set XpsTileMode.Tile, configure XpsMatrix for rotation, add image via XpsPath, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsTileMode",
+        "CreateMatrix",
+        "CreateImageBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "xpstilemode-tile-configure-xpsmatrix-scaling-add": {
+      "title": "Set XpsTileMode",
+      "filename": "xpstilemode-tile-configure-xpsmatrix-scaling-add.cs",
+      "description": "Create a new XPS document, set XpsTileMode.Tile, configure XpsMatrix for scaling, add image via XpsPath, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsTileMode",
+        "CreateMatrix",
+        "CreateImageBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "xpstilemode-tile-configure-xpsmatrix-skew-add": {
+      "title": "Set XpsTileMode",
+      "filename": "xpstilemode-tile-configure-xpsmatrix-skew-add.cs",
+      "description": "Create a new XPS document, set XpsTileMode.Tile, configure XpsMatrix for skew, add image via XpsPath, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsTileMode",
+        "AddCanvas",
+        "CreateImageBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "xpstilemode-tile-configure-xpsmatrix-translation-add": {
+      "title": "Set XpsTileMode",
+      "filename": "xpstilemode-tile-configure-xpsmatrix-translation-add.cs",
+      "description": "Create a new XPS document, set XpsTileMode.Tile, configure XpsMatrix for translation, add image via XpsPath, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsImageBrush",
+        "XpsTileMode",
+        "AddCanvas"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "xpstilemode-tile-tiled-image-pattern-add": {
+      "title": "Set XpsTileMode",
+      "filename": "xpstilemode-tile-tiled-image-pattern-add.cs",
+      "description": "Create a new XPS document, set XpsTileMode.Tile for tiled image pattern, add image via XpsPath, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "images",
+        "xps",
+        "image"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsTileMode",
+        "AddPage",
+        "CreateImageBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    }
+  }
+}

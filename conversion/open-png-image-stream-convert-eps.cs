@@ -10,7 +10,6 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
-using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -21,9 +20,12 @@ class Program
         string inputPath = Path.Combine("data", "sample.png");
         string outputPath = "output.eps";
 
-        var options = new PsSaveOptions();
-
-        PsDocument.SaveImageAsEps(inputPath, outputPath, options);
+        using (FileStream imageStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
+        using (FileStream epsStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+        {
+            PsSaveOptions options = new PsSaveOptions();
+            PsDocument.SaveImageAsEps(imageStream, epsStream, options);
+        }
 
         Console.WriteLine($"Saved {outputPath}");
     }

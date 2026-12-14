@@ -10,7 +10,6 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.Drawing;
-using System.IO;
 using Aspose.Page;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
@@ -20,39 +19,43 @@ class Program
 {
     static void Main()
     {
-        string outputPath = "output.ps";
+        string outputPath = "custom_glyphs.ps";
 
-        // Create save options (default settings)
+        // Create save options (default A4 size)
         PsSaveOptions options = new PsSaveOptions();
 
-        // Create the PS document with a file stream
-        using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+        // Initialize a new PostScript document with the output file and options
+        PsDocument document = new PsDocument(outputPath, options);
+
+        // Open a page (default size)
+        document.OpenPage();
+
+        // Fetch a custom font (ensure the font is available on the system)
+        DrFont drFont = ExternalFontCache.FetchDrFont("Arial", 48f, FontStyle.Regular);
+
+        // Text to render
+        string text = "Hello";
+
+        // Starting position
+        float x = 50f;
+        float y = 200f;
+
+        // Outline each character with custom advances based on the font's character width
+        foreach (char c in text)
         {
-            // Initialize an empty PsDocument with the stream and options
-            PsDocument document = new PsDocument(outStream, options, false);
+            // Get the advance width for the character in points
+            float advance = drFont.GetCharWidthPoints(c);
 
-            // Fetch a custom DrFont from the system fonts
-            DrFont drFont = ExternalFontCache.FetchDrFont("Arial", 48f, FontStyle.Bold);
+            // Outline the character using the custom DrFont and a blue pen
+            document.OutlineText(c.ToString(), drFont, x, y, new Pen(Color.Blue, 1));
 
-            // Open a page (width and height in points)
-            document.OpenPage(595f, 842f); // A4 size
-
-            // Example: use the DrFont to measure text (demonstrates custom advances handling)
-            string text = "Hello, Aspose!";
-            float textWidth = drFont.GetTextWidthPoints(text);
-            float startX = 50f;
-            float startY = 100f;
-
-            // For demonstration, draw the text using a regular System.Drawing.Font.
-            // In a real scenario, you would use lower‑level drawing commands to place glyphs
-            // with custom advances based on the measurements from drFont.
-            Font sysFont = new Font("Arial", 48f, FontStyle.Bold);
-            document.ClipText(text, sysFont, startX, startY);
-
-            // Close the current page and save the document
-            document.ClosePage();
-            document.Save();
+            // Move to the next character position (add a small extra spacing)
+            x += advance + 2f;
         }
+
+        // Close the page and save the document
+        document.ClosePage();
+        document.Save();
 
         Console.WriteLine($"Saved {outputPath}");
     }

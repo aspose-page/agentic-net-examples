@@ -18,26 +18,20 @@ class Program
 {
     static void Main()
     {
-        // Prepare a simple EPS file with some PS comments
-        string epsPath = "sample.eps";
-        string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n" +
-                            "%%Creator: TestCreator\n" +
-                            "%%CreateDate: D:20231101\n" +
-                            "%%Title: Sample EPS\n" +
-                            "%%BoundingBox: 0 0 100 100\n" +
-                            "%%EndComments\n" +
-                            "showpage\n";
-        File.WriteAllText(epsPath, epsContent);
+        string inputPath = Path.Combine("data", "sample.eps");
+        string outputPath = "metadata.txt";
 
-        // Open the EPS file
-        using (FileStream psStream = new FileStream(epsPath, FileMode.Open, FileAccess.Read))
+        // Open EPS file
+        using (FileStream psStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
         {
+            // Load document
             PsDocument document = new PsDocument(psStream);
-            // Get XMP metadata (will be created from PS comments if absent)
+
+            // Get XMP metadata (creates one if missing)
             XmpMetadata xmp = document.GetXmpMetadata();
 
-            // Define the metadata keys we want to extract
-            string[] keys = new[]
+            // Define keys to extract
+            string[] keys = new string[]
             {
                 "xmp:CreatorTool",
                 "xmp:CreateDate",
@@ -47,21 +41,26 @@ class Program
                 "dc:creator"
             };
 
-            var lines = new List<string>();
+            List<string> lines = new List<string>();
+
             foreach (string key in keys)
             {
                 if (xmp.Contains(key))
                 {
-                    var value = xmp[key];
-                    string stringValue = value.ToStringValue();
-                    lines.Add($"{key}={stringValue}");
+                    // Convert value to string representation
+                    string value = xmp[key].ToStringValue();
+                    lines.Add($"{key}={value}");
+                }
+                else
+                {
+                    lines.Add($"{key}=<not present>");
                 }
             }
 
-            // Save key‑value pairs to a plain text file
-            string outputPath = "metadata.txt";
+            // Write key-value pairs to text file
             File.WriteAllLines(outputPath, lines);
-            Console.WriteLine($"Saved {outputPath}");
         }
+
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

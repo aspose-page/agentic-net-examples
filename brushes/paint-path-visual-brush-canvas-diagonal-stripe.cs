@@ -20,24 +20,29 @@ class Program
         // Create a new XPS document with a default page
         var document = new XpsDocument();
 
-        // Create a canvas that will serve as the visual source for the brush
-        XpsCanvas visualCanvas = document.AddCanvas();
+        // Create a canvas that will hold the diagonal stripe motif
+        XpsCanvas motifCanvas = document.CreateCanvas();
 
-        // Create a simple stripe geometry (a thin rectangle)
-        var stripeGeometry = document.Utils.CreateRectangle(new RectangleF(0, 0, 10, 20));
-        var stripePath = visualCanvas.AddPath(stripeGeometry);
-        stripePath.Fill = document.CreateSolidColorBrush(Color.Blue);
+        // Define a diagonal stripe path geometry and add it to the motif canvas
+        // First stripe
+        var stripe1 = motifCanvas.AddPath(document.CreatePathGeometry("M 0,0 L 100,100"));
+        stripe1.Stroke = document.CreateSolidColorBrush(Color.Black);
+        stripe1.StrokeThickness = 2;
 
-        // Create a visual brush from the visual canvas
-        var visualBrush = document.CreateVisualBrush(
-            visualCanvas,
-            new RectangleF(0, 0, 20, 20),   // viewbox
-            new RectangleF(0, 0, 20, 20)); // viewport
+        // Second stripe (offset)
+        var stripe2 = motifCanvas.AddPath(document.CreatePathGeometry("M 0,20 L 80,100"));
+        stripe2.Stroke = document.CreateSolidColorBrush(Color.Black);
+        stripe2.StrokeThickness = 2;
 
-        // Create a main canvas on the page and a rectangle that will be filled with the visual brush
-        XpsCanvas mainCanvas = document.AddCanvas();
-        var rectGeometry = document.Utils.CreateRectangle(new RectangleF(0, 0, 200, 200));
-        var rectPath = mainCanvas.AddPath(rectGeometry);
+        // Create a visual brush from the motif canvas
+        var viewBox = new RectangleF(0, 0, 100, 100);
+        var viewport = new RectangleF(0, 0, 100, 100);
+        XpsVisualBrush visualBrush = document.CreateVisualBrush(motifCanvas, viewBox, viewport);
+        visualBrush.TileMode = XpsTileMode.Tile;
+
+        // Create a rectangle path that will be filled with the visual brush
+        var rectGeometry = document.Utils.CreateRectangle(new RectangleF(50, 50, 300, 300));
+        var rectPath = document.AddPath(rectGeometry);
         rectPath.Fill = visualBrush;
 
         // Save the XPS document

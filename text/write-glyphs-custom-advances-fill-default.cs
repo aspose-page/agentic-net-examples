@@ -20,23 +20,30 @@ class Program
     {
         string outputPath = "output.ps";
 
-        // Create save options (default A4 page size)
+        // Create save options (default page size)
         var saveOptions = new PsSaveOptions();
 
-        // Initialize a PostScript document with the output path and options
+        // Create a new PostScript document that writes to a file
         var document = new PsDocument(outputPath, saveOptions);
 
-        // Open a page at the origin (0,0)
-        document.OpenPage(0f, 0f);
+        // Open a page (A4 size in points)
+        document.OpenPage(595f, 842f);
 
-        // Text to write
-        string text = "Hello, World!";
-
-        // Create a system font (default color will be used, which is black)
-        using (var font = new Font("Arial", 48f, FontStyle.Bold))
+        // Prepare a font
+        using (var font = new Font("Times New Roman", 48f, FontStyle.Bold))
         {
-            // Fill the text with the default color
-            document.FillText(text, font, 100f, 200f);
+            // Text to render with custom advances
+            string text = "Hello";
+            float x = 50f;
+            float y = 100f;
+            float customAdvance = 30f; // custom spacing between glyphs
+
+            foreach (char ch in text)
+            {
+                // Render each character individually
+                document.FillText(ch.ToString(), font, x, y);
+                x += customAdvance;
+            }
         }
 
         // Close the page and save the document

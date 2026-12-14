@@ -18,34 +18,21 @@ class Program
 {
     static void Main()
     {
-        // Ensure data directory exists
-        string dataDir = "data";
-        Directory.CreateDirectory(dataDir);
+        string outputPath = "merged.pdf";
 
-        // Create three simple EPS files
-        string[] epsFiles = {
-            Path.Combine(dataDir, "first.eps"),
-            Path.Combine(dataDir, "second.eps"),
-            Path.Combine(dataDir, "third.eps")
-        };
-        string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 100 100\nnewpath 0 0 moveto 100 0 lineto 100 100 lineto 0 100 lineto closepath stroke\nshowpage\n";
-        foreach (var path in epsFiles)
-        {
-            File.WriteAllText(path, epsContent);
-        }
+        // Prepare three EPS files (copy one to have a third file)
+        string eps1 = "data/sample.eps";
+        string eps2 = "data/sample.alt.eps";
+        string eps3 = "temp3.eps";
+        File.Copy(eps1, eps3, true);
 
-        // Convert each EPS to PDF with custom page size 800x600 points
-        Size pageSize = new Size(800, 600);
-        PdfSaveOptions pdfOptions = new PdfSaveOptions(pageSize);
+        // Set custom page size 800x600 points
+        var options = new PdfSaveOptions(true, new Size(800, 600));
 
-        for (int i = 0; i < epsFiles.Length; i++)
-        {
-            string epsPath = epsFiles[i];
-            string pdfPath = $"output{i + 1}.pdf";
+        // Merge EPS files into a single PDF
+        var doc = new PsDocument(eps1);
+        doc.MergeToPdf(outputPath, new[] { eps2, eps3 }, options);
 
-            PsDocument document = new PsDocument(epsPath);
-            document.SaveAsPdf(pdfPath, pdfOptions);
-            Console.WriteLine($"Saved {pdfPath}");
-        }
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

@@ -12,40 +12,25 @@ using System;
 using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
+using System.Drawing;
 
 class Program
 {
     static void Main()
     {
-        string dataDir = "data";
-        Directory.CreateDirectory(dataDir);
+        string dataFolder = "data";
+        if (!Directory.Exists(dataFolder))
+            throw new DirectoryNotFoundException($"Folder '{dataFolder}' not found.");
 
-        // Ensure there is at least one EPS file to process
-        string[] epsFiles = Directory.GetFiles(dataDir, "*.eps");
-        if (epsFiles.Length == 0)
-        {
-            string sampleEpsPath = Path.Combine(dataDir, "sample.eps");
-            string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n" +
-                                "%%BoundingBox: 0 0 100 100\n" +
-                                "newpath 0 0 moveto 100 0 lineto 100 100 lineto 0 100 lineto closepath stroke\n" +
-                                "showpage\n" +
-                                "%%EOF";
-            File.WriteAllText(sampleEpsPath, epsContent);
-            epsFiles = new string[] { sampleEpsPath };
-        }
-
-        // Create a fonts folder (can be empty)
-        string fontsDir = Path.Combine(dataDir, "fonts");
-        Directory.CreateDirectory(fontsDir);
-
+        string[] epsFiles = Directory.GetFiles(dataFolder, "*.eps");
         foreach (string epsPath in epsFiles)
         {
             // Load EPS document
             PsDocument document = new PsDocument(epsPath);
 
-            // Configure PDF save options with additional fonts folder
+            // Configure PDF save options with additional fonts folder (current directory)
             PdfSaveOptions options = new PdfSaveOptions();
-            options.AdditionalFontsFolders = new string[] { fontsDir };
+            options.AdditionalFontsFolders = new string[] { "." };
 
             // Determine output PDF path
             string pdfPath = Path.ChangeExtension(epsPath, ".pdf");

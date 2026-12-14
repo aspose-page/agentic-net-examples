@@ -1,0 +1,762 @@
+{
+  "category": "Brushes",
+  "folder": "brushes",
+  "nuget_package": "Aspose.Page",
+  "nuget_version": "26.9.0",
+  "tfm": "net10.0",
+  "last_updated": "2026-12-14",
+  "total_examples": 34,
+  "examples": {
+    "paint-path-visual-brush-canvas-background-tile": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing background tile paths",
+      "filename": "paint-path-visual-brush-canvas-background-tile.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing background tile paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsPage",
+        "XpsCanvas",
+        "XpsPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-background": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing background motif paths",
+      "filename": "paint-path-visual-brush-canvas-background.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing background motif paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsPathGeometry",
+        "XpsPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-checkerboard": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing checkerboard paths",
+      "filename": "paint-path-visual-brush-canvas-checkerboard.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing checkerboard paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddPage",
+        "CreateCanvas",
+        "CreateRectangle"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-circular": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing circular-grid paths",
+      "filename": "paint-path-visual-brush-canvas-circular.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing circular-grid paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateCanvas",
+        "CreateEllipse",
+        "AddPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-concentric-ring": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing concentric-ring paths",
+      "filename": "paint-path-visual-brush-canvas-concentric-ring.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing concentric-ring paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddPage",
+        "CreateCanvas",
+        "CreateCircle"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-concentric": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing concentric-circle paths",
+      "filename": "paint-path-visual-brush-canvas-concentric.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing concentric-circle paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddCanvas",
+        "CreateCircle",
+        "AddPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-crosshatch": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing crosshatch paths",
+      "filename": "paint-path-visual-brush-canvas-crosshatch.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing crosshatch paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateCanvas",
+        "CreateRectangle",
+        "CreatePath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-custom-background": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing custom-background paths",
+      "filename": "paint-path-visual-brush-canvas-custom-background.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing custom-background paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateCanvas",
+        "CreateRectangle",
+        "AddPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-custom-star": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing custom-star paths",
+      "filename": "paint-path-visual-brush-canvas-custom-star.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing custom-star paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsTileMode",
+        "AddPage"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-custom": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing custom-sized tile paths",
+      "filename": "paint-path-visual-brush-canvas-custom.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing custom-sized tile paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateCanvas",
+        "CreateRectangle",
+        "CreatePath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-detailed": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing detailed-grid paths",
+      "filename": "paint-path-visual-brush-canvas-detailed.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing detailed-grid paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "CreateCanvas",
+        "CreateSolidColorBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-diagonal-cross": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing diagonal-cross paths",
+      "filename": "paint-path-visual-brush-canvas-diagonal-cross.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing diagonal-cross paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsTileMode",
+        "CreateCanvas",
+        "AddPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-diagonal-grid": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing diagonal-grid paths",
+      "filename": "paint-path-visual-brush-canvas-diagonal-grid.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing diagonal-grid paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsVisualBrush",
+        "XpsTileMode"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-diagonal-stripe": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing diagonal-stripe paths",
+      "filename": "paint-path-visual-brush-canvas-diagonal-stripe.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing diagonal-stripe paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsVisualBrush",
+        "XpsTileMode"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-diagonal": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing diagonal-line paths",
+      "filename": "paint-path-visual-brush-canvas-diagonal.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing diagonal-line paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsPath",
+        "XpsVisualBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-diamond": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing diamond paths",
+      "filename": "paint-path-visual-brush-canvas-diamond.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing diamond paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsVisualBrush",
+        "XpsTileMode"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-grid-line": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing grid-line tile paths",
+      "filename": "paint-path-visual-brush-canvas-grid-line.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing grid-line tile paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsPathGeometry",
+        "XpsPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-grid": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing grid-line paths",
+      "filename": "paint-path-visual-brush-canvas-grid.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing grid-line paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsSolidColorBrush",
+        "AddCanvas"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-intersecting": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing intersecting-line paths",
+      "filename": "paint-path-visual-brush-canvas-intersecting.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing intersecting-line paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "CreateCanvas",
+        "CreateRectangle"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-lattice-grid": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing lattice-grid paths",
+      "filename": "paint-path-visual-brush-canvas-lattice-grid.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing lattice-grid paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "AddCanvas",
+        "CreateSolidColorBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-lattice": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing lattice paths",
+      "filename": "paint-path-visual-brush-canvas-lattice.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing lattice paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsVisualBrush",
+        "XpsPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-mosaic": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing mosaic paths",
+      "filename": "paint-path-visual-brush-canvas-mosaic.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing mosaic paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "CreateCanvas",
+        "CreateRectangle"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-multi": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing multi-page grid paths",
+      "filename": "paint-path-visual-brush-canvas-multi.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing multi-page grid paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "page",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddPage",
+        "CreateCanvas",
+        "CreateRectangle"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-multiple": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing multiple distinct motif",
+      "filename": "paint-path-visual-brush-canvas-multiple.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing multiple distinct motif paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateCanvas",
+        "CreateRectangle",
+        "AddPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-page": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing new-page grid paths",
+      "filename": "paint-path-visual-brush-canvas-page.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing new-page grid paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "page",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsSolidColorBrush",
+        "XpsVisualBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-parallel": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing parallel-line paths",
+      "filename": "paint-path-visual-brush-canvas-parallel.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing parallel-line paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddPage",
+        "AddCanvas",
+        "CreateCanvas"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-radial-line": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing radial-line paths",
+      "filename": "paint-path-visual-brush-canvas-radial-line.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing radial-line paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "AddCanvas",
+        "CreateSolidColorBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-radial": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing radial-grid paths",
+      "filename": "paint-path-visual-brush-canvas-radial.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing radial-grid paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsSolidColorBrush",
+        "XpsVisualBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-rectangular": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing rectangular-grid paths",
+      "filename": "paint-path-visual-brush-canvas-rectangular.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing rectangular-grid paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddPage",
+        "CreateCanvas",
+        "CreateRectangle"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-repeated": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing repeated multi-page moti",
+      "filename": "paint-path-visual-brush-canvas-repeated.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing repeated multi-page motif paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "page",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsVisualBrush",
+        "XpsTileMode"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-star": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing star paths",
+      "filename": "paint-path-visual-brush-canvas-star.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing star paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsVisualBrush",
+        "XpsTileMode"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-vertical": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing vertical-line paths",
+      "filename": "paint-path-visual-brush-canvas-vertical.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing vertical-line paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateCanvas",
+        "CreateRectangle",
+        "AddPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-wave": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing wave paths",
+      "filename": "paint-path-visual-brush-canvas-wave.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing wave paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsPathGeometry",
+        "XpsPath"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "paint-path-visual-brush-canvas-zigzag": {
+      "title": "Paint a path with a visual brush sourced from a canvas containing zigzag paths",
+      "filename": "paint-path-visual-brush-canvas-zigzag.cs",
+      "description": "Create an XPS document, paint a path with a visual brush sourced from a canvas containing zigzag paths, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "brushes",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsPathFigure",
+        "XpsPolyLineSegment"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    }
+  }
+}

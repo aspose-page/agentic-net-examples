@@ -17,31 +17,28 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document with a default page
-        using (var document = new XpsDocument())
-        {
-            // Get the active page
-            var page = document.Page;
+        // Load existing XPS document
+        var doc = new XpsDocument("data/sample.xps");
 
-            // Define a rectangle geometry for the logo
-            var rect = new RectangleF(100, 100, 200, 200);
-            var rectGeometry = document.Utils.CreateRectangle(rect);
+        // Activate the first page (page numbers are 1‑based)
+        doc.SelectActivePage(1);
 
-            // Add the rectangle path to the page
-            var logoPath = document.AddPath(rectGeometry);
-            logoPath.Fill = document.CreateSolidColorBrush(Color.Blue);
-            logoPath.Stroke = null;
+        // Create a rectangle geometry that will act as the logo
+        var rect = new RectangleF(100f, 100f, 200f, 100f);
+        XpsPathGeometry geometry = doc.Utils.CreateRectangle(rect);
 
-            // Create an image brush to be used as opacity mask
-            var maskBrush = document.CreateImageBrush("data/sample.png", rect, rect);
+        // Add the rectangle as a path to the active page
+        XpsPath path = doc.AddPath(geometry);
 
-            // Apply the image brush as the opacity mask
-            logoPath.OpacityMask = maskBrush;
+        // Fill the rectangle with a solid color
+        path.Fill = doc.CreateSolidColorBrush(Color.Blue);
 
-            // Save the XPS document
-            string outputPath = "output.xps";
-            document.Save(outputPath);
-            Console.WriteLine($"Saved {outputPath}");
-        }
+        // Apply an opacity mask (semi‑transparent white) to the path
+        path.OpacityMask = doc.CreateSolidColorBrush(Color.FromArgb(128, Color.White));
+
+        // Save the modified document
+        string outputPath = "output.xps";
+        doc.Save(outputPath);
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

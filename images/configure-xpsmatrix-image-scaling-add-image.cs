@@ -11,7 +11,7 @@
 using System;
 using System.Drawing;
 using Aspose.Page.XPS;
-using Aspose.Page.XPS.Presentation.Image;
+using Aspose.Page.XPS.XpsModel;
 
 class Program
 {
@@ -19,29 +19,28 @@ class Program
     {
         // Create a new empty XPS document with a default page
         var document = new XpsDocument();
+        var page = document.AddPage(true);
 
-        // Add a canvas to the active page
-        var canvas = document.AddCanvas();
+        // Define the image rectangle (position and size)
+        var imageRect = new RectangleF(0, 0, 200, 150);
 
-        // Define the rectangle where the image will be placed
-        var rect = new RectangleF(0, 0, 100, 100);
+        // Create an XpsPath that contains the image
+        var imagePath = document.Utils.CreateImage("data/sample.png", imageRect, ImageMode.FitToBox);
 
-        // Create an image path from a sample image file
-        var imagePath = document.Utils.CreateImage("data/sample.jpg", rect, ImageMode.FitToBox);
-
-        // Create a scaling matrix (double size)
+        // Create a matrix and apply scaling (e.g., 1.5x in both directions)
         var matrix = document.CreateMatrix(1, 0, 0, 1, 0, 0);
-        matrix.Scale(2.0f, 2.0f);
+        matrix.Scale(1.5f, 1.5f);
 
-        // Apply the matrix to the image geometry
-        imagePath.Data.Transform = matrix;
+        // Assign the transform to the image path
+        imagePath.RenderTransform = matrix;
 
-        // Add the image geometry (with transform) to the canvas
-        canvas.AddPath(imagePath.Data);
+        // Add the image path to the active page
+        document.Add(imagePath);
 
         // Save the XPS document
         string outputPath = "output.xps";
         document.Save(outputPath);
+
         Console.WriteLine($"Saved {outputPath}");
     }
 }

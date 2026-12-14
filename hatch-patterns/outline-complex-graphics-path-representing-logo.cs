@@ -9,9 +9,9 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-gradient/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -19,42 +19,47 @@ class Program
 {
     static void Main()
     {
-        string outputPath = "logo_outPS.ps";
+        string outputPath = "logo_hatch.ps";
+
         using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
             PsSaveOptions options = new PsSaveOptions();
             PsDocument document = new PsDocument(outPsStream, options, false);
 
-            // Create a complex graphics path (star + ellipse)
+            // Create a star-shaped path (logo)
             GraphicsPath path = new GraphicsPath();
-
-            // Star shape
-            PointF[] starPoints = new PointF[]
+            PointF[] points = new PointF[]
             {
-                new PointF(0, 0),
-                new PointF(50, 150),
-                new PointF(100, 0),
-                new PointF(0, 100),
-                new PointF(100, 100)
+                new PointF(0, -50),
+                new PointF(14, -20),
+                new PointF(47, -15),
+                new PointF(23, 7),
+                new PointF(29, 40),
+                new PointF(0, 25),
+                new PointF(-29, 40),
+                new PointF(-23, 7),
+                new PointF(-47, -15),
+                new PointF(-14, -20)
             };
-            path.AddPolygon(starPoints);
+            // Translate to a visible position
+            Matrix translate = new Matrix();
+            translate.Translate(200, 200);
+            translate.TransformPoints(points);
+            path.AddPolygon(points);
 
-            // Add an ellipse overlapping the star
-            path.AddEllipse(new RectangleF(30, 30, 40, 40));
+            // Create a predefined hatch brush and pen
+            HatchBrush hatchBrush = new HatchBrush(HatchStyle.DiagonalCross, Color.Red, Color.Yellow);
+            Pen hatchPen = new Pen(hatchBrush, 4);
 
-            // Create a HatchBrush and a Pen based on it
-            HatchBrush hatchBrush = new HatchBrush(HatchStyle.DiagonalCross, Color.Blue, Color.Yellow);
-            Pen hatchPen = new Pen(hatchBrush, 5);
-
-            // Set the pen as current stroke and outline the path
+            // Set the pen as current stroke and draw the outline
             document.SetStroke(hatchPen);
             document.Draw(path);
 
-            // Close the page and save the document
+            // Finish page and save
             document.ClosePage();
             document.Save();
         }
 
-        Console.WriteLine($"Saved {Path.GetFullPath("logo_outPS.ps")}");
+        Console.WriteLine($"Saved {Path.GetFullPath("logo_hatch.ps")}");
     }
 }

@@ -17,30 +17,23 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document (default page is created)
         var document = new XpsDocument();
+        var canvas = document.AddCanvas();
 
-        // Path to the source image
-        string imagePath = "data/sample.jpg";
+        var rect = new RectangleF(0, 0, 200, 200);
+        var brush = document.CreateImageBrush("data/sample.png", rect, rect);
+        brush.TileMode = XpsTileMode.Tile;
 
-        // Destination rectangle for the image
-        var destRect = new RectangleF(0, 0, 200, 200);
+        var matrix = document.CreateMatrix(1, 0, 0, 1, 0, 0);
+        matrix.Skew(20, 0);
+        brush.Transform = matrix;
 
-        // Create an image brush for the image
-        XpsImageBrush imageBrush = document.CreateImageBrush(imagePath, destRect, destRect);
+        var geometry = document.Utils.CreateRectangle(rect);
+        var path = document.CreatePath(geometry);
+        path.Fill = brush;
 
-        // Create a matrix and apply a skew transformation
-        XpsMatrix matrix = document.CreateMatrix(1, 1, 0, 0, 0, 0);
-        matrix.Skew(20, 0); // Skew 20 degrees on X axis
-        // Assign the matrix to the brush (transform the image)
-        imageBrush.Transform = matrix;
+        canvas.Add(path);
 
-        // Create a rectangle geometry and a path, then fill it with the image brush
-        var rectGeometry = document.Utils.CreateRectangle(destRect);
-        XpsPath rectPath = document.AddPath(rectGeometry);
-        rectPath.Fill = imageBrush;
-
-        // Save the XPS document
         string outputPath = "output.xps";
         document.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");

@@ -9,6 +9,7 @@
 // Source: https://docs.aspose.com/page/net/convert/eps-to-jpg/
 // Verified: compiled and executed successfully (licensed)
 using System;
+using System.Drawing;
 using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
@@ -20,19 +21,29 @@ class Program
         string inputPath = Path.Combine("data", "sample.png");
         string outputPath = "output.eps";
 
-        using (FileStream pngStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
-        using (MemoryStream epsStream = new MemoryStream())
+        try
         {
-            PsSaveOptions saveOptions = new PsSaveOptions();
-            PsDocument.SaveImageAsEps(pngStream, epsStream, saveOptions);
-            epsStream.Position = 0;
-
-            using (FileStream outFile = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+            // Load PNG into Bitmap
+            using (Bitmap bitmap = new Bitmap(inputPath))
             {
-                epsStream.CopyTo(outFile);
-            }
-        }
+                // Prepare save options
+                PsSaveOptions saveOptions = new PsSaveOptions();
 
-        Console.WriteLine($"Saved {outputPath}");
+                // Save to EPS using a memory stream
+                using (MemoryStream ms = new MemoryStream())
+                {
+                    PsDocument.SaveImageAsEps(bitmap, ms, saveOptions);
+                    // Write the EPS data from memory stream to a file
+                    File.WriteAllBytes(outputPath, ms.ToArray());
+                }
+            }
+
+            Console.WriteLine($"Saved {outputPath}");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+            throw;
+        }
     }
 }

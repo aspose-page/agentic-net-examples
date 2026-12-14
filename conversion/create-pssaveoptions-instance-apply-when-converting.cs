@@ -17,19 +17,12 @@ class Program
 {
     static void Main()
     {
-        string inputPath = "input.png";
+        string inputPath = Path.Combine("data", "sample.emf");
         string outputPath = "output.eps";
 
-        // Create a simple 1x1 PNG image (transparent) as input.
-        byte[] pngBytes = Convert.FromBase64String(
-            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+XK6cAAAAASUVORK5CYII=");
-        File.WriteAllBytes(inputPath, pngBytes);
+        var options = new PsSaveOptions();
 
-        // Create PsSaveOptions instance.
-        PsSaveOptions saveOptions = new PsSaveOptions();
-
-        // Convert the image to EPS using file paths.
-        PsDocument.SaveImageAsEps(inputPath, outputPath, saveOptions);
+        PsDocument.SaveImageAsEps(inputPath, outputPath, options);
 
         Console.WriteLine($"Saved {outputPath}");
     }

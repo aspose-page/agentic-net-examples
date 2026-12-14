@@ -10,8 +10,9 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-shapes/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.Drawing;
 using System.IO;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -20,42 +21,24 @@ class Program
     static void Main()
     {
         string outputPath = "output.ps";
-
         using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
-            // Create default save options
             PsSaveOptions options = new PsSaveOptions();
-
-            // Create a one‑page PS document
             PsDocument document = new PsDocument(outPsStream, options, false);
 
-            // Save current graphics state
             document.WriteGraphicsSave();
+            document.Translate(100, 50);
 
-            // Translate the origin to (100, 50)
-            document.Translate(100f, 50f);
-
-            // Create a hatch brush to simulate a texture pattern
-            using (var hatchBrush = new System.Drawing.Drawing2D.HatchBrush(
-                       System.Drawing.Drawing2D.HatchStyle.Cross,
-                       Color.LightGray,
-                       Color.White))
+            using (Bitmap image = new Bitmap("data/sample.bmp"))
             {
-                // Set the hatch brush as the current paint
-                document.SetPaint(hatchBrush);
-
-                // Create a rectangle path
-                var rectPath = new System.Drawing.Drawing2D.GraphicsPath();
-                rectPath.AddRectangle(new RectangleF(0, 0, 200, 100));
-
-                // Fill the rectangle with the hatch brush
-                document.Fill(rectPath);
+                TextureBrush textureBrush = new TextureBrush(image, WrapMode.Tile);
+                document.SetPaint(textureBrush);
             }
 
-            // Restore the previous graphics state
-            document.WriteGraphicsRestore();
+            GraphicsPath rectPath = new GraphicsPath();
+            rectPath.AddRectangle(new RectangleF(0, 0, 200, 100));
+            document.Fill(rectPath);
 
-            // Close the page and save the document
             document.ClosePage();
             document.Save();
         }

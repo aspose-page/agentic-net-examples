@@ -12,6 +12,7 @@
 using System;
 using System.IO;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -19,60 +20,89 @@ class Program
 {
     static void Main()
     {
-        string outputPath = "output.ps";
-        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
+        string outputPath = "output_texture.ps";
+        try
         {
-            // Create save options with default settings
-            PsSaveOptions options = new PsSaveOptions();
-
-            // Create a 1‑paged PS document
-            PsDocument document = new PsDocument(outPsStream, options, false);
-
-            // Save current graphics state and translate
-            document.WriteGraphicsSave();
-            document.Translate(200, 100);
-
-            // Fill the rectangle with a solid brush
-            using (SolidBrush rectBrush = new SolidBrush(Color.LightGray))
+            using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
             {
-                document.SetPaint(rectBrush);
-                using (var rectPath = new System.Drawing.Drawing2D.GraphicsPath())
+                // Create save options with default settings
+                PsSaveOptions options = new PsSaveOptions();
+
+                // Create a single-page PS document
+                PsDocument document = new PsDocument(outPsStream, options, false);
+
+                // Save current graphics state
+                document.WriteGraphicsSave();
+
+                // Translate to a convenient origin (optional)
+                document.Translate(100, 100);
+
+                // Load texture image
+                using (Bitmap textureImage = new Bitmap("data/sample.bmp"))
                 {
-                    rectPath.AddRectangle(new RectangleF(0, 0, 200, 100));
-                    document.Fill(rectPath);
+                    // Create texture brush with tiling
+                    TextureBrush textureBrush = new TextureBrush(textureImage, WrapMode.Tile);
+
+                    // Apply scaling transform to the brush
+                    Matrix brushTransform = new Matrix(2, 0, 0, 1, 0, 0);
+                    textureBrush.Transform = brushTransform;
+
+                    // Set texture brush as current paint
+                    document.SetPaint(textureBrush);
                 }
-            }
 
-            // Outline the rectangle with a red pen
-            using (Pen redPen = new Pen(Color.Red, 2))
-            {
-                document.SetStroke(redPen);
-                using (var rectPath = new System.Drawing.Drawing2D.GraphicsPath())
+                // Create rectangle path
+                GraphicsPath rectPath = new GraphicsPath();
+                rectPath.AddRectangle(new RectangleF(0, 0, 200, 100));
+
+                // Fill rectangle with texture
+                document.Fill(rectPath);
+
+                // Set red stroke for rectangle outline
+                using (Pen redPen = new Pen(Color.Red, 2))
                 {
-                    rectPath.AddRectangle(new RectangleF(0, 0, 200, 100));
+                    document.SetStroke(redPen);
                     document.Draw(rectPath);
                 }
-            }
 
-            // Restore previous graphics state
-            document.WriteGraphicsRestore();
+                // Restore previous graphics state
+                document.WriteGraphicsRestore();
 
-            // Create a font for the text
-            using (Font font = new Font("Arial", 48))
-            {
-                // Fill and stroke the text with solid brushes/pens
-                using (SolidBrush textBrush = new SolidBrush(Color.Blue))
-                using (Pen blackPen = new Pen(Color.Black, 1))
+                // Prepare font
+                using (Font font = new Font("Arial", 36, FontStyle.Bold))
                 {
-                    document.FillAndStrokeText("Sample Text", font, 200, 250, textBrush, blackPen);
+                    // Fill and stroke text using texture brush for fill and black pen for stroke
+                    using (Bitmap textureImage = new Bitmap("data/sample.bmp"))
+                    {
+                        TextureBrush textBrush = new TextureBrush(textureImage, WrapMode.Tile);
+                        using (Pen blackPen = new Pen(Color.Black, 1))
+                        {
+                            document.FillAndStrokeText("Hello", font, 250, 150, textBrush, blackPen);
+                        }
+                    }
+
+                    // Outline text with a texture brush pen
+                    using (Bitmap textureImage = new Bitmap("data/sample.bmp"))
+                    {
+                        TextureBrush outlineBrush = new TextureBrush(textureImage, WrapMode.Tile);
+                        using (Pen outlinePen = new Pen(outlineBrush, 3))
+                        {
+                            document.OutlineText("World", font, 250, 200, outlinePen);
+                        }
+                    }
                 }
+
+                // Close the page and save the document
+                document.ClosePage();
+                document.Save();
             }
 
-            // Close the page and save the document
-            document.ClosePage();
-            document.Save();
+            Console.WriteLine($"Saved {outputPath}");
         }
-
-        Console.WriteLine($"Saved {outputPath}");
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+            throw;
+        }
     }
 }

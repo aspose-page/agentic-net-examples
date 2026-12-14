@@ -17,29 +17,34 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document with a default page
+        // Create a new empty XPS document
         var document = new XpsDocument();
 
-        // Create a solid black brush for the text
-        var blackBrush = document.CreateSolidColorBrush(Color.Black);
+        // Add a page (default size) and activate it
+        var page = document.AddPage();
 
-        // Create a font (using a common font family)
-        var font = document.CreateFont("Arial", FontStyle.Regular);
+        // Add a canvas to the active page
+        var canvas = document.AddCanvas();
 
-        // Create glyphs with right-to-left direction (BidiLevel = 1)
+        // Create a solid black brush for the text fill
+        var brush = document.CreateSolidColorBrush(Color.Black);
+
+        // Create glyphs with Arabic/Hebrew style text (example) and set right-to-left direction
         var glyphs = document.CreateGlyphs(
-            font,          // font resource
-            24f,           // font size
-            100f,          // origin X
-            100f,          // origin Y
-            ""             // language (optional)
+            "Arial",               // font family
+            24f,                   // font size
+            FontStyle.Regular,    // font style
+            100f,                  // origin X
+            100f,                  // origin Y
+            "שלום"                // sample right‑to‑left text
         );
 
-        glyphs.Fill = blackBrush;
+        // Apply the brush and set BidiLevel to 1 for RTL
+        glyphs.Fill = brush;
         glyphs.BidiLevel = 1;
 
-        // Add the glyphs to the active page
-        document.Add(glyphs);
+        // Add the glyphs to the canvas
+        canvas.Add(glyphs);
 
         // Save the XPS document
         string outputPath = "output.xps";

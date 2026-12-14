@@ -10,6 +10,8 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,22 +19,29 @@ class Program
 {
     static void Main()
     {
-        string outputPath = "ellipse.ps";
+        string outputPath = "ellipse_output.ps";
         using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
-            var options = new PsSaveOptions();
-            var document = new PsDocument(outPsStream, options, false);
+            PsSaveOptions options = new PsSaveOptions();
+            PsDocument document = new PsDocument(outPsStream, options, false);
 
-            var path = new System.Drawing.Drawing2D.GraphicsPath();
-            path.AddEllipse(new System.Drawing.RectangleF(100, 100, 200, 150));
+            using (GraphicsPath path = new GraphicsPath())
+            {
+                // Define ellipse bounds
+                RectangleF bounds = new RectangleF(250f, 100f, 150f, 100f);
+                path.AddEllipse(bounds);
 
-            document.SetPaint(new System.Drawing.SolidBrush(System.Drawing.Color.Blue));
-            document.Fill(path);
+                // Set fill color
+                document.SetPaint(new SolidBrush(Color.Orange));
+
+                // Fill the ellipse
+                document.Fill(path);
+            }
 
             document.ClosePage();
             document.Save();
         }
 
-        Console.WriteLine($"Saved {outputPath}");
+        Console.WriteLine($"Saved {Path.GetFullPath("ellipse_output.ps")}");
     }
 }

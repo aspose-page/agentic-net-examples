@@ -1,0 +1,72 @@
+{
+  "category": "Resizing",
+  "folder": "resizing",
+  "nuget_package": "Aspose.Page",
+  "nuget_version": "26.9.0",
+  "tfm": "net10.0",
+  "last_updated": "2026-12-14",
+  "total_examples": 3,
+  "examples": {
+    "extract-dimensions-extractepssize-save-dimensions-txt": {
+      "title": "Extract its dimensions with ExtractEpsSize",
+      "filename": "extract-dimensions-extractepssize-save-dimensions-txt.cs",
+      "description": "Load an EPS file, extract its dimensions with ExtractEpsSize, and save to dimensions.txt.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "ExtractEpsSize"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "extract-eps-dimensions-compute-size-0": {
+      "title": "Extract EPS dimensions",
+      "filename": "extract-eps-dimensions-compute-size-0.cs",
+      "description": "Extract EPS dimensions, compute new size as 0.75 of original in inches, apply SizeF, and save file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "CreateDirectory",
+        "ExtractEpsSize"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "scale-eps-factor-1-2-adjust": {
+      "title": "Scale EPS by factor 1",
+      "filename": "scale-eps-factor-1-2-adjust.cs",
+      "description": "Scale EPS by factor 1.2, adjust both width and height proportionally, and save as scaled_1point2.eps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Units",
+        "SaveImageAsEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    }
+  }
+}

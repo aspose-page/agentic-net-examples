@@ -10,38 +10,48 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Collections.Generic;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
-using System.Drawing;
 
 class Program
 {
     static void Main()
     {
-        // Prepare dummy EPS files
-        string dataDir = "data";
-        Directory.CreateDirectory(dataDir);
-        string firstEps = Path.Combine(dataDir, "first.eps");
-        File.WriteAllText(firstEps, "%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 100 100\nnewpath 0 0 moveto 100 0 lineto 100 100 lineto 0 100 lineto closepath stroke\nshowpage");
-
-        string[] additionalEps = new string[14];
-        for (int i = 0; i < additionalEps.Length; i++)
+        try
         {
-            string path = Path.Combine(dataDir, $"additional_{i + 1}.eps");
-            File.WriteAllText(path, "%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 100 100\nnewpath 0 0 moveto 100 0 lineto 100 100 lineto 0 100 lineto closepath stroke\nshowpage");
-            additionalEps[i] = path;
+            // Path to the first EPS file
+            string firstEps = Path.Combine("data", "sample.eps");
+            if (!File.Exists(firstEps))
+                throw new FileNotFoundException($"File not found: {firstEps}");
+
+            // Prepare fourteen additional EPS files
+            var additionalFiles = new List<string>();
+            for (int i = 0; i < 14; i++)
+            {
+                string source = (i % 2 == 0)
+                    ? Path.Combine("data", "sample.eps")
+                    : Path.Combine("data", "sample.alt.eps");
+                string dest = $"temp{i + 1}.eps";
+                File.Copy(source, dest, true);
+                additionalFiles.Add(dest);
+            }
+
+            // Load the first EPS document
+            var document = new PsDocument(firstEps);
+
+            // Prepare PDF save options
+            var pdfOptions = new PdfSaveOptions();
+
+            // Merge the additional EPS files and save as PDF
+            document.MergeToPdf("merged.pdf", additionalFiles.ToArray(), pdfOptions);
+
+            Console.WriteLine("Saved merged.pdf");
         }
-
-        // Load the first EPS file
-        PsDocument document = new PsDocument(firstEps);
-
-        // Note: Merging EPS files via PsDocument is not directly supported in this version.
-        // The example focuses on loading the first EPS and saving it as PDF.
-        // If merging were required, additional API calls would be needed.
-
-        string outputPdf = "output.pdf";
-        document.SaveAsPdf(outputPdf, new PdfSaveOptions());
-
-        Console.WriteLine($"Saved {outputPdf}");
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+            throw;
+        }
     }
 }

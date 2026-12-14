@@ -4,48 +4,53 @@
 // Tags: aspose-page, dotnet, csharp, brushes, xps, brush
 // Product: Aspose.Page for .NET 26.9.0
 // Target: net10.0
-// Source: https://docs.aspose.com/net/xps/working-with-visual-brush/
-// Source: https://docs.aspose.com/net/aspose-page-for-net-19-6-release-notes/
-// Source: https://docs.aspose.com/net/feature-list/
+// Source: https://docs.aspose.com/page/net/xps/working-with-visual-brush/
+// Source: https://docs.aspose.com/page/net/aspose-page-for-net-19-6-release-notes/
+// Source: https://docs.aspose.com/page/net/feature-list/
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.Drawing;
 using Aspose.Page.XPS;
-using Aspose.Page.XPS.XpsModel;
 
 class Program
 {
     static void Main()
     {
+        var document = new XpsDocument();
+
+        // Create a canvas that will serve as the visual for the visual brush
+        var visualCanvas = document.CreateCanvas();
+
+        // Create a vertical thin rectangle (line) for crosshatch
+        var verticalGeom = document.Utils.CreateRectangle(new RectangleF(45f, 0f, 10f, 100f));
+        var verticalPath = document.CreatePath(verticalGeom);
+        verticalPath.Fill = document.CreateSolidColorBrush(Color.Gray);
+        visualCanvas.Add(verticalPath);
+
+        // Create a horizontal thin rectangle (line) for crosshatch
+        var horizontalGeom = document.Utils.CreateRectangle(new RectangleF(0f, 45f, 100f, 10f));
+        var horizontalPath = document.CreatePath(horizontalGeom);
+        horizontalPath.Fill = document.CreateSolidColorBrush(Color.Gray);
+        visualCanvas.Add(horizontalPath);
+
+        // Create a visual brush from the visual canvas
+        var visualBrush = document.CreateVisualBrush(
+            visualCanvas,
+            new RectangleF(0f, 0f, 100f, 100f),   // viewbox
+            new RectangleF(0f, 0f, 100f, 100f)); // viewport
+
+        // Add a main canvas to the active page
+        var mainCanvas = document.AddCanvas();
+
+        // Create a larger rectangle that will be filled with the visual brush
+        var bigGeom = document.Utils.CreateRectangle(new RectangleF(0f, 0f, 200f, 200f));
+        var filledRect = document.CreatePath(bigGeom);
+        filledRect.Fill = visualBrush;
+        mainCanvas.Add(filledRect);
+
+        // Save the XPS document
         string outputPath = "output.xps";
-
-        using (var document = new XpsDocument())
-        {
-            // Create a canvas that will serve as the visual for the brush
-            XpsCanvas patternCanvas = document.CreateCanvas();
-
-            // Small black square in the pattern canvas
-            XpsPathGeometry smallRectGeom = document.Utils.CreateRectangle(new RectangleF(0, 0, 5, 5));
-            XpsPath smallRectPath = patternCanvas.AddPath(smallRectGeom);
-            smallRectPath.Fill = document.CreateSolidColorBrush(Color.Black);
-
-            // Create a visual brush from the pattern canvas
-            // Source rectangle defines the size of the visual content
-            // Viewport rectangle defines how the visual is tiled in the target area
-            RectangleF sourceRect = new RectangleF(0, 0, 10, 10);
-            RectangleF viewPortRect = new RectangleF(0, 0, 10, 10);
-            XpsVisualBrush visualBrush = document.CreateVisualBrush(patternCanvas, sourceRect, viewPortRect);
-
-            // Create a larger rectangle on the page and fill it with the visual brush
-            XpsPage page = document.Page;
-            XpsPathGeometry largeRectGeom = document.Utils.CreateRectangle(new RectangleF(50, 50, 200, 200));
-            XpsPath largeRectPath = document.AddPath(largeRectGeom);
-            largeRectPath.Fill = visualBrush;
-
-            // Save the XPS document
-            document.Save(outputPath);
-        }
-
+        document.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");
     }
 }

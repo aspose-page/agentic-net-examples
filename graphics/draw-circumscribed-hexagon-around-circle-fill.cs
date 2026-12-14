@@ -11,37 +11,35 @@
 using System;
 using System.Drawing;
 using Aspose.Page.XPS;
+using Aspose.Page.XPS.XpsModel;
 
 class Program
 {
     static void Main()
     {
-        // Create a new XPS document with a default page
-        var document = new XpsDocument();
+        // Create a new empty XPS document
+        XpsDocument document = new XpsDocument();
 
-        // Set page size
-        var page = document.AddPage();
-        page.Width = 500;
-        page.Height = 500;
+        // Get the active page (not used directly here)
+        XpsPage page = document.Page;
 
-        // Add a canvas to the active page
-        var canvas = document.AddCanvas();
+        // Add a canvas to the page
+        XpsCanvas canvas = document.AddCanvas();
 
-        // Define circle center and radius
-        var center = new PointF(250f, 250f);
+        // Define circle parameters
         float radius = 100f;
+        PointF center = new PointF(200f, 200f);
 
-        // Create geometries
-        var circleGeometry = document.Utils.CreateCircle(center, radius);
-        var hexagonGeometry = document.Utils.CreateRegularCircumscribedNGon(6, center, radius);
+        // Create a green solid color brush
+        XpsSolidColorBrush greenBrush = document.CreateSolidColorBrush(Color.Green);
 
-        // Add circle path (optional stroke)
-        var circlePath = canvas.AddPath(circleGeometry);
-        // You could set a stroke here if desired, e.g., circlePath.Stroke = document.CreateSolidColorBrush(Color.Black);
+        // Create a regular circumscribed hexagon (6 sides) around the circle
+        XpsPathGeometry hexagonGeometry = document.Utils.CreateRegularCircumscribedNGon(6, center, radius);
 
-        // Add hexagon path and fill it with green
-        var hexagonPath = canvas.AddPath(hexagonGeometry);
-        var greenBrush = document.CreateSolidColorBrush(Color.Green);
+        // Add the hexagon path to the canvas
+        XpsPath hexagonPath = canvas.AddPath(hexagonGeometry);
+
+        // Fill the hexagon with the green brush
         hexagonPath.Fill = greenBrush;
 
         // Save the XPS document

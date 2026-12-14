@@ -19,25 +19,28 @@ class Program
     {
         string outputPath = "output.eps";
 
-        // Create save options (default format is EPS)
-        var saveOptions = new PsSaveOptions();
+        // Create save options for EPS format
+        PsSaveOptions saveOptions = new PsSaveOptions();
+        saveOptions.SaveFormat = PsSaveFormat.EPS;
 
-        // Initialize EPS document with the output path and options
-        var document = new PsDocument(outputPath, saveOptions);
+        // Initialize a new EPS document
+        PsDocument document = new PsDocument(outputPath, saveOptions, false);
 
-        // Set page size (width, height) in points
-        document.SetPageSize(600, 800);
+        // Open a page with desired size (points)
+        document.OpenPage(400, 300);
 
-        // Open a new page at the origin
-        document.OpenPage(0, 0);
+        // Set paint (fill) to black
+        document.SetPaint(new SolidBrush(Color.Black));
 
-        // Define a font for the text annotation
-        var font = new Font("Helvetica", 12);
+        // Add text annotation
+        // Font: Arial, 24pt
+        Font textFont = new Font("Arial", 24, FontStyle.Regular);
+        // Position (x, y) in points
+        float x = 50f;
+        float y = 150f;
+        document.FillText("Sample EPS Text", textFont, x, y);
 
-        // Add a text annotation using ClipText (adds the text to the document)
-        document.ClipText("Hello EPS", font, 100, 100);
-
-        // Close the page and save the EPS file
+        // Close the page and save the document
         document.ClosePage();
         document.Save();
 

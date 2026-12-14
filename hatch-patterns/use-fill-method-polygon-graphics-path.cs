@@ -9,6 +9,8 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-gradient/
 // Verified: compiled and executed successfully (licensed)
 using System;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
@@ -19,24 +21,42 @@ class Program
     {
         string outputPath = "output.ps";
 
-        // Initialize save options and create a new document bound to the output file
+        // Create save options (default A4 size)
         PsSaveOptions options = new PsSaveOptions();
-        PsDocument document = new PsDocument(outputPath, options);
 
-        // Start a new page
-        document.OpenPage(0, 0);
-        document.WriteGraphicsSave();
+        // Create output stream for the PS document
+        using (FileStream outPsStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+        {
+            // Create a 1‑page PS document
+            PsDocument document = new PsDocument(outPsStream, options, false);
 
-        // No drawing operations are performed because the required graphics classes
-        // (GraphicsPath, HatchBrush, etc.) are not available in this version of Aspose.Page.
+            // Open a page with arbitrary size
+            document.OpenPage(500, 500);
 
-        // Finish drawing
-        document.WriteGraphicsRestore();
-        document.ClosePage();
+            // Define a polygon (triangle) path
+            GraphicsPath polygon = new GraphicsPath();
+            PointF[] points = new PointF[]
+            {
+                new PointF(100, 100),
+                new PointF(400, 100),
+                new PointF(250, 400)
+            };
+            polygon.AddPolygon(points);
 
-        // Save the document
-        document.Save();
+            // Set a hatch brush as current paint
+            HatchBrush hatchBrush = new HatchBrush(HatchStyle.DiagonalCross, Color.Red, Color.Yellow);
+            document.SetPaint(hatchBrush);
 
-        Console.WriteLine($"Saved {Path.GetFullPath(outputPath)}");
+            // Fill the polygon with the hatch pattern
+            document.Fill(polygon);
+
+            // Close the page
+            document.ClosePage();
+
+            // Save the document (already written to the stream)
+            document.Save();
+        }
+
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

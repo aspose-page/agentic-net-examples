@@ -9,8 +9,8 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-transformations/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
 using System.Drawing;
+using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -18,46 +18,48 @@ class Program
 {
     static void Main()
     {
-        string outputPath = "output.ps";
+        string outputPath = "custom_advances.ps";
 
-        // Create save options (default A4)
+        // Create save options (default A4 size)
         PsSaveOptions options = new PsSaveOptions();
 
-        // Create PS document writing to a file stream
-        using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+        // Create a new single‑page PS document
+        PsDocument document = new PsDocument(outputPath, options);
+
+        // Open the first (and only) page
+        document.OpenPage();
+
+        // Define the text and custom advances (in points)
+        string text = "HELLO";
+        float[] advances = new float[] { 0f, 20f, 15f, 25f, 10f }; // advance after each glyph
+
+        // Starting position
+        float startX = 50f;
+        float startY = 100f;
+
+        // Create a system font
+        Font font = new Font("Times New Roman", 48f, FontStyle.Bold);
+
+        // Move to the starting point
+        document.Translate(startX, startY);
+
+        // Draw each glyph with the specified advance
+        for (int i = 0; i < text.Length; i++)
         {
-            // The third parameter indicates whether the document is multi‑paged; false for single page
-            PsDocument document = new PsDocument(outStream, options, false);
+            // Draw the current character at the current origin (0,0)
+            document.FillText(text[i].ToString(), font, 0f, 0f);
 
-            // Open a page (default size)
-            document.OpenPage();
-
-            // Text to render
-            string text = "Hello";
-
-            // System font
-            Font font = new Font("Arial", 48, FontStyle.Bold);
-
-            // Starting position
-            float x = 50f;
-            float y = 200f;
-
-            // Custom advances for each glyph (in points)
-            float[] advances = { 30f, 45f, 40f, 50f, 35f };
-
-            for (int i = 0; i < text.Length; i++)
+            // Advance to the next position using the custom advance value
+            // (skip advance after the last glyph)
+            if (i < advances.Length - 1)
             {
-                // Render single character
-                document.FillText(text[i].ToString(), font, x, y);
-
-                // Move x by custom advance for next glyph
-                x += advances[i];
+                document.Translate(advances[i + 1], 0f);
             }
-
-            // Close the page and save the document
-            document.ClosePage();
-            document.Save();
         }
+
+        // Close the page and save the document
+        document.ClosePage();
+        document.Save();
 
         Console.WriteLine($"Saved {outputPath}");
     }

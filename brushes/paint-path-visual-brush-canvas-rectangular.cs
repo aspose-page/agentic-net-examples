@@ -19,28 +19,43 @@ class Program
     {
         // Create a new XPS document with a default page
         var document = new XpsDocument();
+        var page = document.AddPage(true);
+        page.Width = 600f;
+        page.Height = 800f;
 
-        // Create a canvas that will hold the grid pattern
-        XpsCanvas gridCanvas = document.CreateCanvas();
+        // Create a canvas that will hold the grid of small rectangles
+        var gridCanvas = document.CreateCanvas();
 
-        // Define a small rectangle geometry for the grid cell
-        XpsPathGeometry cellGeometry = document.Utils.CreateRectangle(new RectangleF(0, 0, 20, 20));
+        // Build a simple rectangular grid (5x5)
+        int rows = 5;
+        int cols = 5;
+        float cellSize = 20f;
+        float padding = 1f;
 
-        // Add the rectangle path to the canvas
-        XpsPath cellPath = gridCanvas.AddPath(cellGeometry);
-        cellPath.Stroke = document.CreateSolidColorBrush(Color.Black);
-        cellPath.StrokeThickness = 0.5f;
+        for (int i = 0; i < cols; i++)
+        {
+            for (int j = 0; j < rows; j++)
+            {
+                var rect = new RectangleF(i * cellSize + padding, j * cellSize + padding, cellSize - 2 * padding, cellSize - 2 * padding);
+                var geom = document.Utils.CreateRectangle(rect);
+                var path = gridCanvas.AddPath(geom);
+                path.Stroke = document.CreateSolidColorBrush(Color.LightGray);
+                path.StrokeThickness = 0.5f;
+            }
+        }
 
-        // Create a visual brush from the canvas (grid pattern)
-        XpsVisualBrush visualBrush = document.CreateVisualBrush(
-            gridCanvas,
-            new RectangleF(0, 0, 20, 20),   // viewbox (source rectangle)
-            new RectangleF(0, 0, 20, 20));  // viewport (target rectangle)
+        // Create a visual brush that uses the grid canvas as its visual source
+        var viewBox = new RectangleF(0, 0, cols * cellSize, rows * cellSize);
+        var viewport = new RectangleF(0, 0, cols * cellSize, rows * cellSize);
+        var visualBrush = document.CreateVisualBrush(gridCanvas, viewBox, viewport);
 
-        // Create a larger rectangle on the page and fill it with the visual brush
-        XpsPathGeometry bigRectGeometry = document.Utils.CreateRectangle(new RectangleF(0, 0, 200, 200));
-        XpsPath bigRectPath = document.AddPath(bigRectGeometry);
-        bigRectPath.Fill = visualBrush;
+        // Create a larger rectangle on the main page and fill it with the visual brush
+        var bigRect = new RectangleF(100, 100, 300, 300);
+        var bigGeom = document.Utils.CreateRectangle(bigRect);
+        var bigPath = document.AddPath(bigGeom);
+        bigPath.Fill = visualBrush;
+        bigPath.Stroke = document.CreateSolidColorBrush(Color.Black);
+        bigPath.StrokeThickness = 1f;
 
         // Save the XPS document
         string outputPath = "output.xps";

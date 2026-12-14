@@ -1,0 +1,605 @@
+{
+  "category": "Shapes",
+  "folder": "shapes",
+  "nuget_package": "Aspose.Page",
+  "nuget_version": "26.9.0",
+  "tfm": "net10.0",
+  "last_updated": "2026-12-14",
+  "total_examples": 29,
+  "examples": {
+    "add-both-rectangle-ellipse-assign-fill": {
+      "title": "Add both rectangle",
+      "filename": "add-both-rectangle-ellipse-assign-fill.cs",
+      "description": "Create a PS file, add both rectangle and ellipse, assign fill to one and stroke to the other, then close the page and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "AddEllipse"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-ellipse-both-fill-stroke-colors": {
+      "title": "Add an ellipse",
+      "filename": "add-ellipse-both-fill-stroke-colors.cs",
+      "description": "Create a PsDocument, add an ellipse, set both fill and stroke colors, then close and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-ellipse-fill-solid-color-export": {
+      "title": "Add an ellipse",
+      "filename": "add-ellipse-fill-solid-color-export.cs",
+      "description": "Create a PS document, add an ellipse, set its fill to a solid color, and export.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-ellipse-graphicspath-stroke-path": {
+      "title": "Add an ellipse to a GraphicsPath",
+      "filename": "add-ellipse-graphicspath-stroke-path.cs",
+      "description": "Create a PS document, add an ellipse to a GraphicsPath, stroke the path, and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-ellipse-shape-fill-color-save": {
+      "title": "Add an ellipse shape",
+      "filename": "add-ellipse-shape-fill-color-save.cs",
+      "description": "Create a PsDocument, add an ellipse shape, set its fill color, and save using default options.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes",
+        "shape"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-rectangle-apply-stroke-outline-close": {
+      "title": "Add a rectangle",
+      "filename": "add-rectangle-apply-stroke-outline-close.cs",
+      "description": "Generate a PS document, add a rectangle, apply a stroke outline, then close the page and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-rectangle-ellipse-shapes-distinct-fill": {
+      "title": "Add rectangle",
+      "filename": "add-rectangle-ellipse-shapes-distinct-fill.cs",
+      "description": "Create PsDocument, add rectangle and ellipse shapes with distinct fill and stroke settings, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "AddEllipse"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-rectangle-fill-paint-add-ellipse": {
+      "title": "Add a rectangle with fill paint",
+      "filename": "add-rectangle-fill-paint-add-ellipse.cs",
+      "description": "Create a PS file, add a rectangle with fill paint, then add an ellipse with stroke outline, then close the page and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "AddEllipse"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-rectangle-graphicspath-fill-path": {
+      "title": "Add a rectangle to a GraphicsPath",
+      "filename": "add-rectangle-graphicspath-fill-path.cs",
+      "description": "Create a PS document, add a rectangle to a GraphicsPath, fill the path, and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "apply-custom-pssaveoptions-add-filled-rectangle": {
+      "title": "Apply custom PsSaveOptions",
+      "filename": "apply-custom-pssaveoptions-add-filled-rectangle.cs",
+      "description": "Generate a PsDocument, apply custom PsSaveOptions, add a filled rectangle, then close the page and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "apply-custom-pssaveoptions-page-size-draw": {
+      "title": "Apply custom PsSaveOptions for page size",
+      "filename": "apply-custom-pssaveoptions-page-size-draw.cs",
+      "description": "Generate a PS document, apply custom PsSaveOptions for page size, draw a filled rectangle, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "build-one-page-psdocument-draw-ellipse": {
+      "title": "Build a one‑page PsDocument",
+      "filename": "build-one-page-psdocument-draw-ellipse.cs",
+      "description": "Build a one‑page PsDocument, draw an ellipse with fill paint, then close page and export.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-one-page-psdocument-draw-rectangle": {
+      "title": "Create a one‑page PsDocument",
+      "filename": "create-one-page-psdocument-draw-rectangle.cs",
+      "description": "Create a one‑page PsDocument, draw a rectangle with custom fill, then save using A4 size options.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PageConstants",
+        "PsDocument",
+        "AddRectangle"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-one-paged-psdocument-add-both": {
+      "title": "Create a one‑paged PsDocument",
+      "filename": "create-one-paged-psdocument-add-both.cs",
+      "description": "Create a one‑paged PsDocument, add both rectangle and ellipse shapes, then close page and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "AddEllipse"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-output-stream-build-ps-document": {
+      "title": "Create an output stream",
+      "filename": "create-output-stream-build-ps-document.cs",
+      "description": "Create an output stream, build a PS document with an ellipse, set its stroke, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-output-stream-configure-pssaveoptions-custom": {
+      "title": "Create an output stream",
+      "filename": "create-output-stream-configure-pssaveoptions-custom.cs",
+      "description": "Create an output stream, configure PsSaveOptions with custom settings, add a rectangle, and save file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-output-stream-initialize-psdocument-add": {
+      "title": "Create an output stream",
+      "filename": "create-output-stream-initialize-psdocument-add.cs",
+      "description": "Create an output stream, initialize PsDocument, add an ellipse with stroke, close page, and save file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-output-stream-instantiate-psdocument-add": {
+      "title": "Create an output stream",
+      "filename": "create-output-stream-instantiate-psdocument-add.cs",
+      "description": "Create an output stream, instantiate a PsDocument, add a rectangle with stroke, and write the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-output-stream-instantiate-pssaveoptions-a4": {
+      "title": "Create an output stream",
+      "filename": "create-output-stream-instantiate-pssaveoptions-a4.cs",
+      "description": "Create an output stream, instantiate PsSaveOptions with A4 size, and save a document containing an ellipse.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "default-pssaveoptions-draw-rectangle-close-page": {
+      "title": "With default PsSaveOptions",
+      "filename": "default-pssaveoptions-draw-rectangle-close-page.cs",
+      "description": "Build a PsDocument with default PsSaveOptions, draw a rectangle, then close the page and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-psdocument-stroke-properties-ellipse-export": {
+      "title": "Initialize a PsDocument",
+      "filename": "initialize-psdocument-stroke-properties-ellipse-export.cs",
+      "description": "Initialize a PsDocument, set stroke properties for an ellipse, and export the result using default save options.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "instantiate-psdocument-add-rectangle-fill-paint": {
+      "title": "Instantiate PsDocument",
+      "filename": "instantiate-psdocument-add-rectangle-fill-paint.cs",
+      "description": "Instantiate PsDocument, add a rectangle with fill paint, then apply a custom stroke and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "instantiate-pssaveoptions-default-settings-add-rectangle": {
+      "title": "Instantiate PsSaveOptions with default settings",
+      "filename": "instantiate-pssaveoptions-default-settings-add-rectangle.cs",
+      "description": "Instantiate PsSaveOptions with default settings, add a rectangle shape, and generate the final PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes",
+        "shape"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "output-stream-add-rectangle-apply-stroke": {
+      "title": "Using an output stream",
+      "filename": "output-stream-add-rectangle-apply-stroke.cs",
+      "description": "Create a PS document using an output stream, add a rectangle, apply stroke, and save with A4 size.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "output-stream-add-rectangle-shape": {
+      "title": "With an output stream",
+      "filename": "output-stream-add-rectangle-shape.cs",
+      "description": "Create a PsDocument with an output stream, add a rectangle shape, and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes",
+        "shape"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "use-cross-platform-drawing-backend-create": {
+      "title": "Use the cross-platform drawing backend to create a rectangle",
+      "filename": "use-cross-platform-drawing-backend-create.cs",
+      "description": "Use the cross-platform drawing backend to create a rectangle, assign a paint color, and output the PS document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "use-cross-platform-drawing-backend-namespace": {
+      "title": "Use the cross-platform drawing backend namespace to draw a rectangle with custom fill colo",
+      "filename": "use-cross-platform-drawing-backend-namespace.cs",
+      "description": "Use the cross-platform drawing backend namespace to draw a rectangle with custom fill color and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "use-default-pssaveoptions-add-ellipse-fill": {
+      "title": "Use default PsSaveOptions",
+      "filename": "use-default-pssaveoptions-add-ellipse-fill.cs",
+      "description": "Use default PsSaveOptions, add an ellipse with fill paint, close the page, and generate PS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "use-default-pssaveoptions-save-ps-document": {
+      "title": "Use default PsSaveOptions to save a PS document that contains a rectangle with a custom fi",
+      "filename": "use-default-pssaveoptions-save-ps-document.cs",
+      "description": "Use default PsSaveOptions to save a PS document that contains a rectangle with a custom fill.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "shapes"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    }
+  }
+}

@@ -17,34 +17,19 @@ class Program
 {
     static void Main()
     {
-        // Ensure data directory exists
-        string dataDir = "data";
-        if (!Directory.Exists(dataDir))
-            Directory.CreateDirectory(dataDir);
+        string firstPs = Path.Combine("data", "sample.ps");
+        string[] otherPs = new string[]
+        {
+            Path.Combine("data", "sample.alt.ps"),
+            Path.Combine("data", "sample.eps"),
+            Path.Combine("data", "sample.alt.eps")
+        };
 
-        // Create simple PostScript files
-        string firstPs = Path.Combine(dataDir, "first.ps");
-        string secondPs = Path.Combine(dataDir, "second.ps");
-        string thirdPs = Path.Combine(dataDir, "third.ps");
-        string fourthPs = Path.Combine(dataDir, "fourth.ps");
+        var document = new PsDocument(firstPs);
+        var pdfOptions = new PdfSaveOptions();
 
-        string psContent = "%!PS-Adobe-3.0\nnewpath 0 0 moveto 200 200 lineto stroke\nshowpage";
+        document.MergeToPdf("merged.pdf", otherPs, pdfOptions);
 
-        File.WriteAllText(firstPs, psContent);
-        File.WriteAllText(secondPs, psContent);
-        File.WriteAllText(thirdPs, psContent);
-        File.WriteAllText(fourthPs, psContent);
-
-        // Load the first PS file
-        PsDocument document = new PsDocument(firstPs);
-
-        // Prepare PDF output path and options
-        string outputPdf = "merged.pdf";
-        PdfSaveOptions options = new PdfSaveOptions();
-
-        // Save the first document as PDF (merge functionality not available in PsDocument)
-        document.SaveAsPdf(outputPdf, options);
-
-        Console.WriteLine($"Saved {outputPdf}");
+        Console.WriteLine("Saved merged.pdf");
     }
 }

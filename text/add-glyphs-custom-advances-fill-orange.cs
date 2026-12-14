@@ -10,7 +10,6 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.Drawing;
-using System.IO;
 using Aspose.Page;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
@@ -20,36 +19,47 @@ class Program
 {
     static void Main()
     {
-        string outputPath = "output.ps";
+        string outputPath = "custom_glyphs.ps";
 
         // Create save options (default A4 page)
         PsSaveOptions options = new PsSaveOptions();
 
-        // Create the PS document with a file stream
-        using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+        // Initialize a new PostScript document
+        PsDocument document = new PsDocument(outputPath, options);
+
+        // Open a page (optional, defaults to A4 if not called)
+        document.OpenPage(595f, 842f); // width and height in points (A4)
+
+        // Fetch a custom font (ensure the font is available on the system)
+        DrFont drFont = ExternalFontCache.FetchDrFont("Arial", 48f, FontStyle.Regular);
+
+        // Text to render and custom advances (in points)
+        string text = "HELLO";
+        float[] advances = { 30f, 40f, 35f, 45f, 30f }; // custom advance for each glyph
+
+        float startX = 50f;
+        float startY = 400f;
+        float currentX = startX;
+
+        // Render each glyph with its custom advance
+        for (int i = 0; i < text.Length; i++)
         {
-            PsDocument document = new PsDocument(outStream, options);
+            string glyph = text[i].ToString();
+            document.FillAndStrokeText(
+                glyph,
+                drFont,
+                currentX,
+                startY,
+                new SolidBrush(Color.Orange),
+                new Pen(Color.Blue, 2f));
 
-            // Open a page (default size)
-            document.OpenPage(0, 0);
-
-            // Fetch a custom DrFont (used for custom advances if needed)
-            DrFont drFont = ExternalFontCache.FetchDrFont("Arial", 48f, FontStyle.Regular);
-
-            // Example text
-            string text = "Custom Advances";
-
-            // Use a regular System.Drawing.Font for drawing (the DrFont can be used for metrics if required)
-            using (Font sysFont = new Font("Arial", 48f, FontStyle.Regular))
-            {
-                // Clip the text region (as a placeholder for more complex operations)
-                document.ClipText(text, sysFont, 50f, 200f);
-            }
-
-            // Close the page and save the document
-            document.ClosePage();
-            document.Save();
+            // Move to next position using custom advance
+            currentX += advances[i];
         }
+
+        // Close the page and save the document
+        document.ClosePage();
+        document.Save();
 
         Console.WriteLine($"Saved {outputPath}");
     }

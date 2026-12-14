@@ -9,9 +9,9 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-textures/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -19,20 +19,21 @@ class Program
 {
     static void Main()
     {
-        string inputPath = Path.Combine("data", "sample.png");
+        string inputPath = Path.Combine("data", "sample.transparent.png");
         string outputPath = "output.ps";
 
-        using (FileStream outPsStream = new FileStream(outputPath, FileMode.Create))
+        using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
         {
-            PsSaveOptions options = new PsSaveOptions(); // default A4 size
-            PsDocument document = new PsDocument(outPsStream, options, false);
+            PsSaveOptions options = new PsSaveOptions();
+            options.PageSize = new Aspose.Page.Drawing.Size(595, 842); // A4 size in points
+            options.Transparent = true;
 
+            PsDocument document = new PsDocument(outStream, options);
             document.WriteGraphicsSave();
-            document.Translate(20, 100);
 
             using (Bitmap image = new Bitmap(inputPath))
             {
-                Matrix transform = new Matrix(1, 0, 0, 1, 100, 0);
+                Matrix transform = new Matrix(1, 0, 0, 1, 100, 100);
                 document.DrawTransparentImage(image, transform, 255);
             }
 

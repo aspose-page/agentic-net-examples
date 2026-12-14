@@ -10,8 +10,9 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-shapes/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
 using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -20,40 +21,51 @@ class Program
     static void Main()
     {
         string outputPath = "output.ps";
-
-        // Create save options with default values
-        PsSaveOptions options = new PsSaveOptions();
-
-        // Create a new PS document with an output stream
-        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
+        using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
         {
-            PsDocument document = new PsDocument(outPsStream, options, false);
+            PsSaveOptions options = new PsSaveOptions();
+            // single-page document
+            PsDocument document = new PsDocument(outStream, options, false);
 
             // First textured rectangle at (100, 100)
             document.WriteGraphicsSave();
             document.Translate(100, 100);
-            using (var brush = new SolidBrush(Color.LightGray))
+            using (Bitmap bmp = new Bitmap("data/sample.bmp"))
             {
+                TextureBrush brush = new TextureBrush(bmp, WrapMode.Tile);
                 document.SetPaint(brush);
-                var rect1 = new System.Drawing.Drawing2D.GraphicsPath();
-                rect1.AddRectangle(new RectangleF(0, 0, 200, 100));
-                document.Fill(rect1);
+                GraphicsPath rect = new GraphicsPath();
+                rect.AddRectangle(new RectangleF(0, 0, 200, 100));
+                document.Fill(rect);
             }
             document.WriteGraphicsRestore();
 
             // Second textured rectangle at (350, 200)
             document.WriteGraphicsSave();
             document.Translate(350, 200);
-            using (var brush = new SolidBrush(Color.LightBlue))
+            using (Bitmap bmp = new Bitmap("data/sample.bmp"))
             {
+                TextureBrush brush = new TextureBrush(bmp, WrapMode.Tile);
                 document.SetPaint(brush);
-                var rect2 = new System.Drawing.Drawing2D.GraphicsPath();
-                rect2.AddRectangle(new RectangleF(0, 0, 150, 150));
-                document.Fill(rect2);
+                GraphicsPath rect = new GraphicsPath();
+                rect.AddRectangle(new RectangleF(0, 0, 150, 150));
+                document.Fill(rect);
             }
             document.WriteGraphicsRestore();
 
-            // Close the page and save the document
+            // Third textured rectangle at (200, 400)
+            document.WriteGraphicsSave();
+            document.Translate(200, 400);
+            using (Bitmap bmp = new Bitmap("data/sample.bmp"))
+            {
+                TextureBrush brush = new TextureBrush(bmp, WrapMode.Tile);
+                document.SetPaint(brush);
+                GraphicsPath rect = new GraphicsPath();
+                rect.AddRectangle(new RectangleF(0, 0, 250, 80));
+                document.Fill(rect);
+            }
+            document.WriteGraphicsRestore();
+
             document.ClosePage();
             document.Save();
         }

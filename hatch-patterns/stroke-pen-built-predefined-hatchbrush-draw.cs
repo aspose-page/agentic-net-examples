@@ -10,6 +10,8 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -18,22 +20,32 @@ class Program
     static void Main()
     {
         string outputPath = "output.ps";
-        using (var outStream = new FileStream(outputPath, FileMode.Create))
+        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
-            var options = new PsSaveOptions();
-            var document = new PsDocument(outStream, options);
+            PsSaveOptions options = new PsSaveOptions();
+            PsDocument document = new PsDocument(outPsStream, options, false);
 
-            // Open a page (width, height) in points
-            document.OpenPage(595f, 842f); // A4 size
+            // Define a polygon
+            GraphicsPath path = new GraphicsPath();
+            PointF[] points = new PointF[]
+            {
+                new PointF(100, 100),
+                new PointF(200, 50),
+                new PointF(300, 100),
+                new PointF(250, 200),
+                new PointF(150, 200)
+            };
+            path.AddPolygon(points);
 
-            // Define polygon points
-            int[] xPoints = { 100, 200, 250, 150, 50 };
-            int[] yPoints = { 100, 80, 200, 250, 180 };
-            int nPoints = xPoints.Length;
+            // Create a hatch brush and pen for stroking
+            HatchBrush hatchBrush = new HatchBrush(HatchStyle.DiagonalCross, Color.Blue, Color.Yellow);
+            Pen pen = new Pen(hatchBrush, 3);
+            document.SetStroke(pen);
 
-            // Draw the polygon
-            document.DrawPolygon(xPoints, yPoints, nPoints);
+            // Draw the polygon outline
+            document.Draw(path);
 
+            // Close page and save
             document.ClosePage();
             document.Save();
         }

@@ -10,6 +10,8 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,24 +19,28 @@ class Program
 {
     static void Main()
     {
-        string inputPath = Path.Combine("data", "sample.png");
+        string dataDir = Path.Combine("data");
+        string inputPath = Path.Combine(dataDir, "sample.transparent.png");
         string outputPath = "output.ps";
 
-        try
+        using (FileStream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
-            using (FileStream imageStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
-            using (FileStream outPsStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+            PsSaveOptions options = new PsSaveOptions();
+            PsDocument document = new PsDocument(outPsStream, options, false);
+
+            document.WriteGraphicsSave();
+
+            using (Bitmap image = new Bitmap(inputPath))
             {
-                PsSaveOptions options = new PsSaveOptions(); // default options
-                PsDocument.SaveImageAsEps(imageStream, outPsStream, options);
+                Matrix matrix = new Matrix(1, 0, 0, 1, 0, 0);
+                document.DrawTransparentImage(image, matrix, 255);
             }
 
-            Console.WriteLine($"Saved {outputPath}");
+            document.WriteGraphicsRestore();
+            document.ClosePage();
+            document.Save();
         }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

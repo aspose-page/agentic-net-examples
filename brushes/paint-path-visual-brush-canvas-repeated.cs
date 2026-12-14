@@ -20,38 +20,37 @@ class Program
         // Create a new XPS document with a default page
         var document = new XpsDocument();
 
-        // Prepare a canvas that will serve as the visual source for the brush
-        var motifCanvas = document.CreateCanvas();
+        // Build a canvas that will serve as the visual content for the brush
+        XpsCanvas motifCanvas = document.CreateCanvas();
 
-        // Create a simple motif: a grid of red circles
-        int rows = 4;
-        int cols = 4;
-        float spacing = 30f;
-        float radius = 10f;
-        var redBrush = document.CreateSolidColorBrush(Color.Red);
+        // Add a star shape to the canvas
+        var starPath = motifCanvas.AddPath(document.CreatePathGeometry(
+            "M 25,0 L 31,18 L 50,18 L 35,29 L 41,47 L 25,36 L 9,47 L 15,29 L 0,18 L 19,18 Z"));
+        starPath.Fill = document.CreateSolidColorBrush(Color.Gold);
 
-        for (int i = 0; i < cols; i++)
+        // Add a second star shifted to the right
+        var starPath2 = motifCanvas.AddPath(document.CreatePathGeometry(
+            "M 75,0 L 81,18 L 100,18 L 85,29 L 91,47 L 75,36 L 59,47 L 65,29 L 50,18 L 69,18 Z"));
+        starPath2.Fill = document.CreateSolidColorBrush(Color.Gold);
+
+        // Create a visual brush from the canvas, set it to tile
+        XpsVisualBrush visualBrush = document.CreateVisualBrush(
+            motifCanvas,
+            new RectangleF(0, 0, 100, 100),   // viewbox
+            new RectangleF(0, 0, 100, 100));  // viewport
+        visualBrush.TileMode = XpsTileMode.Tile;
+
+        // Create two pages and fill each with a rectangle painted by the visual brush
+        for (int i = 0; i < 2; i++)
         {
-            for (int j = 0; j < rows; j++)
-            {
-                var center = new PointF(i * spacing + radius, j * spacing + radius);
-                var circleGeom = document.Utils.CreateCircle(center, radius);
-                var circlePath = motifCanvas.AddPath(circleGeom);
-                circlePath.Fill = redBrush;
-            }
+            // Add and activate a new page
+            document.AddPage(true);
+
+            // Add a rectangle covering the page area
+            var rectPath = document.AddPath(document.CreatePathGeometry(
+                "M 0,0 L 600,0 L 600,800 L 0,800 Z"));
+            rectPath.Fill = visualBrush;
         }
-
-        // Define the visual brush using the motif canvas
-        var viewBox = new RectangleF(0, 0, cols * spacing, rows * spacing);
-        var viewport = new RectangleF(0, 0, cols * spacing, rows * spacing);
-        var visualBrush = document.CreateVisualBrush(motifCanvas, viewBox, viewport);
-
-        // Create a larger rectangle on the main page and fill it with the visual brush
-        var rectGeom = document.Utils.CreateRectangle(new RectangleF(50, 50, 200, 200));
-        var rectPath = document.AddPath(rectGeom);
-        rectPath.Fill = visualBrush;
-        rectPath.Stroke = document.CreateSolidColorBrush(Color.Black);
-        rectPath.StrokeThickness = 1f;
 
         // Save the XPS document
         string outputPath = "output.xps";

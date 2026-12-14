@@ -10,6 +10,8 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -18,22 +20,32 @@ class Program
     static void Main()
     {
         string outputPath = "output.ps";
-        string imagePath = Path.Combine("data", "sample.jpg");
 
-        try
+        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
-            // Create save options (default A4 size)
             PsSaveOptions options = new PsSaveOptions();
 
-            // Directly convert the image to a PostScript document without using System.Drawing.Bitmap
-            PsDocument.SaveImageAsEps(imagePath, outputPath, options);
+            // Create a 1‑page PS document (not multipaged)
+            PsDocument document = new PsDocument(outPsStream, options, false);
 
-            Console.WriteLine($"Saved {outputPath}");
+            document.WriteGraphicsSave();
+
+            // Load the bitmap and add it as an opaque image
+            using (Bitmap image = new Bitmap("data/sample.bmp"))
+            {
+                Matrix transform = new Matrix(); // identity matrix
+                document.DrawImage(image, transform, Color.Empty);
+            }
+
+            document.WriteGraphicsRestore();
+
+            // Close the current page before saving
+            document.ClosePage();
+
+            // Save the document to the output stream
+            document.Save();
         }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+
+        Console.WriteLine($"Saved {Path.GetFullPath(outputPath)}");
     }
 }

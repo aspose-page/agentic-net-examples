@@ -1,0 +1,1452 @@
+{
+  "category": "Text",
+  "folder": "text",
+  "nuget_package": "Aspose.Page",
+  "nuget_version": "26.9.0",
+  "tfm": "net10.0",
+  "last_updated": "2026-12-14",
+  "total_examples": 69,
+  "examples": {
+    "add-custom-drfont-text-fill-default": {
+      "title": "Add custom DrFont text",
+      "filename": "add-custom-drfont-text-fill-default.cs",
+      "description": "Create a PsDocument, add custom DrFont text, fill default color, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "DrFont",
+        "ExternalFontCache"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-custom-drfont-text-fill-orange": {
+      "title": "Add custom DrFont text",
+      "filename": "add-custom-drfont-text-fill-orange.cs",
+      "description": "Create a PsDocument, add custom DrFont text, fill orange and outline using custom DrFont, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "DrFont",
+        "ExternalFontCache"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-custom-drfont-text-outline-custom": {
+      "title": "Add custom DrFont text",
+      "filename": "add-custom-drfont-text-outline-custom.cs",
+      "description": "Create a PsDocument, add custom DrFont text, outline using custom DrFont, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "DrFont",
+        "ExternalFontCache"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-custom-fonts-folder-pssaveoptions-use": {
+      "title": "Add a custom fonts folder to PsSaveOptions",
+      "filename": "add-custom-fonts-folder-pssaveoptions-use.cs",
+      "description": "Create a PsDocument, add a custom fonts folder to PsSaveOptions, use DrFont text, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "DrFont",
+        "ExternalFontCache"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-glyph-text-change-origin-coordinates": {
+      "title": "Add glyph text",
+      "filename": "add-glyph-text-change-origin-coordinates.cs",
+      "description": "Create an XPS document, add glyph text, change its origin coordinates, and save the XPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsFont",
+        "XpsGlyphs"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-glyphs-custom-advances-fill-orange": {
+      "title": "Add glyphs with custom advances",
+      "filename": "add-glyphs-custom-advances-fill-orange.cs",
+      "description": "Create a PsDocument, add glyphs with custom advances, fill orange and outline using custom DrFont, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "DrFont",
+        "ExternalFontCache"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-glyphs-custom-advances-fill-system": {
+      "title": "Add glyphs with custom advances",
+      "filename": "add-glyphs-custom-advances-fill-system.cs",
+      "description": "Create a PsDocument, add glyphs with custom advances, set fill using System.Drawing.Color, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-glyphs-custom-advances-outline-custom": {
+      "title": "Add glyphs with custom advances",
+      "filename": "add-glyphs-custom-advances-outline-custom.cs",
+      "description": "Create a PsDocument, add glyphs with custom advances, set outline using custom DrFont, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "DrFont",
+        "ExternalFontCache"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-individual-glyphs-specified-positions": {
+      "title": "Add individual glyphs with specified positions",
+      "filename": "add-individual-glyphs-specified-positions.cs",
+      "description": "Create an XpsDocument, add individual glyphs with specified positions, then save the XPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateGlyphs",
+        "CreateSolidColorBrush",
+        "Add"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-multiple-pages-each-custom-drfont": {
+      "title": "Add multiple pages",
+      "filename": "add-multiple-pages-each-custom-drfont.cs",
+      "description": "Create a PsDocument, add multiple pages, each with custom DrFont text, close pages, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "DrFont",
+        "ExternalFontCache"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-multiple-pages-each-glyphs-having": {
+      "title": "Add multiple pages",
+      "filename": "add-multiple-pages-each-glyphs-having.cs",
+      "description": "Create a PsDocument, add multiple pages, each with glyphs having custom advances, close pages, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-multiple-pages-place-system-font": {
+      "title": "Add multiple pages",
+      "filename": "add-multiple-pages-place-system-font.cs",
+      "description": "Create a PsDocument, add multiple pages, place system font text on each page, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "font",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-second-page-different-text-direction": {
+      "title": "Add a second page with a different text direction",
+      "filename": "add-second-page-different-text-direction.cs",
+      "description": "Create an XPS document, add a second page with a different text direction, and save the XPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps",
+        "page"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateFont",
+        "CreateGlyphs",
+        "CreateSolidColorBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-second-page-place-text-different": {
+      "title": "Add a second page",
+      "filename": "add-second-page-place-text-different.cs",
+      "description": "Create an XPS document, add a second page, place text with a different brush, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps",
+        "page",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddCanvas",
+        "CreateSolidColorBrush",
+        "AddGlyphs"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-system-font-text-apply-bold": {
+      "title": "Add system font text",
+      "filename": "add-system-font-text-apply-bold.cs",
+      "description": "Create a PsDocument, add system font text, apply bold font styling, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "font"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-system-font-text-apply-combined": {
+      "title": "Add system font text",
+      "filename": "add-system-font-text-apply-combined.cs",
+      "description": "Create a PsDocument, add system font text, apply combined bold and italic font styling, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "font"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-system-font-text-apply-italic": {
+      "title": "Add system font text",
+      "filename": "add-system-font-text-apply-italic.cs",
+      "description": "Create a PsDocument, add system font text, apply italic font styling, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "font"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-system-font-text-apply-underline": {
+      "title": "Add system font text",
+      "filename": "add-system-font-text-apply-underline.cs",
+      "description": "Create a PsDocument, add system font text, apply underline font styling, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "font"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-system-font-text-close-current": {
+      "title": "Add system font text",
+      "filename": "add-system-font-text-close-current.cs",
+      "description": "Create a PsDocument, add system font text, close current page, start new page, add more text, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "font",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-system-font-text-documented-text": {
+      "title": "Add system-font text using documented text origin coordinates",
+      "filename": "add-system-font-text-documented-text.cs",
+      "description": "Create a PS document, add system-font text using documented text origin coordinates, and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "font"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-system-font-text-fill-orange-outline": {
+      "title": "Add system font text",
+      "filename": "add-system-font-text-fill-orange-outline.cs",
+      "description": "Create a PsDocument, add system font text, fill orange and outline using custom DrFont, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "font"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "ExternalFontCache",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-system-font-text-fill-orange": {
+      "title": "Add system font text",
+      "filename": "add-system-font-text-fill-orange.cs",
+      "description": "Create a PsDocument, add system font text, fill with orange color, and save as PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "font"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-system-font-text-outline-custom": {
+      "title": "Add system font text",
+      "filename": "add-system-font-text-outline-custom.cs",
+      "description": "Create a PsDocument, add system font text, outline using custom DrFont, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "font"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "DrFont",
+        "ExternalFontCache"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-system-font-text-specify-system-drawing": {
+      "title": "Add system font text",
+      "filename": "add-system-font-text-specify-system-drawing.cs",
+      "description": "Create a PsDocument, add system font text, specify System.Drawing.FontStyle for style, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "font"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-system-font-text-specify-system": {
+      "title": "Add system font text",
+      "filename": "add-system-font-text-specify-system.cs",
+      "description": "Create a PsDocument, add system font text, specify System.Drawing.Color for fill, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "font"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-text-add-individual-glyphs-positions-page": {
+      "title": "Add text",
+      "filename": "add-text-add-individual-glyphs-positions-page.cs",
+      "description": "Create an XpsDocument, add text, then add individual glyphs with positions on a new page, and save XPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps",
+        "page"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddPage",
+        "CreateSolidColorBrush",
+        "CreateGlyphs"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-add-individual-glyphs-positions": {
+      "title": "Add text",
+      "filename": "add-text-add-individual-glyphs-positions.cs",
+      "description": "Create an XpsDocument, add text, then add individual glyphs with positions on same page, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps",
+        "page"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateSolidColorBrush",
+        "CreateFont",
+        "CreateGlyphs"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-additional-glyph-runs-positioned": {
+      "title": "Add text",
+      "filename": "add-text-additional-glyph-runs-positioned.cs",
+      "description": "Create an XPS document, add text and additional glyph runs positioned using custom advances, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateSolidColorBrush",
+        "CreateFont",
+        "CreateGlyphs"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-adjust-custom-advances-glyphs": {
+      "title": "Add text",
+      "filename": "add-text-adjust-custom-advances-glyphs.cs",
+      "description": "Create a PsDocument, add text, then adjust custom advances for glyphs, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-text-custom-fonts-folder-pssaveoptions": {
+      "title": "Add text",
+      "filename": "add-text-custom-fonts-folder-pssaveoptions.cs",
+      "description": "Create a PsDocument, add text, then set custom fonts folder in PsSaveOptions, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-text-first-page-close-page": {
+      "title": "Add text on first page",
+      "filename": "add-text-first-page-close-page.cs",
+      "description": "Create a PsDocument, add text on first page, close page, add text on second page with different font, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "font",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-text-first-page-default-brush": {
+      "title": "Add text on first page with default brush",
+      "filename": "add-text-first-page-default-brush.cs",
+      "description": "Create an XpsDocument, add text on first page with default brush, set BidiLevel to 1 on second page, and save XPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps",
+        "page",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateSolidColorBrush",
+        "AddGlyphs",
+        "AddPage"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-first-page-red-brush": {
+      "title": "Add text on first page with red brush",
+      "filename": "add-text-first-page-red-brush.cs",
+      "description": "Create an XpsDocument, add text on first page with red brush, add second page text with green brush, and save XPS document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps",
+        "page",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddGlyphs",
+        "CreateSolidColorBrush",
+        "AddPage"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-page-size-a4-via": {
+      "title": "Add text",
+      "filename": "add-text-page-size-a4-via.cs",
+      "description": "Create a PsDocument, add text, then set page size to A4 via PsSaveOptions, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-text-system-drawing-font-embed": {
+      "title": "Add text using System",
+      "filename": "add-text-system-drawing-font-embed.cs",
+      "description": "Create a PsDocument, add text using System.Drawing.Font, then embed custom font folder, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "font"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "CreateDirectory",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-text-two-pages-different-fill": {
+      "title": "Add text on two pages using different fill brushes",
+      "filename": "add-text-two-pages-different-fill.cs",
+      "description": "Create an XPS document, add text on two pages using different fill brushes, and save the XPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddPage",
+        "AddCanvas",
+        "CreateSolidColorBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-xpsglyphs-add-additional-glyphs": {
+      "title": "Add text using XpsGlyphs",
+      "filename": "add-text-xpsglyphs-add-additional-glyphs.cs",
+      "description": "Create an XpsDocument, add text using XpsGlyphs, then add additional glyphs with custom positions, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateSolidColorBrush",
+        "CreateGlyphs",
+        "Add"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-xpsglyphs-apply-bold-font": {
+      "title": "Add text using XpsGlyphs",
+      "filename": "add-text-xpsglyphs-apply-bold-font.cs",
+      "description": "Create an XpsDocument, add text using XpsGlyphs, apply bold font styling, then save XPS document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps",
+        "font"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateSolidColorBrush",
+        "CreateGlyphs",
+        "Add"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-xpsglyphs-apply-bold-italic": {
+      "title": "Add text using XpsGlyphs",
+      "filename": "add-text-xpsglyphs-apply-bold-italic.cs",
+      "description": "Create an XpsDocument, add text using XpsGlyphs, apply bold and italic font styling, then save XPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps",
+        "font"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateGlyphs",
+        "CreateSolidColorBrush",
+        "AddCanvas"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-xpsglyphs-apply-combined-bold": {
+      "title": "Add text using XpsGlyphs",
+      "filename": "add-text-xpsglyphs-apply-combined-bold.cs",
+      "description": "Create an XpsDocument, add text using XpsGlyphs, apply combined bold and italic font styling, then save XPS document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps",
+        "font"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddPage",
+        "CreateFont",
+        "CreateGlyphs"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-xpsglyphs-apply-combined-fontstyle": {
+      "title": "Add text using XpsGlyphs",
+      "filename": "add-text-xpsglyphs-apply-combined-fontstyle.cs",
+      "description": "Create an XpsDocument, add text using XpsGlyphs, then apply combined FontStyle.Bold, Italic, and Underline, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateGlyphs",
+        "CreateSolidColorBrush",
+        "Add"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-xpsglyphs-apply-italic-font": {
+      "title": "Add text using XpsGlyphs",
+      "filename": "add-text-xpsglyphs-apply-italic-font.cs",
+      "description": "Create an XpsDocument, add text using XpsGlyphs, apply italic font styling, then save XPS document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps",
+        "font"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsFont",
+        "XpsGlyphs",
+        "CreateFont"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-xpsglyphs-apply-regular-font": {
+      "title": "Add text using XpsGlyphs",
+      "filename": "add-text-xpsglyphs-apply-regular-font.cs",
+      "description": "Create an XpsDocument, add text using XpsGlyphs, apply regular font styling, then save XPS document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps",
+        "font"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsFont",
+        "XpsGlyphs",
+        "CreateFont"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-xpsglyphs-apply-underline-font-styling": {
+      "title": "Add text using XpsGlyphs",
+      "filename": "add-text-xpsglyphs-apply-underline-font-styling.cs",
+      "description": "Create an XpsDocument, add text using XpsGlyphs, then apply underline font styling, and save XPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps",
+        "font"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsFont",
+        "XpsGlyphs",
+        "CreateFont"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-xpsglyphs-apply-underline-font": {
+      "title": "Add text using XpsGlyphs",
+      "filename": "add-text-xpsglyphs-apply-underline-font.cs",
+      "description": "Create an XpsDocument, add text using XpsGlyphs, apply underline font styling, then save XPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps",
+        "font"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateGlyphs",
+        "CreateSolidColorBrush",
+        "Add"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-xpsglyphs-bidilevel-0-fill": {
+      "title": "Add text using XpsGlyphs",
+      "filename": "add-text-xpsglyphs-bidilevel-0-fill.cs",
+      "description": "Create an XpsDocument, add text using XpsGlyphs, set BidiLevel to 0 and fill with green brush, and save XPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateSolidColorBrush",
+        "CreateGlyphs",
+        "AddCanvas"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-xpsglyphs-bidilevel-1-fill": {
+      "title": "Add text using XpsGlyphs",
+      "filename": "add-text-xpsglyphs-bidilevel-1-fill.cs",
+      "description": "Create an XpsDocument, add text using XpsGlyphs, set BidiLevel to 1 and fill with red brush, and save XPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateFont",
+        "CreateSolidColorBrush",
+        "CreateGlyphs"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-xpsglyphs-bidilevel-1-right": {
+      "title": "Add text using XpsGlyphs",
+      "filename": "add-text-xpsglyphs-bidilevel-1-right.cs",
+      "description": "Create an XpsDocument, add text using XpsGlyphs, set BidiLevel to 1 for right‑to‑left script, and save XPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddPage",
+        "AddCanvas",
+        "CreateSolidColorBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-xpsglyphs-change-brush-different": {
+      "title": "Add text using XpsGlyphs",
+      "filename": "add-text-xpsglyphs-change-brush-different.cs",
+      "description": "Create an XpsDocument, add text using XpsGlyphs, then change brush to a different color, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddPage",
+        "AddCanvas",
+        "CreateSolidColorBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-xpsglyphs-fill-xpssolidcolorbrush-blue": {
+      "title": "Add text using XpsGlyphs",
+      "filename": "add-text-xpsglyphs-fill-xpssolidcolorbrush-blue.cs",
+      "description": "Create an XpsDocument, add text using XpsGlyphs, fill with XpsSolidColorBrush blue, and save XPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsSolidColorBrush",
+        "XpsGlyphs",
+        "CreateSolidColorBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-xpsglyphs-fill-xpssolidcolorbrush-green": {
+      "title": "Add text using XpsGlyphs",
+      "filename": "add-text-xpsglyphs-fill-xpssolidcolorbrush-green.cs",
+      "description": "Create an XpsDocument, add text using XpsGlyphs, fill with XpsSolidColorBrush green, and save XPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateSolidColorBrush",
+        "CreateGlyphs",
+        "AddCanvas"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-xpsglyphs-fill-xpssolidcolorbrush-orange": {
+      "title": "Add text using XpsGlyphs",
+      "filename": "add-text-xpsglyphs-fill-xpssolidcolorbrush-orange.cs",
+      "description": "Create an XpsDocument, add text using XpsGlyphs, fill with XpsSolidColorBrush orange, then save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsSolidColorBrush",
+        "XpsGlyphs",
+        "AddPage"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-xpsglyphs-fill-xpssolidcolorbrush-purple": {
+      "title": "Add text using XpsGlyphs",
+      "filename": "add-text-xpsglyphs-fill-xpssolidcolorbrush-purple.cs",
+      "description": "Create an XpsDocument, add text using XpsGlyphs, fill with XpsSolidColorBrush purple, then save XPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsCanvas",
+        "XpsSolidColorBrush",
+        "XpsFont"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-xpsglyphs-fill-xpssolidcolorbrush-red": {
+      "title": "Add text using XpsGlyphs",
+      "filename": "add-text-xpsglyphs-fill-xpssolidcolorbrush-red.cs",
+      "description": "Create an XpsDocument, add text using XpsGlyphs, fill with XpsSolidColorBrush red, and save XPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsSolidColorBrush",
+        "XpsFont",
+        "XpsGlyphs"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-xpsglyphs-keep-default-bidilevel": {
+      "title": "Add text using XpsGlyphs",
+      "filename": "add-text-xpsglyphs-keep-default-bidilevel.cs",
+      "description": "Create an XpsDocument, add text using XpsGlyphs, keep default BidiLevel (0), then save XPS document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsFont",
+        "XpsGlyphs",
+        "XpsCanvas"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-xpsglyphs-use-documented-glyph": {
+      "title": "Add text using XpsGlyphs",
+      "filename": "add-text-xpsglyphs-use-documented-glyph.cs",
+      "description": "Create an XpsDocument, add text using XpsGlyphs, use documented glyph origin coordinates, then save XPS document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddPage",
+        "CreateSolidColorBrush",
+        "CreateGlyphs"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-xpsglyphs-use-glyph-origin-coordinates-position": {
+      "title": "Add text using XpsGlyphs",
+      "filename": "add-text-xpsglyphs-use-glyph-origin-coordinates-position.cs",
+      "description": "Create an XpsDocument, add text using XpsGlyphs, then use glyph origin coordinates to position text, and save XPS document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsFont",
+        "XpsGlyphs",
+        "CreateFont"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-xpsglyphs-use-glyph-origin-coordinates-precise": {
+      "title": "Add text using XpsGlyphs",
+      "filename": "add-text-xpsglyphs-use-glyph-origin-coordinates-precise.cs",
+      "description": "Create an XpsDocument, add text using XpsGlyphs, then use glyph origin coordinates for precise placement, and save XPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateSolidColorBrush",
+        "CreateFont",
+        "CreateGlyphs"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-xpsglyphs-use-glyph-origin-coordinates": {
+      "title": "Add text using XpsGlyphs",
+      "filename": "add-text-xpsglyphs-use-glyph-origin-coordinates.cs",
+      "description": "Create an XpsDocument, add text using XpsGlyphs, use glyph origin coordinates for initial placement, then change to different point, and save XPS out…",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsFont",
+        "XpsGlyphs",
+        "CreateFont"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-xpsglyphs-use-glyph-origin": {
+      "title": "Add text using XpsGlyphs",
+      "filename": "add-text-xpsglyphs-use-glyph-origin.cs",
+      "description": "Create an XpsDocument, add text using XpsGlyphs, use glyph origin coordinates for placement, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "XpsPage",
+        "XpsFont",
+        "XpsGlyphs"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-text-xpsglyphs-use-system-drawing": {
+      "title": "Add text using XpsGlyphs",
+      "filename": "add-text-xpsglyphs-use-system-drawing.cs",
+      "description": "Create an XpsDocument, add text using XpsGlyphs, use System.Drawing.Color for brush, and save XPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps",
+        "brush"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddPage",
+        "CreateSolidColorBrush",
+        "CreateFont"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "italic-font-add-glyph-text-save": {
+      "title": "With an italic font",
+      "filename": "italic-font-add-glyph-text-save.cs",
+      "description": "Create an XPS document with an italic font, add glyph text, and save the XPS file locally.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps",
+        "font"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateFont",
+        "CreateGlyphs",
+        "CreateSolidColorBrush"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "italic-font-add-text-save-ps": {
+      "title": "With an italic font",
+      "filename": "italic-font-add-text-save-ps.cs",
+      "description": "Create a PS document with an italic font, add text, and save the PS file locally.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "font"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "macos-replace-system-drawing-fontstyle-fontstyle": {
+      "title": "On macOS",
+      "filename": "macos-replace-system-drawing-fontstyle-fontstyle.cs",
+      "description": "Create an XpsDocument on macOS, replace System.Drawing.FontStyle with FontStyle, add text, and save XPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateSolidColorBrush",
+        "CreateGlyphs",
+        "Add"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "page-size-a4-pssaveoptions-add-system": {
+      "title": "Set page size A4 using PsSaveOptions",
+      "filename": "page-size-a4-pssaveoptions-add-system.cs",
+      "description": "Create a PsDocument, set page size A4 using PsSaveOptions, add system font text, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "font",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "place-individual-glyph-runs-origins-calculated": {
+      "title": "Place individual glyph runs at origins calculated from custom advances",
+      "filename": "place-individual-glyph-runs-origins-calculated.cs",
+      "description": "Create an XPS document, place individual glyph runs at origins calculated from custom advances, and save the XPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "CreateSolidColorBrush",
+        "CreateGlyphs",
+        "Add"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "position-system-font-text-chosen-origin": {
+      "title": "Position system-font text at chosen origin coordinates",
+      "filename": "position-system-font-text-chosen-origin.cs",
+      "description": "Create a PS document, position system-font text at chosen origin coordinates, and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text",
+        "font"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "write-glyphs-custom-advances-fill-default": {
+      "title": "Write glyphs with custom advances",
+      "filename": "write-glyphs-custom-advances-fill-default.cs",
+      "description": "Create a PsDocument, write glyphs with custom advances, fill default color, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "write-glyphs-custom-advances-fill-orange": {
+      "title": "Write glyphs with custom advances",
+      "filename": "write-glyphs-custom-advances-fill-orange.cs",
+      "description": "Create a PsDocument, write glyphs with custom advances, fill orange and outline using custom DrFont, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "DrFont",
+        "ExternalFontCache"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    }
+  }
+}

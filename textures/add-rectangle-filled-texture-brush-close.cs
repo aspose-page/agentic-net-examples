@@ -20,40 +20,39 @@ class Program
     static void Main()
     {
         string outputPath = "output.ps";
-        string imagePath = Path.Combine("data", "sample.bmp");
+        // Create save options (default)
+        PsSaveOptions options = new PsSaveOptions();
 
-        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
+        // Create output stream for the PS file
+        using (FileStream outPsStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
         {
-            PsSaveOptions options = new PsSaveOptions();
+            // Create a 1‑page PS document (multipaged = false)
             PsDocument document = new PsDocument(outPsStream, options, false);
 
-            // Optional: start a new graphics state
-            document.WriteGraphicsSave();
+            // Open a page with desired size (e.g., 600x800 points)
+            document.OpenPage(600f, 800f);
 
             // Load texture image
-            using (Bitmap image = new Bitmap(imagePath))
-            {
-                // Create texture brush
-                TextureBrush textureBrush = new TextureBrush(image, WrapMode.Tile);
-                // Example transform (scale X by 2)
-                Matrix transform = new Matrix(2, 0, 0, 1, 0, 0);
-                textureBrush.Transform = transform;
+            Bitmap textureImage = new Bitmap("data/sample.bmp");
 
-                // Set brush as current paint
-                document.SetPaint(textureBrush);
-            }
+            // Create texture brush
+            TextureBrush textureBrush = new TextureBrush(textureImage, WrapMode.Tile);
 
-            // Define rectangle path
+            // Optionally apply a transform to the brush (e.g., scale)
+            Matrix brushTransform = new Matrix(1f, 0f, 0f, 1f, 0f, 0f);
+            textureBrush.Transform = brushTransform;
+
+            // Set the texture brush as current paint
+            document.SetPaint(textureBrush);
+
+            // Define a rectangle path
             GraphicsPath rectPath = new GraphicsPath();
-            rectPath.AddRectangle(new RectangleF(100, 100, 200, 150));
+            rectPath.AddRectangle(new RectangleF(100f, 100f, 200f, 150f));
 
-            // Fill rectangle with texture brush
+            // Fill the rectangle with the texture brush
             document.Fill(rectPath);
 
-            // End graphics state
-            document.WriteGraphicsRestore();
-
-            // Close page and save document
+            // Close the page and save the document
             document.ClosePage();
             document.Save();
         }

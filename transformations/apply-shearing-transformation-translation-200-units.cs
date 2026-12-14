@@ -10,6 +10,7 @@
 using System;
 using System.IO;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -19,22 +20,22 @@ class Program
     {
         string outputPath = "output.ps";
 
-        using (FileStream outPsStream = new FileStream(outputPath, FileMode.Create))
+        using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
         {
             PsSaveOptions options = new PsSaveOptions();
-            PsDocument document = new PsDocument(outPsStream, options, false);
+            PsDocument document = new PsDocument(outStream, options, false);
 
-            // Create a simple rectangle path
-            var path = new System.Drawing.Drawing2D.GraphicsPath();
-            path.AddRectangle(new RectangleF(0, 0, 150, 80));
+            // Create a rectangle path
+            GraphicsPath path = new GraphicsPath();
+            path.AddRectangle(new RectangleF(100, 100, 200, 100));
 
             // Save graphics state
             document.WriteGraphicsSave();
 
-            // Apply shearing
+            // Apply shear transformation
             document.Shear(0.1f, 0.2f);
 
-            // Translate 200 units down
+            // Apply translation of 200 units down
             document.Translate(0, 200);
 
             // Set paint color

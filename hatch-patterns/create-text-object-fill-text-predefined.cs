@@ -20,21 +20,27 @@ class Program
     static void Main()
     {
         string outputPath = "output.ps";
-        using (FileStream outPsStream = new FileStream(outputPath, FileMode.Create))
+
+        // Create save options (default A4 size)
+        PsSaveOptions options = new PsSaveOptions();
+
+        // Create output stream for the PS document
+        using (FileStream outPsStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
         {
-            PsSaveOptions options = new PsSaveOptions();
+            // Create a 1‑page PS document
             PsDocument document = new PsDocument(outPsStream, options, false);
 
-            // Create a font for the text
-            Font font = new Font("Arial", 96, FontStyle.Bold);
+            // Define a font
+            using (Font font = new Font("Arial", 72, FontStyle.Bold))
+            {
+                // Create a hatch brush
+                HatchBrush hatchBrush = new HatchBrush(HatchStyle.DiagonalCross, Color.Red, Color.Yellow);
 
-            // Create a hatch brush to fill the text
-            HatchBrush hatchBrush = new HatchBrush(HatchStyle.DiagonalCross, Color.Red, Color.Yellow);
+                // Fill the text with the hatch brush
+                document.FillText("Hatched Text", font, 100, 200, hatchBrush);
+            }
 
-            // Fill the text with the hatch brush
-            document.FillText("ABC", font, 200, 300, hatchBrush);
-
-            // Close the page and finalize the document
+            // Close the page and save the document
             document.ClosePage();
             document.Save();
         }

@@ -1,0 +1,679 @@
+{
+  "category": "Hatch Patterns",
+  "folder": "hatch-patterns",
+  "nuget_package": "Aspose.Page",
+  "nuget_version": "26.9.0",
+  "tfm": "net10.0",
+  "last_updated": "2026-12-14",
+  "total_examples": 33,
+  "examples": {
+    "apply-pssaveoptions-a4-page-size-fill": {
+      "title": "Apply PsSaveOptions with A4 page size",
+      "filename": "apply-pssaveoptions-a4-page-size-fill.cs",
+      "description": "Create a PsDocument, apply PsSaveOptions with A4 page size, fill multiple shapes each with predefined HatchBrush, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "AddEllipse"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "configure-pssaveoptions-a4-page-size-apply": {
+      "title": "Configure PsSaveOptions with A4 page size",
+      "filename": "configure-pssaveoptions-a4-page-size-apply.cs",
+      "description": "Configure PsSaveOptions with A4 page size, apply it when saving a PsDocument containing hatch‑filled text, and output file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns",
+        "text",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "configure-pssaveoptions-a4-page-size-create": {
+      "title": "Configure PsSaveOptions with A4 page size",
+      "filename": "configure-pssaveoptions-a4-page-size-create.cs",
+      "description": "Configure PsSaveOptions with A4 page size, create a PsDocument, fill text with a predefined HatchBrush, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns",
+        "text",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "configure-pssaveoptions-a4-page-size-fill": {
+      "title": "Configure PsSaveOptions for A4 page size",
+      "filename": "configure-pssaveoptions-a4-page-size-fill.cs",
+      "description": "Create a PsDocument, configure PsSaveOptions for A4 page size, fill star shape using a predefined HatchBrush, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns",
+        "page",
+        "shape"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddPolygon",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-graphics-path-triangle-fill-predefined": {
+      "title": "Create a graphics path for a triangle",
+      "filename": "create-graphics-path-triangle-fill-predefined.cs",
+      "description": "Create a graphics path for a triangle, fill it with a predefined HatchBrush in a PsDocument, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddLine",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-output-stream-instantiate-psdocument-fill-circle": {
+      "title": "Create an output stream",
+      "filename": "create-output-stream-instantiate-psdocument-fill-circle.cs",
+      "description": "Create an output stream, instantiate a PsDocument, fill a circle using a predefined HatchBrush, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-output-stream-instantiate-psdocument-fill-multiple": {
+      "title": "Create an output stream",
+      "filename": "create-output-stream-instantiate-psdocument-fill-multiple.cs",
+      "description": "Create an output stream, instantiate a PsDocument, fill multiple shapes each with different predefined HatchBrush styles, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-output-stream-instantiate-psdocument-fill": {
+      "title": "Create an output stream",
+      "filename": "create-output-stream-instantiate-psdocument-fill.cs",
+      "description": "Create an output stream, instantiate a PsDocument, fill a rectangle with a predefined HatchBrush, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-text-object-fill-text-predefined": {
+      "title": "Create a text object",
+      "filename": "create-text-object-fill-text-predefined.cs",
+      "description": "Create a text object, fill the text using a predefined HatchBrush, add it to a PsDocument, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns",
+        "text"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-text-object-outline-pen-constructed": {
+      "title": "Create a text object",
+      "filename": "create-text-object-outline-pen-constructed.cs",
+      "description": "Create a text object, outline it with Pen constructed from a predefined HatchBrush, add to PsDocument, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns",
+        "text"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "custom-output-stream-fill-rounded-rectangle": {
+      "title": "With a custom output stream",
+      "filename": "custom-output-stream-fill-rounded-rectangle.cs",
+      "description": "Generate a PsDocument with a custom output stream, fill a rounded rectangle using a predefined HatchBrush, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddArc",
+        "AddLine"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "draw-heart-graphics-path-pen-built": {
+      "title": "Draw a heart graphics path using a Pen built from a predefined HatchBrush",
+      "filename": "draw-heart-graphics-path-pen-built.cs",
+      "description": "Create a PsDocument, draw a heart graphics path using a Pen built from a predefined HatchBrush, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddBezier",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "fill-complex-graphics-path-representing-logo": {
+      "title": "Fill a complex graphics path representing a logo using a predefined HatchBrush in a PsDocu",
+      "filename": "fill-complex-graphics-path-representing-logo.cs",
+      "description": "Fill a complex graphics path representing a logo using a predefined HatchBrush in a PsDocument, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddPolygon",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "fill-custom-star-shaped-graphics-path": {
+      "title": "Fill a custom star-shaped graphics path using a predefined HatchBrush",
+      "filename": "fill-custom-star-shaped-graphics-path.cs",
+      "description": "Create a PsDocument, fill a custom star-shaped graphics path using a predefined HatchBrush, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddPolygon",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "fill-heart-graphics-path-predefined-hatchbrush": {
+      "title": "Fill a heart graphics path using a predefined HatchBrush",
+      "filename": "fill-heart-graphics-path-predefined-hatchbrush.cs",
+      "description": "Create a PsDocument, fill a heart graphics path using a predefined HatchBrush, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddBezier",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "fill-polygon-predefined-hatchbrush-apply-pssaveoptions": {
+      "title": "Fill polygon with predefined HatchBrush",
+      "filename": "fill-polygon-predefined-hatchbrush-apply-pssaveoptions.cs",
+      "description": "Create a PsDocument, fill polygon with predefined HatchBrush, then apply PsSaveOptions with A4 page size and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddPolygon",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "fill-rectangle-outline-same-predefined-hatchbrush": {
+      "title": "Fill a rectangle and outline it using the same predefined HatchBrush",
+      "filename": "fill-rectangle-outline-same-predefined-hatchbrush.cs",
+      "description": "Create a PsDocument, fill a rectangle and outline it using the same predefined HatchBrush, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "fill-rectangle-predefined-hatchbrush-apply-pssaveoptions": {
+      "title": "Fill rectangle using predefined HatchBrush",
+      "filename": "fill-rectangle-predefined-hatchbrush-apply-pssaveoptions.cs",
+      "description": "Create a PsDocument, fill rectangle using predefined HatchBrush, then apply PsSaveOptions with A4 page size and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "fill-text-hatchbrush-outline-pen-same": {
+      "title": "Fill text with a HatchBrush",
+      "filename": "fill-text-hatchbrush-outline-pen-same.cs",
+      "description": "Create a PsDocument, fill text with a HatchBrush, outline it using a Pen with same HatchBrush, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns",
+        "text"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "instantiate-psdocument-draw-line-pen-predefined": {
+      "title": "Instantiate a PsDocument",
+      "filename": "instantiate-psdocument-draw-line-pen-predefined.cs",
+      "description": "Instantiate a PsDocument, draw a line using a Pen with a predefined HatchBrush, and save the result.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddLine",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "instantiate-psdocument-draw-star-graphics-path": {
+      "title": "Instantiate a PsDocument",
+      "filename": "instantiate-psdocument-draw-star-graphics-path.cs",
+      "description": "Instantiate a PsDocument, draw a star graphics path using a Pen built from a predefined HatchBrush, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddPolygon",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "instantiate-psdocument-stroke-pen-built-predefined": {
+      "title": "Instantiate a PsDocument",
+      "filename": "instantiate-psdocument-stroke-pen-built-predefined.cs",
+      "description": "Instantiate a PsDocument, set stroke to a Pen built from a predefined HatchBrush, draw a polyline, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddLines",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "instantiate-psdocument-stroke-pen-predefined-hatchbrush": {
+      "title": "Instantiate a PsDocument",
+      "filename": "instantiate-psdocument-stroke-pen-predefined-hatchbrush.cs",
+      "description": "Instantiate a PsDocument, set the stroke to a Pen using a predefined HatchBrush, outline a circle, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "outline-complex-graphics-path-representing-logo": {
+      "title": "Outline a complex graphics path representing a logo using a Pen built from a predefined Ha",
+      "filename": "outline-complex-graphics-path-representing-logo.cs",
+      "description": "Outline a complex graphics path representing a logo using a Pen built from a predefined HatchBrush, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddPolygon",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "outline-rectangle-pen-built-predefined-hatchbrush": {
+      "title": "Outline a rectangle using a Pen built from a predefined HatchBrush",
+      "filename": "outline-rectangle-pen-built-predefined-hatchbrush.cs",
+      "description": "Create a PsDocument, outline a rectangle using a Pen built from a predefined HatchBrush, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "outline-rectangle-pen-predefined-hatchbrush-save": {
+      "title": "Outline rectangle using a Pen with predefined HatchBrush",
+      "filename": "outline-rectangle-pen-predefined-hatchbrush-save.cs",
+      "description": "Create a PsDocument, outline rectangle using a Pen with predefined HatchBrush, then save with A4 page size.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "outline-text-string-psdocument-pen-constructed": {
+      "title": "Outline a text string in a PsDocument using a Pen constructed from a predefined HatchBrush",
+      "filename": "outline-text-string-psdocument-pen-constructed.cs",
+      "description": "Outline a text string in a PsDocument using a Pen constructed from a predefined HatchBrush, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns",
+        "text"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "stroke-pen-built-predefined-hatchbrush-draw": {
+      "title": "Set stroke to a Pen built from a predefined HatchBrush",
+      "filename": "stroke-pen-built-predefined-hatchbrush-draw.cs",
+      "description": "Create a PsDocument, set stroke to a Pen built from a predefined HatchBrush, draw a polygon, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddPolygon",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "stroke-pen-predefined-hatchbrush-draw-bezier": {
+      "title": "Set stroke to a Pen using a predefined HatchBrush",
+      "filename": "stroke-pen-predefined-hatchbrush-draw-bezier.cs",
+      "description": "Create a PsDocument, set stroke to a Pen using a predefined HatchBrush, draw a bezier curve, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddBezier",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "stroke-pen-predefined-hatchbrush-draw-multiple": {
+      "title": "Set stroke to a Pen using a predefined HatchBrush",
+      "filename": "stroke-pen-predefined-hatchbrush-draw-multiple.cs",
+      "description": "Create a PsDocument, set stroke to a Pen using a predefined HatchBrush, draw multiple lines, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddLine",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "stroke-psdocument-pen-built-predefined-hatchbrush": {
+      "title": "Set stroke in a PsDocument to a Pen built from a predefined HatchBrush",
+      "filename": "stroke-psdocument-pen-built-predefined-hatchbrush.cs",
+      "description": "Set stroke in a PsDocument to a Pen built from a predefined HatchBrush, outline an ellipse, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "stroke-psdocument-pen-predefined-hatchbrush-draw": {
+      "title": "Set the stroke in a PsDocument to a Pen with a predefined HatchBrush",
+      "filename": "stroke-psdocument-pen-predefined-hatchbrush-draw.cs",
+      "description": "Set the stroke in a PsDocument to a Pen with a predefined HatchBrush, draw a rectangle, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "use-fill-method-polygon-graphics-path": {
+      "title": "Use the Fill method with a polygon graphics path",
+      "filename": "use-fill-method-polygon-graphics-path.cs",
+      "description": "Create a PsDocument, use the Fill method with a polygon graphics path and a predefined HatchBrush, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "hatch-patterns"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddPolygon",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    }
+  }
+}

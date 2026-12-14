@@ -17,37 +17,55 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document with a default page
-        var document = new XpsDocument();
+        // Create a new empty XPS document with a default page
+        var doc = new XpsDocument();
 
-        // Create a canvas that will serve as the visual source (grid)
-        XpsCanvas gridCanvas = document.CreateCanvas();
+        // Set page size (optional)
+        doc.Page.Width = 600f;
+        doc.Page.Height = 800f;
 
-        // Define a small rectangle to act as a grid cell
-        XpsPathGeometry gridRectGeom = document.Utils.CreateRectangle(new RectangleF(0, 0, 20, 20));
-        XpsPath gridRectPath = gridCanvas.AddPath(gridRectGeom);
-        gridRectPath.Fill = document.CreateSolidColorBrush(Color.LightGray);
-        gridRectPath.Stroke = document.CreateSolidColorBrush(Color.Black);
-        gridRectPath.StrokeThickness = 0.5f;
+        // Create a canvas that will hold the grid
+        XpsCanvas gridCanvas = doc.CreateCanvas();
 
-        // Create a visual brush using the grid canvas
-        XpsVisualBrush visualBrush = document.CreateVisualBrush(
-            gridCanvas,
-            new RectangleF(0, 0, 20, 20),   // viewbox (source)
-            new RectangleF(0, 0, 20, 20)    // viewport (target)
-        );
+        // Define grid spacing
+        float spacing = 50f;
+        float maxX = doc.Page.Width;
+        float maxY = doc.Page.Height;
 
-        // Add a canvas to the active page and draw a larger rectangle filled with the visual brush
-        XpsCanvas mainCanvas = document.AddCanvas();
-        XpsPathGeometry bigRectGeom = document.Utils.CreateRectangle(new RectangleF(0, 0, 200, 200));
-        XpsPath bigRectPath = mainCanvas.AddPath(bigRectGeom);
-        bigRectPath.Fill = visualBrush;
-        bigRectPath.Stroke = document.CreateSolidColorBrush(Color.Blue);
-        bigRectPath.StrokeThickness = 1f;
+        // Create a light gray brush for grid lines
+        XpsSolidColorBrush lineBrush = doc.CreateSolidColorBrush(Color.LightGray);
+
+        // Add vertical lines to the canvas
+        for (float x = 0; x <= maxX; x += spacing)
+        {
+            var vLineGeom = doc.CreatePathGeometry($"M {x},0 L {x},{maxY}");
+            var vLinePath = gridCanvas.AddPath(vLineGeom);
+            vLinePath.Stroke = lineBrush;
+            vLinePath.StrokeThickness = 0.5f;
+        }
+
+        // Add horizontal lines to the canvas
+        for (float y = 0; y <= maxY; y += spacing)
+        {
+            var hLineGeom = doc.CreatePathGeometry($"M 0,{y} L {maxX},{y}");
+            var hLinePath = gridCanvas.AddPath(hLineGeom);
+            hLinePath.Stroke = lineBrush;
+            hLinePath.StrokeThickness = 0.5f;
+        }
+
+        // Create a visual brush from the canvas
+        var viewBox = new RectangleF(0, 0, maxX, maxY);
+        var viewport = new RectangleF(0, 0, maxX, maxY);
+        XpsVisualBrush visualBrush = doc.CreateVisualBrush(gridCanvas, viewBox, viewport);
+
+        // Create a rectangle that will be filled with the visual brush
+        var rectGeom = doc.CreatePathGeometry($"M 0,0 L {maxX},0 L {maxX},{maxY} L 0,{maxY} Z");
+        XpsPath rectPath = doc.AddPath(rectGeom);
+        rectPath.Fill = visualBrush;
 
         // Save the XPS document
         string outputPath = "output.xps";
-        document.Save(outputPath);
+        doc.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");
     }
 }

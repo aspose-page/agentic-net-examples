@@ -18,29 +18,22 @@ class Program
     static void Main()
     {
         string outputPath = "output.ps";
-        try
-        {
-            // Create save options with default settings
-            PsSaveOptions options = new PsSaveOptions();
 
-            // Create a PS document with one page already opened (single-page document)
-            using (FileStream outPsStream = new FileStream(outputPath, FileMode.Create))
-            {
-                PsDocument document = new PsDocument(outPsStream, options, false);
+        // Create default save options
+        PsSaveOptions options = new PsSaveOptions();
 
-                // Close the opened page
-                document.ClosePage();
+        // Create a new PostScript document
+        PsDocument document = new PsDocument(outputPath, options);
 
-                // Save the document to the stream
-                document.Save();
-            }
+        // Open a page (default size)
+        document.OpenPage();
 
-            Console.WriteLine($"Saved {outputPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+        // Close the page
+        document.ClosePage();
+
+        // Save the document
+        document.Save();
+
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

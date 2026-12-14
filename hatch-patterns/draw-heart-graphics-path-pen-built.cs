@@ -11,6 +11,7 @@
 using System;
 using System.IO;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -18,34 +19,37 @@ class Program
 {
     static void Main()
     {
-        string outputPath = "heart.ps";
-        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
+        string outputPath = "heart_hatch.ps";
+        using (var outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
         {
-            var options = new PsSaveOptions();
-            var document = new PsDocument(outPsStream, options, false);
+            var saveOptions = new PsSaveOptions();
+            var document = new PsDocument(outStream, saveOptions, false);
 
-            // Create heart shape path
-            var heart = new System.Drawing.Drawing2D.GraphicsPath();
-            heart.StartFigure();
-            heart.AddBezier(new PointF(50, 15), new PointF(35, 0), new PointF(0, 0), new PointF(0, 30));
-            heart.AddBezier(new PointF(0, 30), new PointF(0, 55), new PointF(25, 80), new PointF(50, 100));
-            heart.AddBezier(new PointF(50, 100), new PointF(75, 80), new PointF(100, 55), new PointF(100, 30));
-            heart.AddBezier(new PointF(100, 30), new PointF(100, 0), new PointF(65, 0), new PointF(50, 15));
-            heart.CloseFigure();
+            document.WriteGraphicsSave();
+            document.Translate(100, 100);
 
-            // Create hatch brush and pen
-            var hatchBrush = new System.Drawing.Drawing2D.HatchBrush(System.Drawing.Drawing2D.HatchStyle.Cross, Color.Red, Color.White);
+            var heartPath = new GraphicsPath();
+            float w = 200f;
+            float h = 200f;
+
+            heartPath.StartFigure();
+            heartPath.AddBezier(new PointF(w / 2, h), new PointF(0, h * 3 / 4), new PointF(0, h / 4), new PointF(w / 2, h / 4));
+            heartPath.AddBezier(new PointF(w / 2, h / 4), new PointF(w, h / 4), new PointF(w, h * 3 / 4), new PointF(w / 2, h));
+            heartPath.CloseFigure();
+
+            var hatchBrush = new HatchBrush(HatchStyle.DiagonalCross, Color.Red, Color.White);
             var pen = new Pen(hatchBrush, 5);
 
-            // Set stroke and draw the heart
+            document.SetPaint(hatchBrush);
+            document.Fill(heartPath);
             document.SetStroke(pen);
-            document.Draw(heart);
+            document.Draw(heartPath);
 
-            // Close page and save
+            document.WriteGraphicsRestore();
             document.ClosePage();
             document.Save();
         }
 
-        Console.WriteLine($"Saved {Path.GetFullPath("heart.ps")}");
+        Console.WriteLine($"Saved {Path.GetFullPath(outputPath)}");
     }
 }

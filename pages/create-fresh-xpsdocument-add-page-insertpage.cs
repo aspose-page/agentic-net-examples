@@ -9,25 +9,26 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-pages/
 // Verified: compiled and executed successfully (licensed)
 using System;
+using System.Drawing;
 using Aspose.Page.XPS;
 
 class Program
 {
     static void Main()
     {
-        var document = new XpsDocument();
+        // Create a new empty XPS document (has a default page)
+        XpsDocument document = new XpsDocument();
 
-        // Add a document container (false = not a fixed document sequence)
-        document.AddDocument(false);
+        // Insert a new page after the default page (index 1), do not activate it
+        document.InsertPage(1, false);
 
-        // Add the first page with the flag set to false
-        var page0 = document.AddPage(false);
+        // Insert another page after the previously inserted page (index 2) and activate it
+        document.InsertPage(2, true);
 
-        // Add the second page with the flag set to true
-        var page1 = document.AddPage(true);
-
+        // Save the document
         string outputPath = "output.xps";
         document.Save(outputPath);
+
         Console.WriteLine($"Saved {outputPath}");
     }
 }

@@ -9,8 +9,8 @@
 // Source: https://docs.aspose.com/page/net/merge/xps/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.Drawing;
 using System.IO;
+using System.Drawing;
 using Aspose.Page.XPS;
 using Aspose.Page.XPS.Presentation.Pdf;
 using Aspose.Page.XPS.XpsModel;
@@ -19,43 +19,37 @@ class Program
 {
     static void Main()
     {
-        // Create an XPS document and add a page with specific size
-        var doc = new XpsDocument();
-        doc.AddPage(600f, 800f);
-
-        // Add a canvas to the active page
-        var canvas = doc.AddCanvas();
-
-        // Create a red rectangle path and add it to the canvas
-        var rectGeometry = doc.Utils.CreateRectangle(new RectangleF(100, 100, 200, 100));
-        var rectPath = doc.CreatePath(rectGeometry);
-        rectPath.Fill = doc.CreateSolidColorBrush(Color.Red);
-        canvas.Add(rectPath);
-
-        // Save the document to a memory stream
-        using (var memStream = new MemoryStream())
+        try
         {
-            doc.Save(memStream);
-            memStream.Position = 0;
+            // Load XPS from a MemoryStream
+            string inputPath = Path.Combine("data", "sample.xps");
+            byte[] xpsBytes = File.ReadAllBytes(inputPath);
+            using var xpsStream = new MemoryStream(xpsBytes);
+            var document = new XpsDocument(xpsStream, new XpsLoadOptions());
 
-            // Load the XPS document from the memory stream
-            var loadOptions = new XpsLoadOptions();
-            var loadedDoc = new XpsDocument(memStream, loadOptions);
+            // Rotate all elements on each page by 45 degrees
+            for (int pageNumber = 1; pageNumber <= document.PageCount; pageNumber++)
+            {
+                XpsPage page = document.SelectActivePage(pageNumber);
+                for (int i = 0; i < page.Count; i++)
+                {
+                    var element = page[i];
+                    var matrix = document.CreateMatrix(1, 0, 0, 1, 0, 0);
+                    matrix.Rotate(45);
+                    element.RenderTransform = matrix;
+                }
+            }
 
-            // Add a canvas to the loaded document's active page
-            var loadedCanvas = loadedDoc.AddCanvas();
+            // Save as PDF
+            string outputPdf = "rotated.pdf";
+            document.SaveAsPdf(outputPdf, new PdfSaveOptions());
 
-            // Create a blue rectangle path and add it to the canvas
-            var rectGeometry2 = loadedDoc.Utils.CreateRectangle(new RectangleF(100, 100, 200, 100));
-            var rectPath2 = loadedDoc.CreatePath(rectGeometry2);
-            rectPath2.Fill = loadedDoc.CreateSolidColorBrush(Color.Blue);
-            loadedCanvas.Add(rectPath2);
-
-            // Save the transformed document as PDF
-            string pdfPath = "output.pdf";
-            loadedDoc.SaveAsPdf(pdfPath, new PdfSaveOptions());
-
-            Console.WriteLine($"Saved {pdfPath}");
+            Console.WriteLine($"Saved {outputPdf}");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+            throw;
         }
     }
 }

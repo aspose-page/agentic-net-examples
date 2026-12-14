@@ -9,8 +9,6 @@
 // Source: https://docs.aspose.com/page/net/convert/xps-to-tiff/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.Drawing;
-using System.IO;
 using Aspose.Page.XPS;
 using Aspose.Page.XPS.XpsMetadata;
 
@@ -19,25 +17,15 @@ class Program
     static void Main()
     {
         string inputPath = "data/sample.xps";
-        XpsDocument document;
+        string outputPath = "output.xps";
 
-        if (File.Exists(inputPath))
-        {
-            document = new XpsDocument(inputPath);
-        }
-        else
-        {
-            document = new XpsDocument();
-            // Add a simple page to ensure the document is not empty
-            document.AddPage(true);
-        }
+        var document = new XpsDocument(inputPath);
 
-        // Create an empty JobPrintTicket (no items) and assign it to the document
-        var emptyItems = new IJobPrintTicketItem[0];
-        var jobTicket = new JobPrintTicket(emptyItems);
+        var colorOption = PageOutputColor.PageOutputColorOption.Grayscale(8, 8);
+        var pageOutputColor = new PageOutputColor(colorOption);
+        var jobTicket = new JobPrintTicket(new IJobPrintTicketItem[] { pageOutputColor });
         document.JobPrintTicket = jobTicket;
 
-        string outputPath = "output.xps";
         document.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");
     }

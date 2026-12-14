@@ -21,23 +21,23 @@ class Program
     static void Main()
     {
         string outputPath = "output.ps";
-
-        PsSaveOptions options = new PsSaveOptions();
-        options.PageSize = new Aspose.Page.Drawing.Size(595, 842); // A4 size in points
-
-        using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
+        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
-            PsDocument document = new PsDocument(outStream, options, false);
+            var options = new PsSaveOptions();
+            options.PageSize = new Aspose.Page.Drawing.Size(595, 842); // A4 size in points
 
-            // Create a rectangle path
-            GraphicsPath path = new GraphicsPath();
-            path.AddRectangle(new RectangleF(100, 100, 200, 150));
+            var document = new PsDocument(outPsStream, options);
+            document.OpenPage(595, 842);
 
-            // Set hatch brush as paint and fill the rectangle
-            document.SetPaint(new HatchBrush(HatchStyle.Cross, System.Drawing.Color.Blue, System.Drawing.Color.Yellow));
-            document.Fill(path);
+            var rectPath = new GraphicsPath();
+            rectPath.AddRectangle(new RectangleF(100f, 100f, 200f, 100f));
 
-            // Close the page and save
+            using (var hatchBrush = new HatchBrush(HatchStyle.DiagonalCross, System.Drawing.Color.Red, System.Drawing.Color.Yellow))
+            {
+                document.SetPaint(hatchBrush);
+                document.Fill(rectPath);
+            }
+
             document.ClosePage();
             document.Save();
         }

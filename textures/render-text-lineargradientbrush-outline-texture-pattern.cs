@@ -9,8 +9,9 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-gradient/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.Drawing;
 using System.IO;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -19,42 +20,49 @@ class Program
     static void Main()
     {
         string outputPath = "output.ps";
-        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
-        {
-            PsSaveOptions options = new PsSaveOptions();
-            PsDocument document = new PsDocument(outPsStream, options, false);
 
-            // Gradient brush for filling the text
+        // Create save options (default A4)
+        PsSaveOptions options = new PsSaveOptions();
+
+        // Create PS document with a single page
+        using (FileStream outPsStream = new FileStream(outputPath, FileMode.Create))
+        {
+            PsDocument document = new PsDocument(outPsStream, options);
+
+            // Define a linear gradient brush for filling the text
             float textWidth = 300f;
             float textHeight = 100f;
-            using (System.Drawing.Drawing2D.LinearGradientBrush gradientBrush =
-                new System.Drawing.Drawing2D.LinearGradientBrush(
-                    new RectangleF(0, 0, textWidth, textHeight),
-                    Color.Blue,
-                    Color.Red,
-                    System.Drawing.Drawing2D.LinearGradientMode.Horizontal))
+            RectangleF gradientRect = new RectangleF(0, 0, textWidth, textHeight);
+            LinearGradientBrush gradientBrush = new LinearGradientBrush(
+                gradientRect,
+                Color.FromArgb(255, 0, 120, 215), // start color
+                Color.FromArgb(255, 255, 200, 0), // end color
+                LinearGradientMode.Horizontal);
+
+            // Load texture image for outlining
+            using (Bitmap textureImage = new Bitmap("data/sample.bmp"))
             {
-                // Hatch brush to simulate a texture pattern for outlining
-                using (System.Drawing.Drawing2D.HatchBrush hatchBrush =
-                    new System.Drawing.Drawing2D.HatchBrush(
-                        System.Drawing.Drawing2D.HatchStyle.DiagonalCross,
-                        Color.Black,
-                        Color.Transparent))
+                TextureBrush textureBrush = new TextureBrush(textureImage, WrapMode.Tile);
+                // Optional: scale texture if needed
+                Matrix texTransform = new Matrix(0.5f, 0, 0, 0.5f, 0, 0);
+                textureBrush.Transform = texTransform;
+
+                // Create a pen that uses the texture brush
+                Pen texturePen = new Pen(textureBrush, 4);
+
+                // Create font
+                using (Font font = new Font("Arial", 72, FontStyle.Bold))
                 {
-                    using (Pen texturePen = new Pen(hatchBrush, 3))
-                    {
-                        using (Font font = new Font("Arial", 72, FontStyle.Bold))
-                        {
-                            document.FillAndStrokeText("Hello", font, 100, 200, gradientBrush, texturePen);
-                        }
-                    }
+                    // Fill text with gradient and outline with texture
+                    document.FillAndStrokeText("Gradient", font, 100, 300, gradientBrush, texturePen);
                 }
             }
 
+            // Close the page and save the document
             document.ClosePage();
             document.Save();
         }
 
-        Console.WriteLine($"Saved {Path.GetFullPath("output.ps")}");
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

@@ -9,7 +9,6 @@
 // Source: https://docs.aspose.com/page/net/xmp-metadata/add/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
 using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
@@ -19,39 +18,30 @@ class Program
     static void Main()
     {
         string outputPath = "output.eps";
-        try
-        {
-            // Create save options (default format is EPS)
-            PsSaveOptions options = new PsSaveOptions();
 
-            // Initialize a new EPS document with the specified output path and options
-            PsDocument document = new PsDocument(outputPath, options);
+        // Create save options and set format to EPS
+        var saveOptions = new PsSaveOptions();
+        saveOptions.SaveFormat = PsSaveFormat.EPS;
 
-            // Open a page with width and height (in points)
-            document.OpenPage(0, 0); // using default page size
+        // Initialize EPS document (single‑page)
+        var document = new PsDocument(outputPath, saveOptions, false);
 
-            // Begin graphics state
-            document.WriteGraphicsSave();
+        // Open a page of size 500x500 points
+        document.OpenPage(500, 500);
 
-            // Apply a simple transformation (translate and scale)
-            document.Translate(100f, 100f);
-            document.Scale(200f, 200f);
+        // Clip drawing area to a rectangle
+        document.ClipRectangle(new RectangleF(50, 50, 400, 400));
 
-            // End graphics state
-            document.WriteGraphicsRestore();
+        // Draw a filled rectangle (default black)
+        document.FillRect(100, 100, 300, 200);
 
-            // Close the page
-            document.ClosePage();
+        // Draw another rectangle
+        document.FillRect(150, 150, 200, 100);
 
-            // Save the EPS file
-            document.Save();
+        // Close the page and save the EPS file
+        document.ClosePage();
+        document.Save();
 
-            Console.WriteLine($"Saved {outputPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

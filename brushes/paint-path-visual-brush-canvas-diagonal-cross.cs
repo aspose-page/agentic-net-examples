@@ -12,37 +12,41 @@ using System;
 using System.Drawing;
 using Aspose.Page.XPS;
 using Aspose.Page.XPS.XpsModel;
+using Aspose.Page.XPS.Presentation.Pdf;
 
 class Program
 {
     static void Main()
     {
-        // Create a new XPS document with a default page
+        // Create a new XPS document (contains a default page)
         var document = new XpsDocument();
 
-        // Create a canvas that will be used as the visual source for the visual brush
-        var visualCanvas = document.CreateCanvas();
+        // Build a canvas that will serve as the visual content for the brush
+        var motifCanvas = document.CreateCanvas();
 
-        // First diagonal-like line (horizontal thin rectangle)
-        var horizRect = document.Utils.CreateRectangle(new RectangleF(0, 45, 100, 2));
-        var horizPath = visualCanvas.AddPath(horizRect);
-        horizPath.Fill = document.CreateSolidColorBrush(Color.Blue);
+        // First diagonal line
+        var line1 = motifCanvas.AddPath(document.CreatePathGeometry("M 0,0 L 100,100"));
+        line1.Stroke = document.CreateSolidColorBrush(Color.Black);
+        line1.StrokeThickness = 2f;
 
-        // Second diagonal-like line (vertical thin rectangle)
-        var vertRect = document.Utils.CreateRectangle(new RectangleF(45, 0, 2, 100));
-        var vertPath = visualCanvas.AddPath(vertRect);
-        vertPath.Fill = document.CreateSolidColorBrush(Color.Red);
+        // Second diagonal line (cross)
+        var line2 = motifCanvas.AddPath(document.CreatePathGeometry("M 0,100 L 100,0"));
+        line2.Stroke = document.CreateSolidColorBrush(Color.Black);
+        line2.StrokeThickness = 2f;
 
-        // Create a visual brush using the canvas as its visual content
-        var visualBrush = document.CreateVisualBrush(
-            visualCanvas,
-            new RectangleF(0, 0, 100, 100),   // viewbox
-            new RectangleF(0, 0, 100, 100)); // viewport
+        // Create a visual brush from the motif canvas
+        var viewbox = new RectangleF(0, 0, 100, 100);
+        var viewport = new RectangleF(0, 0, 100, 100);
+        var visualBrush = document.CreateVisualBrush(motifCanvas, viewbox, viewport);
+        // Repeat the motif across the filled area
+        visualBrush.TileMode = XpsTileMode.Tile;
 
-        // Create a larger rectangle on the page and fill it with the visual brush
-        var mainRect = document.Utils.CreateRectangle(new RectangleF(0, 0, 200, 200));
-        var mainPath = document.AddPath(mainRect);
-        mainPath.Fill = visualBrush;
+        // Add a canvas to the active page to hold the filled shape
+        var mainCanvas = document.AddCanvas();
+
+        // Create a rectangle path that will be filled with the visual brush
+        var rectPath = mainCanvas.AddPath(document.CreatePathGeometry("M 0,0 L 300,0 L 300,300 L 0,300 Z"));
+        rectPath.Fill = visualBrush;
 
         // Save the XPS document
         string outputPath = "output.xps";

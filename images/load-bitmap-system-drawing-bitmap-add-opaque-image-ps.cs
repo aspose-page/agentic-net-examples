@@ -10,6 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -20,10 +21,22 @@ class Program
         string inputPath = Path.Combine("data", "sample.bmp");
         string outputPath = "output.ps";
 
-        PsSaveOptions options = new PsSaveOptions();
+        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
+        {
+            PsSaveOptions options = new PsSaveOptions();
+            PsDocument document = new PsDocument(outPsStream, options, false);
 
-        // Convert the bitmap directly to a PostScript document without using System.Drawing.Bitmap
-        PsDocument.SaveImageAsEps(inputPath, outputPath, options);
+            document.WriteGraphicsSave();
+
+            using (Bitmap image = new Bitmap(inputPath))
+            {
+                document.DrawImage(image);
+            }
+
+            document.WriteGraphicsRestore();
+            document.ClosePage();
+            document.Save();
+        }
 
         Console.WriteLine($"Saved {outputPath}");
     }

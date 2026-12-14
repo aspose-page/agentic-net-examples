@@ -17,26 +17,22 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document with a default page
+        // Create a new empty XPS document (default page is added)
         var document = new XpsDocument();
 
-        // Load an image from the data folder
-        string imagePath = "data/sample.jpg";
-        XpsImage image = document.CreateImage(imagePath);
-
-        // Define source and destination rectangles (using arbitrary size)
-        var sourceRect = new RectangleF(0, 0, 200, 200);
-        var destRect = new RectangleF(0, 0, 200, 200);
-
-        // Create an XpsImageBrush with tile mode default (None)
-        XpsImageBrush imageBrush = document.CreateImageBrush(image, sourceRect, destRect);
+        // Create an image brush from a sample image
+        var viewBox = new RectangleF(0, 0, 200, 200);
+        var viewPort = new RectangleF(0, 0, 200, 200);
+        var imageBrush = document.CreateImageBrush("data/sample.png", viewBox, viewPort);
+        // TileMode defaults to None, satisfying the requirement
 
         // Create a rectangle geometry
-        var rectGeometry = document.Utils.CreateRectangle(new RectangleF(0, 0, 200, 200));
+        var rect = new RectangleF(0, 0, 200, 200);
+        XpsPathGeometry rectGeometry = document.Utils.CreateRectangle(rect);
 
-        // Add the path to the document and apply the image brush as fill
-        XpsPath path = document.AddPath(rectGeometry);
-        path.Fill = imageBrush;
+        // Add the path to the document and apply the image brush as its fill
+        XpsPath rectPath = document.AddPath(rectGeometry);
+        rectPath.Fill = imageBrush;
 
         // Save the XPS document
         string outputPath = "output.xps";

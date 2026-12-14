@@ -18,31 +18,24 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document
         var document = new XpsDocument();
 
-        // Add a canvas to the active page
+        var orangeStop = document.CreateGradientStop(Color.Orange, 0.0f);
+        var purpleStop = document.CreateGradientStop(Color.Purple, 1.0f);
+        var stops = new List<XpsGradientStop>();
+        stops.AddRange(new[] { orangeStop, purpleStop });
+
+        var startPoint = new PointF(0, 0);
+        var endPoint = new PointF(200, 0);
+        var linearBrush = document.CreateLinearGradientBrush(stops, startPoint, endPoint);
+
+        var ellipseGeometry = document.Utils.CreateEllipse(new PointF(150, 150), 80, 50);
+        var ellipsePath = document.CreatePath(ellipseGeometry);
+        ellipsePath.Fill = linearBrush;
+
         var canvas = document.AddCanvas();
+        canvas.Add(ellipsePath);
 
-        // Create an ellipse geometry (center at (100,100) with radii 100 and 75)
-        var ellipse = document.Utils.CreateEllipse(new PointF(100f, 100f), 100f, 75f);
-
-        // Create gradient stops
-        var stopOrange = document.CreateGradientStop(Color.Orange, 0f);
-        var stopPurple = document.CreateGradientStop(Color.Purple, 1f);
-        var gradientStops = new List<XpsGradientStop> { stopOrange, stopPurple };
-
-        // Create a linear gradient brush (horizontal)
-        var gradientBrush = document.CreateLinearGradientBrush(gradientStops, new PointF(0f, 0f), new PointF(200f, 0f));
-
-        // Create a path using the ellipse geometry and set its fill to the gradient brush
-        var path = document.CreatePath(ellipse);
-        path.Fill = gradientBrush;
-
-        // Add the path to the canvas
-        canvas.Add(path);
-
-        // Save the XPS document
         string outputPath = "gradient_ellipse.xps";
         document.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");

@@ -11,6 +11,7 @@
 using System;
 using System.IO;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -19,29 +20,27 @@ class Program
     static void Main()
     {
         string outputPath = "output.ps";
-        using (Stream outStream = new FileStream(outputPath, FileMode.Create))
+        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
         {
             PsSaveOptions options = new PsSaveOptions();
-            PsDocument document = new PsDocument(outStream, options, false);
+            PsDocument document = new PsDocument(outPsStream, options, false);
 
-            document.OpenPage(0, 0);
+            // Open a page with desired size
+            document.OpenPage(600, 800);
 
-            // Create a font using System.Drawing.Font (allowed)
+            // Create hatch brush and corresponding pen
+            HatchBrush hatchBrush = new HatchBrush(HatchStyle.DiagonalCross, Color.Red, Color.Yellow);
+            Pen hatchPen = new Pen(hatchBrush, 5);
             Font font = new Font("Arial", 96, FontStyle.Bold);
 
-            // Use a solid brush instead of HatchBrush to avoid System.Drawing.Drawing2D
-            SolidBrush solidBrush = new SolidBrush(Color.Red);
-            Pen pen = new Pen(Color.Red, 5);
+            // Fill and outline the text using the same hatch pattern
+            document.FillAndStrokeText("Hello", font, 100, 200, hatchBrush, hatchPen);
 
-            // Fill and stroke the text
-            document.FillAndStrokeText("Hello", font, 100, 200, solidBrush, pen);
-            // Outline the text (stroke only)
-            document.OutlineText("Hello", font, 100, 300, pen);
-
+            // Close the page and save the document
             document.ClosePage();
             document.Save();
         }
 
-        Console.WriteLine($"Saved {Path.GetFullPath("output.ps")}");
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

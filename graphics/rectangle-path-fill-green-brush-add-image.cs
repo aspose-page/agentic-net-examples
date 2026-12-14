@@ -11,32 +11,41 @@
 using System;
 using System.Drawing;
 using Aspose.Page.XPS;
-using Aspose.Page.XPS.Presentation.Image;
+using Aspose.Page.XPS.XpsModel;
 
 class Program
 {
     static void Main()
     {
-        // Create a new XPS document with a default page
+        string outputPath = "rectGreenImage.xps";
+
+        // Create a new XPS document and add a page
         var document = new XpsDocument();
-        var page = document.AddPage();
-        var canvas = document.AddCanvas();
+        var page = document.AddPage(true);
+        page.Width = 600f;
+        page.Height = 800f;
 
-        // Define rectangle bounds
-        RectangleF rect = new RectangleF(100, 100, 300, 200);
+        // Create a green solid brush
+        var greenBrush = document.CreateSolidColorBrush(Color.Green);
 
-        // Create rectangle geometry and path, fill with green solid brush
+        // Create a rectangle path and fill it with the green brush
+        var rect = new RectangleF(100f, 100f, 400f, 300f);
         var rectGeometry = document.Utils.CreateRectangle(rect);
-        var rectPath = canvas.AddPath(rectGeometry);
-        rectPath.Fill = document.CreateSolidColorBrush(Color.Green);
+        var rectPath = document.CreatePath(rectGeometry);
+        rectPath.Fill = greenBrush;
 
-        // Create an image path that fits the rectangle width
-        var imagePath = document.Utils.CreateImage("data/sample.jpg", rect, ImageMode.FitToWidth);
-        // Add the image path to the canvas
-        canvas.AddPath(imagePath.Data);
+        // Create an image path that fits the width
+        var imagePath = document.Utils.CreateImage(
+            "data/sample.png",
+            new RectangleF(100f, 450f, 400f, 300f),
+            ImageMode.FitToWidth);
+
+        // Add the shapes to the page via a canvas
+        var canvas = document.AddCanvas();
+        canvas.Add(rectPath);
+        canvas.Add(imagePath);
 
         // Save the XPS document
-        string outputPath = "rectGreenImage.xps";
         document.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");
     }

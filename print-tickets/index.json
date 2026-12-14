@@ -1,0 +1,539 @@
+{
+  "category": "Print Tickets",
+  "folder": "print-tickets",
+  "nuget_package": "Aspose.Page",
+  "nuget_version": "26.9.0",
+  "tfm": "net10.0",
+  "last_updated": "2026-12-14",
+  "total_examples": 25,
+  "examples": {
+    "add-both-inputbin-outputbin-features-jobprintticket": {
+      "title": "Add both InputBin",
+      "filename": "add-both-inputbin-outputbin-features-jobprintticket.cs",
+      "description": "Load an XPS file, add both InputBin and OutputBin features to JobPrintTicket, and save XPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "InputBin",
+        "JobInputBin",
+        "OutputBin"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-inputbin-outputbin-pageorientation-features-jobprintticket": {
+      "title": "Add InputBin",
+      "filename": "add-inputbin-outputbin-pageorientation-features-jobprintticket.cs",
+      "description": "Load an XPS document, add InputBin, OutputBin, and PageOrientation features to JobPrintTicket, and save XPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "InputBin",
+        "JobInputBin",
+        "OutputBin"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "add-job-input-bin-feature-automatic": {
+      "title": "Add a job input-bin feature with automatic bin selection",
+      "filename": "add-job-input-bin-feature-automatic.cs",
+      "description": "Load an XPS file, add a job input-bin feature with automatic bin selection, and save updated XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "JobPrintTicket",
+        "JobInputBin",
+        "InputBin"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "assign-job-level-print-ticket-jobprintticket": {
+      "title": "Assign a new job-level print ticket to JobPrintTicket",
+      "filename": "assign-job-level-print-ticket-jobprintticket.cs",
+      "description": "Load an XPS file, assign a new job-level print ticket to JobPrintTicket, and save the XPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "IJobPrintTicketItem",
+        "JobPrintTicket",
+        "AddPage"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "attach-document-level-print-ticket-automatic": {
+      "title": "Attach a document-level print ticket with automatic input-bin selection",
+      "filename": "attach-document-level-print-ticket-automatic.cs",
+      "description": "Load an XPS file, attach a document-level print ticket with automatic input-bin selection, and save the XPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "DocumentInputBin",
+        "InputBin",
+        "DocumentPrintTicket"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "attach-document-level-print-ticket-through": {
+      "title": "Attach a document-level print ticket through SetDocumentPrintTicket",
+      "filename": "attach-document-level-print-ticket-through.cs",
+      "description": "Load an XPS file, attach a document-level print ticket through SetDocumentPrintTicket, and save updated XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "DocumentPrintTicket",
+        "IDocumentPrintTicketItem",
+        "Save"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "clone-inputbin-inputbinoption-add-bintype-feeddirection": {
+      "title": "Clone InputBin",
+      "filename": "clone-inputbin-inputbinoption-add-bintype-feeddirection.cs",
+      "description": "Load an XPS document, clone InputBin.InputBinOption, add BinType and FeedDirection properties, add to JobPrintTicket, and save XPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "InputBin",
+        "JobInputBin",
+        "JobPrintTicket"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "clone-inputbin-inputbinoption-add-feeddirection-property": {
+      "title": "Clone InputBin",
+      "filename": "clone-inputbin-inputbinoption-add-feeddirection-property.cs",
+      "description": "Load an XPS document, clone InputBin.InputBinOption, add FeedDirection property, add InputBin feature to JobPrintTicket, and save XPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "InputBin",
+        "JobInputBin",
+        "JobPrintTicket"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "color-settings-jobprintticket-add-outputbin-feature": {
+      "title": "Set color settings on JobPrintTicket",
+      "filename": "color-settings-jobprintticket-add-outputbin-feature.cs",
+      "description": "Load an XPS document, set color settings on JobPrintTicket, then add OutputBin feature, and save XPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "JobPrintTicket",
+        "PageOutputColor",
+        "JobOutputBin"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "configure-automatically-selected-job-input-bin": {
+      "title": "Configure an automatically selected job input bin",
+      "filename": "configure-automatically-selected-job-input-bin.cs",
+      "description": "Load an XPS file, configure an automatically selected job input bin, and save the XPS document locally.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "InputBin",
+        "JobInputBin",
+        "JobPrintTicket"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "configure-color-settings-jobprintticket-attach-ticket": {
+      "title": "Configure color settings on JobPrintTicket",
+      "filename": "configure-color-settings-jobprintticket-attach-ticket.cs",
+      "description": "Load an XPS file, configure color settings on JobPrintTicket, attach the ticket, and save the XPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "PageOutputColor",
+        "JobPrintTicket",
+        "IJobPrintTicketItem"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "configure-duplex-mode-job-level-print": {
+      "title": "Configure duplex mode on its job-level print ticket",
+      "filename": "configure-duplex-mode-job-level-print.cs",
+      "description": "Load an XPS file, configure duplex mode on its job-level print ticket, and save the XPS document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "JobDuplexAllDocumentsContiguously",
+        "Duplex",
+        "JobPrintTicket"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "configure-inputbin-bintype-feeddirection-configure-outputbin": {
+      "title": "Configure InputBin with BinType",
+      "filename": "configure-inputbin-bintype-feeddirection-configure-outputbin.cs",
+      "description": "Load an XPS document, configure InputBin with BinType and FeedDirection, configure OutputBin with BinType, and save XPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "InputBin",
+        "JobInputBin",
+        "OutputBin"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "construct-pageorientation-feature-pageorientation-pageorientationoption-add-jobprintticket": {
+      "title": "Construct a PageOrientation feature using PageOrientation",
+      "filename": "construct-pageorientation-feature-pageorientation-pageorientationoption-add-jobprintticket.cs",
+      "description": "Load an XPS document, construct a PageOrientation feature using PageOrientation.PageOrientationOption, add to JobPrintTicket, and save XPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "PageOrientation",
+        "JobPrintTicket",
+        "IJobPrintTicketItem"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "construct-pageorientation-feature-pageorientation-pageorientationoption-add": {
+      "title": "Construct a PageOrientation feature using PageOrientation",
+      "filename": "construct-pageorientation-feature-pageorientation-pageorientationoption-add.cs",
+      "description": "Load an XPS file, construct a PageOrientation feature using PageOrientation.PageOrientationOption, add it to JobPrintTicket, and save XPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "PageOrientation",
+        "JobPrintTicket",
+        "IJobPrintTicketItem"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "copy-each-available-page-print-ticket": {
+      "title": "Copy each available page print ticket onto a new XPS page",
+      "filename": "copy-each-available-page-print-ticket.cs",
+      "description": "Load an XPS file, copy each available page print ticket onto a new XPS page, and save separate XPS documents.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps",
+        "page"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddPage",
+        "Save"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "create-outputbin-feature-both-outputbin-bintype": {
+      "title": "Create OutputBin feature",
+      "filename": "create-outputbin-feature-both-outputbin-bintype.cs",
+      "description": "Load an XPS file, create OutputBin feature, set both OutputBin.BinType and OutputBin.MediaSheetCapacity, add to JobPrintTicket, and save XPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "OutputBin",
+        "JobOutputBin",
+        "JobPrintTicket"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "create-outputbin-feature-outputbin-bintype-add": {
+      "title": "Create an OutputBin feature",
+      "filename": "create-outputbin-feature-outputbin-bintype-add.cs",
+      "description": "Load an XPS file, create an OutputBin feature, set OutputBin.BinType, add it to JobPrintTicket, and save XPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "OutputBin",
+        "JobOutputBin",
+        "JobPrintTicket"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "create-outputbin-feature-outputbin-mediasheetcapacity-add": {
+      "title": "Create an OutputBin feature",
+      "filename": "create-outputbin-feature-outputbin-mediasheetcapacity-add.cs",
+      "description": "Load an XPS document, create an OutputBin feature, set OutputBin.MediaSheetCapacity, add it to JobPrintTicket, and save XPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "OutputBin",
+        "JobOutputBin",
+        "JobPrintTicket"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "duplex-mode-color-settings-jobprintticket": {
+      "title": "Set duplex mode",
+      "filename": "duplex-mode-color-settings-jobprintticket.cs",
+      "description": "Load an XPS file, set duplex mode and color settings on JobPrintTicket, and save XPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "JobDuplexAllDocumentsContiguously",
+        "Duplex",
+        "PageOutputColor"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "duplex-mode-jobprintticket-add-inputbin-feature": {
+      "title": "Set duplex mode on JobPrintTicket",
+      "filename": "duplex-mode-jobprintticket-add-inputbin-feature.cs",
+      "description": "Load an XPS file, set duplex mode on JobPrintTicket, then add InputBin feature, and save XPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "JobDuplexAllDocumentsContiguously",
+        "Duplex",
+        "JobPrintTicket"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "duplex-mode-jobprintticket-attach-ticket": {
+      "title": "Set duplex mode on JobPrintTicket",
+      "filename": "duplex-mode-jobprintticket-attach-ticket.cs",
+      "description": "Load an XPS document, set duplex mode on JobPrintTicket, attach the ticket, and save the XPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "Duplex",
+        "JobDuplexAllDocumentsContiguously",
+        "JobPrintTicket"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "page-orientation-job-level-duplex-features": {
+      "title": "Set page orientation",
+      "filename": "page-orientation-job-level-duplex-features.cs",
+      "description": "Load an XPS file, set page orientation and job-level duplex features at their appropriate ticket levels, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps",
+        "page"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "Duplex",
+        "JobDuplexAllDocumentsContiguously",
+        "JobPrintTicket"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "retrieve-first-document-s-first-page": {
+      "title": "Retrieve the first document's first-page print ticket",
+      "filename": "retrieve-first-document-s-first-page.cs",
+      "description": "Load an XPS file, retrieve the first document's first-page print ticket, attach it to a new XPS page, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps",
+        "page"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "PagePrintTicket",
+        "AddPage",
+        "Save"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "retrieve-page-2-print-ticket-via": {
+      "title": "Retrieve page 2 print ticket via GetPagePrintTicket",
+      "filename": "retrieve-page-2-print-ticket-via.cs",
+      "description": "Load an XPS document, retrieve page 2 print ticket via GetPagePrintTicket, modify its PageOrientation, reattach, and save XPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps",
+        "page"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "PagePrintTicket",
+        "PageOrientation",
+        "IPagePrintTicketItem"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    }
+  }
+}

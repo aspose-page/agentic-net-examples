@@ -12,47 +12,31 @@ using System;
 using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
-using System.Drawing;
 
 class Program
 {
     static void Main()
     {
-        // Prepare input images (1x1 PNG) and write them as .png files
-        string inputDir = "input";
-        Directory.CreateDirectory(inputDir);
-        byte[] pngData = Convert.FromBase64String(
-            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+XK6cAAAAASUVORK5CYII=");
-        string[] inputFiles = { "image1.png", "image2.png" };
-        foreach (string fileName in inputFiles)
-        {
-            string path = Path.Combine(inputDir, fileName);
-            File.WriteAllBytes(path, pngData);
-        }
+        string dataDir = Path.Combine("data");
+        if (!Directory.Exists(dataDir))
+            throw new DirectoryNotFoundException($"Data directory not found: {dataDir}");
 
-        // Prepare output directory
-        string outputDir = "output";
-        Directory.CreateDirectory(outputDir);
+        string[] emfFiles = Directory.GetFiles(dataDir, "*.emf");
+        if (emfFiles.Length == 0)
+            throw new FileNotFoundException("No EMF files found in data directory.");
 
         // Create a single PsSaveOptions instance to reuse
-        PsSaveOptions saveOptions = new PsSaveOptions();
+        PsSaveOptions options = new PsSaveOptions();
 
-        // Process each image and convert to EPS
-        foreach (string inputFile in inputFiles)
+        foreach (string emfPath in emfFiles)
         {
-            string inputPath = Path.Combine(inputDir, inputFile);
-            string outputPath = Path.Combine(outputDir,
-                Path.GetFileNameWithoutExtension(inputFile) + ".eps");
-            try
-            {
-                PsDocument.SaveImageAsEps(inputPath, outputPath, saveOptions);
-                Console.WriteLine($"Saved {outputPath}");
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error processing {inputPath}: {ex.Message}");
-                throw;
-            }
+            string fileNameWithoutExt = Path.GetFileNameWithoutExtension(emfPath);
+            string outputEpsPath = $"{fileNameWithoutExt}.eps";
+
+            // Convert EMF to EPS using the shared options
+            PsDocument.SaveImageAsEps(emfPath, outputEpsPath, options);
+
+            Console.WriteLine($"Saved {outputEpsPath}");
         }
     }
 }

@@ -9,7 +9,6 @@
 // Source: https://docs.aspose.com/page/net/merge/eps/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,29 +16,26 @@ class Program
 {
     static void Main()
     {
-        // Prepare dummy PostScript files
-        string[] psFiles = new string[]
+        // Input PostScript files (first file and additional files to merge)
+        string firstPs = "data/sample.ps";
+        string[] additionalPs = new string[]
         {
-            "data/first.ps",
-            "data/second.ps",
-            "data/third.ps",
-            "data/fourth.ps"
+            "data/sample.alt.ps",
+            "data/sample.eps",
+            "data/sample.alt.eps"
         };
 
-        string psContent = "%!PS-Adobe-3.0\n%%Pages: 1\nshowpage\n";
-
-        Directory.CreateDirectory("data");
-        foreach (var file in psFiles)
-        {
-            File.WriteAllText(file, psContent);
-        }
-
-        // Load the first PS file
-        PsDocument document = new PsDocument(psFiles[0]);
-
-        // Save the loaded document as PDF
+        // Output PDF file
         string outputPdf = "merged.pdf";
-        document.SaveAsPdf(outputPdf, new PdfSaveOptions());
+
+        // Load the first PS document
+        PsDocument document = new PsDocument(firstPs);
+
+        // Create PDF save options (suppress errors)
+        PdfSaveOptions options = new PdfSaveOptions(true);
+
+        // Merge the additional PS files and save as PDF
+        document.MergeToPdf(outputPdf, additionalPs, options);
 
         Console.WriteLine($"Saved {outputPdf}");
     }

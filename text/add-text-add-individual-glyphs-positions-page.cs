@@ -11,33 +11,41 @@
 using System;
 using System.Drawing;
 using Aspose.Page.XPS;
-using Aspose.Page.XPS.XpsModel;
 
 class Program
 {
     static void Main()
     {
-        // Create a new XPS document (contains a default page)
+        // Create a new XPS document
         var document = new XpsDocument();
 
-        // Add a new page and make it the active page
+        // Add first page and make it active
         document.AddPage(true);
 
         // Create a solid color brush for the text
-        var brush = document.CreateSolidColorBrush(Color.Black);
+        var blackBrush = document.CreateSolidColorBrush(Color.Black);
 
-        // Create a font
-        var font = document.CreateFont("Arial", FontStyle.Regular);
+        // Add a line of text using a single XpsGlyphs element
+        var lineGlyphs = document.CreateGlyphs("Arial", 36f, FontStyle.Regular, 50f, 100f, "Hello XPS");
+        lineGlyphs.Fill = blackBrush;
+        document.Add(lineGlyphs);
 
-        // First glyphs element
-        var glyphs1 = document.CreateGlyphs(font, 24f, 100f, 100f, "Hello, Aspose!");
-        glyphs1.Fill = brush;
-        document.Add(glyphs1);
+        // Add a new page and make it active
+        document.AddPage(true);
 
-        // Second glyphs element at a different position
-        var glyphs2 = document.CreateGlyphs(font, 24f, 100f, 150f, "Second line of text");
-        glyphs2.Fill = brush;
-        document.Add(glyphs2);
+        // Add individual glyphs with specific positions on the new page
+        string text = "ABC";
+        float x = 50f;
+        float y = 100f;
+        float spacing = 30f;
+
+        foreach (char ch in text)
+        {
+            var glyph = document.CreateGlyphs("Arial", 36f, FontStyle.Regular, x, y, ch.ToString());
+            glyph.Fill = blackBrush;
+            document.Add(glyph);
+            x += spacing;
+        }
 
         // Save the XPS document
         string outputPath = "output.xps";

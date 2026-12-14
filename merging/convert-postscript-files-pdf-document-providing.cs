@@ -17,40 +17,34 @@ class Program
 {
     static void Main()
     {
-        // Prepare sample PostScript files in the data folder
-        string dataDir = Path.Combine(Directory.GetCurrentDirectory(), "data");
-        Directory.CreateDirectory(dataDir);
-
+        // Array of PostScript file paths to be merged
         string[] psFiles = new string[]
         {
-            Path.Combine(dataDir, "sample1.ps"),
-            Path.Combine(dataDir, "sample2.ps")
+            "data/sample.ps",
+            "data/sample.alt.ps",
+            "data/sample.eps"
         };
 
-        // Simple PostScript content
-        string psContent = "%!PS-Adobe-3.0\n/Times-Roman findfont 24 scalefont setfont\n100 500 moveto (Hello, World!) show\nshowpage";
+        // Verify that the first file exists
+        if (!File.Exists(psFiles[0]))
+            throw new FileNotFoundException($"File not found: {psFiles[0]}");
 
-        // Write the sample files
-        foreach (var path in psFiles)
-        {
-            File.WriteAllText(path, psContent);
-        }
+        // Prepare the list of additional files (excluding the first one)
+        string[] otherFiles = new string[psFiles.Length - 1];
+        Array.Copy(psFiles, 1, otherFiles, 0, otherFiles.Length);
 
-        // Convert each PostScript file to PDF using default page size
-        foreach (var psPath in psFiles)
-        {
-            string pdfPath = Path.ChangeExtension(psPath, ".pdf");
-            try
-            {
-                var document = new PsDocument(psPath);
-                document.SaveAsPdf(pdfPath, new PdfSaveOptions());
-                Console.WriteLine($"Saved {pdfPath}");
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.Message);
-                throw;
-            }
-        }
+        // Load the first PostScript document
+        PsDocument document = new PsDocument(psFiles[0]);
+
+        // Define output PDF path
+        string outputPdf = "merged.pdf";
+
+        // Use default PDF save options (default page size)
+        PdfSaveOptions options = new PdfSaveOptions();
+
+        // Merge the documents and save as PDF
+        document.MergeToPdf(outputPdf, otherFiles, options);
+
+        Console.WriteLine($"Saved {outputPdf}");
     }
 }

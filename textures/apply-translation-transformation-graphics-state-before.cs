@@ -10,8 +10,9 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-clips/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
 using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -20,39 +21,31 @@ class Program
     static void Main()
     {
         string outputPath = "output.ps";
-
         using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
-            // Create save options with default values
             PsSaveOptions options = new PsSaveOptions();
-
-            // Create a new 1‑paged PS document
             PsDocument document = new PsDocument(outPsStream, options, false);
 
-            // Save the current graphics state
             document.WriteGraphicsSave();
+            document.Translate(200, 100);
 
-            // Apply translation transformation
-            document.Translate(100f, 100f);
+            using (Bitmap image = new Bitmap("data/sample.bmp"))
+            {
+                TextureBrush brush = new TextureBrush(image, WrapMode.Tile);
+                document.SetPaint(brush);
+            }
 
-            // Create a hatch brush to simulate a texture pattern
-            System.Drawing.Drawing2D.HatchBrush brush = new System.Drawing.Drawing2D.HatchBrush(
-                System.Drawing.Drawing2D.HatchStyle.Cross, Color.LightGray, Color.White);
+            GraphicsPath path = new GraphicsPath();
+            path.AddRectangle(new RectangleF(0, 0, 200, 100));
 
-            // Set the brush as the current paint
-            document.SetPaint(brush);
+            document.Fill(path);
 
-            // Create a rectangle path
-            System.Drawing.Drawing2D.GraphicsPath rectPath = new System.Drawing.Drawing2D.GraphicsPath();
-            rectPath.AddRectangle(new RectangleF(0f, 0f, 200f, 100f));
+            Pen pen = new Pen(Color.Red, 2);
+            document.SetStroke(pen);
+            document.Draw(path);
 
-            // Fill the rectangle with the brush
-            document.Fill(rectPath);
-
-            // Restore the previous graphics state
             document.WriteGraphicsRestore();
 
-            // Close the page and save the document
             document.ClosePage();
             document.Save();
         }

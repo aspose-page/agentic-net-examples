@@ -17,40 +17,24 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document
         var document = new XpsDocument();
 
-        // ---------- First page ----------
-        // Add a page
-        XpsPage page1 = document.AddPage(true);
-        // Create a canvas and add it to the current page
-        XpsCanvas canvas1 = document.AddCanvas();
-        // Create a solid red brush
-        XpsSolidColorBrush redBrush = document.CreateSolidColorBrush(Color.Red);
-        // Create a font
-        XpsFont font1 = document.CreateFont("Arial", FontStyle.Regular);
-        // Create glyphs (text) and set its fill brush
-        XpsGlyphs glyphs1 = document.CreateGlyphs(font1, 100, 100, 24, "Hello on Page 1");
-        glyphs1.Fill = redBrush;
-        // Add glyphs to the canvas
+        // First page with blue text
+        document.AddPage(true);
+        var canvas1 = document.AddCanvas();
+        var blueBrush = document.CreateSolidColorBrush(Color.Blue);
+        var glyphs1 = document.CreateGlyphs("Arial", 36f, FontStyle.Regular, 100f, 100f, "First Page");
+        glyphs1.Fill = blueBrush;
         canvas1.Add(glyphs1);
 
-        // ---------- Second page ----------
-        // Add another page
-        XpsPage page2 = document.AddPage(true);
-        // Create a canvas and add it to the current page
-        XpsCanvas canvas2 = document.AddCanvas();
-        // Create a solid blue brush
-        XpsSolidColorBrush blueBrush = document.CreateSolidColorBrush(Color.Blue);
-        // Create a bold font
-        XpsFont font2 = document.CreateFont("Arial", FontStyle.Bold);
-        // Create glyphs (text) and set its fill brush
-        XpsGlyphs glyphs2 = document.CreateGlyphs(font2, 100, 150, 24, "Hello on Page 2");
-        glyphs2.Fill = blueBrush;
-        // Add glyphs to the canvas
+        // Second page with red text
+        document.AddPage(true);
+        var canvas2 = document.AddCanvas();
+        var redBrush = document.CreateSolidColorBrush(Color.Red);
+        var glyphs2 = document.CreateGlyphs("Times New Roman", 48f, FontStyle.Bold, 100f, 150f, "Second Page");
+        glyphs2.Fill = redBrush;
         canvas2.Add(glyphs2);
 
-        // Save the XPS document
         string outputPath = "output.xps";
         document.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");

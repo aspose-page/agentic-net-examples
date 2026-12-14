@@ -10,6 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Linq;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,49 +18,17 @@ class Program
 {
     static void Main()
     {
-        // Input PostScript files (ensure they exist in the data folder)
-        string[] psFiles = new string[]
-        {
-            Path.Combine("data", "sample1.ps"),
-            Path.Combine("data", "sample2.ps"),
-            Path.Combine("data", "sample3.ps")
-        };
+        string[] psFiles = new[] { "data/sample.ps", "data/sample.alt.ps", "data/sample.eps" };
+        string outputPdf = "merged.pdf";
 
-        // Output PDF file (single file for the first document; additional files will be saved with an index)
-        string outputPdfBase = "merged";
+        if (!File.Exists(psFiles[0]))
+            throw new FileNotFoundException($"File not found: {psFiles[0]}");
 
-        // Ensure sample PS files exist; create minimal ones if missing
-        for (int i = 0; i < psFiles.Length; i++)
-        {
-            if (!File.Exists(psFiles[i]))
-            {
-                File.WriteAllText(psFiles[i],
-                    "%!PS-Adobe-3.0\n" +
-                    "%%Pages: 1\n" +
-                    "%%BoundingBox: 0 0 200 200\n" +
-                    "newpath\n" +
-                    $"{50 + i * 20} {50 + i * 20} moveto\n" +
-                    $"({i + 1}) show\n" +
-                    "showpage\n" +
-                    "%%EOF");
-            }
-        }
+        PsDocument document = new PsDocument(psFiles[0]);
+        string[] otherFiles = psFiles.Skip(1).ToArray();
 
-        // Prepare PDF save options (no page size specified)
-        PdfSaveOptions options = new PdfSaveOptions();
+        document.MergeToPdf(outputPdf, otherFiles, new PdfSaveOptions());
 
-        // Convert each PS file to PDF. The first file uses the base name; subsequent files get an index suffix.
-        for (int i = 0; i < psFiles.Length; i++)
-        {
-            string outputPdf = i == 0 ? $"{outputPdfBase}.pdf" : $"{outputPdfBase}_{i + 1}.pdf";
-
-            // Load the PS document
-            PsDocument document = new PsDocument(psFiles[i]);
-
-            // Save as PDF
-            document.SaveAsPdf(outputPdf, options);
-        }
-
-        Console.WriteLine("Conversion completed.");
+        Console.WriteLine($"Saved {outputPdf}");
     }
 }

@@ -10,6 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,26 +18,15 @@ class Program
 {
     static void Main()
     {
-        // Create a simple 1x1 pixel PNG image (red) as a byte array.
-        // This PNG data is generated beforehand and embedded here.
-        byte[] pngData = Convert.FromBase64String(
-            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADUlEQVR4nGMAAQAABQABDQottAAAAABJRU5ErkJggg==");
-
-        string inputPath = "input.png";
+        string inputPath = Path.Combine("data", "sample.png");
         string outputPath = "output.eps";
 
-        // Write the PNG data to a file.
-        File.WriteAllBytes(inputPath, pngData);
+        var options = new PsSaveOptions();
 
-        // Prepare streams for input image and output EPS.
-        using (FileStream inputStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
-        using (FileStream outputStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+        using (var bitmap = new Bitmap(inputPath))
+        using (var outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
         {
-            // Use default save options.
-            PsSaveOptions options = new PsSaveOptions();
-
-            // Convert the PNG image to EPS.
-            PsDocument.SaveImageAsEps(inputStream, outputStream, options);
+            PsDocument.SaveImageAsEps(bitmap, outStream, options);
         }
 
         Console.WriteLine($"Saved {outputPath}");

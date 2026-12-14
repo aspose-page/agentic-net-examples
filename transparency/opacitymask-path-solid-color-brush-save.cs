@@ -17,31 +17,32 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document with a default page
-        var document = new XpsDocument();
+        // Load existing XPS document
+        var doc = new XpsDocument("data/sample.xps");
+        // Activate the first page (pages are 1‑based)
+        doc.SelectActivePage(1);
 
-        // Add a canvas to the active page
-        var canvas = document.AddCanvas();
+        // Create a canvas to hold drawing elements
+        XpsCanvas canvas = doc.AddCanvas();
+
+        // Define a rectangle geometry
+        XpsPathGeometry rectGeometry = doc.Utils.CreateRectangle(new RectangleF(100, 100, 200, 100));
+
+        // Add the path to the canvas
+        XpsPath path = canvas.AddPath(rectGeometry);
 
         // Create a solid color brush for the fill
-        var fillBrush = document.CreateSolidColorBrush(Color.Blue);
-
-        // Create a rectangle geometry (x=100, y=100, width=200, height=100)
-        var rectGeometry = document.Utils.CreateRectangle(new RectangleF(100, 100, 200, 100));
-
-        // Add the path to the canvas using the rectangle geometry
-        var path = canvas.AddPath(rectGeometry);
+        XpsSolidColorBrush fillBrush = doc.CreateSolidColorBrush(Color.Blue);
         path.Fill = fillBrush;
 
-        // Create a semi‑transparent solid color brush to use as an opacity mask
-        var maskBrush = document.CreateSolidColorBrush(Color.FromArgb(128, 255, 255, 255));
+        // Create a semi‑transparent brush to use as an opacity mask
+        XpsSolidColorBrush opacityMaskBrush = doc.CreateSolidColorBrush(Color.FromArgb(128, Color.White));
+        // Set the opacity mask on the path
+        path.OpacityMask = opacityMaskBrush;
 
-        // Apply the opacity mask to the path
-        path.OpacityMask = maskBrush;
-
-        // Save the XPS document
+        // Save the modified XPS document
         string outputPath = "output.xps";
-        document.Save(outputPath);
+        doc.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");
     }
 }

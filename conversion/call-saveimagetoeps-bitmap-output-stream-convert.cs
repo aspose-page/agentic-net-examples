@@ -10,6 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,24 +18,23 @@ class Program
 {
     static void Main()
     {
-        string inputPath = "data/sample.tif";
+        string inputPath = Path.Combine("data", "sample.tif");
         string outputPath = "output.eps";
 
+        Bitmap bitmap = new Bitmap(inputPath);
         try
         {
-            using (FileStream inStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
             using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
             {
                 PsSaveOptions options = new PsSaveOptions();
-                PsDocument.SaveImageAsEps(inStream, outStream, options);
+                PsDocument.SaveImageAsEps(bitmap, outStream, options);
             }
-
-            Console.WriteLine($"Saved {outputPath}");
         }
-        catch (Exception ex)
+        finally
         {
-            Console.WriteLine(ex.Message);
-            throw;
+            bitmap.Dispose();
         }
+
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

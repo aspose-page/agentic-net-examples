@@ -18,21 +18,11 @@ class FooterHandler : BeforePageSavingEventHandler
 {
     public override void Handle(BeforeSavingEventArgs<PageAPI> args)
     {
-        int pageNumber = 0;
-        try
-        {
-            dynamic d = args;
-            pageNumber = d.PageNumber;
-        }
-        catch { }
-
-        try
-        {
-            dynamic d = args;
-            var pageApi = d.PageAPI;
-            pageApi.AddGlyphs("Arial", 12f, FontStyle.Regular, 10f, 10f, $"Page {pageNumber}");
-        }
-        catch { }
+        var page = args.ElementAPI;
+        // Add footer with relative page number
+        var glyphs = page.AddGlyphs("Arial", 12f, FontStyle.Regular, 40f, page.Height - 30f,
+            $"Page {args.RelativePageNumber}");
+        glyphs.Fill = page.CreateSolidColorBrush(Color.DarkGray);
     }
 }
 
@@ -40,23 +30,18 @@ class Program
 {
     static void Main()
     {
-        var document = new XpsDocument();
-        var page = document.AddPage();
-
-        var canvas = document.AddCanvas();
-        var rectGeometry = document.Utils.CreateRectangle(new RectangleF(50, 50, 200, 100));
-        var brush = document.CreateSolidColorBrush(Color.LightBlue);
-
-        // Create the path, set its fill, and add it to the canvas using the geometry (as required by the API)
-        var path = document.CreatePath(rectGeometry);
-        path.Fill = brush;
-        canvas.AddPath(rectGeometry);
-
-        var pdfOptions = new PdfSaveOptions();
-        pdfOptions.BeforePageSavingEventHandlers.Add(new FooterHandler());
-
+        string inputPath = "data/sample.xps";
         string outputPath = "output.pdf";
-        document.SaveAsPdf(outputPath, pdfOptions);
+
+        // Load the XPS document
+        var document = new XpsDocument(inputPath);
+
+        // Prepare PDF save options and register the footer handler
+        var options = new PdfSaveOptions();
+        options.BeforePageSavingEventHandlers.Add(new FooterHandler());
+
+        // Convert to PDF
+        document.SaveAsPdf(outputPath, options);
 
         Console.WriteLine($"Saved {outputPath}");
     }

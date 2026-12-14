@@ -9,8 +9,9 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-shapes/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.Drawing;
 using System.IO;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -19,42 +20,33 @@ class Program
     static void Main()
     {
         string outputPath = "output.ps";
-        var options = new PsSaveOptions();
-
-        using (var outStream = new FileStream(outputPath, FileMode.Create))
+        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
-            // Initialize PsDocument with a stream and save options
-            var document = new PsDocument(outStream, options, false);
+            PsSaveOptions options = new PsSaveOptions();
+            // Create a 1‑page PS document
+            PsDocument document = new PsDocument(outPsStream, options, false);
 
-            // Open a new page (default size)
-            document.OpenPage(0, 0);
+            // Define a rectangle path
+            GraphicsPath rectPath = new GraphicsPath();
+            rectPath.AddRectangle(new RectangleF(100, 150, 200, 100));
 
-            // Define the rectangle to be drawn
-            var rect = new RectangleF(100, 100, 200, 150);
+            // Create a predefined hatch brush
+            HatchBrush hatchBrush = new HatchBrush(HatchStyle.DiagonalCross, Color.Blue, Color.Yellow);
 
-            // Set a paint (brush) – this will be used for subsequent drawing operations
-            using (var brush = new SolidBrush(Color.Yellow))
-            {
-                document.SetPaint(brush);
-                // As PsDocument does not provide a direct FillRectangle method,
-                // we use ClipRectangle as a placeholder to demonstrate usage.
-                document.ClipRectangle(rect);
-            }
+            // Fill the rectangle with the hatch brush
+            document.SetPaint(hatchBrush);
+            document.Fill(rectPath);
 
-            // Set a stroke (pen) – this will be used for subsequent drawing operations
-            using (var pen = new Pen(Color.Red, 2))
-            {
-                document.SetStroke(pen);
-                // As PsDocument does not provide a direct DrawRectangle method,
-                // we reuse ClipRectangle to illustrate the call pattern.
-                document.ClipRectangle(rect);
-            }
+            // Outline the rectangle using the same hatch brush
+            Pen hatchPen = new Pen(hatchBrush, 3);
+            document.SetStroke(hatchPen);
+            document.Draw(rectPath);
 
             // Close the page and save the document
             document.ClosePage();
             document.Save();
         }
 
-        Console.WriteLine($"Saved {outputPath}");
+        Console.WriteLine($"Saved {Path.GetFullPath("output.ps")}");
     }
 }

@@ -17,37 +17,31 @@ class Program
 {
     static void Main()
     {
-        // Create sample GIF files (1x1 pixel transparent GIF)
-        byte[] gifData = new byte[]
+        string dataDir = "data";
+        if (!Directory.Exists(dataDir))
         {
-            0x47,0x49,0x46,0x38,0x39,0x61,0x01,0x00,0x01,0x00,
-            0x80,0x00,0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0x21,
-            0xF9,0x04,0x01,0x00,0x00,0x00,0x00,0x2C,0x00,0x00,
-            0x00,0x00,0x01,0x00,0x01,0x00,0x00,0x02,0x02,0x44,
-            0x01,0x00,0x3B
-        };
-
-        for (int i = 1; i <= 2; i++)
-        {
-            string gifPath = $"sample{i}.gif";
-            File.WriteAllBytes(gifPath, gifData);
+            Console.WriteLine($"Data directory '{dataDir}' not found.");
+            return;
         }
 
-        // Configure a single PsSaveOptions instance
-        PsSaveOptions options = new PsSaveOptions();
-        options.Transparent = true; // example setting
-
-        // Batch convert all GIF files in the current directory to EPS
-        string[] gifFiles = Directory.GetFiles(Directory.GetCurrentDirectory(), "*.gif");
-        foreach (string gifFile in gifFiles)
+        string[] gifFiles = Directory.GetFiles(dataDir, "*.gif");
+        if (gifFiles.Length == 0)
         {
-            string epsFile = Path.ChangeExtension(gifFile, ".eps");
-            using (FileStream input = File.OpenRead(gifFile))
-            using (FileStream output = File.Create(epsFile))
+            Console.WriteLine("No GIF files found to convert.");
+            return;
+        }
+
+        PsSaveOptions options = new PsSaveOptions();
+
+        foreach (string gifPath in gifFiles)
+        {
+            string outputFileName = Path.GetFileNameWithoutExtension(gifPath) + ".eps";
+            using (FileStream inputStream = new FileStream(gifPath, FileMode.Open, FileAccess.Read))
+            using (FileStream outputStream = new FileStream(outputFileName, FileMode.Create, FileAccess.Write))
             {
-                PsDocument.SaveImageAsEps(input, output, options);
+                PsDocument.SaveImageAsEps(inputStream, outputStream, options);
             }
-            Console.WriteLine($"Converted {gifFile} to {epsFile}");
+            Console.WriteLine($"Saved {outputFileName}");
         }
     }
 }

@@ -11,38 +11,56 @@
 using System;
 using System.Drawing;
 using Aspose.Page.XPS;
-using Aspose.Page.XPS.XpsModel;
 using Aspose.Page.XPS.Presentation.Pdf;
+using Aspose.Page.XPS.XpsModel;
 
 class Program
 {
     static void Main()
     {
-        // Create a new XPS document (contains a default page)
-        XpsDocument document = new XpsDocument();
-
-        // Add an additional page (optional, ensures we have a page to work with)
-        XpsPage page = document.AddPage();
-
-        // Determine the absolute page number (1‑based)
-        int pageNumber = document.TotalPageCount;
-
-        // Position for the footer (bottom left of the page)
-        float originX = 50f;
-        float originY = page.Height - 30f; // 30 units above the bottom edge
-
-        // Add page number as text using Arial font
-        document.AddGlyphs("Arial", 12f, FontStyle.Regular, originX, originY, pageNumber.ToString());
-
-        // Save the XPS document
-        string xpsPath = "output.xps";
-        document.Save(xpsPath);
-        Console.WriteLine($"Saved {xpsPath}");
-
-        // Convert the XPS document to PDF
+        string inputPath = "data/sample.xps";
         string pdfPath = "output.pdf";
-        PdfSaveOptions pdfOptions = new PdfSaveOptions();
-        document.SaveAsPdf(pdfPath, pdfOptions);
+
+        // Load existing XPS document
+        var document = new XpsDocument(inputPath);
+
+        // Add footer with absolute page number to each page
+        int pageCount = document.PageCount;
+        for (int i = 1; i <= pageCount; i++)
+        {
+            // Select the page to work on
+            document.SelectActivePage(i);
+            var page = document.Page;
+
+            // Add a new canvas to the active page
+            XpsCanvas canvas = document.AddCanvas();
+
+            // Position the footer near the bottom left corner
+            float marginLeft = 10f;
+            float marginBottom = 20f;
+            float originX = marginLeft;
+            float originY = page.Height - marginBottom;
+
+            // Create glyphs for the page number
+            XpsGlyphs glyphs = document.CreateGlyphs(
+                "Arial",
+                12f,
+                FontStyle.Regular,
+                originX,
+                originY,
+                i.ToString());
+
+            // Set text color
+            glyphs.Fill = document.CreateSolidColorBrush(Color.Black);
+
+            // Add glyphs to the canvas
+            canvas.Add(glyphs);
+        }
+
+        // Convert to PDF
+        var options = new PdfSaveOptions();
+        document.SaveAsPdf(pdfPath, options);
+
         Console.WriteLine($"Saved {pdfPath}");
     }
 }

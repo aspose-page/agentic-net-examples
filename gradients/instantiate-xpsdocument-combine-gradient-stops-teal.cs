@@ -18,32 +18,41 @@ class Program
 {
     static void Main()
     {
-        string outputPath = "output.xps";
-
-        // Create a new XPS document with a default page
+        // Create a new empty XPS document
         XpsDocument document = new XpsDocument();
-        XpsPage page = document.AddPage();
-        page.Width = 600;
-        page.Height = 400;
+
+        // Add a page to the document and make it active
+        document.AddPage(true);
 
         // Define a rectangle geometry
-        RectangleF rect = new RectangleF(100, 100, 400, 200);
-        var rectangleGeometry = document.Utils.CreateRectangle(rect);
+        XpsPathGeometry rectGeometry = document.Utils.CreateRectangle(new RectangleF(50, 50, 200, 100));
+
+        // Create a path from the geometry
+        XpsPath rectangle = document.CreatePath(rectGeometry);
 
         // Create gradient stops for teal and pink
-        var stopTeal = document.CreateGradientStop(Color.Teal, 0f);
-        var stopPink = document.CreateGradientStop(Color.Pink, 1f);
-        var stops = new List<XpsGradientStop> { stopTeal, stopPink };
+        XpsGradientStop tealStop = document.CreateGradientStop(Color.FromArgb(0, 128, 128), 0f);
+        XpsGradientStop pinkStop = document.CreateGradientStop(Color.FromArgb(255, 192, 203), 1f);
 
-        // Create a linear gradient brush and add the stops via AddRange
-        var brush = document.CreateLinearGradientBrush(stops, new PointF(100, 100), new PointF(500, 100));
+        // Combine the stops using AddRange
+        List<XpsGradientStop> stops = new List<XpsGradientStop>();
+        stops.AddRange(new[] { tealStop, pinkStop });
 
-        // Fill the rectangle with the gradient brush
-        var canvas = document.AddCanvas();
-        var path = canvas.AddPath(rectangleGeometry);
-        path.Fill = brush;
+        // Create a linear gradient brush using the combined stops
+        XpsLinearGradientBrush brush = document.CreateLinearGradientBrush(
+            stops,
+            new PointF(50, 50),          // start point
+            new PointF(250, 150)         // end point
+        );
+
+        // Apply the brush to fill the rectangle
+        rectangle.Fill = brush;
+
+        // Add the rectangle to the document
+        document.Add(rectangle);
 
         // Save the XPS document
+        string outputPath = "gradient_output.xps";
         document.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");
     }
