@@ -16,19 +16,18 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document with a default page
-        var document = new XpsDocument();
-        document.AddDocument();
-
-        // Construct a PageOrientation feature using the Landscape option
-        var orientationFeature = new PageOrientation(PageOrientation.PageOrientationOption.Landscape);
-
-        // Create a JobPrintTicket and add the orientation feature to it
-        var jobTicket = new JobPrintTicket(orientationFeature);
-        document.JobPrintTicket = jobTicket;
-
-        // Save the XPS document
+        string inputPath = "data/sample.xps";
         string outputPath = "output.xps";
+
+        var document = new XpsDocument(inputPath);
+
+        var orientationFeature = new PageOrientation(
+            new PageOrientation.PageOrientationOption[] { PageOrientation.PageOrientationOption.Portrait });
+
+        var jobPrintTicket = new JobPrintTicket(new IJobPrintTicketItem[] { orientationFeature });
+
+        document.JobPrintTicket = jobPrintTicket;
+
         document.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");
     }
