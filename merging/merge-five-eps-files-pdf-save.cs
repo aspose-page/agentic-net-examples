@@ -10,6 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Linq;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,52 +18,33 @@ class Program
 {
     static void Main()
     {
-        // Ensure data directory exists
-        string dataDir = "data";
-        Directory.CreateDirectory(dataDir);
-
-        // Create five simple EPS files
-        for (int i = 1; i <= 5; i++)
-        {
-            string epsPath = Path.Combine(dataDir, $"sample{i}.eps");
-            string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n" +
-                                "%%BoundingBox: 0 0 100 100\n" +
-                                "newpath 0 0 moveto 100 0 lineto 100 100 lineto 0 100 closepath stroke\n" +
-                                "showpage\n";
-            File.WriteAllText(epsPath, epsContent);
-        }
-
-        // Paths to the EPS files
+        // Prepare five EPS input files (use existing samples and copy them to create additional files)
         string[] epsFiles = new string[5];
-        for (int i = 0; i < 5; i++)
+        epsFiles[0] = "data/sample.eps";
+        epsFiles[1] = "data/sample.alt.eps";
+
+        // Create three additional EPS files by copying the existing samples
+        for (int i = 2; i < 5; i++)
         {
-            epsFiles[i] = Path.Combine(dataDir, $"sample{i + 1}.eps");
+            string source = (i % 2 == 0) ? "data/sample.eps" : "data/sample.alt.eps";
+            string dest = $"temp{i}.eps";
+            File.Copy(source, dest, true);
+            epsFiles[i] = dest;
         }
 
-        // Prepare PDF save options
+        // First EPS file to open as PsDocument
+        string firstFile = epsFiles[0];
+        string[] otherFiles = epsFiles.Skip(1).ToArray();
+
+        // Load the first EPS document
+        PsDocument document = new PsDocument(firstFile);
+
+        // Prepare PDF save options (default options)
         PdfSaveOptions pdfOptions = new PdfSaveOptions();
 
-        // Convert each EPS to PDF and store the resulting PDFs in memory
-        MemoryStream[] pdfStreams = new MemoryStream[epsFiles.Length];
-        for (int i = 0; i < epsFiles.Length; i++)
-        {
-            PsDocument doc = new PsDocument(epsFiles[i]);
-            MemoryStream ms = new MemoryStream();
-            doc.SaveAsPdf(ms, pdfOptions);
-            ms.Position = 0;
-            pdfStreams[i] = ms;
-        }
-
-        // Simple concatenation of PDF streams (for demonstration purposes;
-        // a proper PDF merger would be required for a valid combined PDF)
+        // Merge all EPS files into a single PDF
         string outputPdf = "merged.pdf";
-        using (FileStream outFile = new FileStream(outputPdf, FileMode.Create, FileAccess.Write))
-        {
-            foreach (var ms in pdfStreams)
-            {
-                ms.CopyTo(outFile);
-            }
-        }
+        document.MergeToPdf(outputPdf, otherFiles, pdfOptions);
 
         Console.WriteLine($"Saved {outputPdf}");
     }

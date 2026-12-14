@@ -9,7 +9,7 @@
 // Source: https://docs.aspose.com/page/net/aspose-page-for-net-19-6-release-notes/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.Drawing;
+using System.IO;
 using Aspose.Page.XPS;
 using Aspose.Page.XPS.Presentation.Pdf;
 
@@ -17,37 +17,32 @@ class Program
 {
     static void Main()
     {
-        // Create sample XPS files
-        string basePath = "base.xps";
-        string doc1Path = "doc1.xps";
-        string doc2Path = "doc2.xps";
+        string dataDir = "data";
+        string[] xpsFiles = new[]
+        {
+            Path.Combine(dataDir, "sample.xps"),
+            Path.Combine(dataDir, "sample.alt.xps")
+        };
 
-        CreateEmptyXps(basePath, 600f, 800f); // custom page size
-        CreateEmptyXps(doc1Path, 500f, 700f);
-        CreateEmptyXps(doc2Path, 400f, 600f);
+        // Load the first XPS document
+        var document = new XpsDocument(xpsFiles[0]);
 
-        // Files to merge (excluding the base document)
-        string[] filesToMerge = new string[] { doc1Path, doc2Path };
+        // Set custom page size for the active page
+        document.Page.Width = 650f;
+        document.Page.Height = 900f;
 
-        // Load the base XPS document
-        XpsDocument baseDoc = new XpsDocument(basePath);
+        // Files to merge (excluding the first one already loaded)
+        string[] filesToMerge = new[] { xpsFiles[1] };
 
-        // Prepare PDF save options (customize as needed)
-        PdfSaveOptions pdfOptions = new PdfSaveOptions();
+        // PDF save options (default)
+        var pdfOptions = new PdfSaveOptions();
 
-        // Merge XPS files into a single PDF
-        string outputPdf = "merged.pdf";
-        baseDoc.MergeToPdf(filesToMerge, outputPdf, pdfOptions);
+        // Output PDF path
+        string outputPdf = "merged_custom.pdf";
+
+        // Merge XPS files and save as PDF
+        document.MergeToPdf(filesToMerge, outputPdf, pdfOptions);
 
         Console.WriteLine($"Saved {outputPdf}");
-    }
-
-    static void CreateEmptyXps(string path, float width, float height)
-    {
-        XpsDocument doc = new XpsDocument();
-        // Add a page with the specified size
-        doc.AddPage(width, height, false);
-        // Save the XPS document
-        doc.Save(path);
     }
 }

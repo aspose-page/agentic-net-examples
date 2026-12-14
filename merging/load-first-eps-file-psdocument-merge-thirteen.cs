@@ -10,61 +10,24 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
-using System.Linq;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
-using System.Drawing;
 
 class Program
 {
     static void Main()
     {
-        string dataDir = "data";
-        Directory.CreateDirectory(dataDir);
-
-        // Create 14 simple EPS files
-        for (int i = 0; i < 14; i++)
+        string firstEpsPath = Path.Combine("data", "sample.eps");
+        string[] additionalEps = new string[13];
+        for (int i = 0; i < additionalEps.Length; i++)
         {
-            string epsPath = Path.Combine(dataDir, $"eps{i}.eps");
-            File.WriteAllText(epsPath,
-                "%!PS-Adobe-3.0 EPSF-3.0\n" +
-                "%%BoundingBox: 0 0 100 100\n" +
-                "newpath 0 0 moveto 100 100 lineto stroke\n" +
-                "showpage\n");
+            additionalEps[i] = Path.Combine("data", "sample.alt.eps");
         }
 
-        string[] epsFiles = Enumerable.Range(0, 14)
-            .Select(i => Path.Combine(dataDir, $"eps{i}.eps"))
-            .ToArray();
-
+        PsDocument document = new PsDocument(firstEpsPath);
         string outputPdf = "merged.pdf";
-
-        // Convert each EPS to a temporary PDF
-        string[] tempPdfs = new string[epsFiles.Length];
-        for (int i = 0; i < epsFiles.Length; i++)
-        {
-            string tempPdf = Path.Combine(dataDir, $"temp{i}.pdf");
-            var doc = new PsDocument(epsFiles[i]);
-            doc.SaveAsPdf(tempPdf, new PdfSaveOptions());
-            tempPdfs[i] = tempPdf;
-        }
-
-        // Concatenate PDFs (simple byte concatenation)
-        using (var outStream = new FileStream(outputPdf, FileMode.Create, FileAccess.Write))
-        {
-            foreach (var tempPdf in tempPdfs)
-            {
-                byte[] bytes = File.ReadAllBytes(tempPdf);
-                outStream.Write(bytes, 0, bytes.Length);
-            }
-        }
-
-        // Clean up temporary PDFs
-        foreach (var tempPdf in tempPdfs)
-        {
-            File.Delete(tempPdf);
-        }
-
+        PdfSaveOptions options = new PdfSaveOptions(true);
+        document.MergeToPdf(outputPdf, additionalEps, options);
         Console.WriteLine($"Saved {outputPdf}");
     }
 }

@@ -10,6 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Collections.Generic;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 using Aspose.Page.Drawing;
@@ -18,38 +19,27 @@ class Program
 {
     static void Main()
     {
-        string dataDir = Path.Combine(Directory.GetCurrentDirectory(), "data");
-        Directory.CreateDirectory(dataDir);
-
-        // Create 8 simple EPS files
-        for (int i = 1; i <= 8; i++)
+        // Prepare eight EPS files by copying existing samples
+        var inputFiles = new List<string>();
+        for (int i = 0; i < 8; i++)
         {
-            string epsPath = Path.Combine(dataDir, $"input{i}.eps");
-            using (var writer = new StreamWriter(epsPath, false))
-            {
-                writer.WriteLine("%!PS-Adobe-3.0 EPSF-3.0");
-                writer.WriteLine("%%BoundingBox: 0 0 100 100");
-                writer.WriteLine("newpath 0 0 moveto 100 0 lineto 100 100 lineto 0 100 lineto closepath stroke");
-                writer.WriteLine("showpage");
-            }
+            string source = (i % 2 == 0) ? "data/sample.eps" : "data/sample.alt.eps";
+            string destination = $"input{i + 1}.eps";
+            File.Copy(source, destination, true);
+            inputFiles.Add(destination);
         }
 
-        // Convert each EPS to PDF with custom page size 850x1100 points
-        for (int i = 1; i <= 8; i++)
-        {
-            string epsPath = Path.Combine(dataDir, $"input{i}.eps");
-            string pdfPath = Path.Combine(Directory.GetCurrentDirectory(), $"output{i}.pdf");
+        // First file and the rest to merge
+        string firstFile = inputFiles[0];
+        string[] otherFiles = inputFiles.GetRange(1, 7).ToArray();
 
-            // Load EPS document
-            var document = new PsDocument(epsPath);
+        // Set custom page size 850x1100 points via PdfSaveOptions
+        var options = new PdfSaveOptions(true, new Size(850, 1100));
 
-            // Prepare PDF save options with custom size
-            var pdfOptions = new PdfSaveOptions(new Size(850, 1100));
+        // Merge EPS files into a single PDF
+        var document = new PsDocument(firstFile);
+        document.MergeToPdf("merged.pdf", otherFiles, options);
 
-            // Save as PDF
-            document.SaveAsPdf(pdfPath, pdfOptions);
-
-            Console.WriteLine($"Saved {pdfPath}");
-        }
+        Console.WriteLine("Saved merged.pdf");
     }
 }

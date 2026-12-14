@@ -10,6 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Linq;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 using Aspose.Page.Drawing;
@@ -18,33 +19,34 @@ class Program
 {
     static void Main()
     {
-        string dataDir = "data";
-        Directory.CreateDirectory(dataDir);
-
-        // Create six simple PS files
-        for (int i = 1; i <= 6; i++)
+        // Prepare list of six PS/EPS input files
+        var inputs = new System.Collections.Generic.List<string>
         {
-            string psPath = Path.Combine(dataDir, $"sample{i}.ps");
-            using (FileStream outPsStream = new FileStream(psPath, FileMode.Create, FileAccess.Write))
-            {
-                var psOptions = new PsSaveOptions();
-                var psDoc = new PsDocument(outPsStream, psOptions);
-                psDoc.OpenPage("Page" + i); // create a page with default size
-                psDoc.ClosePage();
-                psDoc.Save();
-            }
+            "data/sample.ps",
+            "data/sample.alt.ps",
+            "data/sample.eps",
+            "data/sample.alt.eps"
+        };
+
+        // Create two additional copies to reach six files
+        for (int i = 0; i < 2; i++)
+        {
+            string source = (i % 2 == 0) ? "data/sample.ps" : "data/sample.eps";
+            string dest = $"temp_extra_{i + 1}.ps";
+            File.Copy(source, dest, true);
+            inputs.Add(dest);
         }
 
-        // Convert each PS file to PDF with custom page size 900x1200 points
-        for (int i = 1; i <= 6; i++)
-        {
-            string psPath = Path.Combine(dataDir, $"sample{i}.ps");
-            string pdfPath = $"output{i}.pdf";
+        // First file is the base document; the rest will be merged
+        string firstFile = inputs[0];
+        string[] otherFiles = inputs.Skip(1).ToArray();
 
-            var psDoc = new PsDocument(psPath);
-            var pdfOptions = new PdfSaveOptions(true, new Size(900, 1200));
-            psDoc.SaveAsPdf(pdfPath, pdfOptions);
-            Console.WriteLine($"Saved {pdfPath}");
-        }
+        // Set custom page size 900x1200 points
+        var pdfOptions = new PdfSaveOptions(new Size(900, 1200));
+
+        // Merge all PS/EPS files into a single PDF
+        new PsDocument(firstFile).MergeToPdf("merged.pdf", otherFiles, pdfOptions);
+
+        Console.WriteLine("Saved merged.pdf");
     }
 }

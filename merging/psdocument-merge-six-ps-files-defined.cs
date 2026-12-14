@@ -10,6 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Linq;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,33 +18,49 @@ class Program
 {
     static void Main()
     {
-        // Prepare sample PostScript files
-        string[] psFiles = new string[6];
-        for (int i = 0; i < 6; i++)
+        // Prepare input files (four PS/EPS files)
+        string[] baseFiles = new[]
         {
-            string fileName = $"ps{i + 1}.ps";
-            psFiles[i] = fileName;
-            string content = $"%!PS-Adobe-3.0\n/Helvetica findfont 12 scalefont setfont\n100 {700 - i * 100} moveto (File {i + 1}) show\nshowpage\n";
-            File.WriteAllText(fileName, content);
-        }
+            "data/sample.ps",
+            "data/sample.alt.ps",
+            "data/sample.eps",
+            "data/sample.alt.eps"
+        };
 
-        // Merge the PS files into a single temporary PS file
-        string mergedPsPath = "merged.ps";
-        using (var writer = new StreamWriter(mergedPsPath, false))
+        // Create two additional copies to have six files
+        string[] extraFiles = new[]
         {
-            foreach (var path in psFiles)
+            "temp1.ps",
+            "temp2.ps"
+        };
+
+        File.Copy(baseFiles[0], extraFiles[0], true);
+        File.Copy(baseFiles[1], extraFiles[1], true);
+
+        // Build the full list of files to process
+        string[] filesForMerge = baseFiles.Concat(extraFiles).ToArray();
+
+        // Concatenate all PS/EPS files into a single temporary PS file
+        string combinedPath = "combined.ps";
+        using (var outStream = new FileStream(combinedPath, FileMode.Create, FileAccess.Write))
+        {
+            foreach (string file in filesForMerge)
             {
-                writer.WriteLine(File.ReadAllText(path));
+                using (var inStream = new FileStream(file, FileMode.Open, FileAccess.Read))
+                {
+                    inStream.CopyTo(outStream);
+                }
             }
         }
 
-        // Load the merged PS document
-        PsDocument document = new PsDocument(mergedPsPath);
+        // Load the combined PS/EPS file
+        PsDocument document = new PsDocument(combinedPath);
 
-        // Save as PDF
-        string outputPdf = "merged.pdf";
-        document.SaveAsPdf(outputPdf, new PdfSaveOptions());
+        // Prepare PDF save options
+        PdfSaveOptions pdfOptions = new PdfSaveOptions();
 
-        Console.WriteLine($"Saved {outputPdf}");
+        // Save the merged document as PDF
+        string outputPath = "merged.pdf";
+        document.SaveAsPdf(outputPath, pdfOptions);
     }
 }

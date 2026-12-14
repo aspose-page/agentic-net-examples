@@ -9,7 +9,6 @@
 // Source: https://docs.aspose.com/page/net/convert/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
 using Aspose.Page.XPS;
 using Aspose.Page.XPS.Presentation.Pdf;
 
@@ -17,19 +16,22 @@ class Program
 {
     static void Main()
     {
-        // Create sample XPS files to ensure they exist
-        string[] sampleXps = { "sample1.xps", "sample2.xps" };
-        foreach (var path in sampleXps)
-        {
-            var doc = new XpsDocument();
-            doc.Save(path);
-        }
-
-        // Convert the XPS files to a single PDF using default Flate compression
+        // Input XPS files (relative paths)
+        string[] xpsFiles = { "data/sample.xps", "data/sample.alt.xps" };
+        // Output PDF file
         string outputPdf = "merged.pdf";
-        var options = new PdfSaveOptions(); // defaults use Flate text compression
-        var converter = new XpsDocument();
-        converter.MergeToPdf(sampleXps, outputPdf, options);
+
+        // Load the first XPS document
+        XpsDocument firstDoc = new XpsDocument(xpsFiles[0]);
+
+        // Prepare PDF save options (default Flate compression)
+        PdfSaveOptions options = new PdfSaveOptions();
+
+        // Files to merge (exclude the first one already loaded)
+        string[] filesToMerge = new string[] { xpsFiles[1] };
+
+        // Merge the XPS files and save as a single PDF
+        firstDoc.MergeToPdf(filesToMerge, outputPdf, options);
 
         Console.WriteLine($"Saved {outputPdf}");
     }

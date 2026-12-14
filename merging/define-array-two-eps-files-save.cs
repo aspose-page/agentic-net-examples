@@ -17,38 +17,28 @@ class Program
 {
     static void Main()
     {
-        // Prepare sample EPS files
-        string eps1 = "eps1.eps";
-        string eps2 = "eps2.eps";
-        string eps3 = "eps3.eps";
+        // Path to the first EPS file
+        string firstEps = Path.Combine("data", "sample.eps");
 
-        string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 100 100\nnewpath 0 0 moveto 100 0 lineto 100 100 lineto 0 100 closepath stroke\nshowpage";
+        // Array of other EPS files to merge
+        string[] epsFilesToMerge = new string[]
+        {
+            Path.Combine("data", "sample.alt.eps"),
+            Path.Combine("data", "sample.alt.eps")
+        };
 
-        File.WriteAllText(eps1, epsContent);
-        File.WriteAllText(eps2, epsContent);
-        File.WriteAllText(eps3, epsContent);
+        // Output PDF path
+        string outputPdf = "merged.pdf";
 
         // Load the first EPS document
-        PsDocument document = new PsDocument(eps1);
+        PsDocument document = new PsDocument(firstEps);
 
-        // Define an array of EPS files to merge with the first one
-        string[] filesForMerge = new string[] { eps2, eps3 };
+        // Create PDF save options (suppress errors)
+        PdfSaveOptions pdfOptions = new PdfSaveOptions(true);
 
-        // Prepare PDF save options (using documented PdfSaveOptions)
-        PdfSaveOptions options = new PdfSaveOptions();
+        // Merge the EPS files and save as PDF
+        document.MergeToPdf(outputPdf, epsFilesToMerge, pdfOptions);
 
-        try
-        {
-            // Note: PsDocument does not provide a Merge method.
-            // The example demonstrates saving the first EPS as PDF with the specified options.
-            string outputPdf = "merged.pdf";
-            document.SaveAsPdf(outputPdf, options);
-            Console.WriteLine($"Saved {outputPdf}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+        Console.WriteLine($"Saved {outputPdf}");
     }
 }
