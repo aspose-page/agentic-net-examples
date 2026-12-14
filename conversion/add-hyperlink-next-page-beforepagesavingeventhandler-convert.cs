@@ -13,14 +13,24 @@ using System.Drawing;
 using Aspose.Page.XPS;
 using Aspose.Page.XPS.Presentation.Pdf;
 using Aspose.Page.XPS.Features.EventBasedModifications;
+using Aspose.Page.XPS.XpsModel;
 
-class MyBeforePageSavingHandler : BeforePageSavingEventHandler
+class HyperlinkHandler : BeforePageSavingEventHandler
 {
     public override void Handle(BeforeSavingEventArgs<PageAPI> args)
     {
-        // Example placeholder: could modify the page before saving.
-        // No specific hyperlink API is available in the verified surface,
-        // so this handler is left empty.
+        PageAPI page = args.ElementAPI;
+
+        RectangleF rect = new RectangleF(20, 20, 160, 30);
+        XpsPathGeometry rectGeometry = page.Utils.CreateRectangle(rect);
+        XpsPath linkPath = page.AddPath(rectGeometry);
+        linkPath.Fill = page.CreateSolidColorBrush(Color.LightBlue);
+
+        int nextPage = args.OutputPageNumber + 1;
+        if (nextPage <= page.TotalPageCount)
+        {
+            linkPath.HyperlinkTarget = new XpsPageLinkTarget(nextPage);
+        }
     }
 }
 
@@ -28,35 +38,16 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document with default page.
-        var document = new XpsDocument();
+        string inputPath = "data/sample.xps";
+        string outputPdf = "output.pdf";
 
-        // Add first page (active by default) and a rectangle shape.
-        var page1 = document.AddPage(true);
-        var canvas1 = document.AddCanvas();
-        var rectGeom1 = document.Utils.CreateRectangle(new RectangleF(100, 100, 200, 50));
-        var path1 = canvas1.AddPath(rectGeom1);
-        path1.Fill = document.CreateSolidColorBrush(Color.LightBlue);
-        path1.Stroke = document.CreateSolidColorBrush(Color.Black);
-        path1.StrokeThickness = 1;
+        XpsDocument document = new XpsDocument(inputPath);
 
-        // Add second page.
-        var page2 = document.AddPage(true);
-        var canvas2 = document.AddCanvas();
-        var rectGeom2 = document.Utils.CreateRectangle(new RectangleF(100, 200, 200, 50));
-        var path2 = canvas2.AddPath(rectGeom2);
-        path2.Fill = document.CreateSolidColorBrush(Color.LightGreen);
-        path2.Stroke = document.CreateSolidColorBrush(Color.Black);
-        path2.StrokeThickness = 1;
+        PdfSaveOptions options = new PdfSaveOptions();
+        options.BeforePageSavingEventHandlers.Add(new HyperlinkHandler());
 
-        // Prepare PDF save options with the event handler.
-        var pdfOptions = new PdfSaveOptions();
-        pdfOptions.BeforePageSavingEventHandlers.Add(new MyBeforePageSavingHandler());
+        document.SaveAsPdf(outputPdf, options);
 
-        // Save the XPS document as PDF.
-        string pdfPath = "output.pdf";
-        document.SaveAsPdf(pdfPath, pdfOptions);
-
-        Console.WriteLine($"Saved {pdfPath}");
+        Console.WriteLine($"Saved {outputPdf}");
     }
 }

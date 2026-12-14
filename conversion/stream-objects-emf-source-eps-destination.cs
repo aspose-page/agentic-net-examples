@@ -17,15 +17,15 @@ class Program
 {
     static void Main()
     {
-        string inputPath = Path.Combine("data", "sample.emf");
-        string outputPath = "output.eps";
+        string sourcePath = "data/sample.emf";
+        string destPath = "output.eps";
 
-        using (FileStream inputStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
-        using (FileStream outputStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+        using (FileStream srcStream = new FileStream(sourcePath, FileMode.Open, FileAccess.Read))
+        using (FileStream destStream = new FileStream(destPath, FileMode.Create, FileAccess.Write))
         {
-            PsDocument.SaveImageAsEps(inputStream, outputStream, new PsSaveOptions());
+            PsDocument.SaveImageAsEps(srcStream, destStream, new PsSaveOptions());
         }
 
-        Console.WriteLine($"Saved {outputPath}");
+        Console.WriteLine($"Saved {destPath}");
     }
 }

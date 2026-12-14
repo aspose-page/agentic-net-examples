@@ -11,39 +11,24 @@
 using System;
 using System.Drawing;
 using Aspose.Page.XPS;
-using Aspose.Page.XPS.Features.EventBasedModifications;
 using Aspose.Page.XPS.Presentation.Pdf;
+using Aspose.Page.XPS.Features.EventBasedModifications;
 
 class FooterHandler : BeforePageSavingEventHandler
 {
     public override void Handle(BeforeSavingEventArgs<PageAPI> args)
     {
-        int pageNumber = 1;
-
-        // Try to obtain the current page number via reflection (PageAPI.PageCount)
-        try
-        {
-            var apiProp = args.GetType().GetProperty("PageAPI");
-            if (apiProp != null)
-            {
-                var api = apiProp.GetValue(args) as PageAPI;
-                if (api != null)
-                {
-                    var pageCountProp = api.GetType().GetProperty("PageCount");
-                    if (pageCountProp != null)
-                    {
-                        pageNumber = (int)pageCountProp.GetValue(api);
-                    }
-
-                    // Add footer text at the bottom left of the page.
-                    api.CreateGlyphs("Arial", 12f, FontStyle.Regular, 50f, 800f, $"Page {pageNumber}");
-                }
-            }
-        }
-        catch
-        {
-            // Fallback to pageNumber = 1 if any reflection fails.
-        }
+        PageAPI page = args.ElementAPI;
+        string text = $"Page {args.OutputPageNumber} of {page.TotalPageCount}";
+        // Position near bottom center
+        float fontSize = 12f;
+        float marginBottom = 30f;
+        // Approximate text width for centering (not exact, but sufficient for example)
+        float textWidth = text.Length * fontSize * 0.6f;
+        float originX = (page.Width - textWidth) / 2f;
+        float originY = page.Height - marginBottom;
+        var glyphs = page.AddGlyphs("Arial", fontSize, FontStyle.Regular, originX, originY, text);
+        glyphs.Fill = page.CreateSolidColorBrush(Color.DarkBlue);
     }
 }
 
@@ -51,32 +36,14 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document and add a page.
-        var document = new XpsDocument();
-        var page = document.AddPage();
-
-        // Create a canvas on the active page.
-        var canvas = document.AddCanvas();
-
-        // Define a rectangle geometry.
-        var rect = new RectangleF(100, 100, 400, 200);
-        var rectGeometry = document.Utils.CreateRectangle(rect);
-
-        // Create a solid color brush.
-        var brush = document.CreateSolidColorBrush(Color.LightBlue);
-
-        // Add a path (filled rectangle) to the canvas.
-        var path = canvas.AddPath(rectGeometry);
-        path.Fill = brush;
-
-        // Prepare PDF save options with the footer handler.
-        var pdfOptions = new PdfSaveOptions();
-        pdfOptions.BeforePageSavingEventHandlers.Add(new FooterHandler());
-
-        // Convert XPS to PDF.
+        string inputPath = "data/sample.xps";
         string outputPath = "output.pdf";
-        document.SaveAsPdf(outputPath, pdfOptions);
 
+        var document = new XpsDocument(inputPath);
+        var options = new PdfSaveOptions();
+        options.BeforePageSavingEventHandlers.Add(new FooterHandler());
+
+        document.SaveAsPdf(outputPath, options);
         Console.WriteLine($"Saved {outputPath}");
     }
 }

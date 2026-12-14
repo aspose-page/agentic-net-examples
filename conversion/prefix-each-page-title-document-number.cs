@@ -10,9 +10,8 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.Drawing;
-using System.IO;
-using System.Reflection;
 using Aspose.Page.XPS;
+using Aspose.Page.XPS.XpsModel;
 using Aspose.Page.XPS.Presentation.Pdf;
 using Aspose.Page.XPS.Features.EventBasedModifications;
 
@@ -20,28 +19,16 @@ class PrefixTitleHandler : BeforePageSavingEventHandler
 {
     public override void Handle(BeforeSavingEventArgs<PageAPI> args)
     {
-        // Use reflection to access the page and document number without relying on unknown members
-        PropertyInfo pageProp = args.GetType().GetProperty("Page");
-        if (pageProp == null) return;
-        object pageObj = pageProp.GetValue(args);
-        if (pageObj == null) return;
-
-        PropertyInfo xmlLangProp = pageObj.GetType().GetProperty("XmlLang");
-        if (xmlLangProp == null) return;
-
-        string originalTitle = xmlLangProp.GetValue(pageObj) as string ?? string.Empty;
-
-        // Try to get a document number (if available)
-        PropertyInfo docNumProp = args.GetType().GetProperty("DocumentNumber");
-        string prefix = "Doc_";
-        if (docNumProp != null)
-        {
-            object docNumVal = docNumProp.GetValue(args);
-            if (docNumVal != null)
-                prefix = $"Doc{docNumVal}_";
-        }
-
-        xmlLangProp.SetValue(pageObj, prefix + originalTitle);
+        PageAPI page = args.ElementAPI;
+        // Add a glyph at the top of the page with document number prefix
+        XpsGlyphs glyph = page.AddGlyphs(
+            "Arial",
+            14f,
+            FontStyle.Regular,
+            20f,
+            page.Height - 30f,
+            $"Doc {args.DocumentNumber} - Page {args.OutputPageNumber}");
+        glyph.Fill = page.CreateSolidColorBrush(Color.DarkBlue);
     }
 }
 
@@ -49,21 +36,19 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document with a single page
-        XpsDocument document = new XpsDocument();
+        string inputPath = "data/sample.xps";
+        string outputPdf = "output.pdf";
 
-        // Add a page and set an initial title using XmlLang (as a placeholder for title)
-        var page = document.AddPage();
-        page.XmlLang = "SampleTitle";
+        // Load the XPS document
+        XpsDocument document = new XpsDocument(inputPath);
 
-        // Prepare PDF save options and attach the before-page-saving handler
+        // Prepare PDF save options and register the event handler
         PdfSaveOptions options = new PdfSaveOptions();
         options.BeforePageSavingEventHandlers.Add(new PrefixTitleHandler());
 
-        // Convert XPS to PDF
-        string outputPath = "output.pdf";
-        document.SaveAsPdf(outputPath, options);
+        // Convert to PDF
+        document.SaveAsPdf(outputPdf, options);
 
-        Console.WriteLine($"Saved {outputPath}");
+        Console.WriteLine($"Saved {outputPdf}");
     }
 }

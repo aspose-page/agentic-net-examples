@@ -9,6 +9,7 @@
 // Source: https://docs.aspose.com/page/net/convert/eps-to-png/
 // Verified: compiled and executed successfully (licensed)
 using System;
+using System.Drawing;
 using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
@@ -17,20 +18,17 @@ class Program
 {
     static void Main()
     {
-        // Prepare input GIF file
-        string inputGifPath = "input.gif";
-        byte[] gifBytes = Convert.FromBase64String(
-            "R0lGODdhAQABAPAAAP///wAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==");
-        File.WriteAllBytes(inputGifPath, gifBytes);
+        string inputPath = Path.Combine("data", "sample.gif");
+        string outputFolder = "output";
+        Directory.CreateDirectory(outputFolder);
+        string outputPath = Path.Combine(outputFolder, "sample_converted.eps");
 
-        // Ensure output directory exists
-        string outputDir = "output";
-        Directory.CreateDirectory(outputDir);
-        string outputEpsPath = Path.Combine(outputDir, "output.eps");
+        using (Bitmap bitmap = new Bitmap(inputPath))
+        {
+            PsSaveOptions options = new PsSaveOptions();
+            PsDocument.SaveImageAsEps(bitmap, outputPath, options);
+        }
 
-        // Convert GIF to EPS using default PsSaveOptions
-        PsDocument.SaveImageAsEps(inputGifPath, outputEpsPath, new PsSaveOptions());
-
-        Console.WriteLine($"Saved {outputEpsPath}");
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

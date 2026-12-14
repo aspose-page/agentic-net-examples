@@ -9,8 +9,10 @@
 // Source: https://docs.aspose.com/page/net/convert/eps-to-png/
 // Verified: compiled and executed successfully (licensed)
 using System;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
+using AsposeSize = Aspose.Page.Drawing.Size;
 
 class Program
 {
@@ -19,20 +21,16 @@ class Program
         string inputPath = "data/sample.tif";
         string outputPath = "output.eps";
 
-        try
+        using (Bitmap bitmap = new Bitmap(inputPath))
         {
-            // Create save options; you can customize further if needed
-            PsSaveOptions saveOptions = new PsSaveOptions();
+            var options = new PsSaveOptions
+            {
+                PageSize = new AsposeSize(bitmap.Width, bitmap.Height)
+            };
 
-            // Convert the TIFF image to EPS while preserving its original size
-            PsDocument.SaveImageAsEps(inputPath, outputPath, saveOptions);
+            PsDocument.SaveImageAsEps(bitmap, outputPath, options);
+        }
 
-            Console.WriteLine($"Saved {outputPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

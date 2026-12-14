@@ -10,6 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -19,25 +20,14 @@ class Program
     {
         string inputPath = Path.Combine("data", "sample.emf");
         string cacheDir = "cache";
+        Directory.CreateDirectory(cacheDir);
         string outputPath = Path.Combine(cacheDir, "sample.eps");
 
-        Directory.CreateDirectory(cacheDir);
+        var options = new PsSaveOptions();
 
-        try
-        {
-            using (FileStream inputStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
-            using (FileStream outputStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
-            {
-                PsSaveOptions options = new PsSaveOptions();
-                PsDocument.SaveImageAsEps(inputStream, outputStream, options);
-            }
+        Bitmap bitmap = new Bitmap(inputPath);
+        PsDocument.SaveImageAsEps(bitmap, outputPath, options);
 
-            Console.WriteLine($"Saved {outputPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

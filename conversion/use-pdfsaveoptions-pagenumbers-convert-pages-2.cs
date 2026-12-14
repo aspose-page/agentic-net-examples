@@ -9,17 +9,27 @@
 // Source: https://docs.aspose.com/page/net/aspose-page-for-net-19-6-release-notes/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.Collections.Generic;
+using System.Drawing;
 using Aspose.Page.XPS;
 using Aspose.Page.XPS.Presentation.Pdf;
 using Aspose.Page.XPS.Features.EventBasedModifications;
+using Aspose.Page.XPS.XpsModel;
 
-class MyBeforePageSavingHandler : BeforePageSavingEventHandler
+class PageNumberHandler : BeforePageSavingEventHandler
 {
     public override void Handle(BeforeSavingEventArgs<PageAPI> args)
     {
-        // Example: add navigation hyperlink or other modifications here using args.PageAPI.
-        // This placeholder compiles; actual implementation would use PageAPI methods.
+        PageAPI page = args.ElementAPI;
+        // Add a text label with a hyperlink to the first page
+        XpsGlyphs glyphs = page.AddGlyphs(
+            "Arial",
+            12f,
+            FontStyle.Regular,
+            20f,
+            page.Height - 30f,
+            $"Page {args.OutputPageNumber}");
+
+        glyphs.HyperlinkTarget = new XpsPageLinkTarget(1);
     }
 }
 
@@ -27,27 +37,22 @@ class Program
 {
     static void Main()
     {
-        // Create a simple XPS document with 5 empty pages.
-        XpsDocument xpsDoc = new XpsDocument();
+        string inputPath = "data/sample.xps";
+        string outputPath = "output.pdf";
 
-        for (int i = 0; i < 5; i++)
-        {
-            // Add a new page to the document. The boolean parameter indicates whether the page
-            // should be added as a document page (true) or as a regular page (false).
-            xpsDoc.AddPage(false);
-        }
+        // Load the XPS document
+        XpsDocument document = new XpsDocument(inputPath);
 
-        // Define PDF save options: convert pages 2‑5 and attach event handler.
-        PdfSaveOptions pdfOptions = new PdfSaveOptions
+        // Configure PDF save options
+        PdfSaveOptions options = new PdfSaveOptions
         {
             PageNumbers = new int[] { 2, 3, 4, 5 }
         };
-        pdfOptions.BeforePageSavingEventHandlers.Add(new MyBeforePageSavingHandler());
+        options.BeforePageSavingEventHandlers.Add(new PageNumberHandler());
 
-        // Save the XPS document as PDF using the specified options.
-        string outputPdf = "output.pdf";
-        xpsDoc.SaveAsPdf(outputPdf, pdfOptions);
+        // Save selected pages as PDF with hyperlinks
+        document.SaveAsPdf(outputPath, options);
 
-        Console.WriteLine($"Saved {outputPdf}");
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

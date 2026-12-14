@@ -19,38 +19,51 @@ class Program
 {
     static void Main()
     {
-        string inputJpg = Path.Combine("data", "sample.jpg");
+        // Input JPG path
+        string jpgPath = "data/sample.jpg";
+        // Output EPS path (optional, for inspection)
         string epsPath = "output.eps";
-        string xmlPath = "output_metadata.xml";
+        // Output metadata XML path
+        string xmlPath = "metadata.xml";
 
-        // Convert JPG to EPS
-        PsDocument.SaveImageAsEps(inputJpg, epsPath, new PsSaveOptions());
-
-        // Load the generated EPS document
-        PsDocument epsDocument = new PsDocument(epsPath);
-
-        // Extract XMP metadata
-        XmpMetadata xmp = epsDocument.GetXmpMetadata();
-
-        // Create XML representation of metadata
-        XmlDocument xmlDoc = new XmlDocument();
-        XmlElement root = xmlDoc.CreateElement("Metadata");
-        xmlDoc.AppendChild(root);
-
-        foreach (string key in xmp.Keys)
+        // Read JPG image as stream
+        using (FileStream jpgStream = File.OpenRead(jpgPath))
         {
-            object valueObj = xmp[key];
-            string valueStr = valueObj != null ? valueObj.ToString() : string.Empty;
+            // Convert JPG to EPS using a memory stream
+            using (MemoryStream epsMemory = new MemoryStream())
+            {
+                PsDocument.SaveImageAsEps(jpgStream, epsMemory, new PsSaveOptions());
 
-            XmlElement entry = xmlDoc.CreateElement("Entry");
-            entry.SetAttribute("Key", key);
-            entry.InnerText = valueStr;
-            root.AppendChild(entry);
+                // Optionally write EPS to file for verification
+                File.WriteAllBytes(epsPath, epsMemory.ToArray());
+
+                // Reset stream position to read EPS
+                epsMemory.Position = 0;
+
+                // Load EPS document
+                PsDocument epsDoc = new PsDocument(epsMemory);
+
+                // Extract XMP metadata
+                XmpMetadata xmp = epsDoc.GetXmpMetadata();
+
+                // Build simple XML representation of metadata
+                XmlDocument xmlDoc = new XmlDocument();
+                XmlElement root = xmlDoc.CreateElement("XmpMetadata");
+                xmlDoc.AppendChild(root);
+
+                foreach (string key in xmp.Keys)
+                {
+                    XmlElement prop = xmlDoc.CreateElement("Property");
+                    prop.SetAttribute("Name", key);
+                    object valueObj = xmp[key];
+                    prop.InnerText = valueObj != null ? valueObj.ToString() : string.Empty;
+                    root.AppendChild(prop);
+                }
+
+                // Save XML file
+                xmlDoc.Save(xmlPath);
+                Console.WriteLine($"Saved {xmlPath}");
+            }
         }
-
-        // Save metadata XML
-        xmlDoc.Save(xmlPath);
-
-        Console.WriteLine($"Saved {xmlPath}");
     }
 }

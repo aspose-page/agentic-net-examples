@@ -18,30 +18,33 @@ class Program
 {
     static void Main()
     {
-        // Paths
-        string inputJpgPath = Path.Combine("data", "sample.jpg");
-        string intermediateEpsPath = "intermediate.eps";
-        string finalEpsPath = "output.eps";
+        string inputJpgPath = "data/sample.jpg";
+        string outputEpsPath = "output.eps";
 
-        // Convert JPG to EPS
-        PsDocument.SaveImageAsEps(inputJpgPath, intermediateEpsPath, new PsSaveOptions());
-
-        // Open the generated EPS
-        using (FileStream epsStream = new FileStream(intermediateEpsPath, FileMode.Open, FileAccess.Read))
+        // Load JPG via FileStream and convert to EPS in a memory stream
+        using (FileStream jpgStream = new FileStream(inputJpgPath, FileMode.Open, FileAccess.Read))
+        using (MemoryStream epsMemory = new MemoryStream())
         {
-            PsDocument document = new PsDocument(epsStream);
+            PsSaveOptions saveOptions = new PsSaveOptions();
+            PsDocument.SaveImageAsEps(jpgStream, epsMemory, saveOptions);
 
-            // Get or create XMP metadata
-            XmpMetadata xmp = document.GetXmpMetadata();
+            // Prepare the EPS stream for reading
+            epsMemory.Position = 0;
 
-            // Add some metadata entries
-            xmp.Add("dc:creator", new XmpValue("AsposeSampleApp"));
-            xmp.Add("xmp:CreateDate", new XmpValue(DateTime.UtcNow));
+            // Open the generated EPS as a PsDocument
+            PsDocument epsDoc = new PsDocument(epsMemory);
 
-            // Save EPS with metadata
-            document.Save(finalEpsPath);
+            // Get (or create) XMP metadata and add a title
+            XmpMetadata xmp = epsDoc.GetXmpMetadata();
+            xmp.Add("dc:title", new XmpValue("Converted JPG"));
+
+            // Save the EPS with embedded XMP metadata to a file stream
+            using (FileStream outStream = new FileStream(outputEpsPath, FileMode.Create, FileAccess.Write))
+            {
+                epsDoc.Save(outStream);
+            }
         }
 
-        Console.WriteLine($"Saved {finalEpsPath}");
+        Console.WriteLine($"Saved {outputEpsPath}");
     }
 }

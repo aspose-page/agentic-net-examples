@@ -17,17 +17,15 @@ class Program
 {
     static void Main()
     {
-        string inputPath = "input.emf";
+        string inputPath = "data/sample.emf";
         string outputPath = "output.eps";
 
-        // Create a minimal image (PNG) and write it as an EMF file placeholder
-        byte[] imageBytes = Convert.FromBase64String(
-            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/5+BAQAE/wJ/lK5XAAAAAElFTkSuQmCC");
-        File.WriteAllBytes(inputPath, imageBytes);
-
-        // Convert the EMF (actually PNG data) to EPS
-        var options = new PsSaveOptions();
-        PsDocument.SaveImageAsEps(inputPath, outputPath, options);
+        using (FileStream inputStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
+        using (FileStream outputStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+        {
+            PsSaveOptions options = new PsSaveOptions();
+            PsDocument.SaveImageAsEps(inputStream, outputStream, options);
+        }
 
         Console.WriteLine($"Saved {outputPath}");
     }

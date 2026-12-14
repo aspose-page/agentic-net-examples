@@ -10,6 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,38 +18,15 @@ class Program
 {
     static void Main()
     {
-        string inputPath = "input.gif";
+        string inputPath = Path.Combine("data", "sample.gif");
         string outputPath = "output.eps";
 
-        // Create a minimal 1x1 pixel GIF if it does not exist
-        if (!File.Exists(inputPath))
+        using (FileStream imageStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
+        using (FileStream epsStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
         {
-            byte[] gifData = new byte[]
-            {
-                0x47,0x49,0x46,0x38,0x39,0x61, // GIF89a header
-                0x01,0x00,0x01,0x00, // Width=1, Height=1
-                0x80,0x00,0x00, // GCT follows, 1 color, background index 0
-                0x00,0x00,0x00, // Black color table entry
-                0xFF,0xFF,0xFF, // White color table entry
-                0x21,0xF9,0x04,0x01,0x00,0x00,0x00,0x00, // Graphic Control Extension
-                0x2C,0x00,0x00,0x00,0x00,0x01,0x00,0x01,0x00,0x00, // Image Descriptor
-                0x02,0x02,0x44,0x01,0x00, // Image Data
-                0x3B // Trailer
-            };
-            File.WriteAllBytes(inputPath, gifData);
-        }
-
-        // Prepare save options
-        var saveOptions = new PsSaveOptions();
-        // Example customizations (optional)
-        // saveOptions.Transparent = true;
-        // saveOptions.EmbedFonts = true;
-
-        // Convert GIF to EPS using streams
-        using (FileStream inputStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
-        using (FileStream outputStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
-        {
-            PsDocument.SaveImageAsEps(inputStream, outputStream, saveOptions);
+            var options = new PsSaveOptions();
+            options.Transparent = true;
+            PsDocument.SaveImageAsEps(imageStream, epsStream, options);
         }
 
         Console.WriteLine($"Saved {outputPath}");

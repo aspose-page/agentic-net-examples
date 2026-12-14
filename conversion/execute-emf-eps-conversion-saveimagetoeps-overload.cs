@@ -9,8 +9,8 @@
 // Source: https://docs.aspose.com/page/net/convert/eps-to-png/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.Drawing;
 using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -19,7 +19,7 @@ class Program
     static void Main()
     {
         string inputPath = Path.Combine("data", "sample.emf");
-        string outputPath = "output.eps";
+        string outputPath = "output_from_emf.eps";
 
         using (Bitmap bitmap = new Bitmap(inputPath))
         using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))

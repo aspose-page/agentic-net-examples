@@ -18,25 +18,11 @@ class WatermarkHandler : BeforePageSavingEventHandler
 {
     public override void Handle(BeforeSavingEventArgs<PageAPI> args)
     {
-        // Retrieve the current page object (if available)
-        var pageProp = args.GetType().GetProperty("Page");
-        if (pageProp == null) return;
-        dynamic page = pageProp.GetValue(args);
-        if (page == null) return;
-
-        // Determine the page number (if the property exists)
-        int pageNumber = 0;
-        var pageNumberProp = args.GetType().GetProperty("PageNumber");
-        if (pageNumberProp != null)
+        if (args.OutputPageNumber >= 3 && args.OutputPageNumber <= 5)
         {
-            pageNumber = (int)pageNumberProp.GetValue(args);
-        }
-
-        // Apply watermark to pages 3‑5 (or all pages if page number is unavailable)
-        if (pageNumber == 0 || (pageNumber >= 3 && pageNumber <= 5))
-        {
-            page.AddCanvas();
-            page.AddGlyphs("Arial", 48f, FontStyle.Bold, 200f, 200f, "WATERMARK");
+            PageAPI page = args.ElementAPI;
+            var glyph = page.AddGlyphs("Arial", 48, FontStyle.Bold, 100, 100, "WATERMARK");
+            glyph.Fill = page.CreateSolidColorBrush(Color.FromArgb(64, Color.LightGray));
         }
     }
 }
@@ -45,21 +31,25 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document with 5 pages
-        var document = new XpsDocument();
-        for (int i = 0; i < 5; i++)
+        string inputPath = "data/sample.xps";
+        string outputPdf = "output.pdf";
+
+        // Load existing XPS document
+        var document = new XpsDocument(inputPath);
+
+        // Ensure the document has at least 5 pages
+        while (document.TotalPageCount < 5)
         {
-            document.AddPage();
+            document.AddPage(true);
         }
 
         // Set up PDF save options with the watermark handler
-        var pdfOptions = new PdfSaveOptions();
-        pdfOptions.BeforePageSavingEventHandlers.Add(new WatermarkHandler());
+        var options = new PdfSaveOptions();
+        options.BeforePageSavingEventHandlers.Add(new WatermarkHandler());
 
-        // Save the XPS document as PDF
-        string pdfPath = "output.pdf";
-        document.SaveAsPdf(pdfPath, pdfOptions);
+        // Convert to PDF
+        document.SaveAsPdf(outputPdf, options);
 
-        Console.WriteLine($"Saved {pdfPath}");
+        Console.WriteLine($"Saved {outputPdf}");
     }
 }

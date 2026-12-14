@@ -15,21 +15,19 @@ using Aspose.Page.XPS.Presentation.Pdf;
 using Aspose.Page.XPS.Features.EventBasedModifications;
 using Aspose.Page.XPS.XpsModel;
 
-class CommentBeforePageSavingHandler : BeforePageSavingEventHandler
+class Stamp : BeforePageSavingEventHandler
 {
-    private readonly XpsPage _page;
-
-    public CommentBeforePageSavingHandler(XpsPage page)
-    {
-        _page = page;
-    }
-
     public override void Handle(BeforeSavingEventArgs<PageAPI> args)
     {
-        if (_page != null)
-        {
-            _page.XmlLang = "Document number: 1";
-        }
+        PageAPI page = args.ElementAPI;
+        XpsGlyphs glyph = page.AddGlyphs(
+            "Arial",
+            14f,
+            FontStyle.Regular,
+            40f,
+            page.Height - 30f,
+            $"Page {args.OutputPageNumber} of {page.TotalPageCount}");
+        glyph.Fill = page.CreateSolidColorBrush(Color.DarkBlue);
     }
 }
 
@@ -37,26 +35,15 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document with a single page.
-        var document = new XpsDocument();
-        var page = document.AddPage(true);
-        page.Width = 600;
-        page.Height = 800;
-
-        // Add a simple rectangle to the page so the PDF is not empty.
-        var canvas = document.AddCanvas(); // Adds canvas to the active page.
-        var brush = document.CreateSolidColorBrush(Color.LightBlue);
-        var rect = document.Utils.CreateRectangle(new RectangleF(100, 100, 200, 150));
-        var path = canvas.AddPath(rect);
-        path.Fill = brush;
-
-        // Prepare PDF save options and attach the before-page-saving handler.
-        var pdfOptions = new PdfSaveOptions();
-        pdfOptions.BeforePageSavingEventHandlers.Add(new CommentBeforePageSavingHandler(page));
-
-        // Save the XPS document as PDF.
+        string inputPath = "data/sample.xps";
         string outputPath = "output.pdf";
-        document.SaveAsPdf(outputPath, pdfOptions);
+
+        XpsDocument document = new XpsDocument(inputPath);
+
+        PdfSaveOptions options = new PdfSaveOptions();
+        options.BeforePageSavingEventHandlers.Add(new Stamp());
+
+        document.SaveAsPdf(outputPath, options);
 
         Console.WriteLine($"Saved {outputPath}");
     }

@@ -10,6 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,24 +18,14 @@ class Program
 {
     static void Main()
     {
-        string pngPath = "input.png";
-        string epsPath = "output.eps";
+        string inputPath = Path.Combine("data", "sample.png");
+        string outputPath = "output.eps";
 
-        // Create a minimal 1x1 white PNG file
-        byte[] pngBytes = Convert.FromBase64String(
-            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/5+hHgAFgwJ/lKXcVwAAAABJRU5ErkJggg==");
-        File.WriteAllBytes(pngPath, pngBytes);
+        using (Bitmap bitmap = new Bitmap(inputPath))
+        {
+            PsDocument.SaveImageAsEps(bitmap, outputPath, new PsSaveOptions());
+        }
 
-        try
-        {
-            PsSaveOptions options = new PsSaveOptions(); // default options
-            PsDocument.SaveImageAsEps(pngPath, epsPath, options);
-            Console.WriteLine($"Saved {epsPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

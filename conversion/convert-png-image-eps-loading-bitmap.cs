@@ -10,6 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,35 +18,20 @@ class Program
 {
     static void Main()
     {
-        const string inputPath = "input.png";
-        const string outputPath = "output.eps";
+        string inputPath = Path.Combine("data", "sample.png");
+        string outputPath = "output.eps";
 
-        // Create a simple 1x1 PNG image if it does not exist
-        if (!File.Exists(inputPath))
+        using (Bitmap bitmap = new Bitmap(inputPath))
         {
-            byte[] pngBytes = Convert.FromBase64String(
-                "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+XK6cAAAAASUVORK5CYII=");
-            File.WriteAllBytes(inputPath, pngBytes);
-        }
+            PsSaveOptions options = new PsSaveOptions();
 
-        try
-        {
-            using (FileStream inputStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
-            using (MemoryStream epsStream = new MemoryStream())
+            using (MemoryStream ms = new MemoryStream())
             {
-                PsSaveOptions saveOptions = new PsSaveOptions();
-                PsDocument.SaveImageAsEps(inputStream, epsStream, saveOptions);
-
-                // Write the EPS data from the memory stream to a file
-                File.WriteAllBytes(outputPath, epsStream.ToArray());
+                PsDocument.SaveImageAsEps(bitmap, ms, options);
+                File.WriteAllBytes(outputPath, ms.ToArray());
             }
+        }
 
-            Console.WriteLine($"Saved {outputPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

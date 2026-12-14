@@ -9,6 +9,7 @@
 // Source: https://docs.aspose.com/page/net/supported-file-formats/
 // Verified: compiled and executed successfully (licensed)
 using System;
+using System.Drawing;
 using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
@@ -17,19 +18,14 @@ class Program
 {
     static void Main()
     {
-        // Create a simple 1x1 GIF image file
-        string gifPath = "input.gif";
-        byte[] gifBytes = Convert.FromBase64String(
-            "R0lGODdhAQABAPAAAP///wAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==");
-        File.WriteAllBytes(gifPath, gifBytes);
+        string inputPath = Path.Combine("data", "sample.gif");
+        string outputPath = "output.eps";
 
-        // Define output EPS file path
-        string epsPath = "output.eps";
+        using (Bitmap bitmap = new Bitmap(inputPath))
+        {
+            PsDocument.SaveImageAsEps(bitmap, outputPath, new PsSaveOptions());
+        }
 
-        // Convert the GIF image to EPS
-        var options = new PsSaveOptions();
-        PsDocument.SaveImageAsEps(gifPath, epsPath, options);
-
-        Console.WriteLine($"Saved {epsPath}");
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

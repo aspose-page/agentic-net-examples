@@ -9,8 +9,10 @@
 // Source: https://docs.aspose.com/page/net/convert/eps-to-png/
 // Verified: compiled and executed successfully (licensed)
 using System;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
+using Aspose.Page.Drawing;
 
 class Program
 {
@@ -19,8 +21,11 @@ class Program
         string inputPath = "data/sample.jpg";
         string outputPath = "output.eps";
 
+        Bitmap bitmap = new Bitmap(inputPath);
         var options = new PsSaveOptions();
-        PsDocument.SaveImageAsEps(inputPath, outputPath, options);
+        options.PageSize = new Aspose.Page.Drawing.Size(bitmap.Width, bitmap.Height);
+
+        PsDocument.SaveImageAsEps(bitmap, outputPath, options);
 
         Console.WriteLine($"Saved {outputPath}");
     }

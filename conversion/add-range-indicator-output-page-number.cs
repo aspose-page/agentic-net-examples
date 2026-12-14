@@ -9,17 +9,20 @@
 // Source: https://docs.aspose.com/page/net/convert/xps-to-png/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
 using System.Drawing;
 using Aspose.Page.XPS;
 using Aspose.Page.XPS.Presentation.Pdf;
 using Aspose.Page.XPS.Features.EventBasedModifications;
 
-class PageNumberHandler : BeforePageSavingEventHandler
+class PageNumberStamp : BeforePageSavingEventHandler
 {
     public override void Handle(BeforeSavingEventArgs<PageAPI> args)
     {
-        // Placeholder: In a real scenario you could add page number graphics here.
+        var page = args.ElementAPI;
+        // Add page number at position (40, 40)
+        var glyphs = page.AddGlyphs("Arial", 12f, FontStyle.Regular, 40f, 40f,
+            $"Page {args.OutputPageNumber}");
+        glyphs.Fill = page.CreateSolidColorBrush(Color.DarkBlue);
     }
 }
 
@@ -27,31 +30,14 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document
-        var document = new XpsDocument();
-
-        // Add three pages with simple size settings
-        for (int i = 0; i < 3; i++)
-        {
-            var page = document.AddPage();
-            page.Width = 600;
-            page.Height = 800;
-        }
-
-        // Configure PDF save options
-        var pdfOptions = new PdfSaveOptions
-        {
-            // Example of specifying page numbers to include
-            PageNumbers = new int[] { 1, 2, 3 }
-        };
-
-        // Add the before-page-saving event handler
-        pdfOptions.BeforePageSavingEventHandlers.Add(new PageNumberHandler());
-
-        // Save the XPS document as PDF
+        string inputPath = "data/sample.xps";
         string outputPath = "output.pdf";
-        document.SaveAsPdf(outputPath, pdfOptions);
 
+        var document = new XpsDocument(inputPath);
+        var options = new PdfSaveOptions();
+        options.BeforePageSavingEventHandlers.Add(new PageNumberStamp());
+
+        document.SaveAsPdf(outputPath, options);
         Console.WriteLine($"Saved {outputPath}");
     }
 }

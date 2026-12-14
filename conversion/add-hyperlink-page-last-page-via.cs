@@ -13,13 +13,31 @@ using System.Drawing;
 using Aspose.Page.XPS;
 using Aspose.Page.XPS.Presentation.Pdf;
 using Aspose.Page.XPS.Features.EventBasedModifications;
+using Aspose.Page.XPS.XpsModel;
 
-class AddHyperlinkHandler : BeforePageSavingEventHandler
+class LinkToLastPageHandler : BeforePageSavingEventHandler
 {
+    private readonly XpsDocument _doc;
+
+    public LinkToLastPageHandler(XpsDocument doc)
+    {
+        _doc = doc;
+    }
+
     public override void Handle(BeforeSavingEventArgs<PageAPI> args)
     {
-        // Hyperlink addition logic can be implemented here using args.PageAPI.
-        // This example demonstrates handler registration only.
+        PageAPI page = args.ElementAPI;
+
+        // Create a rectangle geometry for the hyperlink area
+        RectangleF rect = new RectangleF(20, 20, 160, 30);
+        XpsPathGeometry geometry = _doc.Utils.CreateRectangle(rect);
+
+        // Add the path to the page
+        XpsPath linkPath = page.AddPath(geometry);
+        linkPath.Fill = _doc.CreateSolidColorBrush(Color.LightBlue);
+
+        // Set hyperlink target to the last page of the document
+        linkPath.HyperlinkTarget = new XpsPageLinkTarget(_doc.TotalPageCount);
     }
 }
 
@@ -27,19 +45,19 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document with two pages.
-        var document = new XpsDocument();
-        document.AddPage(); // First page
-        document.AddPage(); // Second (last) page
+        string inputPath = "data/sample.xps";
+        string outputPdf = "output.pdf";
 
-        // Set up PDF save options and register the before-page-saving handler.
-        var pdfOptions = new PdfSaveOptions();
-        pdfOptions.BeforePageSavingEventHandlers.Add(new AddHyperlinkHandler());
+        // Load the XPS document
+        XpsDocument document = new XpsDocument(inputPath);
 
-        // Save the XPS document as PDF.
-        string pdfPath = "output.pdf";
-        document.SaveAsPdf(pdfPath, pdfOptions);
+        // Prepare PDF save options and register the event handler
+        PdfSaveOptions options = new PdfSaveOptions();
+        options.BeforePageSavingEventHandlers.Add(new LinkToLastPageHandler(document));
 
-        Console.WriteLine($"Saved {pdfPath}");
+        // Convert XPS to PDF
+        document.SaveAsPdf(outputPdf, options);
+
+        Console.WriteLine($"Saved {outputPdf}");
     }
 }

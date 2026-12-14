@@ -10,50 +10,43 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
+using Aspose.Page.Drawing;
 
 class Program
 {
     static void Main()
     {
+        // Input TIFF image path
         string inputPath = Path.Combine("data", "sample.tif");
-        string outputPathString = "output_path_string.eps";
-        string outputPathStream = "output_path_stream.eps";
+        // Output EPS paths
+        string outputPathBitmap = "output_from_bitmap.eps";
+        string outputPathStream = "output_from_stream.eps";
 
-        // Ensure input file exists
-        if (!File.Exists(inputPath))
+        // Load the TIFF image into a Bitmap
+        using (Bitmap bitmap = new Bitmap(inputPath))
         {
-            Console.WriteLine($"Input file not found: {inputPath}");
-            return;
-        }
+            // Configure PsSaveOptions
+            PsSaveOptions options = new PsSaveOptions();
+            options.PageSize = new Aspose.Page.Drawing.Size(600, 800);
+            options.BackgroundColor = Aspose.Page.Drawing.Color.White;
+            options.Transparent = false;
+            options.EmbedFonts = true;
 
-        // Convert using string overload
-        try
-        {
-            PsDocument.SaveImageAsEps(inputPath, outputPathString, new PsSaveOptions());
-            Console.WriteLine($"Saved {outputPathString}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+            // Save EPS using Bitmap and file path
+            PsDocument.SaveImageAsEps(bitmap, outputPathBitmap, options);
+            Console.WriteLine($"Saved {outputPathBitmap}");
 
-        // Convert using stream overload
-        try
-        {
-            using (FileStream inputStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
-            using (FileStream outputStream = new FileStream(outputPathStream, FileMode.Create, FileAccess.Write))
+            // Save EPS using Bitmap and a memory stream
+            using (MemoryStream ms = new MemoryStream())
             {
-                PsDocument.SaveImageAsEps(inputStream, outputStream, new PsSaveOptions());
+                PsDocument.SaveImageAsEps(bitmap, ms, options);
+                // Write stream content to file
+                File.WriteAllBytes(outputPathStream, ms.ToArray());
+                Console.WriteLine($"Saved {outputPathStream}");
             }
-            Console.WriteLine($"Saved {outputPathStream}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
         }
     }
 }
