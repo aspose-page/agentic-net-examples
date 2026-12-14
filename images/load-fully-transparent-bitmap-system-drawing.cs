@@ -10,6 +10,8 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,26 +19,26 @@ class Program
 {
     static void Main()
     {
+        string inputPath = Path.Combine("data", "sample.transparent.png");
         string outputPath = "output.ps";
 
-        // Base64-encoded 1x1 fully transparent PNG
-        const string transparentPngBase64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+XK6cAAAAASUVORK5CYII=";
-        byte[] pngBytes = Convert.FromBase64String(transparentPngBase64);
-
-        // Write the PNG to a temporary file
-        string tempPngPath = Path.Combine(Path.GetTempPath(), "transparent.png");
-        File.WriteAllBytes(tempPngPath, pngBytes);
-
-        // Create default save options
-        PsSaveOptions options = new PsSaveOptions();
-
-        // Convert the PNG to a PostScript document
-        PsDocument.SaveImageAsEps(tempPngPath, outputPath, options);
-
-        // Clean up temporary file
-        if (File.Exists(tempPngPath))
+        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
-            File.Delete(tempPngPath);
+            PsSaveOptions options = new PsSaveOptions();
+            PsDocument document = new PsDocument(outPsStream, options, false);
+
+            document.WriteGraphicsSave();
+            document.Translate(0, 0);
+
+            using (Bitmap image = new Bitmap(inputPath))
+            {
+                // Add the transparent image to the PS document
+                document.DrawTransparentImage(image, new Matrix(1, 0, 0, 1, 0, 0), 255);
+            }
+
+            document.WriteGraphicsRestore();
+            document.ClosePage();
+            document.Save();
         }
 
         Console.WriteLine($"Saved {outputPath}");

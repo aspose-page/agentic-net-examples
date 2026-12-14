@@ -10,6 +10,8 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,16 +19,28 @@ class Program
 {
     static void Main()
     {
-        string dataDir = "data";
-        string imagePath = Path.Combine(dataDir, "sample.jpg");
+        string dataDir = Path.Combine("data");
+        string imagePath = Path.Combine(dataDir, "sample.bmp");
         string outputPath = "output.ps";
 
-        // Create save options with default A4 size
-        PsSaveOptions options = new PsSaveOptions();
+        using (FileStream outPsStream = new FileStream(outputPath, FileMode.Create))
+        {
+            PsSaveOptions options = new PsSaveOptions(); // default A4 size
+            PsDocument document = new PsDocument(outPsStream, options, false);
 
-        // Convert the image directly to a PostScript file using the static helper.
-        // This avoids using System.Drawing.Bitmap which is not supported on non‑Windows platforms.
-        PsDocument.SaveImageAsEps(imagePath, outputPath, options);
+            document.WriteGraphicsSave();
+            document.Translate(0, 0);
+
+            using (Bitmap image = new Bitmap(imagePath))
+            {
+                Matrix transform = new Matrix(); // identity matrix
+                document.DrawImage(image, transform, Color.Empty);
+            }
+
+            document.WriteGraphicsRestore();
+            document.ClosePage();
+            document.Save();
+        }
 
         Console.WriteLine($"Saved {outputPath}");
     }

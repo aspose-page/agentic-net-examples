@@ -9,6 +9,8 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-textures/
 // Verified: compiled and executed successfully (licensed)
 using System;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
@@ -17,14 +19,26 @@ class Program
 {
     static void Main()
     {
-        string dataDir = "data";
-        string imagePath = Path.Combine(dataDir, "sample.jpg");
+        string inputPath = Path.Combine("data", "sample.bmp");
         string outputPath = "output.ps";
 
-        PsSaveOptions options = new PsSaveOptions();
+        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
+        {
+            PsSaveOptions options = new PsSaveOptions();
+            PsDocument document = new PsDocument(outPsStream, options, false);
 
-        // Convert the image directly to EPS without using System.Drawing.Bitmap
-        PsDocument.SaveImageAsEps(imagePath, outputPath, options);
+            document.WriteGraphicsSave();
+
+            using (Bitmap image = new Bitmap(inputPath))
+            {
+                Matrix transform = new Matrix(); // identity matrix
+                document.DrawImage(image, transform, Color.Empty);
+            }
+
+            document.WriteGraphicsRestore();
+            document.ClosePage();
+            document.Save();
+        }
 
         Console.WriteLine($"Saved {outputPath}");
     }

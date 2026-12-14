@@ -17,36 +17,33 @@ class Program
 {
     static void Main()
     {
-        try
-        {
-            // Create a new XPS document
-            XpsDocument document = new XpsDocument();
+        // Create a new empty XPS document
+        var document = new XpsDocument();
 
-            // Add a page (the Boolean parameter indicates whether the page is a default page)
-            XpsPage page = document.AddPage(true);
+        // Define the rectangle where the image will be placed (original size)
+        RectangleF imageRect = new RectangleF(0, 0, 300, 200);
 
-            // Add a canvas to the active page
-            XpsCanvas canvas = document.AddCanvas();
+        // Create a scaling matrix (e.g., 50% size)
+        XpsMatrix scaleMatrix = document.CreateMatrix(1, 0, 0, 1, 0, 0);
+        scaleMatrix.Scale(0.5f, 0.5f);
 
-            // Define the rectangle where the image will be placed (scaled to 50%)
-            RectangleF imageRect = new RectangleF(0, 0, 300 * 0.5f, 200 * 0.5f);
+        // Apply the scaling matrix to the rectangle to obtain the scaled bounds
+        RectangleF scaledRect = scaleMatrix.Transform(imageRect);
 
-            // Create an image path using the utility method.
-            // Cast 0 to ImageMode to use the default mode (since the enum value name may differ).
-            XpsPath imagePath = document.Utils.CreateImage("data/sample.jpg", imageRect, (ImageMode)0);
+        // Create an image path using a sample image from the data folder
+        // Cast 0 to ImageMode to use the default mode (since the enum member may differ across versions)
+        XpsPath imagePath = document.Utils.CreateImage(
+            "data/sample.png",
+            scaledRect,
+            (ImageMode)0);
 
-            // Add the image path to the canvas
-            canvas.AddPath(imagePath.Data);
+        // Add the image path to the document's active page canvas
+        XpsCanvas canvas = document.AddCanvas();
+        canvas.Add(imagePath);
 
-            // Save the XPS document
-            string outputPath = "output.xps";
-            document.Save(outputPath);
-            Console.WriteLine($"Saved {outputPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+        // Save the XPS document
+        string outputPath = "scaled_image.xps";
+        document.Save(outputPath);
+        Console.WriteLine($"Saved {outputPath}");
     }
 }
