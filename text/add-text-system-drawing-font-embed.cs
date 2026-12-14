@@ -20,26 +20,34 @@ class Program
     {
         string outputPath = "output.ps";
 
-        using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
+        // Prepare a custom fonts folder and copy a system font into it
+        string customFontsFolder = "customfonts";
+        Directory.CreateDirectory(customFontsFolder);
+        string systemFontsDir = Environment.GetFolderPath(Environment.SpecialFolder.Fonts);
+        string sourceFontPath = Path.Combine(systemFontsDir, "arial.ttf");
+        if (File.Exists(sourceFontPath))
         {
-            PsSaveOptions options = new PsSaveOptions();
-            options.EmbedFonts = true; // embed fonts in the PS file
-
-            // Create PS document with the output stream and save options
-            PsDocument document = new PsDocument(outStream, options, false);
-
-            // Open a page (default size)
-            document.OpenPage(0, 0);
-
-            // Add text using a system font
-            string text = "Hello, Aspose!";
-            Font sysFont = new Font("Arial", 48, FontStyle.Bold);
-            document.FillText(text, sysFont, 50, 100);
-
-            // Close the page and save the document
-            document.ClosePage();
-            document.Save();
+            File.Copy(sourceFontPath, Path.Combine(customFontsFolder, "arial.ttf"), true);
         }
+
+        // Configure save options to use the custom fonts folder and embed fonts
+        PsSaveOptions options = new PsSaveOptions();
+        options.AdditionalFontsFolders = new string[] { Path.GetFullPath(customFontsFolder) };
+        options.EmbedFonts = true;
+
+        // Create a new PostScript document with the specified options
+        PsDocument document = new PsDocument(outputPath, options);
+
+        // Add text using a System.Drawing.Font
+        string text = "Hello, Aspose!";
+        using (Font font = new Font("Arial", 48, FontStyle.Bold))
+        {
+            document.FillText(text, font, 50, 100);
+        }
+
+        // Finalize and save the document
+        document.ClosePage();
+        document.Save();
 
         Console.WriteLine($"Saved {outputPath}");
     }
