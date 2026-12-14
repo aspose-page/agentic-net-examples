@@ -1,0 +1,123 @@
+{
+  "name": "Aspose.Page for .NET Examples",
+  "description": "Verified C# examples for Aspose.Page for .NET 26.9.0: 924 standalone programs across 19 categories for XPS, PostScript and EPS.",
+  "version": "26.9.0",
+  "url": "https://github.com/aspose-page/agentic-net-examples",
+  "capabilities": [
+    "Browse built-and-executed examples by category (XPS, PostScript, EPS)",
+    "Read category conventions, key APIs and anti-patterns in per-category AGENTS.md",
+    "Enumerate examples programmatically via index.json (root and per category)"
+  ],
+  "categories": [
+    {
+      "name": "Brushes",
+      "folder": "brushes",
+      "examples": 34
+    },
+    {
+      "name": "Clipping",
+      "folder": "clipping",
+      "examples": 25
+    },
+    {
+      "name": "Conversion",
+      "folder": "conversion",
+      "examples": 288
+    },
+    {
+      "name": "Cropping",
+      "folder": "cropping",
+      "examples": 16
+    },
+    {
+      "name": "Documents",
+      "folder": "documents",
+      "examples": 44
+    },
+    {
+      "name": "Gradients",
+      "folder": "gradients",
+      "examples": 40
+    },
+    {
+      "name": "Graphics",
+      "folder": "graphics",
+      "examples": 30
+    },
+    {
+      "name": "Hatch Patterns",
+      "folder": "hatch-patterns",
+      "examples": 33
+    },
+    {
+      "name": "Images",
+      "folder": "images",
+      "examples": 56
+    },
+    {
+      "name": "Merging",
+      "folder": "merging",
+      "examples": 108
+    },
+    {
+      "name": "Metadata",
+      "folder": "metadata",
+      "examples": 11
+    },
+    {
+      "name": "Pages",
+      "folder": "pages",
+      "examples": 29
+    },
+    {
+      "name": "Print Tickets",
+      "folder": "print-tickets",
+      "examples": 25
+    },
+    {
+      "name": "Resizing",
+      "folder": "resizing",
+      "examples": 3
+    },
+    {
+      "name": "Shapes",
+      "folder": "shapes",
+      "examples": 29
+    },
+    {
+      "name": "Text",
+      "folder": "text",
+      "examples": 69
+    },
+    {
+      "name": "Textures",
+      "folder": "textures",
+      "examples": 27
+    },
+    {
+      "name": "Transformations",
+      "folder": "transformations",
+      "examples": 28
+    },
+    {
+      "name": "Transparency",
+      "folder": "transparency",
+      "examples": 29
+    }
+  ],
+  "product": {
+    "name": "Aspose.Page for .NET",
+    "nuget_package": "Aspose.Page",
+    "nuget_version": "26.9.0",
+    "target_framework": "net10.0"
+  },
+  "links": {
+    "github": "https://github.com/aspose-page/agentic-net-examples",
+    "index": "https://github.com/aspose-page/agentic-net-examples/blob/main/index.json",
+    "llms_txt": "https://github.com/aspose-page/agentic-net-examples/blob/main/llms.txt",
+    "agents_md": "https://github.com/aspose-page/agentic-net-examples/blob/main/AGENTS.md",
+    "documentation": "https://docs.aspose.com/page/net/",
+    "api_reference": "https://reference.aspose.com/page/net/",
+    "metrics": "https://metrics.aspose.com/agents/sections/examples"
+  }
+}

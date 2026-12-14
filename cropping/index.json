@@ -1,0 +1,353 @@
+{
+  "category": "Cropping",
+  "folder": "cropping",
+  "nuget_package": "Aspose.Page",
+  "nuget_version": "26.9.0",
+  "tfm": "net10.0",
+  "last_updated": "2026-12-14",
+  "total_examples": 16,
+  "examples": {
+    "after-cropping-extract-updated-eps-bounding": {
+      "title": "After cropping",
+      "filename": "after-cropping-extract-updated-eps-bounding.cs",
+      "description": "After cropping, extract the updated EPS bounding box and save the EPS file containing the new bounding box.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "SaveImageAsEps",
+        "ExtractEpsBoundingBox"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-output-stream-invoke-cropeps-centered": {
+      "title": "Create an output stream",
+      "filename": "create-output-stream-invoke-cropeps-centered.cs",
+      "description": "Create an output stream, invoke CropEps with a centered square bounding box, and save the resulting EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "ExtractEpsSize",
+        "CropEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "crop-region-save-cropped-eps-document": {
+      "title": "Crop a region",
+      "filename": "crop-region-save-cropped-eps-document.cs",
+      "description": "Load an EPS file, crop a region, and save the cropped EPS document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps",
+        "crop"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsSaveFormat",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "define-bounding-box-20-margin-reduction": {
+      "title": "Define bounding box with 20% margin reduction from original",
+      "filename": "define-bounding-box-20-margin-reduction.cs",
+      "description": "Define bounding box with 20% margin reduction from original, then crop EPS to produce reduced‑margin EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps",
+        "crop"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "ExtractEpsBoundingBox",
+        "CropEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "define-bounding-box-isolating-left-third": {
+      "title": "Define bounding box isolating left third of EPS image",
+      "filename": "define-bounding-box-isolating-left-third.cs",
+      "description": "Define bounding box isolating left third of EPS image and crop to generate left‑third EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps",
+        "image",
+        "crop"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "ExtractEpsBoundingBox",
+        "CropEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "extract-eps-bounding-box-calculate-box-reducing": {
+      "title": "Extract EPS bounding box",
+      "filename": "extract-eps-bounding-box-calculate-box-reducing.cs",
+      "description": "Extract EPS bounding box, calculate box reducing width by 15 points, and crop to produce narrower EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps",
+        "crop"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "ExtractEpsBoundingBox",
+        "CropEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "extract-eps-bounding-box-create-tighter": {
+      "title": "Extract EPS bounding box",
+      "filename": "extract-eps-bounding-box-create-tighter.cs",
+      "description": "Extract EPS bounding box, create tighter box with 10‑point insets, and crop to produce tighter EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps",
+        "crop"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "ExtractEpsBoundingBox",
+        "CropEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "extract-eps-bounding-box-reduce-height": {
+      "title": "Extract EPS bounding box",
+      "filename": "extract-eps-bounding-box-reduce-height.cs",
+      "description": "Extract EPS bounding box, reduce height by 25 points, and crop to produce a shorter EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps",
+        "crop"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "ExtractEpsBoundingBox",
+        "CropEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-psdocument-apply-cropeps-bounding-box-matching": {
+      "title": "Initialize PsDocument",
+      "filename": "initialize-psdocument-apply-cropeps-bounding-box-matching.cs",
+      "description": "Initialize PsDocument, apply CropEps with bounding box matching half original height, and save half‑height EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "SaveImageAsEps",
+        "ExtractEpsSize"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-psdocument-apply-cropeps-bounding-box": {
+      "title": "Initialize PsDocument",
+      "filename": "initialize-psdocument-apply-cropeps-bounding-box.cs",
+      "description": "Initialize PsDocument, apply CropEps with a bounding box removing all white margins, and save cleaned EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "ExtractEpsBoundingBox",
+        "CropEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-psdocument-eps-apply-cropeps-bounding": {
+      "title": "Initialize PsDocument with EPS",
+      "filename": "initialize-psdocument-eps-apply-cropeps-bounding.cs",
+      "description": "Initialize PsDocument with EPS, apply CropEps using a bounding box matching original dimensions, and save unchanged EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsSaveFormat",
+        "PsDocument",
+        "SaveImageAsEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-psdocument-eps-file-extract-bounding": {
+      "title": "Initialize a PsDocument with the EPS file",
+      "filename": "initialize-psdocument-eps-file-extract-bounding.cs",
+      "description": "Initialize a PsDocument with the EPS file, extract its bounding box, and crop to produce a new EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps",
+        "crop"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "ExtractEpsBoundingBox",
+        "CropEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-eps-apply-cropeps-bounding-box": {
+      "title": "Load EPS",
+      "filename": "load-eps-apply-cropeps-bounding-box.cs",
+      "description": "Load EPS, apply CropEps with bounding box removing 5 points from each edge, and save trimmed EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "ExtractEpsBoundingBox",
+        "CropEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-eps-define-bounding-box-isolating": {
+      "title": "Load EPS",
+      "filename": "load-eps-define-bounding-box-isolating.cs",
+      "description": "Load EPS, define bounding box isolating central graphic element, and crop to produce centered EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps",
+        "crop"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "ExtractEpsBoundingBox",
+        "Create",
+        "CropEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-eps-modify-xmp-metadata-add": {
+      "title": "Load EPS",
+      "filename": "load-eps-modify-xmp-metadata-add.cs",
+      "description": "Load EPS, modify XMP metadata to add creation date, then crop using bounding box that retains full content.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps",
+        "metadata",
+        "xmp",
+        "crop"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-eps-modify-xmp-metadata-include": {
+      "title": "Load EPS",
+      "filename": "load-eps-modify-xmp-metadata-include.cs",
+      "description": "Load EPS, modify its XMP metadata to include a custom title, then crop using a predefined bounding box.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps",
+        "metadata",
+        "xmp",
+        "crop"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "ExtractEpsBoundingBox"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    }
+  }
+}

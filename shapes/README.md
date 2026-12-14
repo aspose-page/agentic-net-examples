@@ -1,9 +1,9 @@
 # Shapes
 
-> **Shapes** with Aspose.Page for .NET in C# -- **27** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Shapes** with Aspose.Page for .NET in C# -- **29** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 - Category folder: `shapes/`
-- Examples: 27
+- Examples: 29
 - NuGet: `Aspose.Page 26.9.0`, target `net10.0`
 - Agent guide: [AGENTS.md](./AGENTS.md)
 
@@ -21,10 +21,12 @@
 | [Add a rectangle with fill paint](./add-rectangle-fill-paint-add-ellipse.cs) | Create a PS file, add a rectangle with fill paint, then add an ellipse with stroke outline, then close the page and sav… | Windows |
 | [Add a rectangle to a GraphicsPath](./add-rectangle-graphicspath-fill-path.cs) | Create a PS document, add a rectangle to a GraphicsPath, fill the path, and save the PS file. | Windows |
 | [Apply custom PsSaveOptions](./apply-custom-pssaveoptions-add-filled-rectangle.cs) | Generate a PsDocument, apply custom PsSaveOptions, add a filled rectangle, then close the page and save the PS file. | Windows |
+| [Apply custom PsSaveOptions for page size](./apply-custom-pssaveoptions-page-size-draw.cs) | Generate a PS document, apply custom PsSaveOptions for page size, draw a filled rectangle, and save. | Windows |
 | [Build a one‑page PsDocument](./build-one-page-psdocument-draw-ellipse.cs) | Build a one‑page PsDocument, draw an ellipse with fill paint, then close page and export. | Windows |
 | [Create a one‑page PsDocument](./create-one-page-psdocument-draw-rectangle.cs) | Create a one‑page PsDocument, draw a rectangle with custom fill, then save using A4 size options. | Windows |
 | [Create a one‑paged PsDocument](./create-one-paged-psdocument-add-both.cs) | Create a one‑paged PsDocument, add both rectangle and ellipse shapes, then close page and save. | Windows |
 | [Create an output stream](./create-output-stream-build-ps-document.cs) | Create an output stream, build a PS document with an ellipse, set its stroke, and save. | Windows |
+| [Create an output stream](./create-output-stream-configure-pssaveoptions-custom.cs) | Create an output stream, configure PsSaveOptions with custom settings, add a rectangle, and save file. | Windows |
 | [Create an output stream](./create-output-stream-initialize-psdocument-add.cs) | Create an output stream, initialize PsDocument, add an ellipse with stroke, close page, and save file. | Windows |
 | [Create an output stream](./create-output-stream-instantiate-psdocument-add.cs) | Create an output stream, instantiate a PsDocument, add a rectangle with stroke, and write the PS file. | Windows |
 | [Create an output stream](./create-output-stream-instantiate-pssaveoptions-a4.cs) | Create an output stream, instantiate PsSaveOptions with A4 size, and save a document containing an ellipse. | Windows |

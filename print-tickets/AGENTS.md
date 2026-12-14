@@ -8,7 +8,7 @@ parent: ../AGENTS.md
 
 # AGENTS -- Print Tickets
 
-> **Print Tickets** with Aspose.Page for .NET in C# -- **4** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Print Tickets** with Aspose.Page for .NET in C# -- **25** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 ## Persona
 
@@ -17,25 +17,26 @@ Read the root [AGENTS.md](../AGENTS.md) first for repository-wide rules and anti
 
 ## Scope
 
-- 4 standalone `.cs` examples, stored directly in this folder.
-- API families: XPS (4).
-- 0 of 4 need Windows (PostScript/EPS rendering or `System.Drawing.Common`).
+- 25 standalone `.cs` examples, stored directly in this folder.
+- API families: XPS (25).
+- 0 of 25 need Windows (PostScript/EPS rendering or `System.Drawing.Common`).
 
 ## Namespaces used
 
-- `using Aspose.Page.XPS;` (4/4 files)
-- `using System;` (4/4 files)
-- `using Aspose.Page.XPS.XpsMetadata;` (3/4 files)
-- `using System.IO;` (2/4 files)
-- `using System.Drawing;` (1/4 files)
+- `using Aspose.Page.XPS;` (25/25 files)
+- `using System;` (25/25 files)
+- `using Aspose.Page.XPS.XpsMetadata;` (24/25 files)
+- `using System.Drawing;` (12/25 files)
+- `using Aspose.Page.XPS.XpsModel;` (5/25 files)
+- `using System.IO;` (4/25 files)
 
 ## Key APIs in this category
 
-`XpsDocument` (4), `JobPrintTicket` (3), `AddPage` (3), `IJobPrintTicketItem` (2), `Save` (1), `PageOrientation` (1), `PageOrientationOption` (1)
+`XpsDocument` (25), `JobPrintTicket` (16), `InputBin` (8), `JobInputBin` (7), `OutputBin` (6), `JobDuplexAllDocumentsContiguously` (5), `Duplex` (5), `IJobPrintTicketItem` (4), `JobOutputBin` (4), `AddPage` (3), `Save` (3), `PageOutputColor` (3)
 
 ## Starter example
 
-The shortest verified program in this folder, [`construct-pageorientation-feature-pageorientation-pageorientationoption-add-jobprintticket.cs`](./construct-pageorientation-feature-pageorientation-pageorientationoption-add-jobprintticket.cs):
+The shortest verified program in this folder, [`configure-color-settings-jobprintticket-attach-ticket.cs`](./configure-color-settings-jobprintticket-attach-ticket.cs):
 
 ```csharp
 using System;
@@ -46,19 +47,16 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document with a default page
-        var document = new XpsDocument();
-        document.AddDocument();
+        string inputPath = "data/sample.xps";
+        string outputPath = "output.xps";
 
-        // Construct a PageOrientation feature using the Landscape option
-        var orientationFeature = new PageOrientation(PageOrientation.PageOrientationOption.Landscape);
+        var document = new XpsDocument(inputPath);
 
-        // Create a JobPrintTicket and add the orientation feature to it
-        var jobTicket = new JobPrintTicket(orientationFeature);
+        var colorOption = PageOutputColor.PageOutputColorOption.Grayscale(8, 8);
+        var pageOutputColor = new PageOutputColor(colorOption);
+        var jobTicket = new JobPrintTicket(new IJobPrintTicketItem[] { pageOutputColor });
         document.JobPrintTicket = jobTicket;
 
-        // Save the XPS document
-        string outputPath = "output.xps";
         document.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");
     }
@@ -69,7 +67,28 @@ class Program
 
 | File | Title | Key APIs | Runs on |
 |---|---|---|---|
+| [add-both-inputbin-outputbin-features-jobprintticket](./add-both-inputbin-outputbin-features-jobprintticket.cs) | Add both InputBin | `XpsDocument`, `InputBin`, `JobInputBin`, `OutputBin` | Any OS |
+| [add-inputbin-outputbin-pageorientation-features-jobprintticket](./add-inputbin-outputbin-pageorientation-features-jobprintticket.cs) | Add InputBin | `XpsDocument`, `InputBin`, `JobInputBin`, `OutputBin` | Any OS |
+| [add-job-input-bin-feature-automatic](./add-job-input-bin-feature-automatic.cs) | Add a job input-bin feature with automatic bin selection | `XpsDocument`, `JobPrintTicket`, `JobInputBin`, `InputBin` | Any OS |
 | [assign-job-level-print-ticket-jobprintticket](./assign-job-level-print-ticket-jobprintticket.cs) | Assign a new job-level print ticket to JobPrintTicket | `XpsDocument`, `IJobPrintTicketItem`, `JobPrintTicket`, `AddPage` | Any OS |
-| [configure-automatically-selected-job-input-bin](./configure-automatically-selected-job-input-bin.cs) | Configure an automatically selected job input bin | `XpsDocument`, `AddPage`, `Save` | Any OS |
-| [configure-color-settings-jobprintticket-attach-ticket](./configure-color-settings-jobprintticket-attach-ticket.cs) | Configure color settings on JobPrintTicket | `XpsDocument`, `IJobPrintTicketItem`, `JobPrintTicket`, `AddPage` | Any OS |
-| [construct-pageorientation-feature-pageorientation-pageorientationoption-add-jobprintticket](./construct-pageorientation-feature-pageorientation-pageorientationoption-add-jobprintticket.cs) | Construct a PageOrientation feature using PageOrientation | `XpsDocument`, `PageOrientation`, `PageOrientationOption`, `JobPrintTicket` | Any OS |
+| [attach-document-level-print-ticket-automatic](./attach-document-level-print-ticket-automatic.cs) | Attach a document-level print ticket with automatic input-bin selection | `XpsDocument`, `DocumentInputBin`, `InputBin`, `DocumentPrintTicket` | Any OS |
+| [attach-document-level-print-ticket-through](./attach-document-level-print-ticket-through.cs) | Attach a document-level print ticket through SetDocumentPrintTicket | `XpsDocument`, `DocumentPrintTicket`, `IDocumentPrintTicketItem`, `Save` | Any OS |
+| [clone-inputbin-inputbinoption-add-bintype-feeddirection](./clone-inputbin-inputbinoption-add-bintype-feeddirection.cs) | Clone InputBin | `XpsDocument`, `InputBin`, `JobInputBin`, `JobPrintTicket` | Any OS |
+| [clone-inputbin-inputbinoption-add-feeddirection-property](./clone-inputbin-inputbinoption-add-feeddirection-property.cs) | Clone InputBin | `XpsDocument`, `InputBin`, `JobInputBin`, `JobPrintTicket` | Any OS |
+| [color-settings-jobprintticket-add-outputbin-feature](./color-settings-jobprintticket-add-outputbin-feature.cs) | Set color settings on JobPrintTicket | `XpsDocument`, `JobPrintTicket`, `PageOutputColor`, `JobOutputBin` | Any OS |
+| [configure-automatically-selected-job-input-bin](./configure-automatically-selected-job-input-bin.cs) | Configure an automatically selected job input bin | `XpsDocument`, `InputBin`, `JobInputBin`, `JobPrintTicket` | Any OS |
+| [configure-color-settings-jobprintticket-attach-ticket](./configure-color-settings-jobprintticket-attach-ticket.cs) | Configure color settings on JobPrintTicket | `XpsDocument`, `PageOutputColor`, `JobPrintTicket`, `IJobPrintTicketItem` | Any OS |
+| [configure-duplex-mode-job-level-print](./configure-duplex-mode-job-level-print.cs) | Configure duplex mode on its job-level print ticket | `XpsDocument`, `JobDuplexAllDocumentsContiguously`, `Duplex`, `JobPrintTicket` | Any OS |
+| [configure-inputbin-bintype-feeddirection-configure-outputbin](./configure-inputbin-bintype-feeddirection-configure-outputbin.cs) | Configure InputBin with BinType | `XpsDocument`, `InputBin`, `JobInputBin`, `OutputBin` | Any OS |
+| [construct-pageorientation-feature-pageorientation-pageorientationoption-add-jobprintticket](./construct-pageorientation-feature-pageorientation-pageorientationoption-add-jobprintticket.cs) | Construct a PageOrientation feature using PageOrientation | `XpsDocument`, `PageOrientation`, `JobPrintTicket`, `IJobPrintTicketItem` | Any OS |
+| [construct-pageorientation-feature-pageorientation-pageorientationoption-add](./construct-pageorientation-feature-pageorientation-pageorientationoption-add.cs) | Construct a PageOrientation feature using PageOrientation | `XpsDocument`, `PageOrientation`, `JobPrintTicket`, `IJobPrintTicketItem` | Any OS |
+| [copy-each-available-page-print-ticket](./copy-each-available-page-print-ticket.cs) | Copy each available page print ticket onto a new XPS page | `XpsDocument`, `AddPage`, `Save` | Any OS |
+| [create-outputbin-feature-both-outputbin-bintype](./create-outputbin-feature-both-outputbin-bintype.cs) | Create OutputBin feature | `XpsDocument`, `OutputBin`, `JobOutputBin`, `JobPrintTicket` | Any OS |
+| [create-outputbin-feature-outputbin-bintype-add](./create-outputbin-feature-outputbin-bintype-add.cs) | Create an OutputBin feature | `XpsDocument`, `OutputBin`, `JobOutputBin`, `JobPrintTicket` | Any OS |
+| [create-outputbin-feature-outputbin-mediasheetcapacity-add](./create-outputbin-feature-outputbin-mediasheetcapacity-add.cs) | Create an OutputBin feature | `XpsDocument`, `OutputBin`, `JobOutputBin`, `JobPrintTicket` | Any OS |
+| [duplex-mode-color-settings-jobprintticket](./duplex-mode-color-settings-jobprintticket.cs) | Set duplex mode | `XpsDocument`, `JobDuplexAllDocumentsContiguously`, `Duplex`, `PageOutputColor` | Any OS |
+| [duplex-mode-jobprintticket-add-inputbin-feature](./duplex-mode-jobprintticket-add-inputbin-feature.cs) | Set duplex mode on JobPrintTicket | `XpsDocument`, `JobDuplexAllDocumentsContiguously`, `Duplex`, `JobPrintTicket` | Any OS |
+| [duplex-mode-jobprintticket-attach-ticket](./duplex-mode-jobprintticket-attach-ticket.cs) | Set duplex mode on JobPrintTicket | `XpsDocument`, `Duplex`, `JobDuplexAllDocumentsContiguously`, `JobPrintTicket` | Any OS |
+| [page-orientation-job-level-duplex-features](./page-orientation-job-level-duplex-features.cs) | Set page orientation | `XpsDocument`, `Duplex`, `JobDuplexAllDocumentsContiguously`, `JobPrintTicket` | Any OS |
+| [retrieve-first-document-s-first-page](./retrieve-first-document-s-first-page.cs) | Retrieve the first document's first-page print ticket | `XpsDocument`, `PagePrintTicket`, `AddPage`, `Save` | Any OS |
+| [retrieve-page-2-print-ticket-via](./retrieve-page-2-print-ticket-via.cs) | Retrieve page 2 print ticket via GetPagePrintTicket | `XpsDocument`, `PagePrintTicket`, `PageOrientation`, `IPagePrintTicketItem` | Any OS |

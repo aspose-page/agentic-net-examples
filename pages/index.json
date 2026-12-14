@@ -1,0 +1,580 @@
+{
+  "category": "Pages",
+  "folder": "pages",
+  "nuget_package": "Aspose.Page",
+  "nuget_version": "26.9.0",
+  "tfm": "net10.0",
+  "last_updated": "2026-12-14",
+  "total_examples": 29,
+  "examples": {
+    "add-page-call-closepage-save-default": {
+      "title": "Add a page",
+      "filename": "add-page-call-closepage-save-default.cs",
+      "description": "Create a new PsDocument, add a page, call ClosePage(), and save using default PsSaveOptions.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-page-close-add-another-page-different": {
+      "title": "Add a page",
+      "filename": "add-page-close-add-another-page-different.cs",
+      "description": "Create a PsDocument, add a page, close it, add another page of different size, and persist file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-page-close-add-another-page": {
+      "title": "Add a page",
+      "filename": "add-page-close-add-another-page.cs",
+      "description": "Create a PsDocument, add a page, close it, add another page of larger size, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-page-close-add-second-page": {
+      "title": "Add a page",
+      "filename": "add-page-close-add-second-page.cs",
+      "description": "Generate a PS document, add a page, close it, add a second page of larger size, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-page-ps-document-first-documented": {
+      "title": "Add a page to a PS document using the first documented approach",
+      "filename": "add-page-ps-document-first-documented.cs",
+      "description": "Add a page to a PS document using the first documented approach, close it, then save with defaults.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-page-ps-document-second-documented": {
+      "title": "Add a page to a PS document using the second documented approach",
+      "filename": "add-page-ps-document-second-documented.cs",
+      "description": "Add a page to a PS document using the second documented approach, close it, and persist the file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-page-psdocument-second-documented-approach": {
+      "title": "Add a page to the PsDocument using the second documented approach",
+      "filename": "add-page-psdocument-second-documented-approach.cs",
+      "description": "Add a page to the PsDocument using the second documented approach, close it, and persist the file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-second-page-different-size-psdocument": {
+      "title": "Add a second page of different size to the PsDocument using the first documented approach",
+      "filename": "add-second-page-different-size-psdocument.cs",
+      "description": "Add a second page of different size to the PsDocument using the first documented approach, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-three-pages-distinct-dimensions-close": {
+      "title": "Add three pages of distinct dimensions",
+      "filename": "add-three-pages-distinct-dimensions-close.cs",
+      "description": "Create a PsDocument, add three pages of distinct dimensions, close each with ClosePage(), and save output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-three-pages-indices-1-2": {
+      "title": "Add three pages at indices 1",
+      "filename": "add-three-pages-indices-1-2.cs",
+      "description": "Build an XpsDocument, add three pages at indices 1, 2, and 3 using InsertPage, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "Save"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "build-three-page-psdocument-varying-page": {
+      "title": "Build a three‑page PsDocument with varying page sizes",
+      "filename": "build-three-page-psdocument-varying-page.cs",
+      "description": "Build a three‑page PsDocument with varying page sizes, close each page, and save to a file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-fresh-xpsdocument-add-page-insertpage": {
+      "title": "Create a fresh XpsDocument",
+      "filename": "create-fresh-xpsdocument-add-page-insertpage.cs",
+      "description": "Create a fresh XpsDocument, add a page with InsertPage, then add another page with true flag, save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages",
+        "page"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "Save"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "create-multi-page-ps-document-add": {
+      "title": "Create a multi‑page PS document",
+      "filename": "create-multi-page-ps-document-add.cs",
+      "description": "Create a multi‑page PS document, add pages of varying sizes, call ClosePage() after each, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-output-stream-build-ps-document": {
+      "title": "Create an output stream",
+      "filename": "create-output-stream-build-ps-document.cs",
+      "description": "Create an output stream, build a PS document with a single page, close it, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-output-stream-generate-two-page": {
+      "title": "Create an output stream",
+      "filename": "create-output-stream-generate-two-page.cs",
+      "description": "Create an output stream, generate a two‑page PsDocument using it, and save with default options.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "default-pssaveoptions-add-three-pages-distinct": {
+      "title": "Using default PsSaveOptions",
+      "filename": "default-pssaveoptions-add-three-pages-distinct.cs",
+      "description": "Create a PsDocument using default PsSaveOptions, add three pages of distinct sizes, and persist the file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-xpsdocument-add-page-insertpage-1": {
+      "title": "Initialize XpsDocument",
+      "filename": "initialize-xpsdocument-add-page-insertpage-1.cs",
+      "description": "Initialize XpsDocument, add a page with InsertPage(1, true), then add a second page at index 2, save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages",
+        "page"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "Save"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "initialize-xpsdocument-insert-page-index-1": {
+      "title": "Initialize an XpsDocument",
+      "filename": "initialize-xpsdocument-insert-page-index-1.cs",
+      "description": "Initialize an XpsDocument, insert a page at index 1, save the XPS output, and then dispose of the document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages",
+        "xps",
+        "page"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "Save"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "insert-page-index-1-true-flag-save": {
+      "title": "Insert a page at index 1 with true flag",
+      "filename": "insert-page-index-1-true-flag-save.cs",
+      "description": "Create a new XpsDocument, insert a page at index 1 with true flag, save the XPS file, and then dispose of the document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages",
+        "xps",
+        "page"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "Save"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "insert-page-index-1-true-flag": {
+      "title": "Insert a page at index 1 with true flag",
+      "filename": "insert-page-index-1-true-flag.cs",
+      "description": "Create a new XpsDocument, insert a page at index 1 with true flag, and save the document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages",
+        "page"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "Save"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "insert-page-index-1-xpsdocument-insert": {
+      "title": "Insert a page at index 1 in XpsDocument",
+      "filename": "insert-page-index-1-xpsdocument-insert.cs",
+      "description": "Insert a page at index 1 in XpsDocument, then insert another page at the same index, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages",
+        "page"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "Save"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "insert-pages-indices-1-2-persist": {
+      "title": "Insert pages at indices 1",
+      "filename": "insert-pages-indices-1-2-persist.cs",
+      "description": "Create a new XpsDocument, insert pages at indices 1 and 2, then persist the XPS document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "Save"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "insert-second-page-index-2-xpsdocument": {
+      "title": "Insert a second page at index 2 in the XpsDocument using InsertPage",
+      "filename": "insert-second-page-index-2-xpsdocument.cs",
+      "description": "Insert a second page at index 2 in the XpsDocument using InsertPage, then save the result.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages",
+        "page"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddPage",
+        "Save"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "insert-two-pages-sequentially-index-1": {
+      "title": "Insert two pages sequentially at index 1 using InsertPage(1",
+      "filename": "insert-two-pages-sequentially-index-1.cs",
+      "description": "Insert two pages sequentially at index 1 using InsertPage(1, true) twice, and persist the XPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "Save"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "instantiate-pssaveoptions-create-ps-document-three": {
+      "title": "Instantiate PsSaveOptions",
+      "filename": "instantiate-pssaveoptions-create-ps-document-three.cs",
+      "description": "Instantiate PsSaveOptions, then create a PS document with three pages and save using those options.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "instantiate-pssaveoptions-object-default-settings-apply": {
+      "title": "Instantiate a PsSaveOptions object with default settings",
+      "filename": "instantiate-pssaveoptions-object-default-settings-apply.cs",
+      "description": "Instantiate a PsSaveOptions object with default settings and apply it while saving a multi‑page PS document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "two-pages-close-each-page-closepage": {
+      "title": "With two pages",
+      "filename": "two-pages-close-each-page-closepage.cs",
+      "description": "Build a PS document with two pages, close each page using ClosePage(), and write the output file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "two-pages-different-dimensions-close-each": {
+      "title": "With two pages of different dimensions",
+      "filename": "two-pages-different-dimensions-close-each.cs",
+      "description": "Generate a PsDocument with two pages of different dimensions, close each page, and write to file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "use-custom-output-stream-construct-multi": {
+      "title": "Use a custom output stream to construct a multi‑page PsDocument",
+      "filename": "use-custom-output-stream-construct-multi.cs",
+      "description": "Use a custom output stream to construct a multi‑page PsDocument and persist it using PsSaveOptions.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "pages",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    }
+  }
+}

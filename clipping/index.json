@@ -1,0 +1,533 @@
+{
+  "category": "Clipping",
+  "folder": "clipping",
+  "nuget_package": "Aspose.Page",
+  "nuget_version": "26.9.0",
+  "tfm": "net10.0",
+  "last_updated": "2026-12-14",
+  "total_examples": 25,
+  "examples": {
+    "after-clipping-paint-custom-rgb-value": {
+      "title": "After clipping",
+      "filename": "after-clipping-paint-custom-rgb-value.cs",
+      "description": "After clipping, set paint to a custom RGB value, fill a polygon within the clip, then close the page and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "clipping",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "AddPolygon"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "apply-bold-text-outline-clipping-path-render": {
+      "title": "Apply a bold text outline clipping path",
+      "filename": "apply-bold-text-outline-clipping-path-render.cs",
+      "description": "Apply a bold text outline clipping path, render a gradient background inside, then close the page and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "clipping",
+        "text",
+        "page",
+        "gradient"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddString",
+        "AddRectangle"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "apply-bold-text-outline-clipping-path": {
+      "title": "Apply a bold text outline clipping path",
+      "filename": "apply-bold-text-outline-clipping-path.cs",
+      "description": "Apply a bold text outline clipping path, render a gradient rectangle inside, close the page, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "clipping",
+        "text",
+        "page",
+        "gradient"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "apply-circular-clipping-path-draw-series": {
+      "title": "Apply a circular clipping path",
+      "filename": "apply-circular-clipping-path-draw-series.cs",
+      "description": "Create a PsDocument, apply a circular clipping path, draw a series of lines forming a grid inside, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "clipping"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "AddLine"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "apply-clip-graphicspath-derived-rectanglef-draw": {
+      "title": "Apply Clip to a GraphicsPath derived from a RectangleF",
+      "filename": "apply-clip-graphicspath-derived-rectanglef-draw.cs",
+      "description": "Apply Clip to a GraphicsPath derived from a RectangleF, then draw intersecting lines across the clip, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "clipping"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "AddLine"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "apply-shape-clipping-render-series-concentric": {
+      "title": "Apply shape clipping",
+      "filename": "apply-shape-clipping-render-series-concentric.cs",
+      "description": "Apply shape clipping, then render a series of concentric squares with alternating colors, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "clipping",
+        "shape"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "AddRectangle"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "assign-clipping-path-shape-derived-rectangle": {
+      "title": "Assign clipping path using a shape derived from a rectangle",
+      "filename": "assign-clipping-path-shape-derived-rectangle.cs",
+      "description": "Assign clipping path using a shape derived from a rectangle, render overlapping circles, and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "clipping",
+        "shape"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "assign-clipping-path-text-outline-render": {
+      "title": "Assign clipping path using a text outline",
+      "filename": "assign-clipping-path-text-outline-render.cs",
+      "description": "Assign clipping path using a text outline, then render a patterned fill inside, then close the page and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "clipping",
+        "text",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "clipping-shape-creating-circular-clip-drawing": {
+      "title": "Demonstrate clipping by shape by creating a circular clip",
+      "filename": "clipping-shape-creating-circular-clip-drawing.cs",
+      "description": "Demonstrate clipping by shape by creating a circular clip, drawing concentric circles inside, and saving the document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "clipping",
+        "shape"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "clipping-shape-creating-ellipse-clip-drawing": {
+      "title": "Demonstrate clipping by shape by creating an ellipse clip",
+      "filename": "clipping-shape-creating-ellipse-clip-drawing.cs",
+      "description": "Demonstrate clipping by shape by creating an ellipse clip, drawing intersecting lines inside, and saving the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "clipping",
+        "shape"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "AddLine"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "clipping-text-clipping-rectangle-outline-word": {
+      "title": "Demonstrate clipping by text by clipping a rectangle with the outline of the word Sample",
+      "filename": "clipping-text-clipping-rectangle-outline-word.cs",
+      "description": "Demonstrate clipping by text by clipping a rectangle with the outline of the word Sample, fill yellow, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "clipping",
+        "text"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "configure-default-pssaveoptions-apply-rectangular-clipping": {
+      "title": "Configure default PsSaveOptions",
+      "filename": "configure-default-pssaveoptions-apply-rectangular-clipping.cs",
+      "description": "Create a PsDocument, configure default PsSaveOptions, apply a rectangular clipping path, draw a diagonal line, then close the page and save the PS fi…",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "clipping",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "AddLine"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-one-page-psdocument-apply-circular": {
+      "title": "Create a one‑page PsDocument",
+      "filename": "create-one-page-psdocument-apply-circular.cs",
+      "description": "Create a one‑page PsDocument, apply a circular clipping path, fill multiple colored squares inside, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "clipping",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "AddRectangle"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-one-page-psdocument-apply-elliptical": {
+      "title": "Create a one‑page PsDocument",
+      "filename": "create-one-page-psdocument-apply-elliptical.cs",
+      "description": "Create a one‑page PsDocument, apply an elliptical clipping path from a rectangle, fill blue inside, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "clipping",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "AddEllipse"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "output-stream-apply-rectangle-clipping-path": {
+      "title": "With an output stream",
+      "filename": "output-stream-apply-rectangle-clipping-path.cs",
+      "description": "Create a PsDocument with an output stream, apply a rectangle clipping path, draw a filled triangle, then close the page and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "clipping",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "AddLine"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "paint-after-clipping-semi-transparent-color": {
+      "title": "Set paint after clipping to a semi‑transparent color",
+      "filename": "paint-after-clipping-semi-transparent-color.cs",
+      "description": "Set paint after clipping to a semi‑transparent color, draw overlapping rectangles, and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "clipping"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "AddEllipse"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "paint-current-graphics-state-after-clipping": {
+      "title": "Set paint in the current graphics state after clipping",
+      "filename": "paint-current-graphics-state-after-clipping.cs",
+      "description": "Set paint in the current graphics state after clipping, draw a gradient‑filled rectangle, and save the PS document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "clipping",
+        "gradient"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "AddEllipse"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "replace-system-drawing-rectangle-rectangle-clipping": {
+      "title": "Replace System",
+      "filename": "replace-system-drawing-rectangle-rectangle-clipping.cs",
+      "description": "Replace System.Drawing.Rectangle with Rectangle to set clipping bounds, draw a cyan shape, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "clipping",
+        "shape"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "use-clip-method-restrict-drawing-star": {
+      "title": "Use Clip method to restrict drawing of a star shape within an elliptical clipping region",
+      "filename": "use-clip-method-restrict-drawing-star.cs",
+      "description": "Use Clip method to restrict drawing of a star shape within an elliptical clipping region, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "clipping",
+        "shape"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddPolygon",
+        "AddEllipse"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "use-clip-method-restrict-drawing-text": {
+      "title": "Use Clip method to restrict drawing of text inside a circular region",
+      "filename": "use-clip-method-restrict-drawing-text.cs",
+      "description": "Use Clip method to restrict drawing of text inside a circular region, then save the document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "clipping",
+        "text"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "use-graphicspath-define-custom-polygon-clipping": {
+      "title": "Use GraphicsPath to define a custom polygon clipping path",
+      "filename": "use-graphicspath-define-custom-polygon-clipping.cs",
+      "description": "Use GraphicsPath to define a custom polygon clipping path, fill with teal, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "clipping"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddPolygon",
+        "AddRectangle"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "use-graphicspath-define-star-shaped-clipping": {
+      "title": "Use GraphicsPath to define a star-shaped clipping path",
+      "filename": "use-graphicspath-define-star-shaped-clipping.cs",
+      "description": "Use GraphicsPath to define a star-shaped clipping path, render a filled circle inside, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "clipping"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddPolygon",
+        "AddEllipse"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "use-system-drawing-define-circular-graphicspath": {
+      "title": "Use System",
+      "filename": "use-system-drawing-define-circular-graphicspath.cs",
+      "description": "Use System.Drawing to define a circular GraphicsPath from a RectangleF, set clipping, draw a red circle, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "clipping"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "use-system-drawing-define-ellipse-graphicspath": {
+      "title": "Use System",
+      "filename": "use-system-drawing-define-ellipse-graphicspath.cs",
+      "description": "Use System.Drawing to define an ellipse GraphicsPath, set it as clipping, draw a filled arc, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "clipping"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "AddArc"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "use-system-drawing-windows-create-ellipse": {
+      "title": "Use System",
+      "filename": "use-system-drawing-windows-create-ellipse.cs",
+      "description": "Use System.Drawing on Windows to create an ellipse clipping path, draw a border around the clip, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "clipping"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "AddEllipse"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    }
+  }
+}

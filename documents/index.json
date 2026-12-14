@@ -1,0 +1,926 @@
+{
+  "category": "Documents",
+  "folder": "documents",
+  "nuget_package": "Aspose.Page",
+  "nuget_version": "26.9.0",
+  "tfm": "net10.0",
+  "last_updated": "2026-12-14",
+  "total_examples": 44,
+  "examples": {
+    "a3-landscape-dimensions-via-pagesize-pageconstants": {
+      "title": "With A3 landscape dimensions via PageSize",
+      "filename": "a3-landscape-dimensions-via-pagesize-pageconstants.cs",
+      "description": "Create an EPS document with A3 landscape dimensions via PageSize and PageConstants, saving the result as EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "eps"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsSaveFormat",
+        "PageConstants",
+        "Margins"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "close-page-after-adding-content-save": {
+      "title": "Close the page after adding content",
+      "filename": "close-page-after-adding-content-save.cs",
+      "description": "Create a PS document, close the page after adding content, and save the final PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-multi-page-ps-document-multipaged": {
+      "title": "Create a multi‑page PS document by setting multiPaged to true",
+      "filename": "create-multi-page-ps-document-multipaged.cs",
+      "description": "Create a multi‑page PS document by setting multiPaged to true, add three pages, and save as PS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-single-page-postscript-document-default": {
+      "title": "Create a single‑page PostScript document with default settings",
+      "filename": "create-single-page-postscript-document-default.cs",
+      "description": "Create a single‑page PostScript document with default settings and save it as a PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "postscript",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "default-a4-portrait-size-zero-margins": {
+      "title": "With default A4 portrait size",
+      "filename": "default-a4-portrait-size-zero-margins.cs",
+      "description": "Generate a PS file with default A4 portrait size and zero margins, then close the page and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PageConstants",
+        "Margins",
+        "PsDocument"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "default-margins-add-three-pages-multipaged": {
+      "title": "With default margins",
+      "filename": "default-margins-add-three-pages-multipaged.cs",
+      "description": "Create a PS document with default margins, add three pages using multiPaged, and save as a multi‑page PS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "default-settings-ensuring-remains-single-page": {
+      "title": "Using default settings",
+      "filename": "default-settings-ensuring-remains-single-page.cs",
+      "description": "Generate an EPS document using default settings, ensuring it remains single‑page, and save the EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "eps",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsSaveFormat",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "define-eps-document-letter-page-size": {
+      "title": "Define an EPS document with Letter page size using PageConstants",
+      "filename": "define-eps-document-letter-page-size.cs",
+      "description": "Define an EPS document with Letter page size using PageConstants, retain zero margins, and save the EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "eps",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PageConstants",
+        "Margins",
+        "PsDocument"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "define-ps-document-a3-landscape-size": {
+      "title": "Define a PS document with A3 landscape size using PageSize",
+      "filename": "define-ps-document-a3-landscape-size.cs",
+      "description": "Define a PS document with A3 landscape size using PageSize and PageConstants, then save as PS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PageConstants",
+        "Margins",
+        "PsDocument"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "define-ps-document-letter-page-size": {
+      "title": "Define a PS document with Letter page size via PageConstants",
+      "filename": "define-ps-document-letter-page-size.cs",
+      "description": "Define a PS document with Letter page size via PageConstants, keep default margins, and save as PS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PageConstants",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "edit-structural-comments-add-custom-tags": {
+      "title": "Edit structural comments to add custom tags",
+      "filename": "edit-structural-comments-add-custom-tags.cs",
+      "description": "Load an EPS file, edit structural comments to add custom tags, and save the EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "edit-structural-comments-include-revision-number": {
+      "title": "Edit structural comments to include revision number",
+      "filename": "edit-structural-comments-include-revision-number.cs",
+      "description": "Load an EPS file, edit structural comments to include revision number, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "explicitly-saveformat-ps-save-resulting-file": {
+      "title": "Explicitly set SaveFormat to PS",
+      "filename": "explicitly-saveformat-ps-save-resulting-file.cs",
+      "description": "Create a PS document, explicitly set SaveFormat to PS, and save the resulting file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsSaveFormat",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "extract-document-parts-write-part-names": {
+      "title": "Extract document parts",
+      "filename": "extract-document-parts-write-part-names.cs",
+      "description": "Load an XPS file, extract document parts, and write part names to a plain text report.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "xps",
+        "text"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddPage",
+        "Save",
+        "Add"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "generate-single-page-eps-document-default": {
+      "title": "Generate a single‑page EPS document using default page size",
+      "filename": "generate-single-page-eps-document-default.cs",
+      "description": "Generate a single‑page EPS document using default page size and save the output as an EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "eps",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsSaveFormat",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "generate-static-ps-file-multiple-graphic": {
+      "title": "Generate a static PS file with multiple graphic elements",
+      "filename": "generate-static-ps-file-multiple-graphic.cs",
+      "description": "Generate a static PS file with multiple graphic elements and save it to disk.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "AddEllipse"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "keep-default-a4-size-multipaged-false": {
+      "title": "Keep default A4 size",
+      "filename": "keep-default-a4-size-multipaged-false.cs",
+      "description": "Generate a PS document, keep default A4 size, set multiPaged false, and save as single‑page PS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "landscape-orientation-pageconstants-save-file-default": {
+      "title": "With landscape orientation by using PageConstants",
+      "filename": "landscape-orientation-pageconstants-save-file-default.cs",
+      "description": "Create a PS document with landscape orientation by using PageConstants, then save the file with default margins.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PageConstants",
+        "PsDocument",
+        "AddRectangle"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "multipaged-true-generate-five-pages-save": {
+      "title": "With multiPaged set to true",
+      "filename": "multipaged-true-generate-five-pages-save.cs",
+      "description": "Create a PS document with multiPaged set to true, generate five pages, and save as multi‑page PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "page-size-a3-landscape-via-pageconstants": {
+      "title": "Set page size to A3 landscape via PageConstants",
+      "filename": "page-size-a3-landscape-via-pageconstants.cs",
+      "description": "Create a PS document, set page size to A3 landscape via PageConstants, and save as PS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PageConstants",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "page-size-a3-portrait-pageconstants-save": {
+      "title": "Set page size to A3 portrait using PageConstants",
+      "filename": "page-size-a3-portrait-pageconstants-save.cs",
+      "description": "Create a PS document, set page size to A3 portrait using PageConstants, and save the file as PS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PageConstants",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "page-size-a4-ensure-single-page": {
+      "title": "Set page size to A4",
+      "filename": "page-size-a4-ensure-single-page.cs",
+      "description": "Create an EPS document, set page size to A4, ensure single page, and save the EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "eps",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsSaveFormat",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "page-size-a4-margins-zero": {
+      "title": "Set page size to A4",
+      "filename": "page-size-a4-margins-zero.cs",
+      "description": "Generate a PS document, set page size to A4, set margins zero, and save as PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PageConstants",
+        "Margins",
+        "PsDocument"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "page-size-a4-orientation-landscape": {
+      "title": "Set page size to A4",
+      "filename": "page-size-a4-orientation-landscape.cs",
+      "description": "Create a PS document, set page size to A4, set orientation to landscape, and save as PS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PageConstants",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "page-size-a4-orientation-portrait": {
+      "title": "Set page size to A4",
+      "filename": "page-size-a4-orientation-portrait.cs",
+      "description": "Generate a PS document, set page size to A4, set orientation to portrait, and save as PS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PageConstants",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "page-size-letter-ensure-single-page": {
+      "title": "Set page size to Letter",
+      "filename": "page-size-letter-ensure-single-page.cs",
+      "description": "Create an EPS document, set page size to Letter, ensure single page, and save the EPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "eps",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsSaveFormat",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "page-size-letter-keep-default-margins": {
+      "title": "Set page size to Letter",
+      "filename": "page-size-letter-keep-default-margins.cs",
+      "description": "Generate a PS document, set page size to Letter, keep default margins, and save as PS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "page-size-letter-margins-zero": {
+      "title": "Set page size to Letter",
+      "filename": "page-size-letter-margins-zero.cs",
+      "description": "Create a PS document, set page size to Letter, set margins zero, and save as PS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "Margins",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "page-size-letter-orientation-landscape": {
+      "title": "Set page size to Letter",
+      "filename": "page-size-letter-orientation-landscape.cs",
+      "description": "Create a PS document, set page size to Letter, set orientation to landscape, and save as PS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "page-size-letter-orientation-portrait": {
+      "title": "Set page size to Letter",
+      "filename": "page-size-letter-orientation-portrait.cs",
+      "description": "Create a PS document, set page size to Letter, set orientation to portrait, and save as PS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "portrait-orientation-pageconstants-default-a4-size": {
+      "title": "With portrait orientation using PageConstants",
+      "filename": "portrait-orientation-pageconstants-default-a4-size.cs",
+      "description": "Create a PS document with portrait orientation using PageConstants and default A4 size, then save the document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PageConstants",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "psdocument-add-gradient-fill-save-stream": {
+      "title": "Using PsDocument",
+      "filename": "psdocument-add-gradient-fill-save-stream.cs",
+      "description": "Create a PS document using PsDocument, add a gradient fill, and save to a stream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "gradient"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "psdocument-add-text-annotation": {
+      "title": "Using PsDocument",
+      "filename": "psdocument-add-text-annotation.cs",
+      "description": "Create an EPS document using PsDocument, add a text annotation, and save the EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "eps",
+        "text"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsSaveFormat",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "psdocument-draw-circle": {
+      "title": "Using PsDocument",
+      "filename": "psdocument-draw-circle.cs",
+      "description": "Create a new EPS document using PsDocument, draw a circle, and save the EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "eps"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsSaveFormat",
+        "PsDocument",
+        "AddEllipse"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "psdocument-draw-line-chart-save-stream": {
+      "title": "Using PsDocument",
+      "filename": "psdocument-draw-line-chart-save-stream.cs",
+      "description": "Create a PS document using PsDocument, draw a line chart, and save to a stream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddLine",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "psdocument-draw-overlapping-shapes-save-stream": {
+      "title": "Using PsDocument",
+      "filename": "psdocument-draw-overlapping-shapes-save-stream.cs",
+      "description": "Create a PS document using PsDocument, draw overlapping shapes, and save to a stream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "AddEllipse"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "psdocument-draw-rectangle-save-stream": {
+      "title": "Using PsDocument",
+      "filename": "psdocument-draw-rectangle-save-stream.cs",
+      "description": "Create a new PS document using PsDocument, draw a rectangle, and save to a stream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "psdocument-draw-text-custom-font-save": {
+      "title": "Using PsDocument",
+      "filename": "psdocument-draw-text-custom-font-save.cs",
+      "description": "Create an EPS document using PsDocument, draw text with a custom font, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "eps",
+        "text",
+        "font"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsSaveFormat",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "psdocument-embed-bitmap-image": {
+      "title": "Using PsDocument",
+      "filename": "psdocument-embed-bitmap-image.cs",
+      "description": "Create an EPS document using PsDocument, embed a bitmap image, and save the EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "eps",
+        "image"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsSaveFormat",
+        "PsDocument",
+        "SaveImageAsEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "psdocument-embed-vector-graphics": {
+      "title": "Using PsDocument",
+      "filename": "psdocument-embed-vector-graphics.cs",
+      "description": "Create an EPS document using PsDocument, embed vector graphics, and save the EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "eps"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsSaveFormat",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "psdocument-insert-text-save-stream": {
+      "title": "Using PsDocument",
+      "filename": "psdocument-insert-text-save-stream.cs",
+      "description": "Create a PS document using PsDocument, insert text, and save to a stream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "text"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "rename-xps-file-extension-zip-extract": {
+      "title": "Rename an XPS file extension to",
+      "filename": "rename-xps-file-extension-zip-extract.cs",
+      "description": "Rename an XPS file extension to .zip, extract its contents, and list entries in a manifest text file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "xps",
+        "text"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "AddPage",
+        "Save",
+        "ExtractToDirectory"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "saveformat-eps-save-eps-file-respecting": {
+      "title": "Set SaveFormat to EPS",
+      "filename": "saveformat-eps-save-eps-file-respecting.cs",
+      "description": "Create a PS document, set SaveFormat to EPS, and save as an EPS file respecting single‑page constraint.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "eps",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsSaveFormat",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "scratch-eps-save-options-save-single": {
+      "title": "From scratch with EPS save options",
+      "filename": "scratch-eps-save-options-save-single.cs",
+      "description": "Create an EPS document from scratch with EPS save options and save the single-page EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "eps",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsSaveFormat",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    }
+  }
+}

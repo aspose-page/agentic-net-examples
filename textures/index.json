@@ -1,0 +1,609 @@
+{
+  "category": "Textures",
+  "folder": "textures",
+  "nuget_package": "Aspose.Page",
+  "nuget_version": "26.9.0",
+  "tfm": "net10.0",
+  "last_updated": "2026-12-14",
+  "total_examples": 27,
+  "examples": {
+    "add-rectangle-filled-texture-brush-close": {
+      "title": "Add a rectangle filled with a texture brush",
+      "filename": "add-rectangle-filled-texture-brush-close.cs",
+      "description": "Create a PsDocument, add a rectangle filled with a texture brush, then close the page and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "page",
+        "brush",
+        "texture"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "apply-graphics-state-translation-position-multiple": {
+      "title": "Apply graphics state translation to position multiple textured rectangles at different coo",
+      "filename": "apply-graphics-state-translation-position-multiple.cs",
+      "description": "Create a PS document, apply graphics state translation to position multiple textured rectangles at different coordinates within the same page, then c…",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "apply-translation-graphics-state-render-two": {
+      "title": "Apply a translation to the graphics state",
+      "filename": "apply-translation-graphics-state-render-two.cs",
+      "description": "Create a PS document, apply a translation to the graphics state, then render two rectangles using different System.Drawing.Brush subclasses, then clo…",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "page",
+        "brush"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "apply-translation-transformation-graphics-state-before": {
+      "title": "Apply a translation transformation to the graphics state before painting a rectangle with",
+      "filename": "apply-translation-transformation-graphics-state-before.cs",
+      "description": "Create a PS document, apply a translation transformation to the graphics state before painting a rectangle with a texture brush, then close the page…",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "page",
+        "brush",
+        "texture"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "bold-system-drawing-font-outline-text": {
+      "title": "Set a bold System",
+      "filename": "bold-system-drawing-font-outline-text.cs",
+      "description": "Set a bold System.Drawing.Font, outline text using the texture brush, and save the PS document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "text",
+        "font",
+        "brush",
+        "texture"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "both-filled-shapes-outlined-text-multiple": {
+      "title": "With both filled shapes and outlined text using multiple System",
+      "filename": "both-filled-shapes-outlined-text-multiple.cs",
+      "description": "Generate a PS file with both filled shapes and outlined text using multiple System.Drawing.Brush subclasses.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "text",
+        "brush"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "AddEllipse"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "combine-solidbrush-texturebrush-fill-adjacent-rectangles": {
+      "title": "Combine SolidBrush",
+      "filename": "combine-solidbrush-texturebrush-fill-adjacent-rectangles.cs",
+      "description": "Combine SolidBrush and TextureBrush to fill adjacent rectangles with different fill patterns in one PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "combines-texture-filled-rectangles-texture-outlined": {
+      "title": "That combines texture‑filled rectangles",
+      "filename": "combines-texture-filled-rectangles-texture-outlined.cs",
+      "description": "Generate a PS file that combines texture‑filled rectangles and texture‑outlined text on a single page.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "text",
+        "page",
+        "texture"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "configure-default-pssaveoptions-fill-rectangle-texture": {
+      "title": "Configure default PsSaveOptions",
+      "filename": "configure-default-pssaveoptions-fill-rectangle-texture.cs",
+      "description": "Create a PsDocument, configure default PsSaveOptions, fill a rectangle with a texture brush, then close the page and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "page",
+        "brush",
+        "texture"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "configure-pssaveoptions-a4-page-size-create": {
+      "title": "Configure PsSaveOptions for A4 page size",
+      "filename": "configure-pssaveoptions-a4-page-size-create.cs",
+      "description": "Configure PsSaveOptions for A4 page size, then create a PsDocument and save the textured rectangle.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "configure-pssaveoptions-default-settings-render-rectangle": {
+      "title": "Configure PsSaveOptions with default settings",
+      "filename": "configure-pssaveoptions-default-settings-render-rectangle.cs",
+      "description": "Create a PS document, configure PsSaveOptions with default settings, then render a rectangle and text using texture patterns, then close the page and…",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "text",
+        "page",
+        "texture"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-graphics-state-translate-100-50": {
+      "title": "Create a new graphics state",
+      "filename": "create-graphics-state-translate-100-50.cs",
+      "description": "Create a PS document, create a new graphics state, translate it to (100,50), and render a textured rectangle, then close the page and save the PS fil…",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-pathgradientbrush-apply-circular-path-overlay": {
+      "title": "Create a PathGradientBrush",
+      "filename": "create-pathgradientbrush-apply-circular-path-overlay.cs",
+      "description": "Create a PS document, create a PathGradientBrush, apply it to a circular path, and overlay a texture‑filled rectangle, then close the page and save t…",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "page",
+        "texture"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddEllipse",
+        "AddRectangle"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-rectangle-fill-pathgradientbrush-outline-same": {
+      "title": "Create a rectangle",
+      "filename": "create-rectangle-fill-pathgradientbrush-outline-same.cs",
+      "description": "Create a PS document, create a rectangle, fill it using a PathGradientBrush, and then outline the same area with a texture pattern, then close the pa…",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "page",
+        "texture"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "custom-output-stream-render-textured-graphics": {
+      "title": "Using a custom output stream",
+      "filename": "custom-output-stream-render-textured-graphics.cs",
+      "description": "Create a PsDocument using a custom output stream, render textured graphics, then close the page and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "demonstrates-both-filling-shapes-texturebrush-outlining": {
+      "title": "That demonstrates both filling shapes with TextureBrush",
+      "filename": "demonstrates-both-filling-shapes-texturebrush-outlining.cs",
+      "description": "Generate a PS file that demonstrates both filling shapes with TextureBrush and outlining text with the same brush.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "text",
+        "brush"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "illustrating-texture-brush-usage-both-shape": {
+      "title": "Illustrating texture brush usage for both shape filling",
+      "filename": "illustrating-texture-brush-usage-both-shape.cs",
+      "description": "Generate a PS file illustrating texture brush usage for both shape filling and text outlining.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "text",
+        "shape",
+        "brush",
+        "texture"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-bitmap-create-texturebrush-apply-translation": {
+      "title": "Load a bitmap",
+      "filename": "load-bitmap-create-texturebrush-apply-translation.cs",
+      "description": "Create a PS document, load a bitmap, create a TextureBrush, apply a translation, and render multiple tiled rectangles on one page, then close the pag…",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-bitmap-image-file-create-texturebrush": {
+      "title": "Load a bitmap image file",
+      "filename": "load-bitmap-image-file-create-texturebrush.cs",
+      "description": "Create a PS document, load a bitmap image file, create a TextureBrush, and fill a rectangle with the tiled pattern, then close the page and save the…",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "image",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-image-bitmap-create-texturebrush-use": {
+      "title": "Load an image as a bitmap",
+      "filename": "load-image-bitmap-create-texturebrush-use.cs",
+      "description": "Create a PS document, load an image as a bitmap, create a TextureBrush, and use it to outline large text, then close the page and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "image",
+        "text",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-image-file-bitmap-create-texturebrush": {
+      "title": "Load an image file as bitmap",
+      "filename": "load-image-file-bitmap-create-texturebrush.cs",
+      "description": "Create a PS document, load an image file as bitmap, create a TextureBrush, and fill a custom‑sized rectangle, then close the page and save the PS fil…",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "image",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "outline-text-texture-pattern-filling-background": {
+      "title": "Outline text with a texture pattern while filling the background rectangle using a LinearG",
+      "filename": "outline-text-texture-pattern-filling-background.cs",
+      "description": "Create a PS document, outline text with a texture pattern while filling the background rectangle using a LinearGradientBrush, then close the page and…",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "text",
+        "page",
+        "texture"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "rectangle-filled-texture-brush-bold-text": {
+      "title": "That contains a rectangle filled with a texture brush",
+      "filename": "rectangle-filled-texture-brush-bold-text.cs",
+      "description": "Generate a PS document that contains a rectangle filled with a texture brush and bold text outlined similarly.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "text",
+        "brush",
+        "texture"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "render-text-lineargradientbrush-outline-texture-pattern": {
+      "title": "Render text using a LinearGradientBrush and outline it with a texture pattern",
+      "filename": "render-text-lineargradientbrush-outline-texture-pattern.cs",
+      "description": "Render text using a LinearGradientBrush and outline it with a texture pattern, then save the document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "text",
+        "texture"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "translate-graphics-state-render-rectangle-hatchbrush": {
+      "title": "Translate the graphics state",
+      "filename": "translate-graphics-state-render-rectangle-hatchbrush.cs",
+      "description": "Create a PS document, translate the graphics state, render a rectangle with a HatchBrush, then overlay texture‑outlined text, then close the page and…",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "text",
+        "page",
+        "texture"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "use-hatchbrush-fill-rectangle-overlay-text": {
+      "title": "Use a HatchBrush to fill a rectangle",
+      "filename": "use-hatchbrush-fill-rectangle-overlay-text.cs",
+      "description": "Create a PS document, use a HatchBrush to fill a rectangle, then overlay text outlined with a texture brush, then close the page and save the PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "text",
+        "page",
+        "brush",
+        "texture"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "use-system-drawing-texturebrush-fill-rectangle": {
+      "title": "Use System",
+      "filename": "use-system-drawing-texturebrush-fill-rectangle.cs",
+      "description": "Create a PS document, use System.Drawing.TextureBrush to fill a rectangle, then switch to SolidBrush for adjacent area, then close the page and save…",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "textures",
+        "page"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "AddRectangle",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    }
+  }
+}

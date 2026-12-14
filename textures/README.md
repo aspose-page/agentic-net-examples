@@ -1,9 +1,9 @@
 # Textures
 
-> **Textures** with Aspose.Page for .NET in C# -- **28** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Textures** with Aspose.Page for .NET in C# -- **27** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 - Category folder: `textures/`
-- Examples: 28
+- Examples: 27
 - NuGet: `Aspose.Page 26.9.0`, target `net10.0`
 - Agent guide: [AGENTS.md](./AGENTS.md)
 
@@ -27,6 +27,7 @@
 | [Create a rectangle](./create-rectangle-fill-pathgradientbrush-outline-same.cs) | Create a PS document, create a rectangle, fill it using a PathGradientBrush, and then outline the same area with a text… | Windows |
 | [Using a custom output stream](./custom-output-stream-render-textured-graphics.cs) | Create a PsDocument using a custom output stream, render textured graphics, then close the page and save the PS file. | Windows |
 | [That demonstrates both filling shapes with TextureBrush](./demonstrates-both-filling-shapes-texturebrush-outlining.cs) | Generate a PS file that demonstrates both filling shapes with TextureBrush and outlining text with the same brush. | Windows |
+| [Illustrating texture brush usage for both shape filling](./illustrating-texture-brush-usage-both-shape.cs) | Generate a PS file illustrating texture brush usage for both shape filling and text outlining. | Windows |
 | [Load a bitmap](./load-bitmap-create-texturebrush-apply-translation.cs) | Create a PS document, load a bitmap, create a TextureBrush, apply a translation, and render multiple tiled rectangles o… | Windows |
 | [Load a bitmap image file](./load-bitmap-image-file-create-texturebrush.cs) | Create a PS document, load a bitmap image file, create a TextureBrush, and fill a rectangle with the tiled pattern, the… | Windows |
 | [Load an image as a bitmap](./load-image-bitmap-create-texturebrush-use.cs) | Create a PS document, load an image as a bitmap, create a TextureBrush, and use it to outline large text, then close th… | Windows |
@@ -35,9 +36,7 @@
 | [That contains a rectangle filled with a texture brush](./rectangle-filled-texture-brush-bold-text.cs) | Generate a PS document that contains a rectangle filled with a texture brush and bold text outlined similarly. | Windows |
 | [Render text using a LinearGradientBrush and outline it with a texture pattern](./render-text-lineargradientbrush-outline-texture-pattern.cs) | Render text using a LinearGradientBrush and outline it with a texture pattern, then save the document. | Windows |
 | [Translate the graphics state](./translate-graphics-state-render-rectangle-hatchbrush.cs) | Create a PS document, translate the graphics state, render a rectangle with a HatchBrush, then overlay texture‑outlined… | Windows |
-| [Use the cross-platform drawing backend namespace to create a TextureBrush on non‑Windows p](./use-cross-platform-drawing-backend-namespace.cs) | Create a PS document, use the cross-platform drawing backend namespace to create a TextureBrush on non‑Windows platform… | Windows |
 | [Use a HatchBrush to fill a rectangle](./use-hatchbrush-fill-rectangle-overlay-text.cs) | Create a PS document, use a HatchBrush to fill a rectangle, then overlay text outlined with a texture brush, then close… | Windows |
 | [Use System](./use-system-drawing-texturebrush-fill-rectangle.cs) | Create a PS document, use System.Drawing.TextureBrush to fill a rectangle, then switch to SolidBrush for adjacent area,… | Windows |
-| [Use TextureBrush to fill a shape on non‑Windows platforms](./use-texturebrush-fill-shape-non-windows.cs) | Create a PS document, use TextureBrush to fill a shape on non‑Windows platforms, ensuring cross‑platform texture render… | Windows |
 
 [Back to all categories](../README.md)

@@ -1,9 +1,9 @@
 # Hatch Patterns
 
-> **Hatch Patterns** with Aspose.Page for .NET in C# -- **32** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Hatch Patterns** with Aspose.Page for .NET in C# -- **33** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 - Category folder: `hatch-patterns/`
-- Examples: 32
+- Examples: 33
 - NuGet: `Aspose.Page 26.9.0`, target `net10.0`
 - Agent guide: [AGENTS.md](./AGENTS.md)
 
@@ -13,6 +13,7 @@
 |---|---|---|
 | [Apply PsSaveOptions with A4 page size](./apply-pssaveoptions-a4-page-size-fill.cs) | Create a PsDocument, apply PsSaveOptions with A4 page size, fill multiple shapes each with predefined HatchBrush, and s… | Windows |
 | [Configure PsSaveOptions with A4 page size](./configure-pssaveoptions-a4-page-size-apply.cs) | Configure PsSaveOptions with A4 page size, apply it when saving a PsDocument containing hatch‑filled text, and output f… | Windows |
+| [Configure PsSaveOptions with A4 page size](./configure-pssaveoptions-a4-page-size-create.cs) | Configure PsSaveOptions with A4 page size, create a PsDocument, fill text with a predefined HatchBrush, and save. | Windows |
 | [Configure PsSaveOptions for A4 page size](./configure-pssaveoptions-a4-page-size-fill.cs) | Create a PsDocument, configure PsSaveOptions for A4 page size, fill star shape using a predefined HatchBrush, and save. | Windows |
 | [Create a graphics path for a triangle](./create-graphics-path-triangle-fill-predefined.cs) | Create a graphics path for a triangle, fill it with a predefined HatchBrush in a PsDocument, then save. | Windows |
 | [Create an output stream](./create-output-stream-instantiate-psdocument-fill-circle.cs) | Create an output stream, instantiate a PsDocument, fill a circle using a predefined HatchBrush, then save. | Windows |

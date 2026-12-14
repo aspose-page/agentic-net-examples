@@ -8,7 +8,7 @@ parent: ../AGENTS.md
 
 # AGENTS -- Shapes
 
-> **Shapes** with Aspose.Page for .NET in C# -- **27** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Shapes** with Aspose.Page for .NET in C# -- **29** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 ## Persona
 
@@ -17,42 +17,44 @@ Read the root [AGENTS.md](../AGENTS.md) first for repository-wide rules and anti
 
 ## Scope
 
-- 27 standalone `.cs` examples, stored directly in this folder.
-- API families: PostScript/EPS (27).
-- 27 of 27 need Windows (PostScript/EPS rendering or `System.Drawing.Common`).
+- 29 standalone `.cs` examples, stored directly in this folder.
+- API families: PostScript/EPS (29).
+- 29 of 29 need Windows (PostScript/EPS rendering or `System.Drawing.Common`).
 
 ## Namespaces used
 
-- `using Aspose.Page.EPS;` (27/27 files)
-- `using Aspose.Page.EPS.Device;` (27/27 files)
-- `using System;` (27/27 files)
-- `using System.IO;` (27/27 files)
-- `using System.Drawing;` (23/27 files)
-- `using System.Drawing.Drawing2D;` (7/27 files)
+- `using Aspose.Page.EPS;` (29/29 files)
+- `using Aspose.Page.EPS.Device;` (29/29 files)
+- `using System;` (29/29 files)
+- `using System.Drawing;` (27/29 files)
+- `using System.IO;` (27/29 files)
+- `using System.Drawing.Drawing2D;` (20/29 files)
+- `using Aspose.Page.Drawing;` (1/29 files)
 
 ## Key APIs in this category
 
-`PsSaveOptions` (27), `PsDocument` (27), `Save` (22), `AddRectangle` (17), `AddEllipse` (14), `PageConstants` (1)
+`PsSaveOptions` (29), `PsDocument` (29), `Save` (24), `AddRectangle` (19), `AddEllipse` (14), `PageConstants` (1)
 
 ## Starter example
 
-The shortest verified program in this folder, [`add-ellipse-fill-solid-color-export.cs`](./add-ellipse-fill-solid-color-export.cs):
+The shortest verified program in this folder, [`add-ellipse-shape-fill-color-save.cs`](./add-ellipse-shape-fill-color-save.cs):
 
 ```csharp
 using System;
 using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
+using System.Drawing;
 
 class Program
 {
     static void Main()
     {
         string outputPath = "ellipse.ps";
-        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
+        using (var outStream = new FileStream(outputPath, FileMode.Create))
         {
             var options = new PsSaveOptions();
-            var document = new PsDocument(outPsStream, options, false);
+            var document = new PsDocument(outStream, options, false);
 
             var path = new System.Drawing.Drawing2D.GraphicsPath();
             path.AddEllipse(new System.Drawing.RectangleF(100, 100, 200, 150));
@@ -64,7 +66,7 @@ class Program
             document.Save();
         }
 
-        Console.WriteLine($"Saved {outputPath}");
+        Console.WriteLine($"Saved {Path.GetFullPath(outputPath)}");
     }
 }
 ```
@@ -83,10 +85,12 @@ class Program
 | [add-rectangle-fill-paint-add-ellipse](./add-rectangle-fill-paint-add-ellipse.cs) | Add a rectangle with fill paint | `PsSaveOptions`, `PsDocument`, `AddRectangle`, `AddEllipse` | Windows |
 | [add-rectangle-graphicspath-fill-path](./add-rectangle-graphicspath-fill-path.cs) | Add a rectangle to a GraphicsPath | `PsSaveOptions`, `PsDocument`, `AddRectangle`, `Save` | Windows |
 | [apply-custom-pssaveoptions-add-filled-rectangle](./apply-custom-pssaveoptions-add-filled-rectangle.cs) | Apply custom PsSaveOptions | `PsSaveOptions`, `PsDocument`, `AddRectangle`, `Save` | Windows |
+| [apply-custom-pssaveoptions-page-size-draw](./apply-custom-pssaveoptions-page-size-draw.cs) | Apply custom PsSaveOptions for page size | `PsSaveOptions`, `PsDocument`, `AddRectangle`, `Save` | Windows |
 | [build-one-page-psdocument-draw-ellipse](./build-one-page-psdocument-draw-ellipse.cs) | Build a one‑page PsDocument | `PsSaveOptions`, `PsDocument`, `AddEllipse`, `Save` | Windows |
 | [create-one-page-psdocument-draw-rectangle](./create-one-page-psdocument-draw-rectangle.cs) | Create a one‑page PsDocument | `PsSaveOptions`, `PageConstants`, `PsDocument`, `AddRectangle` | Windows |
 | [create-one-paged-psdocument-add-both](./create-one-paged-psdocument-add-both.cs) | Create a one‑paged PsDocument | `PsSaveOptions`, `PsDocument`, `AddRectangle`, `AddEllipse` | Windows |
 | [create-output-stream-build-ps-document](./create-output-stream-build-ps-document.cs) | Create an output stream | `PsSaveOptions`, `PsDocument`, `AddEllipse`, `Save` | Windows |
+| [create-output-stream-configure-pssaveoptions-custom](./create-output-stream-configure-pssaveoptions-custom.cs) | Create an output stream | `PsSaveOptions`, `PsDocument`, `AddRectangle`, `Save` | Windows |
 | [create-output-stream-initialize-psdocument-add](./create-output-stream-initialize-psdocument-add.cs) | Create an output stream | `PsSaveOptions`, `PsDocument`, `AddEllipse`, `Save` | Windows |
 | [create-output-stream-instantiate-psdocument-add](./create-output-stream-instantiate-psdocument-add.cs) | Create an output stream | `PsSaveOptions`, `PsDocument`, `AddRectangle`, `Save` | Windows |
 | [create-output-stream-instantiate-pssaveoptions-a4](./create-output-stream-instantiate-pssaveoptions-a4.cs) | Create an output stream | `PsSaveOptions`, `PsDocument`, `AddEllipse`, `Save` | Windows |

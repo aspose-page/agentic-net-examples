@@ -35,7 +35,7 @@ Read the root [AGENTS.md](../AGENTS.md) first for repository-wide rules and anti
 
 ## Key APIs in this category
 
-`PsDocument` (10), `XmpMetadata` (10), `Save` (5), `Add` (4), `PsSaveOptions` (3), `XmpValue` (3), `CreateElement` (2), `CreateDirectory` (2)
+`PsDocument` (10), `XmpMetadata` (10), `Save` (5), `Add` (4), `PsSaveOptions` (3), `XmpValue` (3), `CreateElement` (2), `CreateDirectory` (1)
 
 ## Starter example
 
@@ -84,7 +84,7 @@ class Program
 | File | Title | Key APIs | Runs on |
 |---|---|---|---|
 | [call-method-retrieve-xmp-metadata-export](./call-method-retrieve-xmp-metadata-export.cs) | Call method to retrieve XMP metadata | `PsDocument`, `XmpMetadata`, `CreateElement`, `Save` | Windows |
-| [extract-creation-date-file-history-write](./extract-creation-date-file-history-write.cs) | Extract the creation date from file history | `PsDocument`, `XmpMetadata`, `CreateDirectory`, `Save` | Windows |
+| [extract-creation-date-file-history-write](./extract-creation-date-file-history-write.cs) | Extract the creation date from file history | `PsDocument`, `XmpMetadata`, `Save` | Windows |
 | [extract-file-history-information-xmp-metadata](./extract-file-history-information-xmp-metadata.cs) | Extract file history information from XMP metadata | `PsDocument`, `XmpMetadata`, `CreateElement`, `Save` | Windows |
 | [extract-specific-metadata-properties-xmp-xml](./extract-specific-metadata-properties-xmp-xml.cs) | Extract specific metadata properties from XMP XML | `PsDocument`, `XmpMetadata`, `Add` | Windows |
 | [initialize-input-stream-create-psdocument-add-simple](./initialize-input-stream-create-psdocument-add-simple.cs) | Initialize input stream | `PsDocument`, `PsSaveOptions`, `XmpMetadata`, `XmpValue` | Windows |

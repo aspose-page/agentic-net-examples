@@ -1,0 +1,28 @@
+# robots.txt for Aspose.Page for .NET Examples
+# Every crawler, AI crawlers included, is welcome; nothing here is restricted.
+
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://github.com/aspose-page/agentic-net-examples/blob/main/sitemap.xml

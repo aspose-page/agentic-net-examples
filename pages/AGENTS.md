@@ -27,12 +27,12 @@ Read the root [AGENTS.md](../AGENTS.md) first for repository-wide rules and anti
 - `using Aspose.Page.EPS;` (19/29 files)
 - `using Aspose.Page.EPS.Device;` (19/29 files)
 - `using System.IO;` (19/29 files)
-- `using System.Drawing;` (14/29 files)
+- `using System.Drawing;` (15/29 files)
 - `using Aspose.Page.XPS;` (10/29 files)
 
 ## Key APIs in this category
 
-`Save` (29), `PsSaveOptions` (19), `PsDocument` (19), `XpsDocument` (10), `AddPage` (2), `AddDocument` (1)
+`Save` (29), `PsSaveOptions` (19), `PsDocument` (19), `XpsDocument` (10), `AddPage` (1)
 
 ## Starter example
 
@@ -70,7 +70,7 @@ class Program
 | [add-three-pages-distinct-dimensions-close](./add-three-pages-distinct-dimensions-close.cs) | Add three pages of distinct dimensions | `PsSaveOptions`, `PsDocument`, `Save` | Windows |
 | [add-three-pages-indices-1-2](./add-three-pages-indices-1-2.cs) | Add three pages at indices 1 | `XpsDocument`, `Save` | Any OS |
 | [build-three-page-psdocument-varying-page](./build-three-page-psdocument-varying-page.cs) | Build a three‑page PsDocument with varying page sizes | `PsSaveOptions`, `PsDocument`, `Save` | Windows |
-| [create-fresh-xpsdocument-add-page-insertpage](./create-fresh-xpsdocument-add-page-insertpage.cs) | Create a fresh XpsDocument | `XpsDocument`, `AddDocument`, `AddPage`, `Save` | Any OS |
+| [create-fresh-xpsdocument-add-page-insertpage](./create-fresh-xpsdocument-add-page-insertpage.cs) | Create a fresh XpsDocument | `XpsDocument`, `Save` | Any OS |
 | [create-multi-page-ps-document-add](./create-multi-page-ps-document-add.cs) | Create a multi‑page PS document | `PsSaveOptions`, `PsDocument`, `Save` | Windows |
 | [create-output-stream-build-ps-document](./create-output-stream-build-ps-document.cs) | Create an output stream | `PsSaveOptions`, `PsDocument`, `Save` | Windows |
 | [create-output-stream-generate-two-page](./create-output-stream-generate-two-page.cs) | Create an output stream | `PsSaveOptions`, `PsDocument`, `Save` | Windows |
