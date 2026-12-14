@@ -11,7 +11,6 @@
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
-using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -21,23 +20,26 @@ class Program
     {
         string outputPath = "output.ps";
 
-        // Create save options (default A4 page size)
+        // Create save options (default A4 size)
         PsSaveOptions options = new PsSaveOptions();
 
-        // Create a PS document and open a page automatically
-        PsDocument document = new PsDocument(outputPath, options, true);
+        // Create a 1‑page PS document
+        PsDocument document = new PsDocument(outputPath, options);
 
         // Define a rectangle path
         GraphicsPath rectPath = new GraphicsPath();
         rectPath.AddRectangle(new RectangleF(100, 100, 200, 150));
 
-        // Fill the rectangle with a solid blue brush
-        document.SetPaint(new SolidBrush(Color.Blue));
+        // Fill the rectangle with orange color
+        document.SetPaint(new SolidBrush(Color.Orange));
         document.Fill(rectPath);
 
-        // Stroke the rectangle with a thick red pen
-        document.SetStroke(new Pen(new SolidBrush(Color.Red), 5));
-        document.Draw(rectPath);
+        // Stroke the rectangle with a red pen of width 3
+        using (Pen redPen = new Pen(new SolidBrush(Color.Red), 3))
+        {
+            document.SetStroke(redPen);
+            document.Draw(rectPath);
+        }
 
         // Close the page and save the document
         document.ClosePage();

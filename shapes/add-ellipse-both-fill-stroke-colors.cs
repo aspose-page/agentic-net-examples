@@ -19,23 +19,23 @@ class Program
 {
     static void Main()
     {
-        string outputPath = "ellipse.ps";
-        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
+        string outputPath = "ellipse_output.ps";
+        PsSaveOptions options = new PsSaveOptions();
+
+        using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
         {
-            PsSaveOptions options = new PsSaveOptions();
-            PsDocument document = new PsDocument(outPsStream, options, false);
+            PsDocument document = new PsDocument(outStream, options, false);
 
-            // Filled ellipse
-            GraphicsPath fillPath = new GraphicsPath();
-            fillPath.AddEllipse(new RectangleF(250, 100, 150, 100));
+            GraphicsPath ellipsePath = new GraphicsPath();
+            ellipsePath.AddEllipse(new RectangleF(100, 100, 200, 150));
+
+            // Fill the ellipse
             document.SetPaint(new SolidBrush(Color.Orange));
-            document.Fill(fillPath);
+            document.Fill(ellipsePath);
 
-            // Stroked ellipse
-            GraphicsPath strokePath = new GraphicsPath();
-            strokePath.AddEllipse(new RectangleF(250, 300, 150, 100));
+            // Stroke the ellipse
             document.SetStroke(new Pen(new SolidBrush(Color.Red), 3));
-            document.Draw(strokePath);
+            document.Draw(ellipsePath);
 
             document.ClosePage();
             document.Save();

@@ -11,6 +11,7 @@
 using System;
 using System.IO;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -21,19 +22,23 @@ class Program
         string outputPath = "output.ps";
         using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
-            var options = new PsSaveOptions();
-            var document = new PsDocument(outPsStream, options, false);
+            PsSaveOptions options = new PsSaveOptions();
+            // Create a single-page PS document
+            PsDocument document = new PsDocument(outPsStream, options, false);
 
-            // Add a filled rectangle
-            var rectPath = new System.Drawing.Drawing2D.GraphicsPath();
-            rectPath.AddRectangle(new RectangleF(100, 100, 200, 150));
+            // Open a page with A4 size (595x842 points)
+            document.OpenPage(595f, 842f);
+
+            // Rectangle with fill
+            GraphicsPath rectPath = new GraphicsPath();
+            rectPath.AddRectangle(new RectangleF(100f, 100f, 200f, 150f));
             document.SetPaint(new SolidBrush(Color.Blue));
             document.Fill(rectPath);
 
-            // Add an ellipse with stroke outline
-            var ellipsePath = new System.Drawing.Drawing2D.GraphicsPath();
-            ellipsePath.AddEllipse(new RectangleF(100, 300, 200, 150));
-            document.SetStroke(new Pen(new SolidBrush(Color.Red), 3));
+            // Ellipse with stroke
+            GraphicsPath ellipsePath = new GraphicsPath();
+            ellipsePath.AddEllipse(new RectangleF(350f, 300f, 200f, 150f));
+            document.SetStroke(new Pen(new SolidBrush(Color.Red), 3f));
             document.Draw(ellipsePath);
 
             // Close page and save
@@ -41,6 +46,6 @@ class Program
             document.Save();
         }
 
-        Console.WriteLine($"Saved {outputPath}");
+        Console.WriteLine($"Saved {Path.GetFullPath("output.ps")}");
     }
 }

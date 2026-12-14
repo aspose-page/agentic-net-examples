@@ -11,6 +11,7 @@
 using System;
 using System.IO;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -19,27 +20,33 @@ class Program
     static void Main()
     {
         string outputPath = "output.ps";
+
+        // Create an output stream for the PostScript document
         using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
-            var options = new PsSaveOptions();
-            var document = new PsDocument(outPsStream, options, false);
+            // Create save options (default A4 size)
+            PsSaveOptions options = new PsSaveOptions();
 
-            // Define rectangle geometry
-            var rect = new RectangleF(100, 100, 200, 150);
-            var path = new System.Drawing.Drawing2D.GraphicsPath();
-            path.AddRectangle(rect);
+            // Create a new 1-page PS document
+            PsDocument document = new PsDocument(outPsStream, options, false);
 
-            // Set fill color
-            var fillBrush = new SolidBrush(Color.FromArgb(255, 0, 128, 0));
-            document.SetPaint(fillBrush);
+            // Create a rectangle path
+            GraphicsPath rectPath = new GraphicsPath();
+            rectPath.AddRectangle(new RectangleF(100, 150, 200, 100));
+
+            // Set custom fill color (e.g., teal)
+            document.SetPaint(new SolidBrush(Color.Teal));
 
             // Fill the rectangle
-            document.Fill(path);
+            document.Fill(rectPath);
 
+            // Close the current page
             document.ClosePage();
+
+            // Save the document
             document.Save();
         }
 
-        Console.WriteLine($"Saved {Path.GetFullPath("output.ps")}");
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

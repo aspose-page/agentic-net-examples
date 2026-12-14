@@ -11,6 +11,7 @@
 using System;
 using System.IO;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -18,13 +19,13 @@ class Program
 {
     static void Main()
     {
-        string outputPath = "AddRectangle_outPS.ps";
+        string outputPath = "output.ps";
         using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
             PsSaveOptions options = new PsSaveOptions();
             PsDocument document = new PsDocument(outPsStream, options, false);
 
-            var path = new System.Drawing.Drawing2D.GraphicsPath();
+            GraphicsPath path = new GraphicsPath();
             path.AddRectangle(new RectangleF(250, 100, 150, 100));
 
             document.SetPaint(new SolidBrush(Color.Orange));
@@ -33,6 +34,7 @@ class Program
             document.ClosePage();
             document.Save();
         }
+
         Console.WriteLine($"Saved {Path.GetFullPath(outputPath)}");
     }
 }
