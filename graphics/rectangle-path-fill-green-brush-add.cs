@@ -17,24 +17,29 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document
+        string outputPath = "rectImage.xps";
         var document = new XpsDocument();
 
-        // Define rectangle bounds
+        // Create and activate a page
+        document.AddPage(true);
+
+        // Create a green solid color brush
+        var greenBrush = document.CreateSolidColorBrush(Color.Green);
+
+        // Create rectangle geometry and path, then fill it
         var rect = new RectangleF(100, 100, 300, 200);
+        XpsPathGeometry rectGeometry = document.Utils.CreateRectangle(rect);
+        XpsPath rectPath = document.CreatePath(rectGeometry);
+        rectPath.Fill = greenBrush;
+        document.Add(rectPath);
 
-        // Create rectangle geometry and path, then fill it with a green solid brush
-        var rectangleGeometry = document.Utils.CreateRectangle(rect);
-        var rectanglePath = document.CreatePath(rectangleGeometry);
-        rectanglePath.Fill = document.CreateSolidColorBrush(Color.Green);
-        document.Add(rectanglePath);
-
-        // Create an image path with default mode (fit width) and add it to the document
-        var imagePath = document.Utils.CreateImage("data/sample.jpg", rect, default(ImageMode));
+        // Add an image using FitToWidth mode
+        string imageFile = "data/sample.png";
+        var imageRect = new RectangleF(100, 350, 300, 200);
+        XpsPath imagePath = document.Utils.CreateImage(imageFile, imageRect, ImageMode.FitToWidth);
         document.Add(imagePath);
 
         // Save the XPS document
-        var outputPath = "rectImage.xps";
         document.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");
     }

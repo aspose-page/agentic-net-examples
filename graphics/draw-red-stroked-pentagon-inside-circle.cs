@@ -11,46 +11,39 @@
 using System;
 using System.Drawing;
 using Aspose.Page.XPS;
-using Aspose.Page.XPS.XpsModel;
 
 class Program
 {
     static void Main()
     {
-        // Create a new XPS document (default page is created)
+        // Create a new empty XPS document
         var document = new XpsDocument();
 
-        // Add a canvas to the active page
-        XpsCanvas canvas = document.AddCanvas();
+        // Add a page and a canvas to the document
+        document.AddPage(true);
+        var canvas = document.AddCanvas();
 
-        // Define center and radius for the circle
-        PointF center = new PointF(200f, 200f);
+        // Define circle center and radius
+        var center = new PointF(200f, 200f);
         float radius = 100f;
 
-        // Create geometries
-        XpsPathGeometry circleGeom = document.Utils.CreateCircle(center, radius);
-        XpsPathGeometry pentagonGeom = document.Utils.CreateRegularInscribedNGon(5, center, radius);
-        XpsPathGeometry hexagonGeom = document.Utils.CreateRegularCircumscribedNGon(6, center, radius);
+        // Circle (optional visual reference)
+        var circleGeom = document.Utils.CreateCircle(center, radius);
+        var circlePath = canvas.AddPath(circleGeom);
+        circlePath.Stroke = document.CreateSolidColorBrush(Color.Black);
+        circlePath.StrokeThickness = 1f;
 
-        // Create brushes
-        var redBrush = document.CreateSolidColorBrush(Color.Red);
-        var magentaBrush = document.CreateSolidColorBrush(Color.Magenta);
+        // Red‑stroked pentagon inscribed in the circle
+        var pentagonGeom = document.Utils.CreateRegularInscribedNGon(5, center, radius);
+        var pentagonPath = canvas.AddPath(pentagonGeom);
+        pentagonPath.Stroke = document.CreateSolidColorBrush(Color.Red);
+        pentagonPath.StrokeThickness = 2f;
 
-        // Add circle (optional visual, no stroke)
-        XpsPath circlePath = canvas.AddPath(circleGeom);
-        // No stroke for the circle; you could set a thin stroke if desired
-        // circlePath.Stroke = redBrush;
-        // circlePath.StrokeThickness = 1;
-
-        // Add red‑stroked pentagon
-        XpsPath pentagonPath = canvas.AddPath(pentagonGeom);
-        pentagonPath.Stroke = redBrush;
-        pentagonPath.StrokeThickness = 2;
-
-        // Add magenta‑stroked hexagon
-        XpsPath hexagonPath = canvas.AddPath(hexagonGeom);
-        hexagonPath.Stroke = magentaBrush;
-        hexagonPath.StrokeThickness = 2;
+        // Magenta‑stroked hexagon circumscribed around the circle
+        var hexagonGeom = document.Utils.CreateRegularCircumscribedNGon(6, center, radius);
+        var hexagonPath = canvas.AddPath(hexagonGeom);
+        hexagonPath.Stroke = document.CreateSolidColorBrush(Color.Magenta);
+        hexagonPath.StrokeThickness = 2f;
 
         // Save the XPS document
         string outputPath = "layeredShapes.xps";

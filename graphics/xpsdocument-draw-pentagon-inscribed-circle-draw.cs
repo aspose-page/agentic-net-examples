@@ -11,39 +11,28 @@
 using System;
 using System.Drawing;
 using Aspose.Page.XPS;
-using Aspose.Page.XPS.XpsModel;
 
 class Program
 {
     static void Main()
     {
-        using var document = new XpsDocument();
+        var document = new XpsDocument();
 
-        // Ensure a page exists
-        document.AddPage();
-
-        var canvas = document.AddCanvas();
-
-        // Center of the shapes
         float centerX = 300f;
         float centerY = 300f;
-        // Radius of the inscribed circle
         float radius = 100f;
 
-        // Pentagonal shape inscribed in the circle
         var pentagonGeometry = document.Utils.CreateRegularInscribedNGon(5, new PointF(centerX, centerY), radius);
-        var pentagonPath = canvas.AddPath(pentagonGeometry);
-        pentagonPath.Stroke = document.CreateSolidColorBrush(Color.Blue);
+        var pentagonPath = document.CreatePath(pentagonGeometry);
+        pentagonPath.Stroke = document.CreateSolidColorBrush(Color.Red);
         pentagonPath.StrokeThickness = 2f;
-        pentagonPath.Fill = document.CreateSolidColorBrush(Color.FromArgb(128, 200, 200, 255));
+        document.Add(pentagonPath);
 
-        // Hexagonal shape circumscribed around the same circle (larger radius)
-        float hexRadius = radius / (float)Math.Cos(Math.PI / 6.0);
-        var hexagonGeometry = document.Utils.CreateRegularCircumscribedNGon(6, new PointF(centerX, centerY), hexRadius);
-        var hexagonPath = canvas.AddPath(hexagonGeometry);
-        hexagonPath.Stroke = document.CreateSolidColorBrush(Color.Red);
+        var hexagonGeometry = document.Utils.CreateRegularCircumscribedNGon(6, new PointF(centerX, centerY), radius);
+        var hexagonPath = document.CreatePath(hexagonGeometry);
+        hexagonPath.Stroke = document.CreateSolidColorBrush(Color.Blue);
         hexagonPath.StrokeThickness = 2f;
-        hexagonPath.Fill = document.CreateSolidColorBrush(Color.FromArgb(128, 255, 200, 200));
+        document.Add(hexagonPath);
 
         string outputPath = "nestedPolygons.xps";
         document.Save(outputPath);
