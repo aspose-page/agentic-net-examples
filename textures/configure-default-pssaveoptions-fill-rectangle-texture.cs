@@ -9,8 +9,9 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-transparency/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.Drawing;
 using System.IO;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -19,33 +20,23 @@ class Program
     static void Main()
     {
         string outputPath = "output.ps";
-
-        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
-            // Create default save options
             PsSaveOptions options = new PsSaveOptions();
-
-            // Create a 1‑page PS document
             PsDocument document = new PsDocument(outPsStream, options, false);
 
-            // Begin a new graphics state
             document.WriteGraphicsSave();
 
-            // Use a simple solid brush as a texture substitute
-            using (SolidBrush brush = new SolidBrush(Color.LightGray))
+            using (Bitmap image = new Bitmap(Path.Combine("data", "sample.bmp")))
             {
-                // Set the brush as the current paint
+                TextureBrush brush = new TextureBrush(image, WrapMode.Tile);
                 document.SetPaint(brush);
-
-                // Define a rectangle path
-                var path = new System.Drawing.Drawing2D.GraphicsPath();
-                path.AddRectangle(new RectangleF(0, 0, 200, 100));
-
-                // Fill the rectangle with the brush
-                document.Fill(path);
             }
 
-            // Close the page and save the document
+            GraphicsPath path = new GraphicsPath();
+            path.AddRectangle(new RectangleF(0, 0, 200, 100));
+
+            document.Fill(path);
             document.ClosePage();
             document.Save();
         }

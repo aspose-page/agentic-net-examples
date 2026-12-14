@@ -12,6 +12,7 @@
 using System;
 using System.IO;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -20,40 +21,44 @@ class Program
     static void Main()
     {
         string outputPath = "output.ps";
+
         using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
-            // Create save options with default settings
             PsSaveOptions options = new PsSaveOptions();
-
-            // Create a 1‑page PS document
             PsDocument document = new PsDocument(outPsStream, options, false);
 
-            // Rectangle parameters
-            float offsetX = 200f;
+            float offsetX = 100f;
             float offsetY = 100f;
             float width = 200f;
-            float height = 100f;
+            float height = 150f;
+            RectangleF rect = new RectangleF(offsetX, offsetY, width, height);
 
-            // Create a graphics path that defines the rectangle
-            var rectPath = new System.Drawing.Drawing2D.GraphicsPath();
-            rectPath.AddRectangle(new RectangleF(offsetX, offsetY, width, height));
+            // Create rectangle path
+            GraphicsPath rectPath = new GraphicsPath();
+            rectPath.AddRectangle(rect);
 
-            // Fill the rectangle with a solid yellow brush
-            document.SetPaint(new SolidBrush(Color.Yellow));
+            // Create and set PathGradientBrush for filling
+            GraphicsPath brushPath = new GraphicsPath();
+            brushPath.AddRectangle(rect);
+            PathGradientBrush gradientBrush = new PathGradientBrush(brushPath);
+            gradientBrush.CenterColor = Color.Yellow;
+            gradientBrush.SurroundColors = new Color[] { Color.Blue };
+            document.SetPaint(gradientBrush);
             document.Fill(rectPath);
 
-            // Outline the same rectangle with a solid red pen
-            using (var outlinePen = new Pen(Color.Red, 3))
+            // Outline with texture pattern
+            using (Bitmap textureImage = new Bitmap("data/sample.bmp"))
             {
-                document.SetStroke(outlinePen);
+                TextureBrush textureBrush = new TextureBrush(textureImage, WrapMode.Tile);
+                Pen texturePen = new Pen(textureBrush, 3);
+                document.SetStroke(texturePen);
                 document.Draw(rectPath);
             }
 
-            // Finish the page and save the document
             document.ClosePage();
             document.Save();
         }
 
-        Console.WriteLine($"Saved {Path.GetFullPath("output.ps")}");
+        Console.WriteLine($"Saved {outputPath}");
     }
 }
