@@ -10,28 +10,26 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using Aspose.Page.XPS;
+using Aspose.Page.XPS.XpsMetadata;
 
 class Program
 {
     static void Main()
     {
-        // Create a simple XPS document with a default page
-        var doc = new XpsDocument();
-        doc.AddPage();
-
-        // Save it to a temporary file
-        string tempPath = "temp.xps";
-        doc.Save(tempPath);
-
-        // Load the XPS file
-        var loadedDoc = new XpsDocument(tempPath);
-
-        // (Optional) Configure job input bin here if needed
-
-        // Save the loaded document to the final output
+        string inputPath = "data/sample.xps";
         string outputPath = "output.xps";
-        loadedDoc.Save(outputPath);
 
+        // Load the existing XPS document
+        XpsDocument document = new XpsDocument(inputPath);
+
+        // Configure an automatically selected job input bin
+        var autoSelectOption = InputBin.InputBinOption.AutoSelect.Clone();
+        var jobInputBin = new JobInputBin(new InputBin.InputBinOption[] { autoSelectOption });
+        var jobTicket = new JobPrintTicket(new IJobPrintTicketItem[] { jobInputBin });
+        document.JobPrintTicket = jobTicket;
+
+        // Save the modified XPS document
+        document.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");
     }
 }
