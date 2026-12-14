@@ -10,9 +10,10 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
-using System.Drawing;
 
 class Program
 {
@@ -21,19 +22,30 @@ class Program
         string outputPath = "ellipse.ps";
         using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
-            var options = new PsSaveOptions();
-            var document = new PsDocument(outPsStream, options, false);
+            PsSaveOptions options = new PsSaveOptions();
+            // Create a one-page PS document (multipaged = false)
+            PsDocument document = new PsDocument(outPsStream, options, false);
 
-            var path = new System.Drawing.Drawing2D.GraphicsPath();
-            path.AddEllipse(new System.Drawing.RectangleF(100, 100, 200, 150));
+            // Open a page with desired size (e.g., 600x800 points)
+            document.OpenPage(600f, 800f);
 
-            document.SetPaint(new System.Drawing.SolidBrush(System.Drawing.Color.Blue));
+            // Create an ellipse path
+            GraphicsPath path = new GraphicsPath();
+            path.AddEllipse(new RectangleF(200f, 300f, 200f, 150f));
+
+            // Set fill paint
+            document.SetPaint(new SolidBrush(Color.CornflowerBlue));
+
+            // Fill the ellipse
             document.Fill(path);
 
+            // Close the page
             document.ClosePage();
+
+            // Save the document
             document.Save();
         }
 
-        Console.WriteLine($"Saved {Path.GetFullPath(outputPath)}");
+        Console.WriteLine($"Saved {Path.GetFullPath("ellipse.ps")}");
     }
 }

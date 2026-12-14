@@ -6,40 +6,45 @@
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/ps/working-with-shapes/
 // Source: https://docs.aspose.com/page/net/ps/working-with-pages/
-// Source: https://docs.aspose.com/page/net/ps/working-with-clips/
+// Source: https://docs.aspose.com/page/net/ps/working-with-text/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
+using Aspose.Page.Drawing;
 
 class Program
 {
     static void Main()
     {
-        string outputPath = "output.ps";
+        string outputPath = "filled_rectangle.ps";
 
-        using (FileStream outPsStream = new FileStream(outputPath, FileMode.Create))
-        {
-            // Create default save options
-            PsSaveOptions options = new PsSaveOptions();
+        // Create custom save options
+        PsSaveOptions options = new PsSaveOptions();
+        options.PageSize = new Aspose.Page.Drawing.Size(595, 842); // A4 size in points
+        options.BackgroundColor = Aspose.Page.Drawing.Color.FromArgb(System.Drawing.Color.LightGray.ToArgb());
+        options.Transparent = false;
 
-            // Create a 1‑page PS document
-            PsDocument document = new PsDocument(outPsStream, options, false);
+        // Create a PS document with the specified options
+        PsDocument document = new PsDocument(outputPath, options);
 
-            // Define a rectangle path
-            var rectPath = new System.Drawing.Drawing2D.GraphicsPath();
-            rectPath.AddRectangle(new System.Drawing.RectangleF(100, 100, 200, 150));
+        // Open a page with the specified size
+        document.OpenPage((float)options.PageSize.Width, (float)options.PageSize.Height);
 
-            // Set fill paint and fill the rectangle
-            document.SetPaint(new System.Drawing.SolidBrush(System.Drawing.Color.Orange));
-            document.Fill(rectPath);
+        // Define a rectangle path
+        GraphicsPath rectPath = new GraphicsPath();
+        rectPath.AddRectangle(new RectangleF(100f, 100f, 200f, 150f));
 
-            // Close the page and save the document
-            document.ClosePage();
-            document.Save();
-        }
+        // Set fill paint and fill the rectangle
+        document.SetPaint(new SolidBrush(System.Drawing.Color.CornflowerBlue));
+        document.Fill(rectPath);
 
-        Console.WriteLine($"Saved {Path.GetFullPath(outputPath)}");
+        // Close the page and save the document
+        document.ClosePage();
+        document.Save();
+
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

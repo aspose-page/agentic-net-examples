@@ -9,8 +9,9 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-pages/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
 using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -19,22 +20,27 @@ class Program
     static void Main()
     {
         string outputPath = "output.ps";
-        var options = new PsSaveOptions();
-
-        using (var outPsStream = new FileStream(outputPath, FileMode.Create))
+        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
-            var document = new PsDocument(outPsStream, options, false);
+            // Create save options with default settings
+            PsSaveOptions options = new PsSaveOptions();
 
-            var path = new System.Drawing.Drawing2D.GraphicsPath();
+            // Create a 1‑paged PS document
+            PsDocument document = new PsDocument(outPsStream, options, false);
+
+            // Create a rectangle path
+            GraphicsPath path = new GraphicsPath();
             path.AddRectangle(new RectangleF(250, 100, 150, 100));
 
-            document.SetPaint(new SolidBrush(Color.Black));
+            // Set paint and fill the rectangle
+            document.SetPaint(new SolidBrush(Color.Orange));
             document.Fill(path);
 
+            // Close the page and save the document
             document.ClosePage();
             document.Save();
         }
 
-        Console.WriteLine($"Saved {Path.GetFullPath(outputPath)}");
+        Console.WriteLine($"Saved {outputPath}");
     }
 }
