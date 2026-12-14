@@ -9,6 +9,8 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,42 +19,51 @@ class Program
     static void Main()
     {
         string outputPath = "radial_gradient.ps";
-        using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
-        {
-            var options = new PsSaveOptions();
-            var document = new PsDocument(outStream, options, false);
+        PsSaveOptions options = new PsSaveOptions();
 
-            float offsetX = 100f;
-            float offsetY = 100f;
-            float width = 300f;
-            float height = 300f;
+        // Create a PostScript document that will be saved to the specified file
+        PsDocument document = new PsDocument(outputPath, options);
 
-            var rect = new System.Drawing.RectangleF(offsetX, offsetY, width, height);
-            var path = new System.Drawing.Drawing2D.GraphicsPath();
-            path.AddRectangle(rect);
+        // Define page size
+        float pageWidth = 600f;
+        float pageHeight = 800f;
+        document.OpenPage(pageWidth, pageHeight);
 
-            var brushRect = new System.Drawing.Drawing2D.GraphicsPath();
-            brushRect.AddRectangle(new System.Drawing.RectangleF(0, 0, width, height));
-            var brush = new System.Drawing.Drawing2D.PathGradientBrush(brushRect);
+        // Rectangle parameters
+        float offsetX = 150f;
+        float offsetY = 200f;
+        float rectWidth = 300f;
+        float rectHeight = 300f;
 
-            var colors = new System.Drawing.Color[] { System.Drawing.Color.Red, System.Drawing.Color.Blue };
-            var positions = new float[] { 0.0f, 1.0f };
-            var blend = new System.Drawing.Drawing2D.ColorBlend
-            {
-                Colors = colors,
-                Positions = positions
-            };
-            brush.InterpolationColors = blend;
+        // Create the rectangle path to be filled
+        GraphicsPath rectPath = new GraphicsPath();
+        rectPath.AddRectangle(new RectangleF(offsetX, offsetY, rectWidth, rectHeight));
 
-            var transform = new System.Drawing.Drawing2D.Matrix(width, 0, 0, height, offsetX, offsetY);
-            brush.Transform = transform;
+        // Create a brush rectangle (origin at 0,0) for the radial gradient
+        GraphicsPath brushRect = new GraphicsPath();
+        brushRect.AddRectangle(new RectangleF(0, 0, rectWidth, rectHeight));
 
-            document.SetPaint(brush);
-            document.Fill(path);
-            document.ClosePage();
-            document.Save();
-        }
+        // Create a PathGradientBrush (radial gradient) with two colors
+        PathGradientBrush brush = new PathGradientBrush(brushRect);
+        Color[] colors = { Color.Red, Color.Blue };
+        float[] positions = { 0.0f, 1.0f };
+        ColorBlend blend = new ColorBlend();
+        blend.Colors = colors;
+        blend.Positions = positions;
+        brush.InterpolationColors = blend;
 
-        Console.WriteLine($"Saved {Path.GetFullPath("radial_gradient.ps")}");
+        // Transform the brush to position it over the rectangle
+        Matrix brushTransform = new Matrix(rectWidth, 0, 0, rectHeight, offsetX, offsetY);
+        brush.Transform = brushTransform;
+
+        // Set the brush as the current paint and fill the rectangle
+        document.SetPaint(brush);
+        document.Fill(rectPath);
+
+        // Close the page and save the document
+        document.ClosePage();
+        document.Save();
+
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

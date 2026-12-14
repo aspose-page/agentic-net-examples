@@ -20,40 +20,32 @@ class Program
     {
         string outputPath = "vertical_gradient.xps";
 
-        // Create a new XPS document
         var document = new XpsDocument();
 
-        // Add a page to the document
-        XpsPage page = document.AddPage();
+        var gradientStops = new List<XpsGradientStop>
+        {
+            document.CreateGradientStop(Color.Red, 0f),
+            document.CreateGradientStop(Color.Green, 0.5f),
+            document.CreateGradientStop(Color.Blue, 1f)
+        };
 
-        // Define gradient stops using the document's factory method
-        XpsGradientStop stopRed = document.CreateGradientStop(Color.Red, 0f);
-        XpsGradientStop stopBlue = document.CreateGradientStop(Color.Blue, 1f);
-        var gradientStops = new List<XpsGradientStop> { stopRed, stopBlue };
-
-        // Create a vertical linear gradient brush (top to bottom)
-        var brush = document.CreateLinearGradientBrush(
+        XpsLinearGradientBrush gradientBrush = document.CreateLinearGradientBrush(
             gradientStops,
-            new PointF(0, 0),
-            new PointF(0, 100));
+            new PointF(0f, 0f),
+            new PointF(0f, 200f));
 
-        // Stack three rectangles vertically
         float rectWidth = 200f;
-        float rectHeight = 100f;
+        float rectHeight = 60f;
         float startX = 50f;
-        float startY = 50f;
         for (int i = 0; i < 3; i++)
         {
-            // Create rectangle geometry
-            var rectGeometry = document.Utils.CreateRectangle(
-                new RectangleF(startX, startY + i * (rectHeight + 10), rectWidth, rectHeight));
-
-            // Create a path from the geometry and apply the gradient brush
-            var rectPath = document.CreatePath(rectGeometry);
-            rectPath.Fill = brush;
+            float startY = 20f + i * (rectHeight + 20f);
+            XpsPathGeometry rectGeometry = document.Utils.CreateRectangle(new RectangleF(startX, startY, rectWidth, rectHeight));
+            XpsPath rectPath = document.CreatePath(rectGeometry);
+            rectPath.Fill = gradientBrush;
+            document.Add(rectPath);
         }
 
-        // Save the XPS document
         document.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");
     }

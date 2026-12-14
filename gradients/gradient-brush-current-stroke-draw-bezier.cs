@@ -7,9 +7,9 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-gradient/
 // Verified: compiled and executed successfully (licensed)
 using System;
+using System.IO;
 using System.Drawing;
 using System.Drawing.Drawing2D;
-using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,50 +17,41 @@ class Program
 {
     static void Main()
     {
-        string outputPath = "output.ps";
+        string outputPath = "gradient_bezier.eps";
 
-        try
+        // Create save options (default A4 size)
+        PsSaveOptions options = new PsSaveOptions();
+
+        // Create output stream for the PS document
+        using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
         {
-            // Create save options (default A4)
-            PsSaveOptions options = new PsSaveOptions();
+            // Initialize a one‑page PS document
+            PsDocument document = new PsDocument(outStream, options, false);
 
-            // Create PS document with output stream
-            using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
-            {
-                // Initialize document with stream and options
-                PsDocument document = new PsDocument(outStream, options, false);
+            // Define a Bezier curve
+            GraphicsPath bezierPath = new GraphicsPath();
+            // start point (100,300), control points (150,100) and (350,500), end point (400,300)
+            bezierPath.AddBezier(100f, 300f, 150f, 100f, 350f, 500f, 400f, 300f);
 
-                // Open a page (width and height in points)
-                document.OpenPage(595, 842); // A4 size in points
+            // Create a linear gradient brush for the stroke
+            LinearGradientBrush gradientBrush = new LinearGradientBrush(
+                new PointF(100f, 300f), new PointF(400f, 300f),
+                Color.Red, Color.Blue);
 
-                // Define a linear gradient brush
-                RectangleF brushRect = new RectangleF(0, 0, 200, 200);
-                LinearGradientBrush gradientBrush = new LinearGradientBrush(
-                    brushRect,
-                    Color.Red,
-                    Color.Blue,
-                    LinearGradientMode.Horizontal);
+            // Create a pen with the gradient brush
+            Pen gradientPen = new Pen(gradientBrush, 5f);
 
-                // Create a pen with the gradient brush
-                Pen gradientPen = new Pen(gradientBrush, 2f);
+            // Set the gradient pen as current stroke
+            document.SetStroke(gradientPen);
 
-                // Set the gradient pen as current stroke
-                document.SetStroke(gradientPen);
+            // Draw the Bezier curve using the current stroke
+            document.Draw(bezierPath);
 
-                // Draw a line (as a simple substitute for a bezier curve)
-                document.DrawLine(50f, 250f, 350f, 150f);
-
-                // Close the page and save the document
-                document.ClosePage();
-                document.Save();
-            }
-
-            Console.WriteLine($"Saved {outputPath}");
+            // Close the page and save the document
+            document.ClosePage();
+            document.Save();
         }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

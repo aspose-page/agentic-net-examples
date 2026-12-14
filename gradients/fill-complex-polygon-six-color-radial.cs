@@ -10,6 +10,7 @@
 using System;
 using System.IO;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -18,38 +19,31 @@ class Program
     static void Main()
     {
         string outputPath = "output.ps";
+        PsSaveOptions options = new PsSaveOptions();
 
-        using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
+        using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
         {
-            PsSaveOptions options = new PsSaveOptions();
-            // The third parameter (false) tells the document not to close the stream when disposed.
-            PsDocument document = new PsDocument(outPsStream, options, false);
+            PsDocument document = new PsDocument(outStream, options, false);
 
-            // Define a 5‑point star polygon.
+            // Define a complex polygon (star-like shape)
             PointF[] points = new PointF[]
             {
-                new PointF(200, 50),
-                new PointF(240, 150),
-                new PointF(350, 150),
-                new PointF(260, 220),
-                new PointF(300, 330),
-                new PointF(200, 260),
-                new PointF(100, 330),
-                new PointF(140, 220),
-                new PointF(50, 150),
-                new PointF(160, 150)
+                new PointF(100, 50),
+                new PointF(150, 150),
+                new PointF(250, 150),
+                new PointF(175, 225),
+                new PointF(200, 350),
+                new PointF(100, 275),
+                new PointF(0, 350),
+                new PointF(25, 225),
+                new PointF(-50, 150),
+                new PointF(50, 150)
             };
-            System.Drawing.Drawing2D.GraphicsPath star = new System.Drawing.Drawing2D.GraphicsPath();
-            star.AddPolygon(points);
+            GraphicsPath polygonPath = new GraphicsPath();
+            polygonPath.AddPolygon(points);
 
-            // Create a rectangle that will serve as the bounds for the radial gradient brush.
-            float brushWidth = 400f;
-            float brushHeight = 400f;
-            System.Drawing.Drawing2D.GraphicsPath brushRect = new System.Drawing.Drawing2D.GraphicsPath();
-            brushRect.AddRectangle(new RectangleF(0, 0, brushWidth, brushHeight));
-
-            // Create a six‑color radial gradient brush.
-            System.Drawing.Drawing2D.PathGradientBrush brush = new System.Drawing.Drawing2D.PathGradientBrush(brushRect);
+            // Create a radial (path) gradient brush with six colors
+            PathGradientBrush brush = new PathGradientBrush(polygonPath);
             Color[] colors = new Color[]
             {
                 Color.Red,
@@ -60,26 +54,16 @@ class Program
                 Color.Purple
             };
             float[] positions = new float[] { 0f, 0.2f, 0.4f, 0.6f, 0.8f, 1f };
-            System.Drawing.Drawing2D.ColorBlend blend = new System.Drawing.Drawing2D.ColorBlend
-            {
-                Colors = colors,
-                Positions = positions
-            };
+            ColorBlend blend = new ColorBlend();
+            blend.Colors = colors;
+            blend.Positions = positions;
             brush.InterpolationColors = blend;
 
-            // Position the brush so that its centre aligns with the star.
-            System.Drawing.Drawing2D.Matrix brushTransform = new System.Drawing.Drawing2D.Matrix(
-                brushWidth, 0,
-                0, brushHeight,
-                200 - brushWidth / 2,
-                200 - brushHeight / 2);
-            brush.Transform = brushTransform;
-
-            // Fill the star with the gradient.
+            // Apply the brush and fill the polygon
             document.SetPaint(brush);
-            document.Fill(star);
+            document.Fill(polygonPath);
 
-            // Finish the page and save the document.
+            // Finish page and save
             document.ClosePage();
             document.Save();
         }
