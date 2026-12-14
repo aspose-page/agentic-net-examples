@@ -10,6 +10,8 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -20,19 +22,23 @@ class Program
         string outputPath = "output.ps";
         using (Stream outPsStream = new FileStream(outputPath, FileMode.Create))
         {
-            var options = new PsSaveOptions();
-            var document = new PsDocument(outPsStream, options, false);
+            PsSaveOptions options = new PsSaveOptions();
+            // Create a single-page PS document
+            PsDocument document = new PsDocument(outPsStream, options, false);
 
-            var rectPath = new System.Drawing.Drawing2D.GraphicsPath();
-            rectPath.AddRectangle(new System.Drawing.RectangleF(100, 100, 200, 150));
+            // Define a rectangle path
+            GraphicsPath rectPath = new GraphicsPath();
+            rectPath.AddRectangle(new RectangleF(100, 100, 200, 150));
 
-            document.SetPaint(new System.Drawing.SolidBrush(System.Drawing.Color.Blue));
+            // Set fill color and fill the rectangle
+            document.SetPaint(new SolidBrush(Color.Blue));
             document.Fill(rectPath);
 
+            // Close the page and save the document
             document.ClosePage();
             document.Save();
         }
 
-        Console.WriteLine($"Saved {Path.GetFullPath(outputPath)}");
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

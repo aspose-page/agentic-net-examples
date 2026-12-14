@@ -10,62 +10,57 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
-using System.Collections.Generic;
-using System.Linq;
+using System.Text;
 using Aspose.Page.EPS;
-using Aspose.Page.EPS.Device;
 
 class Program
 {
     static void Main()
     {
-        string dataDir = "data";
-        Directory.CreateDirectory(dataDir);
-        string inputPath = Path.Combine(dataDir, "sample.eps");
+        string inputPath = Path.Combine("data", "sample.eps");
         string outputPath = "output.eps";
 
-        // Ensure a minimal EPS file exists
-        if (!File.Exists(inputPath))
+        // Load the EPS to ensure it is a valid file
+        var document = new PsDocument(inputPath);
+
+        // Read the EPS content as text
+        string content = File.ReadAllText(inputPath);
+
+        // Define the custom structural comment to add
+        string customTag = "%%CustomTag: MyCustomValue";
+
+        // Insert the custom tag after the %%BoundingBox comment if present, otherwise at the end
+        if (!content.Contains(customTag))
         {
-            var minimalEps = new[]
+            string[] lines = content.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None);
+            var sb = new StringBuilder();
+            bool inserted = false;
+
+            foreach (string line in lines)
             {
-                "%!PS-Adobe-3.0 EPSF-3.0",
-                "%%BoundingBox: 0 0 200 200",
-                "%%EndComments",
-                "%%BeginProlog",
-                "%%EndProlog",
-                "%%Page: 1 1",
-                "newpath",
-                "0 0 moveto",
-                "200 0 lineto",
-                "200 200 lineto",
-                "0 200 lineto",
-                "closepath",
-                "stroke",
-                "showpage",
-                "%%EOF"
-            };
-            File.WriteAllLines(inputPath, minimalEps);
+                sb.AppendLine(line);
+                if (!inserted && line.StartsWith("%%BoundingBox"))
+                {
+                    sb.AppendLine(customTag);
+                    inserted = true;
+                }
+            }
+
+            if (!inserted)
+            {
+                sb.AppendLine(customTag);
+            }
+
+            content = sb.ToString();
         }
 
-        // Load the EPS file using Aspose.Page
-        PsDocument document = new PsDocument(inputPath);
+        // Write the modified EPS to the output file
+        File.WriteAllText(outputPath, content);
 
-        // Read all lines, insert a custom structural comment
-        List<string> lines = File.ReadAllLines(inputPath).ToList();
-        int insertIndex = lines.FindIndex(l => l.StartsWith("%%BoundingBox"));
-        if (insertIndex >= 0)
-        {
-            lines.Insert(insertIndex + 1, "%%CustomTag: MyValue");
-        }
-        else
-        {
-            // If no BoundingBox comment, prepend the custom tag
-            lines.Insert(0, "%%CustomTag: MyValue");
-        }
+        // Verify that the saved file can be loaded without error
+        var verifyDoc = new PsDocument(outputPath);
+        // No further processing; just ensuring no exception is thrown
 
-        // Save the modified EPS content
-        File.WriteAllLines(outputPath, lines);
         Console.WriteLine($"Saved {outputPath}");
     }
 }

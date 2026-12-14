@@ -19,26 +19,24 @@ class Program
     {
         string outputPath = "output.eps";
 
-        var options = new PsSaveOptions();
-        options.SaveFormat = PsSaveFormat.EPS;
-        // Optional: specify a folder that contains custom fonts
-        options.AdditionalFontsFolders = new string[] { "fonts" };
+        // Create save options and set format to EPS
+        var saveOptions = new PsSaveOptions();
+        saveOptions.SaveFormat = PsSaveFormat.EPS;
 
-        // Create EPS document
-        var document = new PsDocument(outputPath, options);
+        // Create a new EPS document (single page)
+        var document = new PsDocument(outputPath, saveOptions, false);
 
-        // Open a page (default size)
-        document.OpenPage(0, 0);
+        // Open a page with A4 size (595 x 842 points)
+        document.OpenPage(595f, 842f);
 
-        // Text to draw
-        string text = "Hello Aspose!";
-        // Use a font (could be a custom font placed in the fonts folder)
-        var font = new Font("Arial", 48, FontStyle.Bold);
+        // Create a custom font (system-installed font used as example)
+        using (var font = new Font("Courier New", 48f, FontStyle.Bold))
+        {
+            // Draw text at position (100, 200)
+            document.FillText("Hello, custom font!", font, 100f, 200f);
+        }
 
-        // Draw the text at position (100, 200)
-        document.FillText(text, font, 100, 200);
-
-        // Finish page and save
+        // Close the page and save the document
         document.ClosePage();
         document.Save();
 

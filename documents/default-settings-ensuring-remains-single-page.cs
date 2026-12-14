@@ -22,17 +22,10 @@ class Program
         var saveOptions = new PsSaveOptions();
         saveOptions.SaveFormat = PsSaveFormat.EPS;
 
-        // Create a new EPS document with the specified options
+        // Create a new EPS document with default (single-page) settings
         var document = new PsDocument(outputPath, saveOptions);
 
-        // Open a single page (default size)
-        document.OpenPage(0, 0);
-        // No drawing operations are required; the page will be empty
-
-        // Close the page
-        document.ClosePage();
-
-        // Save the document to the specified path
+        // Save the EPS file
         document.Save();
 
         Console.WriteLine($"Saved {outputPath}");
