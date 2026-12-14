@@ -9,6 +9,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
@@ -18,12 +19,18 @@ class Program
     static void Main()
     {
         string outputPath = "output.ps";
+
         using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
         {
             PsSaveOptions options = new PsSaveOptions();
             PsDocument document = new PsDocument(outStream, options, false);
 
-            // Save graphics state
+            // Define a rectangle
+            RectangleF rect = new RectangleF(100, 100, 200, 150);
+            GraphicsPath path = new GraphicsPath();
+            path.AddRectangle(rect);
+
+            // Save current graphics state
             document.WriteGraphicsSave();
 
             // Apply scaling transformation
@@ -32,12 +39,10 @@ class Program
             // Set orange color as current paint
             document.SetPaint(new SolidBrush(Color.Orange));
 
-            // Define rectangle and fill it
-            System.Drawing.Drawing2D.GraphicsPath path = new System.Drawing.Drawing2D.GraphicsPath();
-            path.AddRectangle(new RectangleF(100, 100, 200, 150));
+            // Fill the rectangle
             document.Fill(path);
 
-            // Restore graphics state
+            // Restore previous graphics state
             document.WriteGraphicsRestore();
 
             // Close page and save document
