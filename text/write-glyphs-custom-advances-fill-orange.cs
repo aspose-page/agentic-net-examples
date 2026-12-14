@@ -10,7 +10,6 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.Drawing;
-using System.IO;
 using Aspose.Page;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
@@ -21,22 +20,41 @@ class Program
     static void Main()
     {
         string outputPath = "output.ps";
-        var options = new PsSaveOptions();
 
-        using (var outStream = new FileStream(outputPath, FileMode.Create))
+        // Create save options (default)
+        PsSaveOptions options = new PsSaveOptions();
+
+        // Create a PostScript document
+        PsDocument document = new PsDocument(outputPath, options);
+
+        // Open a page (size can be adjusted as needed)
+        document.OpenPage(600f, 800f);
+
+        // Fetch a custom font (DrFont)
+        DrFont drFont = ExternalFontCache.FetchDrFont("Arial", 48f, FontStyle.Regular);
+
+        // Text and custom advances (in points)
+        string text = "HELLO";
+        float[] advances = { 0f, 20f, 30f, 25f, 35f }; // advance after each glyph
+        float startX = 50f;
+        float startY = 500f;
+        float currentX = startX;
+
+        // Brushes and pen for fill and stroke
+        SolidBrush fillBrush = new SolidBrush(Color.Orange);
+        Pen outlinePen = new Pen(Color.Blue, 2f);
+
+        // Write each glyph with custom advance
+        for (int i = 0; i < text.Length; i++)
         {
-            var document = new PsDocument(outStream, options, false);
-
-            string text = "Hello World";
-            float fontSize = 48f;
-            var drFont = ExternalFontCache.FetchDrFont("Arial", fontSize, FontStyle.Regular);
-
-            document.OpenPage(0, 0);
-            document.FillAndStrokeText(text, drFont, 50, 100, new SolidBrush(Color.Orange), new Pen(Color.Blue, 2));
-
-            document.ClosePage();
-            document.Save();
+            string ch = text[i].ToString();
+            document.FillAndStrokeText(ch, drFont, currentX, startY, fillBrush, outlinePen);
+            currentX += advances[i];
         }
+
+        // Close the page and save the document
+        document.ClosePage();
+        document.Save();
 
         Console.WriteLine($"Saved {outputPath}");
     }

@@ -9,7 +9,6 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-pages/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
 using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
@@ -19,20 +18,28 @@ class Program
     static void Main()
     {
         string outputPath = "output.ps";
-        using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
+
+        // Create save options (default)
+        PsSaveOptions options = new PsSaveOptions();
+
+        // Create a new PostScript document
+        PsDocument document = new PsDocument(outputPath, options);
+
+        // Open a page with A4 size (595x842 points)
+        document.OpenPage(595f, 842f);
+
+        // Define text and font with combined bold and italic style
+        string text = "Bold Italic Text";
+        using (Font font = new Font("Times New Roman", 48f, FontStyle.Bold | FontStyle.Italic))
         {
-            PsSaveOptions options = new PsSaveOptions();
-            PsDocument document = new PsDocument(outStream, options, false);
-
-            Font font = new Font("Times New Roman", 48, FontStyle.Bold | FontStyle.Italic);
-            string text = "Sample Bold Italic Text";
-
-            document.FillText(text, font, 100, 200);
-
-            document.ClosePage();
-            document.Save();
+            // Fill the text at position (100, 200)
+            document.FillText(text, font, 100f, 200f);
         }
 
-        Console.WriteLine($"Saved {Path.GetFullPath(outputPath)}");
+        // Close the page and save the document
+        document.ClosePage();
+        document.Save();
+
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

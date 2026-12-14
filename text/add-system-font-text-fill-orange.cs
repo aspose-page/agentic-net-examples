@@ -9,7 +9,6 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-transformations/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
 using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
@@ -19,15 +18,24 @@ class Program
     static void Main()
     {
         string outputPath = "output.ps";
-        using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
+
+        // Create save options (default A4 size)
+        var options = new PsSaveOptions();
+
+        // Create a new PostScript document
+        var document = new PsDocument(outputPath, options);
+
+        // Create a system font
+        using (var font = new Font("Arial", 48, FontStyle.Bold))
         {
-            PsSaveOptions options = new PsSaveOptions();
-            PsDocument document = new PsDocument(outStream, options);
-            Font font = new Font("Times New Roman", 48, FontStyle.Bold);
-            document.FillText("Hello, Aspose!", font, 50, 100, new SolidBrush(Color.Orange));
-            document.ClosePage();
-            document.Save();
+            // Fill text with orange color at position (50,100)
+            document.FillText("Hello, Aspose!", font, 50f, 100f, new SolidBrush(Color.Orange));
         }
-        Console.WriteLine($"Saved {Path.GetFullPath(outputPath)}");
+
+        // Close the current page and save the document
+        document.ClosePage();
+        document.Save();
+
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

@@ -18,17 +18,24 @@ class Program
 {
     static void Main()
     {
-        string outputPath = "output.ps";
+        string outputPath = "italic_text.ps";
 
-        using (FileStream outPsStream = new FileStream(outputPath, FileMode.Create))
+        // Create save options (default A4 size)
+        PsSaveOptions options = new PsSaveOptions();
+
+        // Create output stream for the PS file
+        using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
         {
-            PsSaveOptions options = new PsSaveOptions();
-            PsDocument document = new PsDocument(outPsStream, options, false);
+            // Create a new single-page PS document
+            PsDocument document = new PsDocument(outStream, options, false);
 
-            string text = "Hello, Italic!";
-            Font font = new Font("Times New Roman", 48, FontStyle.Italic);
-            document.FillText(text, font, 50, 100);
+            // Define an italic system font
+            Font italicFont = new Font("Times New Roman", 48, FontStyle.Italic);
 
+            // Add text using the italic font
+            document.FillText("Hello, Italic!", italicFont, 50, 100);
+
+            // Close the page and save the document
             document.ClosePage();
             document.Save();
         }

@@ -10,6 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.Drawing;
+using Aspose.Page;
 using Aspose.Page.XPS;
 using Aspose.Page.XPS.XpsModel;
 
@@ -17,17 +18,24 @@ class Program
 {
     static void Main()
     {
-        // Create a new XPS document (default page is added)
+        // Create a new empty XPS document
         var document = new XpsDocument();
 
-        // Create a font (Arial, regular style)
-        var font = document.CreateFont("Arial", FontStyle.Regular);
+        // Create a solid color brush for the text
+        var brush = document.CreateSolidColorBrush(Color.Blue);
 
-        // Create glyphs with the font, size 48, positioned at (100,100), displaying the text
-        var glyphs = document.CreateGlyphs(font, 48f, 100f, 100f, "Hello, XPS!");
+        // Create glyphs (text) with Aspose.Page.FontStyle instead of System.Drawing.FontStyle
+        var glyphs = document.CreateGlyphs(
+            "Arial",                // font family
+            24f,                    // font size
+            FontStyle.Regular,      // font style (Aspose.Page.FontStyle)
+            100f,                   // origin X
+            100f,                   // origin Y
+            "Hello, Aspose!"        // text
+        );
 
-        // Set the fill brush for the text
-        glyphs.Fill = document.CreateSolidColorBrush(Color.Blue);
+        // Apply the brush to the glyphs
+        glyphs.Fill = brush;
 
         // Add the glyphs to the document's active page
         document.Add(glyphs);
@@ -36,6 +44,7 @@ class Program
         string outputPath = "output.xps";
         document.Save(outputPath);
 
+        // Confirmation message
         Console.WriteLine($"Saved {outputPath}");
     }
 }

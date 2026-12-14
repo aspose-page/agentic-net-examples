@@ -10,35 +10,58 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.Drawing;
+using System.IO;
+using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
-using Aspose.Page.XPS;
 
 class Program
 {
     static void Main()
     {
-        // Output PS file path
         string outputPath = "output.ps";
 
-        // Create a new XPS document (used for PS conversion)
-        XpsDocument xpsDoc = new XpsDocument();
+        // Create save options (default A4)
+        PsSaveOptions saveOptions = new PsSaveOptions();
 
-        // Add an empty document (default page size)
-        xpsDoc.AddDocument();
+        // Create output stream for the PS file
+        using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
+        {
+            // Create a multipaged PS document (pages will be opened manually)
+            PsDocument document = new PsDocument(outStream, saveOptions, true);
 
-        // First page
-        xpsDoc.AddPage(); // activates the new page
-        var canvas1 = xpsDoc.AddCanvas();
-        canvas1.AddGlyphs("Arial", 48f, FontStyle.Bold, 100f, 200f, "Hello");
+            // Define a font to use
+            Font font = new Font("Times New Roman", 48, FontStyle.Bold);
 
-        // Second page
-        xpsDoc.AddPage(); // activates the new page
-        var canvas2 = xpsDoc.AddCanvas();
-        canvas2.AddGlyphs("Times New Roman", 36f, FontStyle.Italic, 150f, 300f, "World");
+            // First page (default size)
+            document.OpenPage();
+            AddTextWithCustomAdvances(document, font, 50, 200);
+            document.ClosePage();
 
-        // Save the XPS document as PostScript
-        xpsDoc.SaveAsPs(outputPath, new PsSaveOptions());
+            // Second page with custom size
+            document.OpenPage(400, 600);
+            AddTextWithCustomAdvances(document, font, 30, 150);
+            document.ClosePage();
+
+            // Save the document
+            document.Save();
+        }
 
         Console.WriteLine($"Saved {outputPath}");
+    }
+
+    static void AddTextWithCustomAdvances(PsDocument doc, Font font, float startX, float startY)
+    {
+        string text = "Hello";
+        // Custom advances for each glyph (in points)
+        float[] advances = { 20f, 30f, 25f, 35f, 40f };
+
+        float x = startX;
+        for (int i = 0; i < text.Length; i++)
+        {
+            string ch = text[i].ToString();
+            doc.FillText(ch, font, x, startY);
+            // Move x by the custom advance for next glyph
+            x += advances[i];
+        }
     }
 }
