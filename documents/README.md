@@ -1,9 +1,9 @@
 # Documents
 
-> **Documents** with Aspose.Page for .NET in C# -- **44** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Documents** with Aspose.Page for .NET in C# -- **49** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 - Category folder: `documents/`
-- Examples: 44
+- Examples: 49
 - NuGet: `Aspose.Page 26.9.0`, target `net10.0`
 - Agent guide: [AGENTS.md](./AGENTS.md)
 
@@ -12,15 +12,20 @@
 | Example | What it does | Runs on |
 |---|---|---|
 | [With A3 landscape dimensions via PageSize](./a3-landscape-dimensions-via-pagesize-pageconstants.cs) | Create an EPS document with A3 landscape dimensions via PageSize and PageConstants, saving the result as EPS. | Windows |
+| [Apply both size](./apply-both-size-bounds-transformations-sequentially.cs) | Load an EPS file, apply both size and bounds transformations sequentially, and save. | Windows |
+| [Apply size](./apply-size-bounds-transformations-sequentially.cs) | Load an EPS file, apply size and bounds transformations sequentially, and save the EPS. | Windows |
 | [Close the page after adding content](./close-page-after-adding-content-save.cs) | Create a PS document, close the page after adding content, and save the final PS file. | Windows |
 | [Create a multi‑page PS document by setting multiPaged to true](./create-multi-page-ps-document-multipaged.cs) | Create a multi‑page PS document by setting multiPaged to true, add three pages, and save as PS. | Windows |
 | [Create a single‑page PostScript document with default settings](./create-single-page-postscript-document-default.cs) | Create a single‑page PostScript document with default settings and save it as a PS file. | Windows |
+| [Crop central region](./crop-central-region-edit-xmp-metadata.cs) | Load an EPS file, crop central region, edit XMP metadata, and save final EPS. | Windows |
+| [Crop a square region](./crop-square-region-resize-save-final.cs) | Load an EPS file, crop a square region, then resize it, and save the final EPS. | Windows |
 | [With default A4 portrait size](./default-a4-portrait-size-zero-margins.cs) | Generate a PS file with default A4 portrait size and zero margins, then close the page and save. | Windows |
 | [With default margins](./default-margins-add-three-pages-multipaged.cs) | Create a PS document with default margins, add three pages using multiPaged, and save as a multi‑page PS. | Windows |
 | [Using default settings](./default-settings-ensuring-remains-single-page.cs) | Generate an EPS document using default settings, ensuring it remains single‑page, and save the EPS file. | Windows |
 | [Define an EPS document with Letter page size using PageConstants](./define-eps-document-letter-page-size.cs) | Define an EPS document with Letter page size using PageConstants, retain zero margins, and save the EPS file. | Windows |
 | [Define a PS document with A3 landscape size using PageSize](./define-ps-document-a3-landscape-size.cs) | Define a PS document with A3 landscape size using PageSize and PageConstants, then save as PS. | Windows |
 | [Define a PS document with Letter page size via PageConstants](./define-ps-document-letter-page-size.cs) | Define a PS document with Letter page size via PageConstants, keep default margins, and save as PS. | Windows |
+| [Edit both structural comments](./edit-both-structural-comments-xmp-metadata.cs) | Load an EPS file, edit both structural comments and XMP metadata, then save the EPS. | Windows |
 | [Edit structural comments to add custom tags](./edit-structural-comments-add-custom-tags.cs) | Load an EPS file, edit structural comments to add custom tags, and save the EPS. | Windows |
 | [Edit structural comments to include revision number](./edit-structural-comments-include-revision-number.cs) | Load an EPS file, edit structural comments to include revision number, and save. | Windows |
 | [Explicitly set SaveFormat to PS](./explicitly-saveformat-ps-save-resulting-file.cs) | Create a PS document, explicitly set SaveFormat to PS, and save the resulting file. | Windows |

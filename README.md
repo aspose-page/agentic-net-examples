@@ -9,12 +9,12 @@ coding agents as much as for people.
 
 | | |
 |---|---|
-| Examples | **924** |
+| Examples | **1084** |
 | Categories | 19 |
 | Package | [`Aspose.Page` 26.9.0](https://www.nuget.org/packages/Aspose.Page) |
 | Target framework | `net10.0` |
-| XPS / PostScript-EPS examples | 282 / 646 |
-| Last updated | 2026-12-14 |
+| XPS / PostScript-EPS examples | 285 / 803 |
+| Last updated | 2026-12-17 |
 
 ## For AI coding agents
 
@@ -48,20 +48,20 @@ relative path `data/sample.<ext>`; copy that folder next to the project first.
 |---|---|---|
 | [Brushes](./brushes/README.md) | 34 | [AGENTS.md](./brushes/AGENTS.md) |
 | [Clipping](./clipping/README.md) | 25 | [AGENTS.md](./clipping/AGENTS.md) |
-| [Conversion](./conversion/README.md) | 288 | [AGENTS.md](./conversion/AGENTS.md) |
-| [Cropping](./cropping/README.md) | 16 | [AGENTS.md](./cropping/AGENTS.md) |
-| [Documents](./documents/README.md) | 44 | [AGENTS.md](./documents/AGENTS.md) |
+| [Conversion](./conversion/README.md) | 289 | [AGENTS.md](./conversion/AGENTS.md) |
+| [Cropping](./cropping/README.md) | 28 | [AGENTS.md](./cropping/AGENTS.md) |
+| [Documents](./documents/README.md) | 49 | [AGENTS.md](./documents/AGENTS.md) |
 | [Gradients](./gradients/README.md) | 40 | [AGENTS.md](./gradients/AGENTS.md) |
 | [Graphics](./graphics/README.md) | 30 | [AGENTS.md](./graphics/AGENTS.md) |
 | [Hatch Patterns](./hatch-patterns/README.md) | 33 | [AGENTS.md](./hatch-patterns/AGENTS.md) |
 | [Images](./images/README.md) | 56 | [AGENTS.md](./images/AGENTS.md) |
 | [Merging](./merging/README.md) | 108 | [AGENTS.md](./merging/AGENTS.md) |
-| [Metadata](./metadata/README.md) | 11 | [AGENTS.md](./metadata/AGENTS.md) |
+| [Metadata](./metadata/README.md) | 126 | [AGENTS.md](./metadata/AGENTS.md) |
 | [Pages](./pages/README.md) | 29 | [AGENTS.md](./pages/AGENTS.md) |
-| [Print Tickets](./print-tickets/README.md) | 25 | [AGENTS.md](./print-tickets/AGENTS.md) |
-| [Resizing](./resizing/README.md) | 3 | [AGENTS.md](./resizing/AGENTS.md) |
+| [Print Tickets](./print-tickets/README.md) | 28 | [AGENTS.md](./print-tickets/AGENTS.md) |
+| [Resizing](./resizing/README.md) | 26 | [AGENTS.md](./resizing/AGENTS.md) |
 | [Shapes](./shapes/README.md) | 29 | [AGENTS.md](./shapes/AGENTS.md) |
-| [Text](./text/README.md) | 69 | [AGENTS.md](./text/AGENTS.md) |
+| [Text](./text/README.md) | 70 | [AGENTS.md](./text/AGENTS.md) |
 | [Textures](./textures/README.md) | 27 | [AGENTS.md](./textures/AGENTS.md) |
 | [Transformations](./transformations/README.md) | 28 | [AGENTS.md](./transformations/AGENTS.md) |
 | [Transparency](./transparency/README.md) | 29 | [AGENTS.md](./transparency/AGENTS.md) |
@@ -87,7 +87,7 @@ relative path `data/sample.<ext>`; copy that folder next to the project first.
 ## Platform notes
 
 - **XPS** examples run on any OS, except those that call `XpsDocument.SaveAsPdf`, which
-  rasterises through GDI+. 238 of the 924 examples run on any OS.
+  rasterises through GDI+. 241 of the 1084 examples run on any OS.
 - **PostScript/EPS** rendering in Aspose.Page uses `System.Drawing.Common` (Bitmap, Brush,
   Pen, Font), which .NET supports only on **Windows**. Those examples are marked
   *Windows* in each category's table.
@@ -277,7 +277,7 @@ class Program
 
 ### How do I convert an image to EPS?
 
-From [`conversion/convert-jpg-eps-only-string-parameters.cs`](./conversion/convert-jpg-eps-only-string-parameters.cs) (Windows): Convert JPG to EPS using only string parameters while applying default PsSaveOptions. 144 more examples cover the same operation.
+From [`conversion/convert-jpg-eps-only-string-parameters.cs`](./conversion/convert-jpg-eps-only-string-parameters.cs) (Windows): Convert JPG to EPS using only string parameters while applying default PsSaveOptions. 162 more examples cover the same operation.
 
 ```csharp
 using System;
@@ -299,43 +299,36 @@ class Program
 
 ### How do I read XMP metadata from an EPS file?
 
-From [`conversion/open-jpg-file-convert-eps-reopen.cs`](./conversion/open-jpg-file-convert-eps-reopen.cs) (Windows): Open a JPG file, convert to EPS, then reopen the EPS to edit its XMP metadata and save. 15 more examples cover the same operation.
+From [`metadata/initialize-input-stream-eps-create-psdocument-change.cs`](./metadata/initialize-input-stream-eps-create-psdocument-change.cs) (Windows): Initialize input stream for EPS, create PsDocument, change array items only, and save EPS. 97 more examples cover the same operation.
 
 ```csharp
 using System;
 using System.IO;
 using Aspose.Page.EPS;
-using Aspose.Page.EPS.Device;
 using Aspose.Page.EPS.XMP;
 
 class Program
 {
     static void Main()
     {
-        string jpgPath = "data/sample.jpg";
-        string epsPath = "converted.eps";
-        string epsWithXmpPath = "with-xmp.eps";
+        string inputPath = "data/sample.eps";
+        string outputPath = "output_changed_array_items.eps";
 
-        // Convert JPG to EPS
-        PsDocument.SaveImageAsEps(jpgPath, epsPath, new PsSaveOptions());
-
-        // Open the EPS, edit XMP metadata, and save to a new file
-        using (FileStream input = new FileStream(epsPath, FileMode.Open, FileAccess.Read))
+        using (FileStream inStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
         {
-            PsDocument epsDoc = new PsDocument(input);
-            XmpMetadata xmp = epsDoc.GetXmpMetadata();
+            PsDocument document = new PsDocument(inStream);
+            XmpMetadata xmp = document.GetXmpMetadata();
 
-            // Modify metadata
-            xmp["dc:title"] = new XmpValue("Converted image");
-            xmp["dc:creator"] = new XmpValue("MyApp");
+            xmp.SetArrayItem("dc:title", 0, new XmpValue("NewTitle"));
+            xmp.SetArrayItem("dc:creator", 0, new XmpValue("NewCreator"));
 
-            using (FileStream output = new FileStream(epsWithXmpPath, FileMode.Create, FileAccess.Write))
+            using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
             {
-                epsDoc.Save(output);
+                document.Save(outStream);
             }
-        }
 
-        Console.WriteLine($"Saved {epsWithXmpPath}");
+            Console.WriteLine($"Saved {outputPath}");
+        }
     }
 }
 ```
@@ -449,5 +442,5 @@ commercial product; see the [product page](https://products.aspose.com/page/net/
 
 ---
 
-*Generated by the Aspose.Page examples agent from the 924 published examples on
-2026-12-14. Every number above is a count of files in this repository.*
+*Generated by the Aspose.Page examples agent from the 1084 published examples on
+2026-12-17. Every number above is a count of files in this repository.*

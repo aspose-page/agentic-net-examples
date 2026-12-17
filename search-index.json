@@ -4,10 +4,10 @@
   "package": "Aspose.Page",
   "package_version": "26.9.0",
   "framework": "net10.0",
-  "last_updated": "2026-12-14",
+  "last_updated": "2026-12-17",
   "purpose": "Search and AI-agent discovery metadata for the verified examples.",
   "document_count": 42,
-  "example_count": 924,
+  "example_count": 1084,
   "documents": [
     {
       "path": "README.md",
@@ -164,6 +164,7 @@
         "eps",
         "image",
         "metadata",
+        "resize",
         "xmp"
       ]
     },
@@ -183,6 +184,7 @@
       "keywords": [
         "Documents",
         "aspose-page",
+        "crop",
         "csharp",
         "documents",
         "dotnet",
@@ -190,10 +192,9 @@
         "font",
         "gradient",
         "image",
+        "metadata",
         "page",
-        "postscript",
-        "text",
-        "xps"
+        "postscript"
       ]
     },
     {
@@ -410,9 +411,11 @@
       "keywords": [
         "Resizing",
         "aspose-page",
+        "convert",
         "csharp",
         "dotnet",
         "eps",
+        "resize",
         "resizing"
       ]
     },
@@ -2332,6 +2335,26 @@
         "conversion",
         "eps",
         "pdf",
+        "convert"
+      ]
+    },
+    {
+      "path": "conversion/batch-convert-multiple-ps-files-jpg.cs",
+      "title": "Batch convert multiple PS files to JPG while using default ImageSaveOptions configuration",
+      "category": "Conversion",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "ImageSaveOptions",
+        "ImageFormat",
+        "SaveAsImagesBytes"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "conversion",
+        "jpg",
         "convert"
       ]
     },
@@ -7502,6 +7525,27 @@
       ]
     },
     {
+      "path": "cropping/after-cropping-extract-updated-eps-bounding-box.cs",
+      "title": "After cropping",
+      "category": "Cropping",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "CropEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps",
+        "metadata",
+        "xmp"
+      ]
+    },
+    {
       "path": "cropping/after-cropping-extract-updated-eps-bounding.cs",
       "title": "After cropping",
       "category": "Cropping",
@@ -7521,6 +7565,86 @@
       ]
     },
     {
+      "path": "cropping/after-cropping-resize-eps-content-double.cs",
+      "title": "After cropping",
+      "category": "Cropping",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "CropEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps",
+        "resize"
+      ]
+    },
+    {
+      "path": "cropping/after-cropping-use-resize-eps-enlarge.cs",
+      "title": "After cropping",
+      "category": "Cropping",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "CropEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps",
+        "resize"
+      ]
+    },
+    {
+      "path": "cropping/after-cropping-use-resize-eps-fit.cs",
+      "title": "After cropping",
+      "category": "Cropping",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "CropEps",
+        "ExtractEpsBoundingBox"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps",
+        "resize"
+      ]
+    },
+    {
+      "path": "cropping/after-cropping-use-resize-eps-scale.cs",
+      "title": "After cropping",
+      "category": "Cropping",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsBoundingBox",
+        "CropEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps",
+        "resize"
+      ]
+    },
+    {
       "path": "cropping/create-output-stream-invoke-cropeps-centered.cs",
       "title": "Create an output stream",
       "category": "Cropping",
@@ -7536,6 +7660,25 @@
         "csharp",
         "cropping",
         "eps"
+      ]
+    },
+    {
+      "path": "cropping/crop-portrait-orientation-save-portrait-eps.cs",
+      "title": "Crop it to portrait orientation",
+      "category": "Cropping",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "ExtractEpsBoundingBox",
+        "CropEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps",
+        "crop"
       ]
     },
     {
@@ -7578,6 +7721,26 @@
       ]
     },
     {
+      "path": "cropping/define-bounding-box-covering-top-half.cs",
+      "title": "Define bounding box covering top half of EPS image",
+      "category": "Cropping",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "ExtractEpsBoundingBox",
+        "CropEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps",
+        "image",
+        "crop"
+      ]
+    },
+    {
       "path": "cropping/define-bounding-box-isolating-left-third.cs",
       "title": "Define bounding box isolating left third of EPS image",
       "category": "Cropping",
@@ -7595,6 +7758,24 @@
         "eps",
         "image",
         "crop"
+      ]
+    },
+    {
+      "path": "cropping/define-bounding-box-trimming-15-points.cs",
+      "title": "Define a bounding box trimming 15 points from each side",
+      "category": "Cropping",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "ExtractEpsBoundingBox",
+        "CropEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps"
       ]
     },
     {
@@ -7655,6 +7836,25 @@
       ]
     },
     {
+      "path": "cropping/extract-eps-bounding-box-shift-10.cs",
+      "title": "Extract EPS bounding box",
+      "category": "Cropping",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "ExtractEpsBoundingBox",
+        "CropEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps",
+        "crop"
+      ]
+    },
+    {
       "path": "cropping/initialize-psdocument-apply-cropeps-bounding-box-matching.cs",
       "title": "Initialize PsDocument",
       "category": "Cropping",
@@ -7692,6 +7892,26 @@
       ]
     },
     {
+      "path": "cropping/initialize-psdocument-define-bounding-box-isolating.cs",
+      "title": "Initialize PsDocument",
+      "category": "Cropping",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "ExtractEpsBoundingBox",
+        "CropEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps",
+        "image",
+        "crop"
+      ]
+    },
+    {
       "path": "cropping/initialize-psdocument-eps-apply-cropeps-bounding.cs",
       "title": "Initialize PsDocument with EPS",
       "category": "Cropping",
@@ -7713,6 +7933,25 @@
     {
       "path": "cropping/initialize-psdocument-eps-file-extract-bounding.cs",
       "title": "Initialize a PsDocument with the EPS file",
+      "category": "Cropping",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "ExtractEpsBoundingBox",
+        "CropEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps",
+        "crop"
+      ]
+    },
+    {
+      "path": "cropping/initialize-psdocument-extract-bounding-box-apply.cs",
+      "title": "Initialize PsDocument",
       "category": "Cropping",
       "family": "PostScript/EPS",
       "apis": [
@@ -7756,6 +7995,25 @@
         "PsDocument",
         "ExtractEpsBoundingBox",
         "Create",
+        "CropEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "cropping",
+        "eps",
+        "crop"
+      ]
+    },
+    {
+      "path": "cropping/load-eps-extract-bounding-box-shift.cs",
+      "title": "Load EPS",
+      "category": "Cropping",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "ExtractEpsBoundingBox",
         "CropEps"
       ],
       "keywords": [
@@ -7831,6 +8089,44 @@
       ]
     },
     {
+      "path": "documents/apply-both-size-bounds-transformations-sequentially.cs",
+      "title": "Apply both size",
+      "category": "Documents",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ResizeEps",
+        "CropEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "eps"
+      ]
+    },
+    {
+      "path": "documents/apply-size-bounds-transformations-sequentially.cs",
+      "title": "Apply size",
+      "category": "Documents",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ResizeEps",
+        "ExtractEpsBoundingBox"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "eps"
+      ]
+    },
+    {
       "path": "documents/close-page-after-adding-content-save.cs",
       "title": "Close the page after adding content",
       "category": "Documents",
@@ -7884,6 +8180,49 @@
         "documents",
         "postscript",
         "page"
+      ]
+    },
+    {
+      "path": "documents/crop-central-region-edit-xmp-metadata.cs",
+      "title": "Crop central region",
+      "category": "Documents",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "eps",
+        "metadata",
+        "xmp",
+        "crop"
+      ]
+    },
+    {
+      "path": "documents/crop-square-region-resize-save-final.cs",
+      "title": "Crop a square region",
+      "category": "Documents",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "CropEps",
+        "ResizeEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "eps",
+        "crop",
+        "resize"
       ]
     },
     {
@@ -7998,6 +8337,27 @@
         "csharp",
         "documents",
         "page"
+      ]
+    },
+    {
+      "path": "documents/edit-both-structural-comments-xmp-metadata.cs",
+      "title": "Edit both structural comments",
+      "category": "Documents",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "eps",
+        "metadata",
+        "xmp"
       ]
     },
     {
@@ -13838,6 +14198,223 @@
       ]
     },
     {
+      "path": "metadata/add-multiple-xmp-property-values-save.cs",
+      "title": "Add multiple XMP property values",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/add-named-value-existing-xmp-structure.cs",
+      "title": "Add a named value to an existing XMP structure",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddNamedValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/add-named-value-modify-another-xmp.cs",
+      "title": "Add a named value",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddNamedValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/add-named-value-multiple-xml-namespaces.cs",
+      "title": "Add a named value",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddNamedValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps"
+      ]
+    },
+    {
+      "path": "metadata/add-several-named-values-xmp-structure.cs",
+      "title": "Add several named values to an XMP structure",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddNamedValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/add-two-xmp-entries-modify-one.cs",
+      "title": "Add two new XMP entries",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/add-xmp-entries-modify-four-simple.cs",
+      "title": "Add new XMP entries",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/add-xmp-metadata-entries-modify-three.cs",
+      "title": "Add new XMP metadata entries",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/add-xmp-metadata-entries-save-eps.cs",
+      "title": "Add new XMP metadata entries",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/add-xmp-metadata-field-save-eps.cs",
+      "title": "Add a new XMP metadata field",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/add-xmp-property-update-existing-property.cs",
+      "title": "Add an XMP property",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
       "path": "metadata/call-method-retrieve-xmp-metadata-export.cs",
       "title": "Call method to retrieve XMP metadata",
       "category": "Metadata",
@@ -13854,6 +14431,280 @@
         "csharp",
         "metadata",
         "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/change-named-value-xmp-metadata-add.cs",
+      "title": "Change a named value in XMP metadata",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/create-timeline-xml-file-creation-conversion.cs",
+      "title": "Create a timeline XML file showing creation",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "Save"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/create-xml-file-listing-file-history.cs",
+      "title": "Create an XML file listing file history events in chronological order from extracted metad",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata"
+      ]
+    },
+    {
+      "path": "metadata/edit-xmp-metadata-add-keywords.cs",
+      "title": "Edit XMP metadata to add keywords",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/eps-input-add-simple-xmp-properties.cs",
+      "title": "From EPS input",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpValue",
+        "Add",
+        "Save"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/eps-input-change-array-items-save.cs",
+      "title": "From EPS input",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Save"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/eps-input-modify-xmp-metadata-adding.cs",
+      "title": "From EPS input",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/eps-input-stream-add-multiple-simple.cs",
+      "title": "From EPS input stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/eps-input-stream-add-simple-xmp.cs",
+      "title": "From EPS input stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/eps-input-stream-add-xmp-properties.cs",
+      "title": "From EPS input stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsSaveOptions",
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/eps-input-stream-change-array-items-save.cs",
+      "title": "From EPS input stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpValue",
+        "AddArrayItem",
+        "Save"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/eps-input-stream-change-array-items.cs",
+      "title": "From EPS input stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/eps-input-stream-change-several-array.cs",
+      "title": "From EPS input stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/extract-conversion-date-file-history-xmp.cs",
+      "title": "Extract the conversion date from file history in XMP metadata",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "CreateElement",
+        "Save"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
         "xmp"
       ]
     },
@@ -13913,6 +14764,165 @@
       ]
     },
     {
+      "path": "metadata/filestream-change-xmp-metadata-write-eps.cs",
+      "title": "With a FileStream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/generate-xml-timeline-both-creation-conversion.cs",
+      "title": "Generate an XML timeline containing both creation",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "Add",
+        "Save"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/initialize-input-output-streams-add-xmp.cs",
+      "title": "Initialize input",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/initialize-input-output-streams-create-psdocument-modify.cs",
+      "title": "Initialize input",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Save"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/initialize-input-output-streams-create-psdocument.cs",
+      "title": "Initialize input",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/initialize-input-output-streams-read-xmp-metadata.cs",
+      "title": "Initialize input",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/initialize-input-output-streams-read-xmp.cs",
+      "title": "Initialize input",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/initialize-input-stream-create-psdocument-add-array.cs",
+      "title": "Initialize input stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
       "path": "metadata/initialize-input-stream-create-psdocument-add-simple.cs",
       "title": "Initialize input stream",
       "category": "Metadata",
@@ -13953,8 +14963,601 @@
       ]
     },
     {
+      "path": "metadata/initialize-input-stream-create-psdocument-add.cs",
+      "title": "Initialize input stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/initialize-input-stream-create-psdocument-change.cs",
+      "title": "Initialize input stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Save"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
       "path": "metadata/initialize-input-stream-create-psdocument-modify-array.cs",
       "title": "Initialize input stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/initialize-input-stream-create-psdocument-modify.cs",
+      "title": "Initialize input stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Save"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/initialize-input-stream-eps-create-psdocument-change.cs",
+      "title": "Initialize input stream for EPS",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Save"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps"
+      ]
+    },
+    {
+      "path": "metadata/initialize-input-stream-eps-create-psdocument.cs",
+      "title": "Initialize input stream for EPS",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/initialize-input-stream-eps-file-create-psdocument.cs",
+      "title": "Initialize input stream for EPS file",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/initialize-input-stream-eps-file-create.cs",
+      "title": "Initialize input stream for EPS file",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "Add",
+        "Save"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/initialize-input-stream-read-eps-xmp-metadata.cs",
+      "title": "Initialize input stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Save"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/initialize-input-stream-read-eps-xmp.cs",
+      "title": "Initialize input stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/initialize-input-stream-read-xmp-metadata.cs",
+      "title": "Initialize input stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/initialize-output-stream-write-eps-after-adding.cs",
+      "title": "Initialize output stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/initialize-output-stream-write-eps-after-modifying.cs",
+      "title": "Initialize output stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/initialize-output-stream-write-eps-after-reading.cs",
+      "title": "Initialize output stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/initialize-output-stream-write-eps-after.cs",
+      "title": "Initialize output stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddNamedValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/initialize-streams-create-psdocument-add-named.cs",
+      "title": "Initialize streams",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddNamedValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps"
+      ]
+    },
+    {
+      "path": "metadata/initialize-streams-create-psdocument-add-xml.cs",
+      "title": "Initialize streams",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps"
+      ]
+    },
+    {
+      "path": "metadata/initialize-streams-create-psdocument-add-xmp.cs",
+      "title": "Initialize streams",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/initialize-streams-create-psdocument-modify-existing.cs",
+      "title": "Initialize streams",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpValue",
+        "Save"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/initialize-streams-create-psdocument-retrieve-metadata.cs",
+      "title": "Initialize streams",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps"
+      ]
+    },
+    {
+      "path": "metadata/initialize-streams-retrieve-metadata-modify-two.cs",
+      "title": "Initialize streams",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps"
+      ]
+    },
+    {
+      "path": "metadata/input-stream-add-multiple-array-items.cs",
+      "title": "From input stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/instance-change-two-named-values-xmp.cs",
+      "title": "Instance",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Save"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/load-eps-add-array-items-xmp.cs",
+      "title": "Load EPS",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/load-eps-add-multiple-named-values.cs",
+      "title": "Load EPS",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpValue",
+        "AddNamedValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/load-eps-add-multiple-xml-namespaces.cs",
+      "title": "Load EPS",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/load-eps-add-named-value-xml.cs",
+      "title": "Load EPS",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddNamedValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps"
+      ]
+    },
+    {
+      "path": "metadata/load-eps-add-three-xmp-metadata.cs",
+      "title": "Load EPS",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/load-eps-add-xmp-metadata-entries.cs",
+      "title": "Load EPS",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/load-eps-input-stream-add-simple.cs",
+      "title": "Load EPS using input stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/load-eps-input-stream-change-array.cs",
+      "title": "Load EPS using input stream",
       "category": "Metadata",
       "family": "PostScript/EPS",
       "apis": [
@@ -13993,6 +15596,956 @@
       ]
     },
     {
+      "path": "metadata/load-eps-modify-four-simple-xmp.cs",
+      "title": "Load EPS",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/load-eps-modify-several-xmp-metadata.cs",
+      "title": "Load EPS",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/load-eps-retrieve-metadata-add-entries.cs",
+      "title": "Load EPS",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps"
+      ]
+    },
+    {
+      "path": "metadata/load-eps-retrieve-metadata-add-three.cs",
+      "title": "Load EPS",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps"
+      ]
+    },
+    {
+      "path": "metadata/load-eps-stream-update-xmp-metadata.cs",
+      "title": "Load an EPS stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/load-eps-through-input-stream-add.cs",
+      "title": "Load EPS through an input stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/load-eps-via-input-stream-add-array.cs",
+      "title": "Load EPS via input stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/load-eps-via-input-stream-add-simple.cs",
+      "title": "Load EPS via input stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/load-eps-via-input-stream-add.cs",
+      "title": "Load EPS via input stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/load-eps-via-input-stream-change.cs",
+      "title": "Load EPS via input stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/load-eps-via-input-stream-first.cs",
+      "title": "Load EPS via input stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/load-eps-via-stream-change-multiple.cs",
+      "title": "Load EPS via stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddNamedValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/load-locally-created-eps-file-add.cs",
+      "title": "Load a locally created EPS file",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsSaveOptions",
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/modify-existing-xmp-property-value-save.cs",
+      "title": "Modify an existing XMP property value",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Save"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/modify-simple-xmp-metadata-values-only.cs",
+      "title": "Modify simple XMP metadata values only",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/modify-xmp-metadata-add-author-information.cs",
+      "title": "Modify its XMP metadata to add author information",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/modify-xmp-metadata-adding-items-changing.cs",
+      "title": "Modify XMP metadata by adding items",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/modify-xmp-metadata-custom-author-save.cs",
+      "title": "Modify its XMP metadata to set a custom author",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/read-xmp-metadata-add-array-item.cs",
+      "title": "Read XMP metadata",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/read-xmp-metadata-add-array-items-change.cs",
+      "title": "Read XMP metadata",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/read-xmp-metadata-add-array-items-preserve-existing.cs",
+      "title": "Read XMP metadata",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/read-xmp-metadata-add-array-items-preserve.cs",
+      "title": "Read XMP metadata",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/read-xmp-metadata-add-array-items.cs",
+      "title": "Read XMP metadata",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/read-xmp-metadata-add-several-array.cs",
+      "title": "Read XMP metadata",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/read-xmp-metadata-change-named-value.cs",
+      "title": "Read XMP metadata",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/read-xmp-metadata-eps-via-psdocument.cs",
+      "title": "Read XMP metadata from EPS via PsDocument",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Save"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/read-xmp-metadata-replace-named-value-add.cs",
+      "title": "Read XMP metadata",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/read-xmp-metadata-replace-named-value.cs",
+      "title": "Read XMP metadata",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Save"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/register-custom-xml-namespace-xmp-metadata.cs",
+      "title": "Register a custom XML namespace in XMP metadata",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/register-custom-xmp-namespace-add-text.cs",
+      "title": "Register a custom XMP namespace",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp",
+        "text"
+      ]
+    },
+    {
+      "path": "metadata/register-multiple-custom-namespaces-xmp-metadata.cs",
+      "title": "Register multiple custom namespaces in XMP metadata",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/register-xmp-namespace-add-named-structure.cs",
+      "title": "Register an XMP namespace",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddNamedValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/remove-xmp-metadata-entry-save-cleaned.cs",
+      "title": "Remove an XMP metadata entry",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "Save"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/retrieve-existing-xmp-metadata-add-two.cs",
+      "title": "Retrieve existing XMP metadata",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/retrieve-metadata-add-entries-modify-values-save.cs",
+      "title": "Retrieve metadata",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps"
+      ]
+    },
+    {
+      "path": "metadata/retrieve-metadata-add-entries-modify-values.cs",
+      "title": "Retrieve metadata",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps"
+      ]
+    },
+    {
+      "path": "metadata/retrieve-metadata-add-xmp-entry-modify.cs",
+      "title": "Retrieve metadata",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpValue",
+        "AddArrayItem",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/retrieve-xmp-metadata-add-named-value-xml.cs",
+      "title": "Retrieve XMP metadata",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/retrieve-xmp-metadata-add-named-value.cs",
+      "title": "Retrieve XMP metadata",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddNamedValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/retrieve-xmp-metadata-add-xml-namespace.cs",
+      "title": "Retrieve XMP metadata",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/retrieve-xmp-metadata-extract-creation-date.cs",
+      "title": "Retrieve XMP metadata",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/retrieve-xmp-metadata-modify-multiple-values.cs",
+      "title": "Retrieve XMP metadata",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/retrieve-xmp-metadata-modify-value-add-xml.cs",
+      "title": "Retrieve XMP metadata",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/retrieve-xmp-metadata-modify-value-add.cs",
+      "title": "Retrieve XMP metadata",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddNamedValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/save-eps-document-updated-xmp-metadata.cs",
+      "title": "Save the EPS document with updated XMP metadata to the output stream successfully",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsSaveOptions",
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/save-modified-eps-file-xmp-metadata.cs",
+      "title": "Save the modified EPS file with new XMP metadata to disk locally",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/save-psdocument-output-stream-producing-eps.cs",
+      "title": "Save the PsDocument to the output stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps"
+      ]
+    },
+    {
+      "path": "metadata/stream-add-array-items-multiple-xmp.cs",
+      "title": "From stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
       "path": "metadata/stream-eps-file-create-psdocument-generate.cs",
       "title": "Stream for the EPS file",
       "category": "Metadata",
@@ -14009,6 +16562,86 @@
         "csharp",
         "metadata",
         "eps"
+      ]
+    },
+    {
+      "path": "metadata/stream-modify-xmp-metadata-adding-items.cs",
+      "title": "From stream",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/update-several-xmp-metadata-fields-save.cs",
+      "title": "Update several XMP metadata fields",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/update-xmp-author-property-save-resulting.cs",
+      "title": "Update its XMP author property",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ]
+    },
+    {
+      "path": "metadata/update-xmp-author-title-description-properties.cs",
+      "title": "Update its XMP author",
+      "category": "Metadata",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
       ]
     },
     {
@@ -14653,6 +17286,25 @@
       ]
     },
     {
+      "path": "print-tickets/attach-document-level-print-ticket-input.cs",
+      "title": "Attach a document-level print ticket with input",
+      "category": "Print Tickets",
+      "family": "XPS",
+      "apis": [
+        "XpsDocument",
+        "InputBin",
+        "JobInputBin",
+        "OutputBin"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ]
+    },
+    {
       "path": "print-tickets/attach-document-level-print-ticket-through.cs",
       "title": "Attach a document-level print ticket through SetDocumentPrintTicket",
       "category": "Print Tickets",
@@ -14673,6 +17325,25 @@
     },
     {
       "path": "print-tickets/clone-inputbin-inputbinoption-add-bintype-feeddirection.cs",
+      "title": "Clone InputBin",
+      "category": "Print Tickets",
+      "family": "XPS",
+      "apis": [
+        "XpsDocument",
+        "InputBin",
+        "JobInputBin",
+        "JobPrintTicket"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ]
+    },
+    {
+      "path": "print-tickets/clone-inputbin-inputbinoption-add-bintype-property.cs",
       "title": "Clone InputBin",
       "category": "Print Tickets",
       "family": "XPS",
@@ -14976,6 +17647,25 @@
       ]
     },
     {
+      "path": "print-tickets/output-color-automatic-input-bin-selection.cs",
+      "title": "Set output color",
+      "category": "Print Tickets",
+      "family": "XPS",
+      "apis": [
+        "XpsDocument",
+        "JobPrintTicket",
+        "JobInputBin",
+        "InputBin"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ]
+    },
+    {
       "path": "print-tickets/page-orientation-job-level-duplex-features.cs",
       "title": "Set page orientation",
       "category": "Print Tickets",
@@ -15036,6 +17726,63 @@
       ]
     },
     {
+      "path": "resizing/apply-size-transformation-half-width.cs",
+      "title": "Apply size transformation to half its width",
+      "category": "Resizing",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps"
+      ]
+    },
+    {
+      "path": "resizing/apply-size-transformation-increase-height-save.cs",
+      "title": "Apply size transformation to increase height",
+      "category": "Resizing",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps"
+      ]
+    },
+    {
+      "path": "resizing/create-output-stream-resize-eps-sizef.cs",
+      "title": "Create an output stream",
+      "category": "Resizing",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ResizeEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ]
+    },
+    {
       "path": "resizing/extract-dimensions-extractepssize-save-dimensions-txt.cs",
       "title": "Extract its dimensions with ExtractEpsSize",
       "category": "Resizing",
@@ -15043,6 +17790,25 @@
       "apis": [
         "PsDocument",
         "ExtractEpsSize"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps"
+      ]
+    },
+    {
+      "path": "resizing/extract-eps-dimensions-compute-120-percent.cs",
+      "title": "Extract EPS dimensions",
+      "category": "Resizing",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
       ],
       "keywords": [
         "aspose-page",
@@ -15072,6 +17838,337 @@
       ]
     },
     {
+      "path": "resizing/extract-eps-size-convert-dimensions-points.cs",
+      "title": "Extract EPS size",
+      "category": "Resizing",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "convert"
+      ]
+    },
+    {
+      "path": "resizing/extract-eps-size-increase-dimensions-10.cs",
+      "title": "Extract EPS size",
+      "category": "Resizing",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps"
+      ]
+    },
+    {
+      "path": "resizing/load-eps-calculate-dimensions-inches-based.cs",
+      "title": "Load EPS",
+      "category": "Resizing",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps"
+      ]
+    },
+    {
+      "path": "resizing/load-eps-extract-dimensions-size-millimeters.cs",
+      "title": "Load EPS",
+      "category": "Resizing",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps"
+      ]
+    },
+    {
+      "path": "resizing/resize-double-size-save-resized-eps.cs",
+      "title": "Resize it to double its size",
+      "category": "Resizing",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ]
+    },
+    {
+      "path": "resizing/resize-eps-100-percent-percentage-method.cs",
+      "title": "Resize EPS to 100 percent using percentage method",
+      "category": "Resizing",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ResizeEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ]
+    },
+    {
+      "path": "resizing/resize-eps-150-percent-original-dimensions.cs",
+      "title": "Resize EPS to 150 percent of original dimensions by calculating percentages",
+      "category": "Resizing",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ]
+    },
+    {
+      "path": "resizing/resize-eps-2-5-inches-width.cs",
+      "title": "Resize EPS to 2",
+      "category": "Resizing",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ResizeEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ]
+    },
+    {
+      "path": "resizing/resize-eps-200-points-width-300.cs",
+      "title": "Resize EPS to 200 points width",
+      "category": "Resizing",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ResizeEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ]
+    },
+    {
+      "path": "resizing/resize-eps-250-points-width-maintaining.cs",
+      "title": "Resize EPS to 250 points width while maintaining original height using SizeF",
+      "category": "Resizing",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ]
+    },
+    {
+      "path": "resizing/resize-eps-exact-300-points-width.cs",
+      "title": "Resize EPS to exact 300 points width",
+      "category": "Resizing",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ]
+    },
+    {
+      "path": "resizing/resize-eps-separate-percentage-values-width.cs",
+      "title": "Resize EPS using separate percentage values for width",
+      "category": "Resizing",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ]
+    },
+    {
+      "path": "resizing/resize-eps-sizef-defined-inches-close.cs",
+      "title": "Resize EPS using SizeF defined in inches",
+      "category": "Resizing",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ResizeEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ]
+    },
+    {
+      "path": "resizing/resize-eps-sizef-object-dimensions-points.cs",
+      "title": "Resize EPS using SizeF object with dimensions in points",
+      "category": "Resizing",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ResizeEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ]
+    },
+    {
+      "path": "resizing/resize-eps-specifying-height-only-millimeters.cs",
+      "title": "Resize EPS by specifying new height only in millimeters",
+      "category": "Resizing",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ]
+    },
+    {
+      "path": "resizing/resize-eps-specifying-width-points-height.cs",
+      "title": "Resize EPS by specifying width in points",
+      "category": "Resizing",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ]
+    },
+    {
+      "path": "resizing/resize-specific-dimensions-save-dimensioned-eps.cs",
+      "title": "Resize it to specific dimensions",
+      "category": "Resizing",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ResizeEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ]
+    },
+    {
       "path": "resizing/scale-eps-factor-1-2-adjust.cs",
       "title": "Scale EPS by factor 1",
       "category": "Resizing",
@@ -15081,6 +18178,44 @@
         "PsDocument",
         "Units",
         "SaveImageAsEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps"
+      ]
+    },
+    {
+      "path": "resizing/scale-eps-factor-two-original-dimensions.cs",
+      "title": "Scale EPS by a factor of two using original dimensions multiplication",
+      "category": "Resizing",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps"
+      ]
+    },
+    {
+      "path": "resizing/scale-eps-three-times-original-size.cs",
+      "title": "Scale EPS by three times original size using multiplicative factor",
+      "category": "Resizing",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
       ],
       "keywords": [
         "aspose-page",
@@ -16817,6 +19952,23 @@
         "csharp",
         "text",
         "font"
+      ]
+    },
+    {
+      "path": "text/linux-replace-system-drawing-fontstyle-fontstyle.cs",
+      "title": "On Linux",
+      "category": "Text",
+      "family": "PostScript/EPS",
+      "apis": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "keywords": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text"
       ]
     },
     {

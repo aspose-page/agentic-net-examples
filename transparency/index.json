@@ -4,7 +4,7 @@
   "nuget_package": "Aspose.Page",
   "nuget_version": "26.9.0",
   "tfm": "net10.0",
-  "last_updated": "2026-12-14",
+  "last_updated": "2026-12-17",
   "total_examples": 29,
   "examples": {
     "add-bitmap-supplied-alpha-mask-transparent": {

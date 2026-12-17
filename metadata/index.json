@@ -4,9 +4,248 @@
   "nuget_package": "Aspose.Page",
   "nuget_version": "26.9.0",
   "tfm": "net10.0",
-  "last_updated": "2026-12-14",
-  "total_examples": 11,
+  "last_updated": "2026-12-17",
+  "total_examples": 126,
   "examples": {
+    "add-multiple-xmp-property-values-save": {
+      "title": "Add multiple XMP property values",
+      "filename": "add-multiple-xmp-property-values-save.cs",
+      "description": "Load an EPS file, add multiple XMP property values, and save the updated EPS document.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-named-value-existing-xmp-structure": {
+      "title": "Add a named value to an existing XMP structure",
+      "filename": "add-named-value-existing-xmp-structure.cs",
+      "description": "Load an EPS file, add a named value to an existing XMP structure, and save updated EPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddNamedValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-named-value-modify-another-xmp": {
+      "title": "Add a named value",
+      "filename": "add-named-value-modify-another-xmp.cs",
+      "description": "Add a named value, modify another XMP field, then save the EPS with changes.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddNamedValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-named-value-multiple-xml-namespaces": {
+      "title": "Add a named value",
+      "filename": "add-named-value-multiple-xml-namespaces.cs",
+      "description": "Add a named value and multiple XML namespaces, then save the updated EPS for enhanced metadata.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddNamedValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-several-named-values-xmp-structure": {
+      "title": "Add several named values to an XMP structure",
+      "filename": "add-several-named-values-xmp-structure.cs",
+      "description": "Load an EPS file, add several named values to an XMP structure, and save the updated EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddNamedValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-two-xmp-entries-modify-one": {
+      "title": "Add two new XMP entries",
+      "filename": "add-two-xmp-entries-modify-one.cs",
+      "description": "Create PsDocument, add two new XMP entries, modify one existing value, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-xmp-entries-modify-four-simple": {
+      "title": "Add new XMP entries",
+      "filename": "add-xmp-entries-modify-four-simple.cs",
+      "description": "Create PsDocument, add new XMP entries, modify four simple values, and save EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-xmp-metadata-entries-modify-three": {
+      "title": "Add new XMP metadata entries",
+      "filename": "add-xmp-metadata-entries-modify-three.cs",
+      "description": "Add new XMP metadata entries and modify three simple values before saving.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-xmp-metadata-entries-save-eps": {
+      "title": "Add new XMP metadata entries",
+      "filename": "add-xmp-metadata-entries-save-eps.cs",
+      "description": "Add new XMP metadata entries, then save EPS without further modifications.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-xmp-metadata-field-save-eps": {
+      "title": "Add a new XMP metadata field",
+      "filename": "add-xmp-metadata-field-save-eps.cs",
+      "description": "Open an EPS document, add a new XMP metadata field, and save the EPS to a specified path.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "add-xmp-property-update-existing-property": {
+      "title": "Add an XMP property",
+      "filename": "add-xmp-property-update-existing-property.cs",
+      "description": "Load an EPS file, add an XMP property and update an existing property, then save EPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
     "call-method-retrieve-xmp-metadata-export": {
       "title": "Call method to retrieve XMP metadata",
       "filename": "call-method-retrieve-xmp-metadata-export.cs",
@@ -17,6 +256,308 @@
         "csharp",
         "metadata",
         "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "CreateElement",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "change-named-value-xmp-metadata-add": {
+      "title": "Change a named value in XMP metadata",
+      "filename": "change-named-value-xmp-metadata-add.cs",
+      "description": "Create PsDocument, change a named value in XMP metadata, then add array items before saving.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-timeline-xml-file-creation-conversion": {
+      "title": "Create a timeline XML file showing creation",
+      "filename": "create-timeline-xml-file-creation-conversion.cs",
+      "description": "Create a timeline XML file showing creation and conversion dates extracted from XMP file history.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-xml-file-listing-file-history": {
+      "title": "Create an XML file listing file history events in chronological order from extracted metad",
+      "filename": "create-xml-file-listing-file-history.cs",
+      "description": "Create an XML file listing file history events in chronological order from extracted metadata.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "edit-xmp-metadata-add-keywords": {
+      "title": "Edit XMP metadata to add keywords",
+      "filename": "edit-xmp-metadata-add-keywords.cs",
+      "description": "Load an EPS file, edit XMP metadata to add keywords, and save the EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "eps-input-add-simple-xmp-properties": {
+      "title": "From EPS input",
+      "filename": "eps-input-add-simple-xmp-properties.cs",
+      "description": "Create PsDocument from EPS input, add simple XMP properties, save EPS, then reopen and modify array items.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpValue",
+        "Add",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "eps-input-change-array-items-save": {
+      "title": "From EPS input",
+      "filename": "eps-input-change-array-items-save.cs",
+      "description": "Create PsDocument from EPS input, change array items, save EPS, then reopen and add simple XMP properties.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "eps-input-modify-xmp-metadata-adding": {
+      "title": "From EPS input",
+      "filename": "eps-input-modify-xmp-metadata-adding.cs",
+      "description": "Create PsDocument from EPS input, modify XMP metadata by adding items, and save to new file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "eps-input-stream-add-multiple-simple": {
+      "title": "From EPS input stream",
+      "filename": "eps-input-stream-add-multiple-simple.cs",
+      "description": "Create PsDocument from EPS input stream, add multiple simple XMP properties, and write EPS using output stream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "eps-input-stream-add-simple-xmp": {
+      "title": "From EPS input stream",
+      "filename": "eps-input-stream-add-simple-xmp.cs",
+      "description": "Create PsDocument from EPS input stream, add simple XMP properties, then change array items, and save EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "eps-input-stream-add-xmp-properties": {
+      "title": "From EPS input stream",
+      "filename": "eps-input-stream-add-xmp-properties.cs",
+      "description": "Create PsDocument from EPS input stream, add XMP properties, save EPS, then create document to modify array items.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "eps-input-stream-change-array-items-save": {
+      "title": "From EPS input stream",
+      "filename": "eps-input-stream-change-array-items-save.cs",
+      "description": "Create PsDocument from EPS input stream, change array items, save EPS, then create document to add XMP properties.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpValue",
+        "AddArrayItem",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "eps-input-stream-change-array-items": {
+      "title": "From EPS input stream",
+      "filename": "eps-input-stream-change-array-items.cs",
+      "description": "Create PsDocument from EPS input stream, change array items, then add simple XMP properties, and save EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "eps-input-stream-change-several-array": {
+      "title": "From EPS input stream",
+      "filename": "eps-input-stream-change-several-array.cs",
+      "description": "Create PsDocument from EPS input stream, change several array items in XMP metadata, then save EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "extract-conversion-date-file-history-xmp": {
+      "title": "Extract the conversion date from file history in XMP metadata",
+      "filename": "extract-conversion-date-file-history-xmp.cs",
+      "description": "Extract the conversion date from file history in XMP metadata and write it to an XML element.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
         "xmp"
       ],
       "apis_used": [
@@ -90,6 +631,181 @@
       "runs_on": "Windows",
       "status": "verified"
     },
+    "filestream-change-xmp-metadata-write-eps": {
+      "title": "With a FileStream",
+      "filename": "filestream-change-xmp-metadata-write-eps.cs",
+      "description": "Load an EPS file with a FileStream, change its XMP metadata, and write the EPS to a FileStream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "generate-xml-timeline-both-creation-conversion": {
+      "title": "Generate an XML timeline containing both creation",
+      "filename": "generate-xml-timeline-both-creation-conversion.cs",
+      "description": "Generate an XML timeline containing both creation and conversion dates from XMP file history.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "Add",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-input-output-streams-add-xmp": {
+      "title": "Initialize input",
+      "filename": "initialize-input-output-streams-add-xmp.cs",
+      "description": "Initialize input and output streams, add new XMP entries, modify values, and save EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-input-output-streams-create-psdocument-modify": {
+      "title": "Initialize input",
+      "filename": "initialize-input-output-streams-create-psdocument-modify.cs",
+      "description": "Initialize input and output streams, create PsDocument, modify XMP metadata array items, and save EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-input-output-streams-create-psdocument": {
+      "title": "Initialize input",
+      "filename": "initialize-input-output-streams-create-psdocument.cs",
+      "description": "Initialize input and output streams, create PsDocument, add simple XMP properties, then save updated EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-input-output-streams-read-xmp-metadata": {
+      "title": "Initialize input",
+      "filename": "initialize-input-output-streams-read-xmp-metadata.cs",
+      "description": "Initialize input and output streams, read XMP metadata, modify named values, and write EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-input-output-streams-read-xmp": {
+      "title": "Initialize input",
+      "filename": "initialize-input-output-streams-read-xmp.cs",
+      "description": "Initialize input and output streams, read XMP metadata, add array items, write updated EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-input-stream-create-psdocument-add-array": {
+      "title": "Initialize input stream",
+      "filename": "initialize-input-stream-create-psdocument-add-array.cs",
+      "description": "Initialize input stream, create PsDocument, add array items to XMP metadata, save EPS to output stream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
     "initialize-input-stream-create-psdocument-add-simple": {
       "title": "Initialize input stream",
       "filename": "initialize-input-stream-create-psdocument-add-simple.cs",
@@ -134,10 +850,663 @@
       "runs_on": "Windows",
       "status": "verified"
     },
+    "initialize-input-stream-create-psdocument-add": {
+      "title": "Initialize input stream",
+      "filename": "initialize-input-stream-create-psdocument-add.cs",
+      "description": "Initialize input stream, create PsDocument, add simple XMP properties, keep the input available, then save EPS with output stream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-input-stream-create-psdocument-change": {
+      "title": "Initialize input stream",
+      "filename": "initialize-input-stream-create-psdocument-change.cs",
+      "description": "Initialize input stream, create PsDocument, change array items, write to stream, then add XMP properties and rewrite EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
     "initialize-input-stream-create-psdocument-modify-array": {
       "title": "Initialize input stream",
       "filename": "initialize-input-stream-create-psdocument-modify-array.cs",
       "description": "Initialize input stream, create PsDocument, modify array items, add simple XMP properties, then save EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-input-stream-create-psdocument-modify": {
+      "title": "Initialize input stream",
+      "filename": "initialize-input-stream-create-psdocument-modify.cs",
+      "description": "Initialize input stream, create PsDocument, modify XMP metadata array items, keep the input available, then save EPS with output stream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-input-stream-eps-create-psdocument-change": {
+      "title": "Initialize input stream for EPS",
+      "filename": "initialize-input-stream-eps-create-psdocument-change.cs",
+      "description": "Initialize input stream for EPS, create PsDocument, change array items only, and save EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-input-stream-eps-create-psdocument": {
+      "title": "Initialize input stream for EPS",
+      "filename": "initialize-input-stream-eps-create-psdocument.cs",
+      "description": "Initialize input stream for EPS, create PsDocument, add simple XMP properties only, and save EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-input-stream-eps-file-create-psdocument": {
+      "title": "Initialize input stream for EPS file",
+      "filename": "initialize-input-stream-eps-file-create-psdocument.cs",
+      "description": "Initialize input stream for EPS file, create PsDocument, change XMP metadata array items, save through output stream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-input-stream-eps-file-create": {
+      "title": "Initialize input stream for EPS file",
+      "filename": "initialize-input-stream-eps-file-create.cs",
+      "description": "Initialize input stream for EPS file, create PsDocument, add simple XMP properties, save via output stream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "Add",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-input-stream-read-eps-xmp-metadata": {
+      "title": "Initialize input stream",
+      "filename": "initialize-input-stream-read-eps-xmp-metadata.cs",
+      "description": "Initialize input stream, read EPS XMP metadata, replace two named values, and write updated EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-input-stream-read-eps-xmp": {
+      "title": "Initialize input stream",
+      "filename": "initialize-input-stream-read-eps-xmp.cs",
+      "description": "Initialize input stream, read EPS XMP metadata, add array items, and write updated file to output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-input-stream-read-xmp-metadata": {
+      "title": "Initialize input stream",
+      "filename": "initialize-input-stream-read-xmp-metadata.cs",
+      "description": "Initialize input stream, read XMP metadata, add array items, and write to output EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-output-stream-write-eps-after-adding": {
+      "title": "Initialize output stream",
+      "filename": "initialize-output-stream-write-eps-after-adding.cs",
+      "description": "Initialize output stream, write EPS after adding array items and changing named values in XMP metadata.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-output-stream-write-eps-after-modifying": {
+      "title": "Initialize output stream",
+      "filename": "initialize-output-stream-write-eps-after-modifying.cs",
+      "description": "Initialize output stream, write EPS after modifying XMP metadata with added array items and changed values.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-output-stream-write-eps-after-reading": {
+      "title": "Initialize output stream",
+      "filename": "initialize-output-stream-write-eps-after-reading.cs",
+      "description": "Initialize output stream, write EPS after reading XMP metadata, adding array items, and changing values.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-output-stream-write-eps-after": {
+      "title": "Initialize output stream",
+      "filename": "initialize-output-stream-write-eps-after.cs",
+      "description": "Initialize output stream, write EPS after changing named values in its XMP metadata using PsDocument.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddNamedValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-streams-create-psdocument-add-named": {
+      "title": "Initialize streams",
+      "filename": "initialize-streams-create-psdocument-add-named.cs",
+      "description": "Initialize streams, create PsDocument, add a named value, and save the EPS with updated metadata.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddNamedValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-streams-create-psdocument-add-xml": {
+      "title": "Initialize streams",
+      "filename": "initialize-streams-create-psdocument-add-xml.cs",
+      "description": "Initialize streams, create PsDocument, add an XML namespace, and save the EPS including custom schema.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-streams-create-psdocument-add-xmp": {
+      "title": "Initialize streams",
+      "filename": "initialize-streams-create-psdocument-add-xmp.cs",
+      "description": "Initialize streams, create PsDocument, add new XMP entries, modify values, and save EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-streams-create-psdocument-modify-existing": {
+      "title": "Initialize streams",
+      "filename": "initialize-streams-create-psdocument-modify-existing.cs",
+      "description": "Initialize streams, create PsDocument, modify an existing XMP value, then save EPS with new data.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpValue",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-streams-create-psdocument-retrieve-metadata": {
+      "title": "Initialize streams",
+      "filename": "initialize-streams-create-psdocument-retrieve-metadata.cs",
+      "description": "Initialize streams, create PsDocument, retrieve metadata, add entries, then save updated EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "initialize-streams-retrieve-metadata-modify-two": {
+      "title": "Initialize streams",
+      "filename": "initialize-streams-retrieve-metadata-modify-two.cs",
+      "description": "Initialize streams, retrieve metadata, modify two simple values, then save EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "input-stream-add-multiple-array-items": {
+      "title": "From input stream",
+      "filename": "input-stream-add-multiple-array-items.cs",
+      "description": "Create PsDocument from input stream, add multiple array items to XMP metadata, save modified EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "instance-change-two-named-values-xmp": {
+      "title": "Instance",
+      "filename": "instance-change-two-named-values-xmp.cs",
+      "description": "Create PsDocument instance, change two named values in XMP metadata, save EPS to new file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-eps-add-array-items-xmp": {
+      "title": "Load EPS",
+      "filename": "load-eps-add-array-items-xmp.cs",
+      "description": "Load EPS, add array items to XMP metadata, then change two named values before saving.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-eps-add-multiple-named-values": {
+      "title": "Load EPS",
+      "filename": "load-eps-add-multiple-named-values.cs",
+      "description": "Load EPS, add multiple named values to XMP metadata, then save the document with comprehensive tags.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpValue",
+        "AddNamedValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-eps-add-multiple-xml-namespaces": {
+      "title": "Load EPS",
+      "filename": "load-eps-add-multiple-xml-namespaces.cs",
+      "description": "Load EPS, add multiple XML namespaces to its XMP metadata, then save EPS for extended schema support.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-eps-add-named-value-xml": {
+      "title": "Load EPS",
+      "filename": "load-eps-add-named-value-xml.cs",
+      "description": "Load EPS, add a named value and an XML namespace, then save the file with updated metadata.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddNamedValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-eps-add-three-xmp-metadata": {
+      "title": "Load EPS",
+      "filename": "load-eps-add-three-xmp-metadata.cs",
+      "description": "Load EPS, add three XMP metadata entries, and save without altering existing values.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-eps-add-xmp-metadata-entries": {
+      "title": "Load EPS",
+      "filename": "load-eps-add-xmp-metadata-entries.cs",
+      "description": "Load EPS, add new XMP metadata entries, modify simple values, and save EPS with changes.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-eps-input-stream-add-simple": {
+      "title": "Load EPS using input stream",
+      "filename": "load-eps-input-stream-add-simple.cs",
+      "description": "Load EPS using input stream, add simple XMP properties, save file, then change array items and overwrite EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-eps-input-stream-change-array": {
+      "title": "Load EPS using input stream",
+      "filename": "load-eps-input-stream-change-array.cs",
+      "description": "Load EPS using input stream, change array items, save file, then add simple XMP properties and overwrite EPS.",
       "tags": [
         "aspose-page",
         "dotnet",
@@ -178,6 +1547,1052 @@
       "runs_on": "Windows",
       "status": "verified"
     },
+    "load-eps-modify-four-simple-xmp": {
+      "title": "Load EPS",
+      "filename": "load-eps-modify-four-simple-xmp.cs",
+      "description": "Load EPS, modify four simple XMP metadata values, then save updated EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-eps-modify-several-xmp-metadata": {
+      "title": "Load EPS",
+      "filename": "load-eps-modify-several-xmp-metadata.cs",
+      "description": "Load EPS, modify several XMP metadata entries, and save the updated EPS file with new information.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-eps-retrieve-metadata-add-entries": {
+      "title": "Load EPS",
+      "filename": "load-eps-retrieve-metadata-add-entries.cs",
+      "description": "Load EPS, retrieve metadata, add entries, modify values, and save EPS with updates.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-eps-retrieve-metadata-add-three": {
+      "title": "Load EPS",
+      "filename": "load-eps-retrieve-metadata-add-three.cs",
+      "description": "Load EPS, retrieve metadata, add three new entries, modify simple values, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-eps-stream-update-xmp-metadata": {
+      "title": "Load an EPS stream",
+      "filename": "load-eps-stream-update-xmp-metadata.cs",
+      "description": "Load an EPS stream, update its XMP metadata entries, and write the updated EPS to a new stream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-eps-through-input-stream-add": {
+      "title": "Load EPS through an input stream",
+      "filename": "load-eps-through-input-stream-add.cs",
+      "description": "Load EPS through an input stream, add five XMP properties, and save the updated EPS output stream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-eps-via-input-stream-add-array": {
+      "title": "Load EPS via input stream",
+      "filename": "load-eps-via-input-stream-add-array.cs",
+      "description": "Load EPS via input stream, add array items to XMP metadata, change a named value, save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-eps-via-input-stream-add-simple": {
+      "title": "Load EPS via input stream",
+      "filename": "load-eps-via-input-stream-add-simple.cs",
+      "description": "Load EPS via input stream, add simple XMP properties, change array items, and save EPS using output stream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-eps-via-input-stream-add": {
+      "title": "Load EPS via input stream",
+      "filename": "load-eps-via-input-stream-add.cs",
+      "description": "Load EPS via input stream, add simple XMP properties, change array items, and write result to output stream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-eps-via-input-stream-change": {
+      "title": "Load EPS via input stream",
+      "filename": "load-eps-via-input-stream-change.cs",
+      "description": "Load EPS via input stream, change array items, add simple XMP properties, and save EPS using output stream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-eps-via-input-stream-first": {
+      "title": "Load EPS via input stream",
+      "filename": "load-eps-via-input-stream-first.cs",
+      "description": "Load EPS via input stream, first change XMP metadata array items, then add simple properties, finally save EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-eps-via-stream-change-multiple": {
+      "title": "Load EPS via stream",
+      "filename": "load-eps-via-stream-change-multiple.cs",
+      "description": "Load EPS via stream, change multiple named values in XMP metadata, then save updated EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddNamedValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-locally-created-eps-file-add": {
+      "title": "Load a locally created EPS file",
+      "filename": "load-locally-created-eps-file-add.cs",
+      "description": "Load a locally created EPS file, add a custom XMP property, and save the updated EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "modify-existing-xmp-property-value-save": {
+      "title": "Modify an existing XMP property value",
+      "filename": "modify-existing-xmp-property-value-save.cs",
+      "description": "Load an EPS file, modify an existing XMP property value, and save the updated EPS output stream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "modify-simple-xmp-metadata-values-only": {
+      "title": "Modify simple XMP metadata values only",
+      "filename": "modify-simple-xmp-metadata-values-only.cs",
+      "description": "Modify simple XMP metadata values only and save EPS with changed metadata.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "modify-xmp-metadata-add-author-information": {
+      "title": "Modify its XMP metadata to add author information",
+      "filename": "modify-xmp-metadata-add-author-information.cs",
+      "description": "Load an EPS file, modify its XMP metadata to add author information, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "modify-xmp-metadata-adding-items-changing": {
+      "title": "Modify XMP metadata by adding items",
+      "filename": "modify-xmp-metadata-adding-items-changing.cs",
+      "description": "Create PsDocument, modify XMP metadata by adding items and changing values, save EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "modify-xmp-metadata-custom-author-save": {
+      "title": "Modify its XMP metadata to set a custom author",
+      "filename": "modify-xmp-metadata-custom-author-save.cs",
+      "description": "Load an EPS file, modify its XMP metadata to set a custom author, and save the updated EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "read-xmp-metadata-add-array-item": {
+      "title": "Read XMP metadata",
+      "filename": "read-xmp-metadata-add-array-item.cs",
+      "description": "Read XMP metadata, add a new array item while preserving existing values, write back EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "read-xmp-metadata-add-array-items-change": {
+      "title": "Read XMP metadata",
+      "filename": "read-xmp-metadata-add-array-items-change.cs",
+      "description": "Read XMP metadata, add array items, change named value, then write EPS to output stream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "read-xmp-metadata-add-array-items-preserve-existing": {
+      "title": "Read XMP metadata",
+      "filename": "read-xmp-metadata-add-array-items-preserve-existing.cs",
+      "description": "Load EPS file, read XMP metadata, add array items, preserve existing data, and save new EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "read-xmp-metadata-add-array-items-preserve": {
+      "title": "Read XMP metadata",
+      "filename": "read-xmp-metadata-add-array-items-preserve.cs",
+      "description": "Create PsDocument, read XMP metadata, add array items, preserve existing named values, and save EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "read-xmp-metadata-add-array-items": {
+      "title": "Read XMP metadata",
+      "filename": "read-xmp-metadata-add-array-items.cs",
+      "description": "Read XMP metadata, add array items, then change a named value before saving EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "read-xmp-metadata-add-several-array": {
+      "title": "Read XMP metadata",
+      "filename": "read-xmp-metadata-add-several-array.cs",
+      "description": "Read XMP metadata, add several array items, then write EPS file with updated metadata to disk.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "read-xmp-metadata-change-named-value": {
+      "title": "Read XMP metadata",
+      "filename": "read-xmp-metadata-change-named-value.cs",
+      "description": "Read XMP metadata, change named value, add multiple array items, then save EPS with changes.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "read-xmp-metadata-eps-via-psdocument": {
+      "title": "Read XMP metadata from EPS via PsDocument",
+      "filename": "read-xmp-metadata-eps-via-psdocument.cs",
+      "description": "Read XMP metadata from EPS via PsDocument, change a named value, write updated file to output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "read-xmp-metadata-replace-named-value-add": {
+      "title": "Read XMP metadata",
+      "filename": "read-xmp-metadata-replace-named-value-add.cs",
+      "description": "Create PsDocument, read XMP metadata, replace a named value, add array items, and output EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "read-xmp-metadata-replace-named-value": {
+      "title": "Read XMP metadata",
+      "filename": "read-xmp-metadata-replace-named-value.cs",
+      "description": "Load EPS file, read XMP metadata, replace a named value with new content, save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "register-custom-xml-namespace-xmp-metadata": {
+      "title": "Register a custom XML namespace in XMP metadata",
+      "filename": "register-custom-xml-namespace-xmp-metadata.cs",
+      "description": "Load an EPS file, register a custom XML namespace in XMP metadata, and save the EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "register-custom-xmp-namespace-add-text": {
+      "title": "Register a custom XMP namespace",
+      "filename": "register-custom-xmp-namespace-add-text.cs",
+      "description": "Load an EPS file, register a custom XMP namespace, add a text property, and save updated EPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp",
+        "text"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "register-multiple-custom-namespaces-xmp-metadata": {
+      "title": "Register multiple custom namespaces in XMP metadata",
+      "filename": "register-multiple-custom-namespaces-xmp-metadata.cs",
+      "description": "Load an EPS file, register multiple custom namespaces in XMP metadata, and save the resulting EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "register-xmp-namespace-add-named-structure": {
+      "title": "Register an XMP namespace",
+      "filename": "register-xmp-namespace-add-named-structure.cs",
+      "description": "Load an EPS file, register an XMP namespace and add a named structure value, then save EPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddNamedValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "remove-xmp-metadata-entry-save-cleaned": {
+      "title": "Remove an XMP metadata entry",
+      "filename": "remove-xmp-metadata-entry-save-cleaned.cs",
+      "description": "Load an EPS file, remove an XMP metadata entry, and save the cleaned EPS to a new file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "retrieve-existing-xmp-metadata-add-two": {
+      "title": "Retrieve existing XMP metadata",
+      "filename": "retrieve-existing-xmp-metadata-add-two.cs",
+      "description": "Retrieve existing XMP metadata, add two new entries, modify one value, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "retrieve-metadata-add-entries-modify-values-save": {
+      "title": "Retrieve metadata",
+      "filename": "retrieve-metadata-add-entries-modify-values-save.cs",
+      "description": "Create PsDocument, retrieve metadata, add entries, modify values, then save updated EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "retrieve-metadata-add-entries-modify-values": {
+      "title": "Retrieve metadata",
+      "filename": "retrieve-metadata-add-entries-modify-values.cs",
+      "description": "Retrieve metadata, add entries, modify values, and save EPS document with combined updates.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "retrieve-metadata-add-xmp-entry-modify": {
+      "title": "Retrieve metadata",
+      "filename": "retrieve-metadata-add-xmp-entry-modify.cs",
+      "description": "Retrieve metadata, add new XMP entry, modify two values, then set and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpValue",
+        "AddArrayItem",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "retrieve-xmp-metadata-add-named-value-xml": {
+      "title": "Retrieve XMP metadata",
+      "filename": "retrieve-xmp-metadata-add-named-value-xml.cs",
+      "description": "Create PsDocument, retrieve XMP metadata, add a named value and an XML namespace, then save EPS with data.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "retrieve-xmp-metadata-add-named-value": {
+      "title": "Retrieve XMP metadata",
+      "filename": "retrieve-xmp-metadata-add-named-value.cs",
+      "description": "Retrieve XMP metadata, add a named value, and save the EPS document with new entry.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddNamedValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "retrieve-xmp-metadata-add-xml-namespace": {
+      "title": "Retrieve XMP metadata",
+      "filename": "retrieve-xmp-metadata-add-xml-namespace.cs",
+      "description": "Retrieve XMP metadata, add an XML namespace, then save the EPS file including custom schema.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "retrieve-xmp-metadata-extract-creation-date": {
+      "title": "Retrieve XMP metadata",
+      "filename": "retrieve-xmp-metadata-extract-creation-date.cs",
+      "description": "Retrieve XMP metadata and extract the creation date property, then save it as a CSV entry.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "retrieve-xmp-metadata-modify-multiple-values": {
+      "title": "Retrieve XMP metadata",
+      "filename": "retrieve-xmp-metadata-modify-multiple-values.cs",
+      "description": "Retrieve XMP metadata, modify multiple values, and save the EPS with changes to update information.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "retrieve-xmp-metadata-modify-value-add-xml": {
+      "title": "Retrieve XMP metadata",
+      "filename": "retrieve-xmp-metadata-modify-value-add-xml.cs",
+      "description": "Create PsDocument, retrieve XMP metadata, modify a value, add an XML namespace, then save EPS with new schema.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "retrieve-xmp-metadata-modify-value-add": {
+      "title": "Retrieve XMP metadata",
+      "filename": "retrieve-xmp-metadata-modify-value-add.cs",
+      "description": "Create PsDocument, retrieve XMP metadata, modify a value, add a named value, then save EPS with combined updates.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddNamedValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "save-eps-document-updated-xmp-metadata": {
+      "title": "Save the EPS document with updated XMP metadata to the output stream successfully",
+      "filename": "save-eps-document-updated-xmp-metadata.cs",
+      "description": "Save the EPS document with updated XMP metadata to the output stream successfully.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "save-modified-eps-file-xmp-metadata": {
+      "title": "Save the modified EPS file with new XMP metadata to disk locally",
+      "filename": "save-modified-eps-file-xmp-metadata.cs",
+      "description": "Save the modified EPS file with new XMP metadata to disk locally.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "PsSaveOptions",
+        "XmpMetadata",
+        "XmpValue"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "save-psdocument-output-stream-producing-eps": {
+      "title": "Save the PsDocument to the output stream",
+      "filename": "save-psdocument-output-stream-producing-eps.cs",
+      "description": "Save the PsDocument to the output stream, producing EPS file with new metadata.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "stream-add-array-items-multiple-xmp": {
+      "title": "From stream",
+      "filename": "stream-add-array-items-multiple-xmp.cs",
+      "description": "Create PsDocument from stream, add array items to multiple XMP arrays, save modified EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
     "stream-eps-file-create-psdocument-generate": {
       "title": "Stream for the EPS file",
       "filename": "stream-eps-file-create-psdocument-generate.cs",
@@ -194,6 +2609,94 @@
         "XmpMetadata",
         "Add",
         "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "stream-modify-xmp-metadata-adding-items": {
+      "title": "From stream",
+      "filename": "stream-modify-xmp-metadata-adding-items.cs",
+      "description": "Create PsDocument from stream, modify XMP metadata by adding items and updating named values, save EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "AddArrayItem"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "update-several-xmp-metadata-fields-save": {
+      "title": "Update several XMP metadata fields",
+      "filename": "update-several-xmp-metadata-fields-save.cs",
+      "description": "Update several XMP metadata fields and save the EPS document with updated information.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "update-xmp-author-property-save-resulting": {
+      "title": "Update its XMP author property",
+      "filename": "update-xmp-author-property-save-resulting.cs",
+      "description": "Load an EPS file, update its XMP author property, and save the resulting EPS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "update-xmp-author-title-description-properties": {
+      "title": "Update its XMP author",
+      "filename": "update-xmp-author-title-description-properties.cs",
+      "description": "Load an EPS file, update its XMP author, title and description properties, and save updated EPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "metadata",
+        "eps",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",

@@ -8,7 +8,7 @@ parent: ../AGENTS.md
 
 # AGENTS -- Conversion
 
-> **Conversion** with Aspose.Page for .NET in C# -- **288** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Conversion** with Aspose.Page for .NET in C# -- **289** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 ## Persona
 
@@ -17,35 +17,35 @@ Read the root [AGENTS.md](../AGENTS.md) first for repository-wide rules and anti
 
 ## Scope
 
-- 288 standalone `.cs` examples, stored directly in this folder.
-- API families: PostScript/EPS (234), XPS (51), XPS + PostScript/EPS (3).
-- 274 of 288 need Windows (PostScript/EPS rendering or `System.Drawing.Common`).
+- 289 standalone `.cs` examples, stored directly in this folder.
+- API families: PostScript/EPS (235), XPS (51), XPS + PostScript/EPS (3).
+- 275 of 289 need Windows (PostScript/EPS rendering or `System.Drawing.Common`).
 
 ## Namespaces used
 
-- `using System;` (288/288 files)
-- `using Aspose.Page.EPS;` (237/288 files)
-- `using System.IO;` (229/288 files)
-- `using Aspose.Page.EPS.Device;` (216/288 files)
-- `using System.Drawing;` (103/288 files)
-- `using Aspose.Page.XPS;` (54/288 files)
-- `using Aspose.Page.XPS.Presentation.Pdf;` (38/288 files)
-- `using Aspose.Page.XPS.Features.EventBasedModifications;` (28/288 files)
-- `using Aspose.Page.Drawing.Imaging;` (27/288 files)
-- `using Aspose.Page.EPS.XMP;` (17/288 files)
-- `using Aspose.Page.XPS.XpsModel;` (16/288 files)
-- `using Aspose.Page.XPS.Presentation.Image;` (14/288 files)
-- `using Aspose.Page.Drawing;` (12/288 files)
-- `using System.Drawing.Drawing2D;` (6/288 files)
-- `using System.Xml;` (3/288 files)
-- `using Aspose.Page.Drawing.Drawing2D;` (2/288 files)
-- `using System.Linq;` (2/288 files)
-- `using Aspose.Page;` (1/288 files)
-- `using System.Text;` (1/288 files)
+- `using System;` (289/289 files)
+- `using Aspose.Page.EPS;` (238/289 files)
+- `using System.IO;` (230/289 files)
+- `using Aspose.Page.EPS.Device;` (217/289 files)
+- `using System.Drawing;` (103/289 files)
+- `using Aspose.Page.XPS;` (54/289 files)
+- `using Aspose.Page.XPS.Presentation.Pdf;` (38/289 files)
+- `using Aspose.Page.Drawing.Imaging;` (28/289 files)
+- `using Aspose.Page.XPS.Features.EventBasedModifications;` (28/289 files)
+- `using Aspose.Page.EPS.XMP;` (17/289 files)
+- `using Aspose.Page.XPS.XpsModel;` (16/289 files)
+- `using Aspose.Page.XPS.Presentation.Image;` (14/289 files)
+- `using Aspose.Page.Drawing;` (12/289 files)
+- `using System.Drawing.Drawing2D;` (6/289 files)
+- `using System.Xml;` (3/289 files)
+- `using Aspose.Page.Drawing.Drawing2D;` (2/289 files)
+- `using System.Linq;` (2/289 files)
+- `using Aspose.Page;` (1/289 files)
+- `using System.Text;` (1/289 files)
 
 ## Key APIs in this category
 
-`PsDocument` (235), `PsSaveOptions` (171), `SaveImageAsEps` (154), `XpsDocument` (49), `PdfSaveOptions` (41), `CreateDirectory` (40), `ImageSaveOptions` (31), `BeforePageSavingEventHandler` (28), `PageAPI` (28), `ImageFormat` (27), `XmpMetadata` (17), `SaveAsPdf` (16)
+`PsDocument` (236), `PsSaveOptions` (171), `SaveImageAsEps` (154), `XpsDocument` (49), `PdfSaveOptions` (41), `CreateDirectory` (40), `ImageSaveOptions` (32), `BeforePageSavingEventHandler` (28), `PageAPI` (28), `ImageFormat` (28), `XmpMetadata` (17), `SaveAsPdf` (16)
 
 ## Starter example
 
@@ -103,6 +103,7 @@ class Program
 | [batch-convert-local-outline-bitmap-type3](./batch-convert-local-outline-bitmap-type3.cs) | Batch convert local outline | `PsDocument`, `CreateDirectory` | Windows |
 | [batch-convert-local-type1-pfb-files](./batch-convert-local-type1-pfb-files.cs) | Batch convert local Type1 PFB files to TTF | `PsDocument`, `CreateDirectory` | Windows |
 | [batch-convert-multiple-eps-files-pdf](./batch-convert-multiple-eps-files-pdf.cs) | Batch convert multiple EPS files to PDF by iterating through a directory | `PsDocument`, `PdfSaveOptions`, `CreateDirectory`, `SaveAsPdf` | Windows |
+| [batch-convert-multiple-ps-files-jpg](./batch-convert-multiple-ps-files-jpg.cs) | Batch convert multiple PS files to JPG while using default ImageSaveOptions con… | `PsDocument`, `ImageSaveOptions`, `ImageFormat`, `SaveAsImagesBytes` | Windows |
 | [batch-convert-multiple-ps-files-pdf](./batch-convert-multiple-ps-files-pdf.cs) | Batch convert multiple PS files to PDF while using default PdfSaveOptions confi… | `PsDocument`, `PdfSaveOptions`, `SaveAsPdf` | Windows |
 | [batch-convert-multiple-ps-files-png](./batch-convert-multiple-ps-files-png.cs) | Batch convert multiple PS files to PNG while using default ImageSaveOptions set… | `PsDocument`, `ImageSaveOptions`, `SaveAsImagesBytes` | Windows |
 | [batch-convert-multiple-xps-files-bmp](./batch-convert-multiple-xps-files-bmp.cs) | Batch convert multiple XPS files to BMP while using default ImageSaveOptions | `XpsDocument`, `BmpSaveOptions`, `CreateDirectory`, `SaveAsImage` | Any OS |
