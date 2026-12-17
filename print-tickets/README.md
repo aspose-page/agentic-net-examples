@@ -1,9 +1,9 @@
 # Print Tickets
 
-> **Print Tickets** with Aspose.Page for .NET in C# -- **25** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Print Tickets** with Aspose.Page for .NET in C# -- **28** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 - Category folder: `print-tickets/`
-- Examples: 25
+- Examples: 28
 - NuGet: `Aspose.Page 26.9.0`, target `net10.0`
 - Agent guide: [AGENTS.md](./AGENTS.md)
 
@@ -16,8 +16,10 @@
 | [Add a job input-bin feature with automatic bin selection](./add-job-input-bin-feature-automatic.cs) | Load an XPS file, add a job input-bin feature with automatic bin selection, and save updated XPS output. | Any OS |
 | [Assign a new job-level print ticket to JobPrintTicket](./assign-job-level-print-ticket-jobprintticket.cs) | Load an XPS file, assign a new job-level print ticket to JobPrintTicket, and save the XPS file. | Any OS |
 | [Attach a document-level print ticket with automatic input-bin selection](./attach-document-level-print-ticket-automatic.cs) | Load an XPS file, attach a document-level print ticket with automatic input-bin selection, and save the XPS file. | Any OS |
+| [Attach a document-level print ticket with input](./attach-document-level-print-ticket-input.cs) | Load an XPS file, attach a document-level print ticket with input and output bin features, and save XPS output. | Any OS |
 | [Attach a document-level print ticket through SetDocumentPrintTicket](./attach-document-level-print-ticket-through.cs) | Load an XPS file, attach a document-level print ticket through SetDocumentPrintTicket, and save updated XPS output. | Any OS |
 | [Clone InputBin](./clone-inputbin-inputbinoption-add-bintype-feeddirection.cs) | Load an XPS document, clone InputBin.InputBinOption, add BinType and FeedDirection properties, add to JobPrintTicket, a… | Any OS |
+| [Clone InputBin](./clone-inputbin-inputbinoption-add-bintype-property.cs) | Load an XPS file, clone InputBin.InputBinOption, add BinType property, add InputBin feature to JobPrintTicket, and save… | Any OS |
 | [Clone InputBin](./clone-inputbin-inputbinoption-add-feeddirection-property.cs) | Load an XPS document, clone InputBin.InputBinOption, add FeedDirection property, add InputBin feature to JobPrintTicket… | Any OS |
 | [Set color settings on JobPrintTicket](./color-settings-jobprintticket-add-outputbin-feature.cs) | Load an XPS document, set color settings on JobPrintTicket, then add OutputBin feature, and save XPS. | Any OS |
 | [Configure an automatically selected job input bin](./configure-automatically-selected-job-input-bin.cs) | Load an XPS file, configure an automatically selected job input bin, and save the XPS document locally. | Any OS |
@@ -33,6 +35,7 @@
 | [Set duplex mode](./duplex-mode-color-settings-jobprintticket.cs) | Load an XPS file, set duplex mode and color settings on JobPrintTicket, and save XPS. | Any OS |
 | [Set duplex mode on JobPrintTicket](./duplex-mode-jobprintticket-add-inputbin-feature.cs) | Load an XPS file, set duplex mode on JobPrintTicket, then add InputBin feature, and save XPS. | Any OS |
 | [Set duplex mode on JobPrintTicket](./duplex-mode-jobprintticket-attach-ticket.cs) | Load an XPS document, set duplex mode on JobPrintTicket, attach the ticket, and save the XPS. | Any OS |
+| [Set output color](./output-color-automatic-input-bin-selection.cs) | Load an XPS file, set output color and automatic input-bin selection in appropriate print tickets, and save XPS output. | Any OS |
 | [Set page orientation](./page-orientation-job-level-duplex-features.cs) | Load an XPS file, set page orientation and job-level duplex features at their appropriate ticket levels, and save XPS o… | Any OS |
 | [Retrieve the first document's first-page print ticket](./retrieve-first-document-s-first-page.cs) | Load an XPS file, retrieve the first document's first-page print ticket, attach it to a new XPS page, and save XPS outp… | Any OS |
 | [Retrieve page 2 print ticket via GetPagePrintTicket](./retrieve-page-2-print-ticket-via.cs) | Load an XPS document, retrieve page 2 print ticket via GetPagePrintTicket, modify its PageOrientation, reattach, and sa… | Any OS |

@@ -21,26 +21,26 @@ convert XPS, PostScript and EPS documents. In this repository:
 
 ## Repository overview
 
-**924** examples in **19** categories (as of 2026-12-14).
+**1084** examples in **19** categories (as of 2026-12-17).
 
 | Category | Examples | API families |
 |---|---|---|
 | [brushes](./brushes/AGENTS.md) | 34 | XPS 34 |
 | [clipping](./clipping/AGENTS.md) | 25 | PostScript/EPS 25 |
-| [conversion](./conversion/AGENTS.md) | 288 | PostScript/EPS 234, XPS 51, XPS + PostScript/EPS 3 |
-| [cropping](./cropping/AGENTS.md) | 16 | PostScript/EPS 16 |
-| [documents](./documents/AGENTS.md) | 44 | PostScript/EPS 42, XPS 2 |
+| [conversion](./conversion/AGENTS.md) | 289 | PostScript/EPS 235, XPS 51, XPS + PostScript/EPS 3 |
+| [cropping](./cropping/AGENTS.md) | 28 | PostScript/EPS 28 |
+| [documents](./documents/AGENTS.md) | 49 | PostScript/EPS 47, XPS 2 |
 | [gradients](./gradients/AGENTS.md) | 40 | PostScript/EPS 22, XPS 18 |
 | [graphics](./graphics/AGENTS.md) | 30 | XPS 30 |
 | [hatch-patterns](./hatch-patterns/AGENTS.md) | 33 | PostScript/EPS 33 |
 | [images](./images/AGENTS.md) | 56 | XPS 34, PostScript/EPS 22 |
 | [merging](./merging/AGENTS.md) | 108 | PostScript/EPS 90, XPS 18 |
-| [metadata](./metadata/AGENTS.md) | 11 | PostScript/EPS 10, XPS + PostScript/EPS 1 |
+| [metadata](./metadata/AGENTS.md) | 126 | PostScript/EPS 125, XPS + PostScript/EPS 1 |
 | [pages](./pages/AGENTS.md) | 29 | PostScript/EPS 19, XPS 10 |
-| [print-tickets](./print-tickets/AGENTS.md) | 25 | XPS 25 |
-| [resizing](./resizing/AGENTS.md) | 3 | PostScript/EPS 3 |
+| [print-tickets](./print-tickets/AGENTS.md) | 28 | XPS 28 |
+| [resizing](./resizing/AGENTS.md) | 26 | PostScript/EPS 26 |
 | [shapes](./shapes/AGENTS.md) | 29 | PostScript/EPS 29 |
-| [text](./text/AGENTS.md) | 69 | XPS 38, PostScript/EPS 31 |
+| [text](./text/AGENTS.md) | 70 | XPS 38, PostScript/EPS 32 |
 | [textures](./textures/AGENTS.md) | 27 | PostScript/EPS 27 |
 | [transformations](./transformations/AGENTS.md) | 28 | PostScript/EPS 24, XPS 4 |
 | [transparency](./transparency/AGENTS.md) | 29 | PostScript/EPS 15, XPS 14 |
@@ -210,7 +210,7 @@ string[] inputs = { "data/sample.ps", "data/sample.alt.ps" };
 
 ### Read inputs from the provided samples in the data folder; never embed a file's bytes in c…
 
-Read inputs from the provided samples in the data folder; never embed a file's bytes in code or write an input inline. data/sample.xps and data/sample.alt.xps are two-page XPS documents with text and shapes; data/sample.ps, data/sample.alt.ps, data/sample.eps and data/sample.alt.eps are real PostScript and EPS files; data/sample.transparent.png and data/sample.transparent.tif carry an alpha channel.
+Read inputs from the provided samples in the data folder; never embed a file's bytes in code or write an input inline. data/sample.xps and data/sample.alt.xps are two-page XPS documents with text and shapes; data/sample.ps, data/sample.alt.ps, data/sample.eps and data/sample.alt.eps are real PostScript and EPS files; data/sample.xmp.eps is an EPS that already carries XMP metadata; data/sample.transparent.png and data/sample.transparent.tif carry an alpha channel.
 
 ```csharp
 // WRONG
@@ -906,6 +906,48 @@ using Aspose.Page.Metadata;
 ```csharp
 // CORRECT
 using Aspose.Page.EPS.XMP;
+```
+
+### A task that changes, extends or reads existing XMP metadata loads data/sample.xmp.eps
+
+A task that changes, extends or reads existing XMP metadata loads data/sample.xmp.eps. It already holds dc:title, dc:description, dc:creator (an rdf:Seq array), dc:subject (an rdf:Bag array), dc:format, xmp:CreatorTool, xmp:CreateDate, xmp:ModifyDate, xmp:MetadataDate, xmpTPg:NPages and the structure xmpTPg:MaxPageSize with the named values stDim:w, stDim:h and stDim:unit. data/sample.eps has no XMP: Aspose creates a fresh block from its header comments, which holds none of the arrays or structures.
+
+```csharp
+// WRONG
+modifying xmpTPg:MaxPageSize or dc:subject in data/sample.eps; inventing a key such as xmp:Rating and then setting a named value in it
+```
+
+```csharp
+// CORRECT
+var eps = new PsDocument(input); XmpMetadata xmp = eps.GetXmpMetadata(); xmp.SetNamedValue("xmpTPg:MaxPageSize", "stDim:unit", new XmpValue("Inches")); xmp.AddArrayItem("dc:subject", new XmpValue("metadata"));
+```
+
+### SetNamedValue, SetArrayItem and AddArrayItem need the key to exist; for a key that may be…
+
+SetNamedValue, SetArrayItem and AddArrayItem need the key to exist; for a key that may be missing, check Contains first and create it with Add. A key whose prefix the metadata does not already declare (a custom one such as ex:) needs RegisterNamespaceUri before it is used, or Add throws "Unknown prefix".
+
+```csharp
+// WRONG
+xmp.Add("ex:Reviewer", ...) before RegisterNamespaceUri; xmp.SetNamedValue("my:MyStruct", ...) on a structure nobody created
+```
+
+```csharp
+// CORRECT
+if (!xmp.Contains("dc:rights")) xmp.Add("dc:rights", new XmpValue("Public domain")); xmp.RegisterNamespaceUri("ex", "http://example.com/ns/1.0/"); xmp.Add("ex:Reviewer", new XmpValue("QA"));
+```
+
+### Open the EPS through a read stream, and save it to a different path while that stream is…
+
+Open the EPS through a read stream, and save it to a different path while that stream is still open: XMP is written by PsDocument.Save(Stream) into the copy.
+
+```csharp
+// WRONG
+saving over data/sample.xmp.eps; disposing the input stream before Save; reading input.eps or another file data/ does not ship
+```
+
+```csharp
+// CORRECT
+using (var input = new FileStream("data/sample.xmp.eps", FileMode.Open, FileAccess.Read)) { var eps = new PsDocument(input); XmpMetadata xmp = eps.GetXmpMetadata(); xmp["xmp:CreatorTool"] = new XmpValue("Example"); using (var output = new FileStream("output.eps", FileMode.Create, FileAccess.Write)) { eps.Save(output); } }
 ```
 
 ## Platform and licence

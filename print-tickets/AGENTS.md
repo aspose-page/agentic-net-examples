@@ -8,7 +8,7 @@ parent: ../AGENTS.md
 
 # AGENTS -- Print Tickets
 
-> **Print Tickets** with Aspose.Page for .NET in C# -- **25** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Print Tickets** with Aspose.Page for .NET in C# -- **28** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 ## Persona
 
@@ -17,22 +17,22 @@ Read the root [AGENTS.md](../AGENTS.md) first for repository-wide rules and anti
 
 ## Scope
 
-- 25 standalone `.cs` examples, stored directly in this folder.
-- API families: XPS (25).
-- 0 of 25 need Windows (PostScript/EPS rendering or `System.Drawing.Common`).
+- 28 standalone `.cs` examples, stored directly in this folder.
+- API families: XPS (28).
+- 0 of 28 need Windows (PostScript/EPS rendering or `System.Drawing.Common`).
 
 ## Namespaces used
 
-- `using Aspose.Page.XPS;` (25/25 files)
-- `using System;` (25/25 files)
-- `using Aspose.Page.XPS.XpsMetadata;` (24/25 files)
-- `using System.Drawing;` (12/25 files)
-- `using Aspose.Page.XPS.XpsModel;` (5/25 files)
-- `using System.IO;` (4/25 files)
+- `using Aspose.Page.XPS;` (28/28 files)
+- `using System;` (28/28 files)
+- `using Aspose.Page.XPS.XpsMetadata;` (27/28 files)
+- `using System.Drawing;` (15/28 files)
+- `using Aspose.Page.XPS.XpsModel;` (5/28 files)
+- `using System.IO;` (4/28 files)
 
 ## Key APIs in this category
 
-`XpsDocument` (25), `JobPrintTicket` (16), `InputBin` (8), `JobInputBin` (7), `OutputBin` (6), `JobDuplexAllDocumentsContiguously` (5), `Duplex` (5), `IJobPrintTicketItem` (4), `JobOutputBin` (4), `AddPage` (3), `Save` (3), `PageOutputColor` (3)
+`XpsDocument` (28), `JobPrintTicket` (18), `InputBin` (11), `JobInputBin` (10), `OutputBin` (7), `JobDuplexAllDocumentsContiguously` (5), `Duplex` (5), `IJobPrintTicketItem` (4), `JobOutputBin` (4), `AddPage` (3), `Save` (3), `PageOutputColor` (3)
 
 ## Starter example
 
@@ -72,8 +72,10 @@ class Program
 | [add-job-input-bin-feature-automatic](./add-job-input-bin-feature-automatic.cs) | Add a job input-bin feature with automatic bin selection | `XpsDocument`, `JobPrintTicket`, `JobInputBin`, `InputBin` | Any OS |
 | [assign-job-level-print-ticket-jobprintticket](./assign-job-level-print-ticket-jobprintticket.cs) | Assign a new job-level print ticket to JobPrintTicket | `XpsDocument`, `IJobPrintTicketItem`, `JobPrintTicket`, `AddPage` | Any OS |
 | [attach-document-level-print-ticket-automatic](./attach-document-level-print-ticket-automatic.cs) | Attach a document-level print ticket with automatic input-bin selection | `XpsDocument`, `DocumentInputBin`, `InputBin`, `DocumentPrintTicket` | Any OS |
+| [attach-document-level-print-ticket-input](./attach-document-level-print-ticket-input.cs) | Attach a document-level print ticket with input | `XpsDocument`, `InputBin`, `JobInputBin`, `OutputBin` | Any OS |
 | [attach-document-level-print-ticket-through](./attach-document-level-print-ticket-through.cs) | Attach a document-level print ticket through SetDocumentPrintTicket | `XpsDocument`, `DocumentPrintTicket`, `IDocumentPrintTicketItem`, `Save` | Any OS |
 | [clone-inputbin-inputbinoption-add-bintype-feeddirection](./clone-inputbin-inputbinoption-add-bintype-feeddirection.cs) | Clone InputBin | `XpsDocument`, `InputBin`, `JobInputBin`, `JobPrintTicket` | Any OS |
+| [clone-inputbin-inputbinoption-add-bintype-property](./clone-inputbin-inputbinoption-add-bintype-property.cs) | Clone InputBin | `XpsDocument`, `InputBin`, `JobInputBin`, `JobPrintTicket` | Any OS |
 | [clone-inputbin-inputbinoption-add-feeddirection-property](./clone-inputbin-inputbinoption-add-feeddirection-property.cs) | Clone InputBin | `XpsDocument`, `InputBin`, `JobInputBin`, `JobPrintTicket` | Any OS |
 | [color-settings-jobprintticket-add-outputbin-feature](./color-settings-jobprintticket-add-outputbin-feature.cs) | Set color settings on JobPrintTicket | `XpsDocument`, `JobPrintTicket`, `PageOutputColor`, `JobOutputBin` | Any OS |
 | [configure-automatically-selected-job-input-bin](./configure-automatically-selected-job-input-bin.cs) | Configure an automatically selected job input bin | `XpsDocument`, `InputBin`, `JobInputBin`, `JobPrintTicket` | Any OS |
@@ -89,6 +91,7 @@ class Program
 | [duplex-mode-color-settings-jobprintticket](./duplex-mode-color-settings-jobprintticket.cs) | Set duplex mode | `XpsDocument`, `JobDuplexAllDocumentsContiguously`, `Duplex`, `PageOutputColor` | Any OS |
 | [duplex-mode-jobprintticket-add-inputbin-feature](./duplex-mode-jobprintticket-add-inputbin-feature.cs) | Set duplex mode on JobPrintTicket | `XpsDocument`, `JobDuplexAllDocumentsContiguously`, `Duplex`, `JobPrintTicket` | Any OS |
 | [duplex-mode-jobprintticket-attach-ticket](./duplex-mode-jobprintticket-attach-ticket.cs) | Set duplex mode on JobPrintTicket | `XpsDocument`, `Duplex`, `JobDuplexAllDocumentsContiguously`, `JobPrintTicket` | Any OS |
+| [output-color-automatic-input-bin-selection](./output-color-automatic-input-bin-selection.cs) | Set output color | `XpsDocument`, `JobPrintTicket`, `JobInputBin`, `InputBin` | Any OS |
 | [page-orientation-job-level-duplex-features](./page-orientation-job-level-duplex-features.cs) | Set page orientation | `XpsDocument`, `Duplex`, `JobDuplexAllDocumentsContiguously`, `JobPrintTicket` | Any OS |
 | [retrieve-first-document-s-first-page](./retrieve-first-document-s-first-page.cs) | Retrieve the first document's first-page print ticket | `XpsDocument`, `PagePrintTicket`, `AddPage`, `Save` | Any OS |
 | [retrieve-page-2-print-ticket-via](./retrieve-page-2-print-ticket-via.cs) | Retrieve page 2 print ticket via GetPagePrintTicket | `XpsDocument`, `PagePrintTicket`, `PageOrientation`, `IPagePrintTicketItem` | Any OS |

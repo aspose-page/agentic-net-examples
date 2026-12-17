@@ -4,8 +4,8 @@
   "nuget_package": "Aspose.Page",
   "nuget_version": "26.9.0",
   "tfm": "net10.0",
-  "last_updated": "2026-12-14",
-  "total_examples": 25,
+  "last_updated": "2026-12-17",
+  "total_examples": 28,
   "examples": {
     "add-both-inputbin-outputbin-features-jobprintticket": {
       "title": "Add both InputBin",
@@ -112,6 +112,27 @@
       "runs_on": "Any OS",
       "status": "verified"
     },
+    "attach-document-level-print-ticket-input": {
+      "title": "Attach a document-level print ticket with input",
+      "filename": "attach-document-level-print-ticket-input.cs",
+      "description": "Load an XPS file, attach a document-level print ticket with input and output bin features, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "InputBin",
+        "JobInputBin",
+        "OutputBin"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
     "attach-document-level-print-ticket-through": {
       "title": "Attach a document-level print ticket through SetDocumentPrintTicket",
       "filename": "attach-document-level-print-ticket-through.cs",
@@ -137,6 +158,27 @@
       "title": "Clone InputBin",
       "filename": "clone-inputbin-inputbinoption-add-bintype-feeddirection.cs",
       "description": "Load an XPS document, clone InputBin.InputBinOption, add BinType and FeedDirection properties, add to JobPrintTicket, and save XPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "InputBin",
+        "JobInputBin",
+        "JobPrintTicket"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "clone-inputbin-inputbinoption-add-bintype-property": {
+      "title": "Clone InputBin",
+      "filename": "clone-inputbin-inputbinoption-add-bintype-property.cs",
+      "description": "Load an XPS file, clone InputBin.InputBinOption, add BinType property, add InputBin feature to JobPrintTicket, and save XPS.",
       "tags": [
         "aspose-page",
         "dotnet",
@@ -464,6 +506,27 @@
         "Duplex",
         "JobDuplexAllDocumentsContiguously",
         "JobPrintTicket"
+      ],
+      "family": "XPS",
+      "runs_on": "Any OS",
+      "status": "verified"
+    },
+    "output-color-automatic-input-bin-selection": {
+      "title": "Set output color",
+      "filename": "output-color-automatic-input-bin-selection.cs",
+      "description": "Load an XPS file, set output color and automatic input-bin selection in appropriate print tickets, and save XPS output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "print-tickets",
+        "xps"
+      ],
+      "apis_used": [
+        "XpsDocument",
+        "JobPrintTicket",
+        "JobInputBin",
+        "InputBin"
       ],
       "family": "XPS",
       "runs_on": "Any OS",

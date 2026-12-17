@@ -4,8 +4,8 @@
   "nuget_package": "Aspose.Page",
   "nuget_version": "26.9.0",
   "tfm": "net10.0",
-  "last_updated": "2026-12-14",
-  "total_examples": 69,
+  "last_updated": "2026-12-17",
+  "total_examples": 70,
   "examples": {
     "add-custom-drfont-text-fill-default": {
       "title": "Add custom DrFont text",
@@ -1316,6 +1316,25 @@
         "csharp",
         "text",
         "font"
+      ],
+      "apis_used": [
+        "PsSaveOptions",
+        "PsDocument",
+        "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "linux-replace-system-drawing-fontstyle-fontstyle": {
+      "title": "On Linux",
+      "filename": "linux-replace-system-drawing-fontstyle-fontstyle.cs",
+      "description": "Create a PsDocument on Linux, replace System.Drawing.FontStyle with FontStyle, add text, and save PS file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "text"
       ],
       "apis_used": [
         "PsSaveOptions",

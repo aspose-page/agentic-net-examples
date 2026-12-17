@@ -4,9 +4,72 @@
   "nuget_package": "Aspose.Page",
   "nuget_version": "26.9.0",
   "tfm": "net10.0",
-  "last_updated": "2026-12-14",
-  "total_examples": 3,
+  "last_updated": "2026-12-17",
+  "total_examples": 26,
   "examples": {
+    "apply-size-transformation-half-width": {
+      "title": "Apply size transformation to half its width",
+      "filename": "apply-size-transformation-half-width.cs",
+      "description": "Load an EPS file, apply size transformation to half its width, and save the result.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "apply-size-transformation-increase-height-save": {
+      "title": "Apply size transformation to increase height",
+      "filename": "apply-size-transformation-increase-height-save.cs",
+      "description": "Load an EPS file, apply size transformation to increase height, and save the taller EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "create-output-stream-resize-eps-sizef": {
+      "title": "Create an output stream",
+      "filename": "create-output-stream-resize-eps-sizef.cs",
+      "description": "Create an output stream, resize EPS using SizeF in inches, and write resized EPS into the stream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "ResizeEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
     "extract-dimensions-extractepssize-save-dimensions-txt": {
       "title": "Extract its dimensions with ExtractEpsSize",
       "filename": "extract-dimensions-extractepssize-save-dimensions-txt.cs",
@@ -21,6 +84,27 @@
       "apis_used": [
         "PsDocument",
         "ExtractEpsSize"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "extract-eps-dimensions-compute-120-percent": {
+      "title": "Extract EPS dimensions",
+      "filename": "extract-eps-dimensions-compute-120-percent.cs",
+      "description": "Extract EPS dimensions, compute 120 percent scaling, apply new SizeF, and save as scaled_120.eps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -47,6 +131,371 @@
       "runs_on": "Windows",
       "status": "verified"
     },
+    "extract-eps-size-convert-dimensions-points": {
+      "title": "Extract EPS size",
+      "filename": "extract-eps-size-convert-dimensions-points.cs",
+      "description": "Extract EPS size, convert dimensions to points, increase width by 50 points, keep height unchanged, then save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "convert"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "extract-eps-size-increase-dimensions-10": {
+      "title": "Extract EPS size",
+      "filename": "extract-eps-size-increase-dimensions-10.cs",
+      "description": "Extract EPS size, increase dimensions by 10 percent, create SizeF, and save as increased_10pct.eps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-eps-calculate-dimensions-inches-based": {
+      "title": "Load EPS",
+      "filename": "load-eps-calculate-dimensions-inches-based.cs",
+      "description": "Load EPS, calculate new dimensions in inches based on 2x scaling, apply SizeF, and save result.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "load-eps-extract-dimensions-size-millimeters": {
+      "title": "Load EPS",
+      "filename": "load-eps-extract-dimensions-size-millimeters.cs",
+      "description": "Load EPS, extract dimensions, set new size in millimeters using SizeF, and save as mm_resized.eps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "resize-double-size-save-resized-eps": {
+      "title": "Resize it to double its size",
+      "filename": "resize-double-size-save-resized-eps.cs",
+      "description": "Load an EPS file, resize it to double its size, and save the resized EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "resize-eps-100-percent-percentage-method": {
+      "title": "Resize EPS to 100 percent using percentage method",
+      "filename": "resize-eps-100-percent-percentage-method.cs",
+      "description": "Resize EPS to 100 percent using percentage method and save as original_size.eps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "ResizeEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "resize-eps-150-percent-original-dimensions": {
+      "title": "Resize EPS to 150 percent of original dimensions by calculating percentages",
+      "filename": "resize-eps-150-percent-original-dimensions.cs",
+      "description": "Resize EPS to 150 percent of original dimensions by calculating percentages, then save as resized_percent.eps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "resize-eps-2-5-inches-width": {
+      "title": "Resize EPS to 2",
+      "filename": "resize-eps-2-5-inches-width.cs",
+      "description": "Resize EPS to 2.5 inches width and 3 inches height using SizeF, then save as resized_inches.eps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "ResizeEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "resize-eps-200-points-width-300": {
+      "title": "Resize EPS to 200 points width",
+      "filename": "resize-eps-200-points-width-300.cs",
+      "description": "Resize EPS to 200 points width and 300 points height using SizeF, then save as resized_points.eps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "ResizeEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "resize-eps-250-points-width-maintaining": {
+      "title": "Resize EPS to 250 points width while maintaining original height using SizeF",
+      "filename": "resize-eps-250-points-width-maintaining.cs",
+      "description": "Resize EPS to 250 points width while maintaining original height using SizeF, then save as width_fixed.eps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "resize-eps-exact-300-points-width": {
+      "title": "Resize EPS to exact 300 points width",
+      "filename": "resize-eps-exact-300-points-width.cs",
+      "description": "Resize EPS to exact 300 points width, adjust height proportionally, then write to proportional_width.eps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "resize-eps-separate-percentage-values-width": {
+      "title": "Resize EPS using separate percentage values for width",
+      "filename": "resize-eps-separate-percentage-values-width.cs",
+      "description": "Resize EPS using separate percentage values for width and height, then save as custom_percent.eps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "resize-eps-sizef-defined-inches-close": {
+      "title": "Resize EPS using SizeF defined in inches",
+      "filename": "resize-eps-sizef-defined-inches-close.cs",
+      "description": "Resize EPS using SizeF defined in inches, then close the output stream after saving the file.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "ResizeEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "resize-eps-sizef-object-dimensions-points": {
+      "title": "Resize EPS using SizeF object with dimensions in points",
+      "filename": "resize-eps-sizef-object-dimensions-points.cs",
+      "description": "Resize EPS using SizeF object with dimensions in points, then write resized EPS to a new file stream.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "ResizeEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "resize-eps-specifying-height-only-millimeters": {
+      "title": "Resize EPS by specifying new height only in millimeters",
+      "filename": "resize-eps-specifying-height-only-millimeters.cs",
+      "description": "Resize EPS by specifying new height only in millimeters, keep original width, and save as resized_height_mm.eps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "resize-eps-specifying-width-points-height": {
+      "title": "Resize EPS by specifying width in points",
+      "filename": "resize-eps-specifying-width-points-height.cs",
+      "description": "Resize EPS by specifying width in points and height as 80 percent of original, then save output.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "resize-specific-dimensions-save-dimensioned-eps": {
+      "title": "Resize it to specific dimensions",
+      "filename": "resize-specific-dimensions-save-dimensioned-eps.cs",
+      "description": "Load an EPS file, resize it to specific dimensions, and save the dimensioned EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps",
+        "resize"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "ResizeEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
     "scale-eps-factor-1-2-adjust": {
       "title": "Scale EPS by factor 1",
       "filename": "scale-eps-factor-1-2-adjust.cs",
@@ -63,6 +512,48 @@
         "PsDocument",
         "Units",
         "SaveImageAsEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "scale-eps-factor-two-original-dimensions": {
+      "title": "Scale EPS by a factor of two using original dimensions multiplication",
+      "filename": "scale-eps-factor-two-original-dimensions.cs",
+      "description": "Scale EPS by a factor of two using original dimensions multiplication, then save as doubled_size.eps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "scale-eps-three-times-original-size": {
+      "title": "Scale EPS by three times original size using multiplicative factor",
+      "filename": "scale-eps-three-times-original-size.cs",
+      "description": "Scale EPS by three times original size using multiplicative factor, apply new SizeF, and output scaled_tripled.eps.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "resizing",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "ExtractEpsSize",
+        "ResizeEps"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",

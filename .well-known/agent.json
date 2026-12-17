@@ -1,6 +1,6 @@
 {
   "name": "Aspose.Page for .NET Examples",
-  "description": "Verified C# examples for Aspose.Page for .NET 26.9.0: 924 standalone programs across 19 categories for XPS, PostScript and EPS.",
+  "description": "Verified C# examples for Aspose.Page for .NET 26.9.0: 1084 standalone programs across 19 categories for XPS, PostScript and EPS.",
   "version": "26.9.0",
   "url": "https://github.com/aspose-page/agentic-net-examples",
   "capabilities": [
@@ -22,17 +22,17 @@
     {
       "name": "Conversion",
       "folder": "conversion",
-      "examples": 288
+      "examples": 289
     },
     {
       "name": "Cropping",
       "folder": "cropping",
-      "examples": 16
+      "examples": 28
     },
     {
       "name": "Documents",
       "folder": "documents",
-      "examples": 44
+      "examples": 49
     },
     {
       "name": "Gradients",
@@ -62,7 +62,7 @@
     {
       "name": "Metadata",
       "folder": "metadata",
-      "examples": 11
+      "examples": 126
     },
     {
       "name": "Pages",
@@ -72,12 +72,12 @@
     {
       "name": "Print Tickets",
       "folder": "print-tickets",
-      "examples": 25
+      "examples": 28
     },
     {
       "name": "Resizing",
       "folder": "resizing",
-      "examples": 3
+      "examples": 26
     },
     {
       "name": "Shapes",
@@ -87,7 +87,7 @@
     {
       "name": "Text",
       "folder": "text",
-      "examples": 69
+      "examples": 70
     },
     {
       "name": "Textures",
