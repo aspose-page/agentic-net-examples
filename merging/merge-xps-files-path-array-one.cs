@@ -16,28 +16,20 @@ class Program
 {
     static void Main()
     {
-        string[] inputFiles = { "doc1.xps", "doc2.xps", "doc3.xps" };
+        // Input XPS files
+        string[] inputs = { "data/sample.xps", "data/sample.alt.xps" };
 
-        // Create simple XPS files if they do not exist
-        foreach (var path in inputFiles)
-        {
-            if (!File.Exists(path))
-            {
-                var doc = new XpsDocument();
-                doc.Save(path);
-            }
-        }
+        // Load the first XPS document
+        XpsDocument document = new XpsDocument(inputs[0]);
 
-        // Load the first document
-        var mainDoc = new XpsDocument(inputFiles[0]);
+        // Files to merge with the first document
+        string[] filesToMerge = { inputs[1] };
 
-        // Files to merge (excluding the first one)
-        string[] filesToMerge = { inputFiles[1], inputFiles[2] };
-
+        // Output merged XPS file
         string outputPath = "merged.xps";
 
-        // Merge and save the result
-        mainDoc.Merge(filesToMerge, outputPath);
+        // Perform merge
+        document.Merge(filesToMerge, outputPath);
 
         Console.WriteLine($"Saved {outputPath}");
     }

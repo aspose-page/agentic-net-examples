@@ -10,6 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,37 +18,31 @@ class Program
 {
     static void Main()
     {
-        // Create eight simple PS files
+        // Prepare eight PS files (use existing samples and copy them to temporary names)
+        string[] sourceSamples = { "data/sample.ps", "data/sample.alt.ps", "data/sample.eps", "data/sample.alt.eps" };
         string[] psFiles = new string[8];
         for (int i = 0; i < 8; i++)
         {
-            string fileName = $"ps{i + 1}.ps";
-            psFiles[i] = fileName;
-            string content = "%!PS-Adobe-3.0\n" +
-                             "/Helvetica findfont 24 scalefont setfont\n" +
-                             $"100 {100 + i * 50} moveto\n" +
-                             $"({i + 1}) show\n" +
-                             "showpage\n";
-            File.WriteAllText(fileName, content);
+            string tempPath = $"temp{i + 1}.ps";
+            string src = sourceSamples[i % sourceSamples.Length];
+            File.Copy(src, tempPath, true);
+            psFiles[i] = tempPath;
         }
 
-        // Combine the PS files into one
-        string combinedPath = "combined.ps";
-        using (var writer = new StreamWriter(combinedPath, false))
-        {
-            foreach (var path in psFiles)
-            {
-                writer.Write(File.ReadAllText(path));
-            }
-        }
+        // First document
+        PsDocument document = new PsDocument(psFiles[0]);
 
-        // Load the combined PS document
-        var document = new PsDocument(combinedPath);
+        // Files to merge (the remaining seven)
+        string[] filesForMerge = new string[7];
+        Array.Copy(psFiles, 1, filesForMerge, 0, 7);
 
-        // Save as PDF
-        string pdfPath = "merged.pdf";
-        document.SaveAsPdf(pdfPath, new PdfSaveOptions());
+        // PDF save options with suppress errors and page size
+        var options = new PdfSaveOptions(true, new Aspose.Page.Drawing.Size(595, 842));
 
-        Console.WriteLine($"Saved {pdfPath}");
+        // Merge to PDF
+        string outputPdf = "merged.pdf";
+        document.MergeToPdf(outputPdf, filesForMerge, options);
+
+        Console.WriteLine($"Saved {outputPdf}");
     }
 }
