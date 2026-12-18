@@ -7,7 +7,7 @@
   "framework": "net10.0",
   "total_examples": 1084,
   "total_categories": 19,
-  "last_updated": "2026-12-17",
+  "last_updated": "2026-12-18",
   "validation": "built and executed with a licensed Aspose.Page, and checked against its task, before publishing",
   "categories": [
     {
@@ -7185,9 +7185,9 @@
           "description": "Load a XPS file with XpsDocument, configure the documented save options, and save BMP output using image save options.",
           "apis": [
             "XpsDocument",
+            "XpsLoadOptions",
             "BmpSaveOptions",
-            "AddPage",
-            "Save"
+            "SmoothingMode"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -13469,8 +13469,7 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -13600,9 +13599,7 @@
           "description": "Merge several XPS files and save one XPS document without requesting a custom merge page size.",
           "apis": [
             "XpsDocument",
-            "CreateDirectory",
-            "AddPage",
-            "Save"
+            "Merge"
           ],
           "family": "XPS",
           "runs_on": "Any OS",

@@ -9,27 +9,25 @@
 // Source: https://docs.aspose.com/page/net/merge/eps/
 // Verified: compiled and executed successfully (licensed)
 using System;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
-using Aspose.Page.Drawing;
 
 class Program
 {
     static void Main()
     {
-        string firstFile = "data/sample.ps";
-        string[] otherFiles = new string[]
-        {
-            "data/sample.alt.ps",
-            "data/sample2.ps",
-            "data/sample.eps",
-            "data/sample.alt.eps"
-        };
-        string outputPdf = "merged.pdf";
+        string[] inputs = { "data/sample.ps", "data/sample.alt.ps", "data/sample.eps" };
+        string firstFile = inputs[0];
+        string[] otherFiles = new string[inputs.Length - 1];
+        Array.Copy(inputs, 1, otherFiles, 0, otherFiles.Length);
 
-        var options = new PdfSaveOptions(true, new Size(720, 960));
+        var options = new PdfSaveOptions(true, new Aspose.Page.Drawing.Size(720, 960));
+        string outputPdf = "merged.pdf";
 
         var document = new PsDocument(firstFile);
         document.MergeToPdf(outputPdf, otherFiles, options);
+
+        Console.WriteLine($"Saved {outputPdf}");
     }
 }

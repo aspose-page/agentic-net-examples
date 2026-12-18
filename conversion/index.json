@@ -4,7 +4,7 @@
   "nuget_package": "Aspose.Page",
   "nuget_version": "26.9.0",
   "tfm": "net10.0",
-  "last_updated": "2026-12-17",
+  "last_updated": "2026-12-18",
   "total_examples": 289,
   "examples": {
     "add-comment-document-number-page-via": {
@@ -6233,9 +6233,9 @@
       ],
       "apis_used": [
         "XpsDocument",
+        "XpsLoadOptions",
         "BmpSaveOptions",
-        "AddPage",
-        "Save"
+        "SmoothingMode"
       ],
       "family": "XPS",
       "runs_on": "Any OS",

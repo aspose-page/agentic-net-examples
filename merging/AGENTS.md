@@ -26,41 +26,39 @@ Read the root [AGENTS.md](../AGENTS.md) first for repository-wide rules and anti
 - `using System;` (108/108 files)
 - `using Aspose.Page.EPS;` (90/108 files)
 - `using Aspose.Page.EPS.Device;` (90/108 files)
-- `using System.IO;` (89/108 files)
-- `using Aspose.Page.Drawing;` (43/108 files)
+- `using System.IO;` (88/108 files)
+- `using Aspose.Page.Drawing;` (42/108 files)
 - `using System.Collections.Generic;` (25/108 files)
-- `using System.Linq;` (20/108 files)
+- `using System.Linq;` (21/108 files)
 - `using Aspose.Page.XPS;` (18/108 files)
-- `using System.Drawing;` (12/108 files)
+- `using System.Drawing;` (13/108 files)
 - `using Aspose.Page.XPS.Presentation.Pdf;` (10/108 files)
 
 ## Key APIs in this category
 
-`PdfSaveOptions` (100), `PsDocument` (90), `MergeToPdf` (79), `Add` (25), `XpsDocument` (18), `SaveAsPdf` (17), `Save` (14), `CreateDirectory` (11), `Merge` (6), `AddPage` (3), `AddRange` (1), `AddCanvas` (1)
+`PdfSaveOptions` (100), `PsDocument` (90), `MergeToPdf` (80), `Add` (25), `XpsDocument` (18), `SaveAsPdf` (16), `Save` (13), `CreateDirectory` (9), `Merge` (7), `AddPage` (2), `AddRange` (1), `AddCanvas` (1)
 
 ## Starter example
 
-The shortest verified program in this folder, [`create-pdf-two-ps-files-explicitly.cs`](./create-pdf-two-ps-files-explicitly.cs):
+The shortest verified program in this folder, [`merge-several-xps-files-save-one.cs`](./merge-several-xps-files-save-one.cs):
 
 ```csharp
 using System;
 using System.IO;
-using Aspose.Page.EPS;
-using Aspose.Page.EPS.Device;
-using Aspose.Page.Drawing;
+using Aspose.Page.XPS;
 
 class Program
 {
     static void Main()
     {
-        string psFile1 = Path.Combine("data", "sample.ps");
-        string psFile2 = Path.Combine("data", "sample.alt.ps");
-        string outputPdf = "merged.pdf";
+        string firstFile = "data/sample.xps";
+        string[] filesToMerge = { "data/sample.alt.xps" };
+        string outputFile = "merged.xps";
 
-        var document = new PsDocument(psFile1);
-        var options = new PdfSaveOptions(true, new Size(600, 800));
-        document.MergeToPdf(outputPdf, new[] { psFile2 }, options);
-        Console.WriteLine($"Saved {outputPdf}");
+        XpsDocument document = new XpsDocument(firstFile);
+        document.Merge(filesToMerge, outputFile);
+
+        Console.WriteLine($"Saved {outputFile}");
     }
 }
 ```
@@ -132,13 +130,13 @@ class Program
 | [merge-four-ps-files-pdf-custom](./merge-four-ps-files-pdf-custom.cs) | Merge four PS files into a PDF | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
 | [merge-four-ps-files-pdf-save](./merge-four-ps-files-pdf-save.cs) | Merge four PS files into a PDF | `PsDocument`, `PdfSaveOptions`, `SaveAsPdf` | Windows |
 | [merge-multiple-postscript-files-single-pdf-document-default](./merge-multiple-postscript-files-single-pdf-document-default.cs) | Merge multiple PostScript files into a single PDF document | `PsDocument`, `PdfSaveOptions`, `CreateDirectory`, `SaveAsPdf` | Windows |
-| [merge-multiple-postscript-files-single-pdf-document-providing](./merge-multiple-postscript-files-single-pdf-document-providing.cs) | Merge multiple PostScript files into a single PDF document | `PsDocument`, `PdfSaveOptions`, `CreateDirectory`, `SaveAsPdf` | Windows |
+| [merge-multiple-postscript-files-single-pdf-document-providing](./merge-multiple-postscript-files-single-pdf-document-providing.cs) | Merge multiple PostScript files into a single PDF document | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
 | [merge-multiple-postscript-files-single-pdf-document](./merge-multiple-postscript-files-single-pdf-document.cs) | Merge multiple PostScript files into a single PDF document while specifying a c… | `PsDocument`, `PdfSaveOptions`, `SaveAsPdf` | Windows |
 | [merge-multiple-postscript-files-single-pdf](./merge-multiple-postscript-files-single-pdf.cs) | Merge multiple PostScript files into a single PDF document using PdfSaveOptions… | `PsDocument`, `PdfSaveOptions`, `SaveAsPdf` | Windows |
 | [merge-multiple-xps-files-documented-xps](./merge-multiple-xps-files-documented-xps.cs) | Merge multiple XPS files using the documented XPS merge method | `XpsDocument`, `Save`, `Merge` | Any OS |
 | [merge-multiple-xps-files-single-pdf](./merge-multiple-xps-files-single-pdf.cs) | Merge multiple XPS files into a single PDF document | `XpsDocument`, `PdfSaveOptions`, `CreateDirectory`, `Save` | Any OS |
 | [merge-nine-eps-files-pdf-page](./merge-nine-eps-files-pdf-page.cs) | Merge nine EPS files into a PDF using page size of 950x1300 points | `PdfSaveOptions`, `PsDocument`, `Add`, `MergeToPdf` | Windows |
-| [merge-several-xps-files-save-one](./merge-several-xps-files-save-one.cs) | Merge several XPS files | `XpsDocument`, `CreateDirectory`, `AddPage`, `Save` | Any OS |
+| [merge-several-xps-files-save-one](./merge-several-xps-files-save-one.cs) | Merge several XPS files | `XpsDocument`, `Merge` | Any OS |
 | [merge-several-xps-files-single-pdf-document-flate](./merge-several-xps-files-single-pdf-document-flate.cs) | Merge several XPS files into a single PDF document | `XpsDocument`, `PdfSaveOptions`, `PdfTextCompression`, `AddPage` | Any OS |
 | [merge-several-xps-files-single-pdf-document-providing](./merge-several-xps-files-single-pdf-document-providing.cs) | Merge several XPS files into a single PDF document | `XpsDocument`, `PdfSaveOptions`, `Save`, `MergeToPdf` | Any OS |
 | [merge-several-xps-files-single-pdf-document](./merge-several-xps-files-single-pdf-document.cs) | Merge several XPS files into a single PDF document while specifying a custom pa… | `XpsDocument`, `PdfSaveOptions`, `Save`, `MergeToPdf` | Any OS |
