@@ -4,8 +4,8 @@
   "nuget_package": "Aspose.Page",
   "nuget_version": "26.9.0",
   "tfm": "net10.0",
-  "last_updated": "2026-12-14",
-  "total_examples": 288,
+  "last_updated": "2026-12-17",
+  "total_examples": 289,
   "examples": {
     "add-comment-document-number-page-via": {
       "title": "Add a comment document number to page via a BeforePageSavingEventHandler",
@@ -687,6 +687,28 @@
         "PdfSaveOptions",
         "CreateDirectory",
         "SaveAsPdf"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "batch-convert-multiple-ps-files-jpg": {
+      "title": "Batch convert multiple PS files to JPG while using default ImageSaveOptions configuration",
+      "filename": "batch-convert-multiple-ps-files-jpg.cs",
+      "description": "Batch convert multiple PS files to JPG while using default ImageSaveOptions configuration.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "conversion",
+        "jpg",
+        "convert"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "ImageSaveOptions",
+        "ImageFormat",
+        "SaveAsImagesBytes"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",

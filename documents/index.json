@@ -4,8 +4,8 @@
   "nuget_package": "Aspose.Page",
   "nuget_version": "26.9.0",
   "tfm": "net10.0",
-  "last_updated": "2026-12-14",
-  "total_examples": 44,
+  "last_updated": "2026-12-17",
+  "total_examples": 49,
   "examples": {
     "a3-landscape-dimensions-via-pagesize-pageconstants": {
       "title": "With A3 landscape dimensions via PageSize",
@@ -23,6 +23,48 @@
         "PsSaveFormat",
         "PageConstants",
         "Margins"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "apply-both-size-bounds-transformations-sequentially": {
+      "title": "Apply both size",
+      "filename": "apply-both-size-bounds-transformations-sequentially.cs",
+      "description": "Load an EPS file, apply both size and bounds transformations sequentially, and save.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "ResizeEps",
+        "CropEps"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "apply-size-bounds-transformations-sequentially": {
+      "title": "Apply size",
+      "filename": "apply-size-bounds-transformations-sequentially.cs",
+      "description": "Load an EPS file, apply size and bounds transformations sequentially, and save the EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "eps"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "ResizeEps",
+        "ExtractEpsBoundingBox"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -85,6 +127,53 @@
         "PsSaveOptions",
         "PsDocument",
         "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "crop-central-region-edit-xmp-metadata": {
+      "title": "Crop central region",
+      "filename": "crop-central-region-edit-xmp-metadata.cs",
+      "description": "Load an EPS file, crop central region, edit XMP metadata, and save final EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "eps",
+        "metadata",
+        "xmp",
+        "crop"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "crop-square-region-resize-save-final": {
+      "title": "Crop a square region",
+      "filename": "crop-square-region-resize-save-final.cs",
+      "description": "Load an EPS file, crop a square region, then resize it, and save the final EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "eps",
+        "crop",
+        "resize"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "Units",
+        "CropEps",
+        "ResizeEps"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -211,6 +300,29 @@
         "PageConstants",
         "PsDocument",
         "Save"
+      ],
+      "family": "PostScript/EPS",
+      "runs_on": "Windows",
+      "status": "verified"
+    },
+    "edit-both-structural-comments-xmp-metadata": {
+      "title": "Edit both structural comments",
+      "filename": "edit-both-structural-comments-xmp-metadata.cs",
+      "description": "Load an EPS file, edit both structural comments and XMP metadata, then save the EPS.",
+      "tags": [
+        "aspose-page",
+        "dotnet",
+        "csharp",
+        "documents",
+        "eps",
+        "metadata",
+        "xmp"
+      ],
+      "apis_used": [
+        "PsDocument",
+        "XmpMetadata",
+        "XmpValue",
+        "Add"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",

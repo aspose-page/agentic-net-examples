@@ -1,9 +1,9 @@
 # Conversion
 
-> **Conversion** with Aspose.Page for .NET in C# -- **288** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Conversion** with Aspose.Page for .NET in C# -- **289** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 - Category folder: `conversion/`
-- Examples: 288
+- Examples: 289
 - NuGet: `Aspose.Page 26.9.0`, target `net10.0`
 - Agent guide: [AGENTS.md](./AGENTS.md)
 
@@ -41,6 +41,7 @@
 | [Batch convert local outline](./batch-convert-local-outline-bitmap-type3.cs) | Batch convert local outline and bitmap Type3 font files to TTF and save the converted fonts. | Windows |
 | [Batch convert local Type1 PFB files to TTF](./batch-convert-local-type1-pfb-files.cs) | Batch convert local Type1 PFB files to TTF and save the converted fonts in an output directory. | Windows |
 | [Batch convert multiple EPS files to PDF by iterating through a directory](./batch-convert-multiple-eps-files-pdf.cs) | Batch convert multiple EPS files to PDF by iterating through a directory and invoking Save. | Windows |
+| [Batch convert multiple PS files to JPG while using default ImageSaveOptions configuration](./batch-convert-multiple-ps-files-jpg.cs) | Batch convert multiple PS files to JPG while using default ImageSaveOptions configuration. | Windows |
 | [Batch convert multiple PS files to PDF while using default PdfSaveOptions configuration](./batch-convert-multiple-ps-files-pdf.cs) | Batch convert multiple PS files to PDF while using default PdfSaveOptions configuration. | Windows |
 | [Batch convert multiple PS files to PNG while using default ImageSaveOptions settings](./batch-convert-multiple-ps-files-png.cs) | Batch convert multiple PS files to PNG while using default ImageSaveOptions settings. | Windows |
 | [Batch convert multiple XPS files to BMP while using default ImageSaveOptions](./batch-convert-multiple-xps-files-bmp.cs) | Batch convert multiple XPS files to BMP while using default ImageSaveOptions. | Any OS |
