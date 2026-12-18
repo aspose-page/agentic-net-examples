@@ -10,52 +10,35 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Linq;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
-using System.Drawing;
 
 class Program
 {
     static void Main()
     {
-        // Prepare sample PostScript files
-        string[] psFiles = new string[]
-        {
-            "ps1.ps",
-            "ps2.ps",
-            "ps3.ps",
-            "ps4.ps"
+        // Input PS/EPS files to merge
+        string[] inputs = {
+            "data/sample.ps",
+            "data/sample.alt.ps",
+            "data/sample.eps",
+            "data/sample.alt.eps"
         };
 
-        string psContentTemplate = "%!PS-Adobe-3.0\n%%Pages: 1\n%%BoundingBox: 0 0 200 200\nnewpath 0 0 moveto {0} {1} lineto stroke\nshowpage\n";
+        // First file and the rest to merge
+        string firstFile = inputs[0];
+        string[] otherFiles = inputs.Skip(1).ToArray();
 
-        for (int i = 0; i < psFiles.Length; i++)
-        {
-            string content = string.Format(psContentTemplate, 50 + i * 30, 50 + i * 30);
-            File.WriteAllText(psFiles[i], content);
-        }
+        // Output PDF path
+        string outputPdf = "merged.pdf";
 
-        // Merge the PS files by concatenating their streams
-        using (MemoryStream mergedStream = new MemoryStream())
-        {
-            foreach (string file in psFiles)
-            {
-                using (FileStream fs = new FileStream(file, FileMode.Open, FileAccess.Read))
-                {
-                    fs.CopyTo(mergedStream);
-                }
-            }
+        // Save options (suppress errors)
+        var pdfOptions = new PdfSaveOptions(true);
 
-            mergedStream.Position = 0;
+        // Merge PS/EPS files into a single PDF
+        new PsDocument(firstFile).MergeToPdf(outputPdf, otherFiles, pdfOptions);
 
-            // Open the merged PS document
-            PsDocument document = new PsDocument(mergedStream);
-
-            // Save as PDF
-            string outputPdf = "merged.pdf";
-            document.SaveAsPdf(outputPdf, new PdfSaveOptions());
-
-            Console.WriteLine($"Saved {outputPdf}");
-        }
+        Console.WriteLine($"Saved {outputPdf}");
     }
 }

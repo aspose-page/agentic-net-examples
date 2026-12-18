@@ -12,49 +12,28 @@ using System;
 using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
+using System.Drawing;
 
 class Program
 {
     static void Main()
     {
-        // Create simple PostScript files
-        string psFile1 = "ps1.ps";
-        string psFile2 = "ps2.ps";
-        File.WriteAllText(psFile1,
-            "%!PS-Adobe-3.0\n" +
-            "/Helvetica findfont 24 scalefont setfont\n" +
-            "100 700 moveto (Page 1) show\n" +
-            "showpage\n");
-        File.WriteAllText(psFile2,
-            "%!PS-Adobe-3.0\n" +
-            "/Helvetica findfont 24 scalefont setfont\n" +
-            "100 700 moveto (Page 2) show\n" +
-            "showpage\n");
+        // Input PostScript files (ensure they exist in the data folder)
+        string firstFile = "data/sample.ps";
+        string[] otherFiles = { "data/sample.alt.ps", "data/sample.eps" };
 
-        // Combine the PS files into a single stream
-        using (MemoryStream combinedStream = new MemoryStream())
-        {
-            foreach (string psPath in new[] { psFile1, psFile2 })
-            {
-                byte[] bytes = File.ReadAllBytes(psPath);
-                combinedStream.Write(bytes, 0, bytes.Length);
-                // Ensure a newline between files
-                combinedStream.WriteByte((byte)'\n');
-            }
-            combinedStream.Position = 0;
+        // Output PDF file
+        string outputPdf = "merged.pdf";
 
-            // Load the combined PostScript document
-            PsDocument document = new PsDocument(combinedStream);
+        // Create the first document
+        PsDocument document = new PsDocument(firstFile);
 
-            // Save as PDF with default page size
-            string outputPdf = "merged.pdf";
-            document.SaveAsPdf(outputPdf, new PdfSaveOptions());
+        // Create PDF save options with default page size
+        PdfSaveOptions options = new PdfSaveOptions();
 
-            Console.WriteLine($"Saved {outputPdf}");
-        }
+        // Merge the documents into a single PDF
+        document.MergeToPdf(outputPdf, otherFiles, options);
 
-        // Clean up temporary PS files
-        File.Delete(psFile1);
-        File.Delete(psFile2);
+        Console.WriteLine($"Saved {outputPdf}");
     }
 }

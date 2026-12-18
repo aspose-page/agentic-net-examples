@@ -9,47 +9,30 @@
 // Source: https://docs.aspose.com/page/net/what-is-ps-file/
 // Verified: compiled and executed successfully (licensed)
 using System;
+using System.Drawing;
 using System.IO;
+using System.Linq;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
-using Aspose.Page.Drawing;
 
 class Program
 {
     static void Main()
     {
-        // Prepare four simple PostScript files
-        string[] psFiles = new string[4];
-        for (int i = 0; i < 4; i++)
-        {
-            psFiles[i] = $"file{i + 1}.ps";
-            string content = "%!PS-Adobe-3.0\n" +
-                             "/Helvetica findfont 24 scalefont setfont\n" +
-                             $"{100 + i * 10} {700 - i * 20} moveto (File " + (i + 1) + ") show\n" +
-                             "showpage\n";
-            File.WriteAllText(psFiles[i], content);
-        }
+        string[] inputs = {
+            "data/sample.ps",
+            "data/sample.alt.ps",
+            "data/sample.eps",
+            "data/sample.alt.eps"
+        };
 
-        // First file is the base document
-        PsDocument document = new PsDocument(psFiles[0]);
+        string outputPath = "merged.pdf";
 
-        // Remaining files to merge
-        string[] filesForMerge = new string[] { psFiles[1], psFiles[2], psFiles[3] };
+        var options = new PdfSaveOptions(true, new Aspose.Page.Drawing.Size(1024, 768));
 
-        // Set custom page size 1024x768 points and suppress errors
-        PdfSaveOptions options = new PdfSaveOptions(true, new Size(1024, 768));
+        var firstDoc = new PsDocument(inputs[0]);
+        firstDoc.MergeToPdf(outputPath, inputs.Skip(1).ToArray(), options);
 
-        string outputPdf = "merged.pdf";
-
-        try
-        {
-            document.MergeToPdf(outputPdf, filesForMerge, options);
-            Console.WriteLine($"Saved {outputPdf}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

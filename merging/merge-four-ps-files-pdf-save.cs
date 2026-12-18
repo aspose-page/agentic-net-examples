@@ -9,7 +9,6 @@
 // Source: https://docs.aspose.com/page/net/merge/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,43 +16,20 @@ class Program
 {
     static void Main()
     {
-        string[] psFiles = { "ps1.ps", "ps2.ps", "ps3.ps", "ps4.ps" };
-        string mergedPs = "merged.ps";
+        string[] inputs = {
+            "data/sample.ps",
+            "data/sample.alt.ps",
+            "data/sample.eps",
+            "data/sample.alt.eps"
+        };
+
         string outputPdf = "merged.pdf";
 
-        // Create simple PS files
-        for (int i = 0; i < psFiles.Length; i++)
-        {
-            string content = "%!PS-Adobe-3.0\n" +
-                             "/Helvetica findfont 24 scalefont setfont\n" +
-                             $"100 {700 - i * 100} moveto (Page {i + 1}) show\n" +
-                             "showpage\n";
-            File.WriteAllText(psFiles[i], content);
-        }
+        var firstDoc = new PsDocument(inputs[0]);
+        string[] otherDocs = new string[] { inputs[1], inputs[2], inputs[3] };
+        var options = new PdfSaveOptions(true);
+        firstDoc.MergeToPdf(outputPdf, otherDocs, options);
 
-        // Concatenate PS files into one
-        using (var mergedStream = new FileStream(mergedPs, FileMode.Create, FileAccess.Write))
-        {
-            foreach (var file in psFiles)
-            {
-                using (var src = new FileStream(file, FileMode.Open, FileAccess.Read))
-                {
-                    src.CopyTo(mergedStream);
-                }
-            }
-        }
-
-        // Load merged PS and save as PDF
-        try
-        {
-            var document = new PsDocument(mergedPs);
-            document.SaveAsPdf(outputPdf, new PdfSaveOptions());
-            Console.WriteLine($"Saved {outputPdf}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+        Console.WriteLine($"Saved {outputPdf}");
     }
 }

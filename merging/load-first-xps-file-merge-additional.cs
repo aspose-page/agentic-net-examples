@@ -16,41 +16,21 @@ class Program
 {
     static void Main()
     {
-        // Prepare file paths
-        string dataDir = "data";
-        Directory.CreateDirectory(dataDir);
-
-        string firstPath = Path.Combine(dataDir, "first.xps");
-        string secondPath = Path.Combine(dataDir, "second.xps");
-        string thirdPath = Path.Combine(dataDir, "third.xps");
-        string outputPath = "merged_output.xps";
-
-        // Create simple XPS files if they do not exist
-        if (!File.Exists(firstPath))
+        try
         {
-            var doc = new XpsDocument();
-            doc.Save(firstPath);
+            string firstXps = Path.Combine("data", "sample.xps");
+            string[] filesToMerge = { Path.Combine("data", "sample.alt.xps") };
+            string outputXps = "merged.xps";
+
+            XpsDocument document = new XpsDocument(firstXps);
+            document.Merge(filesToMerge, outputXps);
+
+            Console.WriteLine($"Saved {outputXps}");
         }
-        if (!File.Exists(secondPath))
+        catch (Exception ex)
         {
-            var doc = new XpsDocument();
-            doc.Save(secondPath);
+            Console.WriteLine(ex.Message);
+            throw;
         }
-        if (!File.Exists(thirdPath))
-        {
-            var doc = new XpsDocument();
-            doc.Save(thirdPath);
-        }
-
-        // Load the first XPS document
-        var mainDoc = new XpsDocument(firstPath);
-
-        // Files to merge with the first document
-        string[] filesToMerge = new string[] { secondPath, thirdPath };
-
-        // Merge and save the result as XPS
-        mainDoc.Merge(filesToMerge, outputPath);
-
-        Console.WriteLine($"Saved {outputPath}");
     }
 }

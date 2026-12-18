@@ -9,7 +9,9 @@
 // Source: https://docs.aspose.com/page/net/merge/xps/
 // Verified: compiled and executed successfully (licensed)
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,35 +19,41 @@ class Program
 {
     static void Main()
     {
-        // Create simple PostScript content
-        string psContent = "%!PS-Adobe-3.0\n" +
-                           "newpath 0 0 moveto 200 200 lineto stroke\n" +
-                           "showpage\n";
+        // Path to the primary PS file
+        string primaryPs = "data/sample.ps";
 
-        // Prepare file names
-        string[] psFiles = new string[10];
-        for (int i = 0; i < psFiles.Length; i++)
+        // Prepare list of additional PS/EPS files to merge (total 9)
+        var additionalFiles = new List<string>
         {
-            psFiles[i] = $"ps{i + 1}.ps";
-            File.WriteAllText(psFiles[i], psContent);
+            "data/sample.alt.ps",
+            "data/sample.eps",
+            "data/sample.alt.eps",
+            "data/sample.xmp.eps",
+            "data/sample.type3.ps"
+        };
+
+        // Create extra temporary copies if needed to reach 9 files
+        int copyIndex = 1;
+        while (additionalFiles.Count < 9)
+        {
+            string source = "data/sample.ps";
+            string dest = $"temp{copyIndex}.ps";
+            File.Copy(source, dest, true);
+            additionalFiles.Add(dest);
+            copyIndex++;
         }
 
-        // Merge all PS files into one temporary file
-        string mergedPsPath = "merged.ps";
-        using (var writer = new StreamWriter(mergedPsPath, false))
-        {
-            foreach (var file in psFiles)
-            {
-                writer.Write(File.ReadAllText(file));
-            }
-        }
+        // Load the primary PS document
+        PsDocument document = new PsDocument(primaryPs);
 
-        // Load the merged PS document
-        PsDocument document = new PsDocument(mergedPsPath);
-
-        // Save as PDF
+        // Output PDF path
         string outputPdf = "merged.pdf";
-        document.SaveAsPdf(outputPdf, new PdfSaveOptions());
+
+        // Prepare PDF save options with page size
+        var pdfOptions = new PdfSaveOptions(true, new Aspose.Page.Drawing.Size(595, 842));
+
+        // Merge additional files and save as PDF
+        document.MergeToPdf(outputPdf, additionalFiles.ToArray(), pdfOptions);
 
         Console.WriteLine($"Saved {outputPdf}");
     }
