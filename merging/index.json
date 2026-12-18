@@ -235,10 +235,9 @@
         "page"
       ],
       "apis_used": [
-        "PsDocument",
         "PdfSaveOptions",
-        "CreateDirectory",
-        "SaveAsPdf"
+        "PsDocument",
+        "MergeToPdf"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -302,10 +301,9 @@
         "page"
       ],
       "apis_used": [
-        "PsDocument",
         "PdfSaveOptions",
-        "CreateDirectory",
-        "SaveAsPdf"
+        "PsDocument",
+        "MergeToPdf"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -768,8 +766,8 @@
         "page"
       ],
       "apis_used": [
-        "PsDocument",
         "PdfSaveOptions",
+        "PsDocument",
         "MergeToPdf"
       ],
       "family": "PostScript/EPS",
@@ -855,8 +853,7 @@
       "apis_used": [
         "PsDocument",
         "PdfSaveOptions",
-        "CreateDirectory",
-        "SaveAsPdf"
+        "MergeToPdf"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -1115,8 +1112,6 @@
       ],
       "apis_used": [
         "XpsDocument",
-        "CreateDirectory",
-        "Save",
         "Merge"
       ],
       "family": "XPS",
@@ -1364,7 +1359,7 @@
       "apis_used": [
         "PsDocument",
         "PdfSaveOptions",
-        "SaveAsPdf"
+        "MergeToPdf"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -1386,8 +1381,7 @@
       "apis_used": [
         "PsDocument",
         "PdfSaveOptions",
-        "CreateDirectory",
-        "SaveAsPdf"
+        "MergeToPdf"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -1430,9 +1424,9 @@
         "page"
       ],
       "apis_used": [
-        "PsDocument",
         "PdfSaveOptions",
-        "SaveAsPdf"
+        "PsDocument",
+        "MergeToPdf"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -1455,7 +1449,7 @@
       "apis_used": [
         "PsDocument",
         "PdfSaveOptions",
-        "SaveAsPdf"
+        "MergeToPdf"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -1660,7 +1654,6 @@
       ],
       "apis_used": [
         "XpsDocument",
-        "Save",
         "Merge"
       ],
       "family": "XPS",
@@ -1798,7 +1791,7 @@
       "apis_used": [
         "PsDocument",
         "PdfSaveOptions",
-        "SaveAsPdf"
+        "MergeToPdf"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -1885,7 +1878,6 @@
       ],
       "apis_used": [
         "XpsDocument",
-        "Save",
         "Merge"
       ],
       "family": "XPS",
@@ -1953,10 +1945,9 @@
         "page"
       ],
       "apis_used": [
-        "PsDocument",
         "PdfSaveOptions",
-        "CreateDirectory",
-        "SaveAsPdf"
+        "PsDocument",
+        "MergeToPdf"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -1977,7 +1968,7 @@
       "apis_used": [
         "PsDocument",
         "PdfSaveOptions",
-        "SaveAsPdf"
+        "MergeToPdf"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -1998,8 +1989,7 @@
       "apis_used": [
         "PsDocument",
         "PdfSaveOptions",
-        "CreateDirectory",
-        "SaveAsPdf"
+        "MergeToPdf"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -2020,7 +2010,8 @@
       "apis_used": [
         "PsDocument",
         "PdfSaveOptions",
-        "SaveAsPdf"
+        "Add",
+        "MergeToPdf"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -2373,9 +2364,9 @@
         "merge"
       ],
       "apis_used": [
-        "PsDocument",
         "PdfSaveOptions",
-        "SaveAsPdf"
+        "PsDocument",
+        "MergeToPdf"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -2395,8 +2386,7 @@
       "apis_used": [
         "PsDocument",
         "PdfSaveOptions",
-        "CreateDirectory",
-        "SaveAsPdf"
+        "MergeToPdf"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",

@@ -124,8 +124,8 @@
       "apis_used": [
         "PsDocument",
         "Units",
-        "CreateDirectory",
-        "ExtractEpsSize"
+        "ExtractEpsSize",
+        "ResizeEps"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",

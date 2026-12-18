@@ -28,16 +28,16 @@ Read the root [AGENTS.md](../AGENTS.md) first for repository-wide rules and anti
 - `using System.IO;` (126/126 files)
 - `using Aspose.Page.EPS.XMP;` (125/126 files)
 - `using Aspose.Page.EPS.Device;` (52/126 files)
-- `using System.Drawing;` (32/126 files)
-- `using System.Xml.Linq;` (6/126 files)
-- `using System.Collections.Generic;` (5/126 files)
-- `using System.Xml;` (3/126 files)
+- `using System.Drawing;` (37/126 files)
+- `using System.Xml.Linq;` (5/126 files)
+- `using System.Collections.Generic;` (4/126 files)
+- `using System.Xml;` (4/126 files)
 - `using Aspose.Page.XPS;` (1/126 files)
 - `using System.Reflection;` (1/126 files)
 
 ## Key APIs in this category
 
-`PsDocument` (125), `XmpMetadata` (120), `XmpValue` (112), `Add` (44), `PsSaveOptions` (32), `Save` (23), `AddArrayItem` (21), `AddNamedValue` (12), `CreateElement` (3), `CreateDirectory` (1)
+`PsDocument` (125), `XmpMetadata` (119), `XmpValue` (114), `Add` (42), `PsSaveOptions` (31), `AddArrayItem` (22), `Save` (21), `AddNamedValue` (12), `Value` (2), `CreateElement` (2)
 
 ## Starter example
 
@@ -90,7 +90,7 @@ class Program
 | [add-xmp-metadata-entries-save-eps](./add-xmp-metadata-entries-save-eps.cs) | Add new XMP metadata entries | `PsDocument`, `PsSaveOptions`, `XmpMetadata`, `XmpValue` | Windows |
 | [add-xmp-metadata-field-save-eps](./add-xmp-metadata-field-save-eps.cs) | Add a new XMP metadata field | `PsDocument`, `XmpMetadata`, `XmpValue`, `Add` | Windows |
 | [add-xmp-property-update-existing-property](./add-xmp-property-update-existing-property.cs) | Add an XMP property | `PsDocument`, `XmpMetadata`, `XmpValue`, `Add` | Windows |
-| [call-method-retrieve-xmp-metadata-export](./call-method-retrieve-xmp-metadata-export.cs) | Call method to retrieve XMP metadata | `PsDocument`, `XmpMetadata`, `CreateElement`, `Save` | Windows |
+| [call-method-retrieve-xmp-metadata-export](./call-method-retrieve-xmp-metadata-export.cs) | Call method to retrieve XMP metadata | `PsDocument`, `XmpMetadata`, `XmpValue`, `Value` | Windows |
 | [change-named-value-xmp-metadata-add](./change-named-value-xmp-metadata-add.cs) | Change a named value in XMP metadata | `PsDocument`, `XmpMetadata`, `XmpValue`, `AddArrayItem` | Windows |
 | [create-timeline-xml-file-creation-conversion](./create-timeline-xml-file-creation-conversion.cs) | Create a timeline XML file showing creation | `PsDocument`, `XmpMetadata`, `Save` | Windows |
 | [create-xml-file-listing-file-history](./create-xml-file-listing-file-history.cs) | Create an XML file listing file history events in chronological order from extr… | `PsDocument`, `XmpMetadata`, `XmpValue`, `Add` | Windows |
@@ -120,7 +120,7 @@ class Program
 | [initialize-input-stream-create-psdocument-add-xmp](./initialize-input-stream-create-psdocument-add-xmp.cs) | Initialize input stream | `PsDocument`, `PsSaveOptions`, `XmpMetadata`, `XmpValue` | Windows |
 | [initialize-input-stream-create-psdocument-add](./initialize-input-stream-create-psdocument-add.cs) | Initialize input stream | `PsDocument`, `XmpMetadata`, `XmpValue`, `Add` | Windows |
 | [initialize-input-stream-create-psdocument-change](./initialize-input-stream-create-psdocument-change.cs) | Initialize input stream | `PsDocument`, `XmpMetadata`, `XmpValue`, `Save` | Windows |
-| [initialize-input-stream-create-psdocument-modify-array](./initialize-input-stream-create-psdocument-modify-array.cs) | Initialize input stream | `PsDocument`, `PsSaveOptions`, `XmpMetadata`, `XmpValue` | Windows |
+| [initialize-input-stream-create-psdocument-modify-array](./initialize-input-stream-create-psdocument-modify-array.cs) | Initialize input stream | `PsDocument`, `XmpMetadata`, `XmpValue`, `AddArrayItem` | Windows |
 | [initialize-input-stream-create-psdocument-modify](./initialize-input-stream-create-psdocument-modify.cs) | Initialize input stream | `PsDocument`, `XmpMetadata`, `XmpValue`, `Save` | Windows |
 | [initialize-input-stream-eps-create-psdocument-change](./initialize-input-stream-eps-create-psdocument-change.cs) | Initialize input stream for EPS | `PsDocument`, `XmpMetadata`, `XmpValue`, `Save` | Windows |
 | [initialize-input-stream-eps-create-psdocument](./initialize-input-stream-eps-create-psdocument.cs) | Initialize input stream for EPS | `PsDocument`, `XmpMetadata`, `XmpValue`, `Add` | Windows |
@@ -149,7 +149,7 @@ class Program
 | [load-eps-add-xmp-metadata-entries](./load-eps-add-xmp-metadata-entries.cs) | Load EPS | `PsDocument`, `PsSaveOptions`, `XmpMetadata`, `XmpValue` | Windows |
 | [load-eps-input-stream-add-simple](./load-eps-input-stream-add-simple.cs) | Load EPS using input stream | `PsDocument`, `XmpMetadata`, `XmpValue`, `Add` | Windows |
 | [load-eps-input-stream-change-array](./load-eps-input-stream-change-array.cs) | Load EPS using input stream | `PsDocument`, `PsSaveOptions`, `XmpMetadata`, `XmpValue` | Windows |
-| [load-eps-input-stream-retrieve-xmp](./load-eps-input-stream-retrieve-xmp.cs) | Load an EPS input stream | `PsDocument`, `XmpMetadata`, `Add` | Windows |
+| [load-eps-input-stream-retrieve-xmp](./load-eps-input-stream-retrieve-xmp.cs) | Load an EPS input stream | `PsDocument`, `XmpMetadata` | Windows |
 | [load-eps-modify-four-simple-xmp](./load-eps-modify-four-simple-xmp.cs) | Load EPS | `PsDocument`, `PsSaveOptions`, `XmpMetadata`, `XmpValue` | Windows |
 | [load-eps-modify-several-xmp-metadata](./load-eps-modify-several-xmp-metadata.cs) | Load EPS | `PsDocument`, `XmpMetadata`, `XmpValue`, `Add` | Windows |
 | [load-eps-retrieve-metadata-add-entries](./load-eps-retrieve-metadata-add-entries.cs) | Load EPS | `PsDocument`, `PsSaveOptions`, `XmpMetadata`, `XmpValue` | Windows |
@@ -198,10 +198,10 @@ class Program
 | [save-modified-eps-file-xmp-metadata](./save-modified-eps-file-xmp-metadata.cs) | Save the modified EPS file with new XMP metadata to disk locally | `PsDocument`, `PsSaveOptions`, `XmpMetadata`, `XmpValue` | Windows |
 | [save-psdocument-output-stream-producing-eps](./save-psdocument-output-stream-producing-eps.cs) | Save the PsDocument to the output stream | `PsDocument`, `XmpMetadata`, `XmpValue`, `Add` | Windows |
 | [stream-add-array-items-multiple-xmp](./stream-add-array-items-multiple-xmp.cs) | From stream | `PsDocument`, `XmpMetadata`, `XmpValue`, `AddArrayItem` | Windows |
-| [stream-eps-file-create-psdocument-generate](./stream-eps-file-create-psdocument-generate.cs) | Stream for the EPS file | `PsDocument`, `XmpMetadata`, `Add`, `Save` | Windows |
+| [stream-eps-file-create-psdocument-generate](./stream-eps-file-create-psdocument-generate.cs) | Stream for the EPS file | `PsDocument`, `XmpMetadata`, `XmpValue`, `Value` | Windows |
 | [stream-modify-xmp-metadata-adding-items](./stream-modify-xmp-metadata-adding-items.cs) | From stream | `PsDocument`, `XmpMetadata`, `XmpValue`, `AddArrayItem` | Windows |
 | [update-several-xmp-metadata-fields-save](./update-several-xmp-metadata-fields-save.cs) | Update several XMP metadata fields | `PsDocument`, `XmpMetadata`, `XmpValue`, `Add` | Windows |
 | [update-xmp-author-property-save-resulting](./update-xmp-author-property-save-resulting.cs) | Update its XMP author property | `PsDocument`, `XmpMetadata`, `XmpValue`, `Add` | Windows |
 | [update-xmp-author-title-description-properties](./update-xmp-author-title-description-properties.cs) | Update its XMP author | `PsDocument`, `XmpMetadata`, `XmpValue`, `Add` | Windows |
 | [write-both-creation-conversion-dates-file](./write-both-creation-conversion-dates-file.cs) | Write both creation | `Save` | Windows |
-| [write-extracted-metadata-property-values-xmp](./write-extracted-metadata-property-values-xmp.cs) | Write extracted metadata property values from XMP XML to a plain text file | `PsDocument`, `XmpMetadata`, `CreateDirectory`, `Add` | Windows |
+| [write-extracted-metadata-property-values-xmp](./write-extracted-metadata-property-values-xmp.cs) | Write extracted metadata property values from XMP XML to a plain text file | `PsDocument`, `Add` | Windows |
