@@ -16,42 +16,24 @@ class Program
 {
     static void Main()
     {
-        string inputPath = "input.eps";
+        string inputPath = "data/sample.eps";
         string outputPath = "output.eps";
 
-        // Ensure an EPS file exists
-        if (!File.Exists(inputPath))
-        {
-            string[] defaultContent = new string[]
-            {
-                "%!PS-Adobe-3.0 EPSF-3.0",
-                "%%BoundingBox: 0 0 100 100",
-                "%%Creator: Example",
-                "%%Title: Sample EPS",
-                "%%EndComments",
-                "newpath 0 0 moveto 100 0 lineto 100 100 lineto 0 100 lineto closepath stroke",
-                "%%EOF"
-            };
-            File.WriteAllLines(inputPath, defaultContent);
-        }
+        // Load EPS with Aspose.Page to ensure it's a valid EPS document
+        var document = new PsDocument(inputPath);
 
-        // Load the EPS using Aspose.Page (demonstration of loading)
-        PsDocument document = new PsDocument(inputPath);
-        // No modifications via Aspose.Page API for structural comments
-
-        // Read all lines, insert revision comment after the Title line
+        // Read the EPS file as text
         string[] lines = File.ReadAllLines(inputPath);
-        using (var writer = new StreamWriter(outputPath, false))
-        {
-            for (int i = 0; i < lines.Length; i++)
-            {
-                writer.WriteLine(lines[i]);
-                if (lines[i].StartsWith("%%Title:", StringComparison.OrdinalIgnoreCase))
-                {
-                    writer.WriteLine("%%Revision: 1");
-                }
-            }
-        }
+        // Find the index after the first line (usually the header) to insert the revision comment
+        int insertIndex = 1;
+        // Insert the revision structural comment
+        string revisionComment = "%%Revision: 2";
+        var updatedLines = new string[lines.Length + 1];
+        Array.Copy(lines, 0, updatedLines, 0, insertIndex);
+        updatedLines[insertIndex] = revisionComment;
+        Array.Copy(lines, insertIndex, updatedLines, insertIndex + 1, lines.Length - insertIndex);
+        // Write the modified EPS to the output file
+        File.WriteAllLines(outputPath, updatedLines);
 
         Console.WriteLine($"Saved {outputPath}");
     }
