@@ -21,7 +21,7 @@ convert XPS, PostScript and EPS documents. In this repository:
 
 ## Repository overview
 
-**1084** examples in **19** categories (as of 2026-12-17).
+**1084** examples in **19** categories (as of 2026-12-18).
 
 | Category | Examples | API families |
 |---|---|---|
