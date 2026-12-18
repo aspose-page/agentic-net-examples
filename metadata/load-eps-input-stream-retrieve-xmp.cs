@@ -10,7 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
-using System.Collections.Generic;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.XMP;
 
@@ -18,55 +18,33 @@ class Program
 {
     static void Main()
     {
-        string epsPath = "sample.eps";
-        if (!File.Exists(epsPath))
-        {
-            string[] epsContent = new string[]
-            {
-                "%!PS-Adobe-3.0 EPSF-3.0",
-                "%%Creator: SampleCreator",
-                "%%Title: Sample EPS",
-                "%%CreationDate: D:20231118000000",
-                "%%BoundingBox: 0 0 100 100",
-                "%%EndComments",
-                "newpath",
-                "0 0 moveto",
-                "100 0 lineto",
-                "100 100 lineto",
-                "0 100 lineto",
-                "closepath",
-                "stroke",
-                "showpage",
-                "%%EOF"
-            };
-            File.WriteAllLines(epsPath, epsContent);
-        }
+        string inputPath = Path.Combine("data", "sample.xmp.eps");
+        string reportPath = "xmp_report.txt";
 
-        using (FileStream psStream = new FileStream(epsPath, FileMode.Open, FileAccess.Read))
+        using (FileStream input = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
         {
-            PsDocument document = new PsDocument(psStream);
+            PsDocument document = new PsDocument(input);
             XmpMetadata xmp = document.GetXmpMetadata();
 
-            List<string> lines = new List<string>();
-            foreach (string key in xmp.Keys)
+            using (StreamWriter writer = new StreamWriter(reportPath))
             {
-                var value = xmp[key];
-                string valueString;
-                try
+                foreach (string key in xmp.Keys)
                 {
-                    // Attempt to get a readable string representation
-                    valueString = value.ToStringValue();
+                    var value = xmp[key];
+                    string line;
+                    if (value == null)
+                    {
+                        line = $"{key}=null";
+                    }
+                    else
+                    {
+                        line = $"{key}={value.ToStringValue()}";
+                    }
+                    writer.WriteLine(line);
                 }
-                catch
-                {
-                    valueString = value.ToString();
-                }
-                lines.Add($"{key}: {valueString}");
             }
-
-            string reportPath = "xmp_report.txt";
-            File.WriteAllLines(reportPath, lines);
-            Console.WriteLine($"Saved {reportPath}");
         }
+
+        Console.WriteLine($"Saved {reportPath}");
     }
 }
