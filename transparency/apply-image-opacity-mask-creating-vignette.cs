@@ -10,7 +10,6 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.Drawing;
-using System.IO;
 using Aspose.Page.XPS;
 using Aspose.Page.XPS.XpsModel;
 
@@ -18,44 +17,35 @@ class Program
 {
     static void Main()
     {
-        string inputPath = "input.xps";
-        if (!File.Exists(inputPath))
-        {
-            var tempDoc = new XpsDocument();
-            var tempPage = tempDoc.Page;
-            tempPage.Width = 600;
-            tempPage.Height = 800;
-
-            var bgGeom = tempDoc.Utils.CreateRectangle(new RectangleF(0, 0, tempPage.Width, tempPage.Height));
-            var bgPath = tempDoc.AddPath(bgGeom);
-            // Background fill can be set here if needed
-
-            tempDoc.Save(inputPath);
-        }
-
-        var document = new XpsDocument(inputPath);
-        var page = document.Page;
-        page.Width = 600;
-        page.Height = 800;
-
-        // Create an ellipse geometry and path
-        var ellipseGeom = document.Utils.CreateEllipse(new PointF(300, 400), 250, 250);
-        var ellipsePath = document.AddPath(ellipseGeom);
-
-        // Fill the ellipse with a solid color (e.g., white) so the opacity mask is visible
-        var solidBrush = document.CreateSolidColorBrush(Color.White);
-        ellipsePath.Fill = solidBrush;
-
-        // Create an image path that will be used as the opacity mask
-        var maskPath = document.Utils.CreateImage(
-            "data/sample.png",
-            new RectangleF(0, 0, page.Width, page.Height),
-            ImageMode.FitToBox);
-
-        // Apply the image's fill (which is an image brush) as the opacity mask
-        ellipsePath.OpacityMask = maskPath.Fill;
-
+        string inputPath = "data/sample.xps";
+        string maskImagePath = "data/sample.transparent.png";
         string outputPath = "output.xps";
+
+        // Load the XPS document
+        var document = new XpsDocument(inputPath);
+        // Select the first page (1‑based)
+        var page = document.SelectActivePage(1);
+
+        // Create a rectangle geometry covering the whole page
+        var rect = new RectangleF(0, 0, page.Width, page.Height);
+        var rectGeometry = document.Utils.CreateRectangle(rect);
+
+        // Create a canvas and add the rectangle path
+        var canvas = document.AddCanvas();
+        var path = canvas.AddPath(rectGeometry);
+
+        // Fill the path with a solid color (white)
+        path.Fill = document.CreateSolidColorBrush(Color.White);
+
+        // Create an image brush from the mask image
+        var viewbox = new RectangleF(0, 0, page.Width, page.Height);
+        var viewport = new RectangleF(0, 0, page.Width, page.Height);
+        var imageBrush = document.CreateImageBrush(maskImagePath, viewbox, viewport);
+
+        // Apply the image brush as an opacity mask to create a vignette effect
+        path.OpacityMask = imageBrush;
+
+        // Save the modified XPS document
         document.Save(outputPath);
         Console.WriteLine($"Saved {outputPath}");
     }
