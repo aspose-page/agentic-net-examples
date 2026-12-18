@@ -83,9 +83,9 @@
       ],
       "apis_used": [
         "XpsDocument",
-        "IJobPrintTicketItem",
         "JobPrintTicket",
-        "AddPage"
+        "IJobPrintTicketItem",
+        "JobInputBin"
       ],
       "family": "XPS",
       "runs_on": "Any OS",

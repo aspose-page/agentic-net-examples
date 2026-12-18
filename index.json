@@ -1575,7 +1575,6 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
             "SaveAsPdf"
           ],
           "family": "PostScript/EPS",
@@ -1768,7 +1767,7 @@
             "PsDocument",
             "ImageSaveOptions",
             "ImageFormat",
-            "CreateDirectory"
+            "SaveAsImagesBytes"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -1889,7 +1888,6 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
             "SaveAsPdf"
           ],
           "family": "PostScript/EPS",
@@ -2159,8 +2157,7 @@
           "apis": [
             "XpsDocument",
             "BmpSaveOptions",
-            "Save",
-            "SaveAsImageBytes"
+            "SaveAsImage"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -2621,8 +2618,8 @@
           "title": "Convert an EMF image located in a nested folder to EPS",
           "description": "Convert an EMF image located in a nested folder to EPS and store result in a sibling directory.",
           "apis": [
-            "PsDocument",
             "PsSaveOptions",
+            "PsDocument",
             "CreateDirectory",
             "SaveImageAsEps"
           ],
@@ -3132,8 +3129,8 @@
           "title": "Convert a PNG image file to EPS using string paths for input",
           "description": "Convert a PNG image file to EPS using string paths for input and output.",
           "apis": [
-            "PsDocument",
             "PsSaveOptions",
+            "PsDocument",
             "SaveImageAsEps"
           ],
           "family": "PostScript/EPS",
@@ -3324,7 +3321,6 @@
           "description": "Convert a Type3 font using C# .NET API and save the resulting TTF into a directory called 'ConvertedFonts'.",
           "apis": [
             "PsDocument",
-            "PsDocumentException",
             "CreateDirectory"
           ],
           "family": "PostScript/EPS",
@@ -3629,8 +3625,8 @@
           "title": "Create input FileStream for GIF",
           "description": "Create input FileStream for GIF and output FileStream for EPS, then perform conversion using default PsSaveOptions.",
           "apis": [
-            "PsDocument",
             "PsSaveOptions",
+            "PsDocument",
             "SaveImageAsEps"
           ],
           "family": "PostScript/EPS",
@@ -4106,8 +4102,7 @@
           "apis": [
             "PsDocument",
             "ImageSaveOptions",
-            "ImageFormat",
-            "CreateDirectory"
+            "SaveAsImage"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -4148,7 +4143,8 @@
           "apis": [
             "PsDocument",
             "ImageSaveOptions",
-            "SaveAsImage"
+            "ImageFormat",
+            "SaveAsImagesBytes"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -4511,7 +4507,7 @@
             "PsDocument",
             "ImageSaveOptions",
             "ImageFormat",
-            "SaveAsImage"
+            "SaveAsImagesBytes"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -4779,8 +4775,8 @@
           "title": "Load a GIF image",
           "description": "Load a GIF image, convert it with default PsSaveOptions, and save the EPS file.",
           "apis": [
-            "PsSaveOptions",
             "PsDocument",
+            "PsSaveOptions",
             "SaveImageAsEps"
           ],
           "family": "PostScript/EPS",
@@ -5045,7 +5041,7 @@
             "PsDocument",
             "ImageSaveOptions",
             "ImageFormat",
-            "CreateDirectory"
+            "SaveAsImagesBytes"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -5108,8 +5104,8 @@
           "title": "Load a PNG bitmap",
           "description": "Load a PNG bitmap, convert its image content to EPS, and save the EPS output stream.",
           "apis": [
-            "PsSaveOptions",
             "PsDocument",
+            "PsSaveOptions",
             "SaveImageAsEps"
           ],
           "family": "PostScript/EPS",
@@ -5577,7 +5573,6 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
-            "CreateDirectory",
             "SaveImageAsEps"
           ],
           "family": "PostScript/EPS",
@@ -5904,7 +5899,7 @@
             "PsDocument",
             "ImageSaveOptions",
             "ImageFormat",
-            "CreateDirectory"
+            "SaveAsImage"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -5964,7 +5959,7 @@
             "PsDocument",
             "ImageSaveOptions",
             "ImageFormat",
-            "SaveAsImage"
+            "SmoothingMode"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -5985,7 +5980,7 @@
             "PsDocument",
             "ImageSaveOptions",
             "ImageFormat",
-            "SaveAsImagesBytes"
+            "CreateDirectory"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -6027,7 +6022,7 @@
             "PsDocument",
             "ImageSaveOptions",
             "ImageFormat",
-            "SaveAsImagesBytes"
+            "SaveAsImage"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -6047,10 +6042,9 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
             "SaveAsPdf"
           ],
-          "family": "XPS + PostScript/EPS",
+          "family": "PostScript/EPS",
           "runs_on": "Windows",
           "tags": [
             "aspose-page",
@@ -6088,6 +6082,7 @@
           "apis": [
             "PsDocument",
             "ImageSaveOptions",
+            "CreateDirectory",
             "SaveAsImage"
           ],
           "family": "PostScript/EPS",
@@ -6894,7 +6889,7 @@
             "PsDocument",
             "ImageSaveOptions",
             "ImageFormat",
-            "SaveAsImage"
+            "SaveAsImagesBytes"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -6912,8 +6907,8 @@
           "title": "Specify a portrait PDF page size in save options",
           "description": "Load an EPS file, specify a portrait PDF page size in save options, and save the PDF output.",
           "apis": [
-            "PsDocument",
             "PdfSaveOptions",
+            "PsDocument",
             "SaveAsPdf"
           ],
           "family": "PostScript/EPS",
@@ -7851,7 +7846,6 @@
           "apis": [
             "PsDocument",
             "ExtractEpsBoundingBox",
-            "Create",
             "CropEps"
           ],
           "family": "PostScript/EPS",
@@ -12349,10 +12343,9 @@
           "title": "Combine six PS files into a PDF using default page size without custom settings",
           "description": "Combine six PS files into a PDF using default page size without custom settings.",
           "apis": [
-            "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "PsDocument",
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -12411,10 +12404,9 @@
           "title": "Convert an array of PostScript files to a single PDF document using PdfSaveOptions with cu",
           "description": "Convert an array of PostScript files to a single PDF document using PdfSaveOptions with custom page size defined.",
           "apis": [
-            "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "PsDocument",
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -12858,8 +12850,8 @@
           "title": "Generate a PDF by merging four PS files",
           "description": "Generate a PDF by merging four PS files, specifying custom page size of 1024x768 points.",
           "apis": [
-            "PsDocument",
             "PdfSaveOptions",
+            "PsDocument",
             "MergeToPdf"
           ],
           "family": "PostScript/EPS",
@@ -12941,8 +12933,7 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -13188,8 +13179,6 @@
           "description": "Load the first XPS file, merge additional XPS files while retaining their source page dimensions, and save XPS output.",
           "apis": [
             "XpsDocument",
-            "CreateDirectory",
-            "Save",
             "Merge"
           ],
           "family": "XPS",
@@ -13427,7 +13416,7 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "SaveAsPdf"
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -13447,8 +13436,7 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -13488,9 +13476,9 @@
           "title": "Merge multiple PostScript files into a single PDF document while specifying a custom page",
           "description": "Merge multiple PostScript files into a single PDF document while specifying a custom page size in PdfSaveOptions.",
           "apis": [
-            "PsDocument",
             "PdfSaveOptions",
-            "SaveAsPdf"
+            "PsDocument",
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -13512,7 +13500,7 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "SaveAsPdf"
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -13710,7 +13698,6 @@
           "description": "Merge several XPS files into a single XPS document, providing an array of XPS file paths for merging.",
           "apis": [
             "XpsDocument",
-            "Save",
             "Merge"
           ],
           "family": "XPS",
@@ -13841,7 +13828,7 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "SaveAsPdf"
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -13924,7 +13911,6 @@
           "description": "Merge XPS files from a path array into one XPS output file, retaining the source page dimensions.",
           "apis": [
             "XpsDocument",
-            "Save",
             "Merge"
           ],
           "family": "XPS",
@@ -13988,10 +13974,9 @@
           "title": "Provide PostScript file paths",
           "description": "Provide PostScript file paths, merge them into a PDF document using PdfSaveOptions with custom page size.",
           "apis": [
-            "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "PsDocument",
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -14013,7 +13998,7 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "SaveAsPdf"
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -14033,8 +14018,7 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -14054,7 +14038,8 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "SaveAsPdf"
+            "Add",
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -14391,9 +14376,9 @@
           "title": "Use PsDocument to open a PS file",
           "description": "Use PsDocument to open a PS file, merge four PS files from a string array, and save PDF.",
           "apis": [
-            "PsDocument",
             "PdfSaveOptions",
-            "SaveAsPdf"
+            "PsDocument",
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -14413,8 +14398,7 @@
           "apis": [
             "PsDocument",
             "PdfSaveOptions",
-            "CreateDirectory",
-            "SaveAsPdf"
+            "MergeToPdf"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -14670,8 +14654,8 @@
           "apis": [
             "PsDocument",
             "XmpMetadata",
-            "CreateElement",
-            "Save"
+            "XmpValue",
+            "Value"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -15287,9 +15271,9 @@
           "description": "Initialize input stream, create PsDocument, modify array items, add simple XMP properties, then save EPS.",
           "apis": [
             "PsDocument",
-            "PsSaveOptions",
             "XmpMetadata",
-            "XmpValue"
+            "XmpValue",
+            "AddArrayItem"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -15889,8 +15873,7 @@
           "description": "Load an EPS input stream, retrieve XMP property values, and save those values in a local text report.",
           "apis": [
             "PsDocument",
-            "XmpMetadata",
-            "Add"
+            "XmpMetadata"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -16909,8 +16892,8 @@
           "apis": [
             "PsDocument",
             "XmpMetadata",
-            "Add",
-            "Save"
+            "XmpValue",
+            "Value"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -17028,8 +17011,6 @@
           "description": "Write extracted metadata property values from XMP XML to a plain text file.",
           "apis": [
             "PsDocument",
-            "XmpMetadata",
-            "CreateDirectory",
             "Add"
           ],
           "family": "PostScript/EPS",
@@ -17667,9 +17648,9 @@
           "description": "Load an XPS file, assign a new job-level print ticket to JobPrintTicket, and save the XPS file.",
           "apis": [
             "XpsDocument",
-            "IJobPrintTicketItem",
             "JobPrintTicket",
-            "AddPage"
+            "IJobPrintTicketItem",
+            "JobInputBin"
           ],
           "family": "XPS",
           "runs_on": "Any OS",
@@ -18278,8 +18259,8 @@
           "apis": [
             "PsDocument",
             "Units",
-            "CreateDirectory",
-            "ExtractEpsSize"
+            "ExtractEpsSize",
+            "ResizeEps"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",
@@ -21974,8 +21955,8 @@
           "description": "Load an XPS document, apply an image opacity mask creating a vignette effect on a path, then save.",
           "apis": [
             "XpsDocument",
-            "ImageMode",
             "CreateRectangle",
+            "AddCanvas",
             "AddPath"
           ],
           "family": "XPS",
@@ -22321,8 +22302,8 @@
           "apis": [
             "PsSaveOptions",
             "PsDocument",
-            "AddEllipse",
-            "Save"
+            "GradientBrush",
+            "AddEllipse"
           ],
           "family": "PostScript/EPS",
           "runs_on": "Windows",

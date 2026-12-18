@@ -261,8 +261,8 @@
       "apis_used": [
         "PsDocument",
         "XmpMetadata",
-        "CreateElement",
-        "Save"
+        "XmpValue",
+        "Value"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -908,9 +908,9 @@
       ],
       "apis_used": [
         "PsDocument",
-        "PsSaveOptions",
         "XmpMetadata",
-        "XmpValue"
+        "XmpValue",
+        "AddArrayItem"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -1540,8 +1540,7 @@
       ],
       "apis_used": [
         "PsDocument",
-        "XmpMetadata",
-        "Add"
+        "XmpMetadata"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -2607,8 +2606,8 @@
       "apis_used": [
         "PsDocument",
         "XmpMetadata",
-        "Add",
-        "Save"
+        "XmpValue",
+        "Value"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -2733,8 +2732,6 @@
       ],
       "apis_used": [
         "PsDocument",
-        "XmpMetadata",
-        "CreateDirectory",
         "Add"
       ],
       "family": "PostScript/EPS",

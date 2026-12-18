@@ -532,7 +532,6 @@
       "apis_used": [
         "PsDocument",
         "ExtractEpsBoundingBox",
-        "Create",
         "CropEps"
       ],
       "family": "PostScript/EPS",

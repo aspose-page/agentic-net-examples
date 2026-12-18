@@ -25,8 +25,8 @@ Read the root [AGENTS.md](../AGENTS.md) first for repository-wide rules and anti
 
 - `using Aspose.Page.EPS;` (28/28 files)
 - `using System;` (28/28 files)
-- `using System.IO;` (20/28 files)
-- `using Aspose.Page.EPS.Device;` (15/28 files)
+- `using System.IO;` (18/28 files)
+- `using Aspose.Page.EPS.Device;` (17/28 files)
 - `using System.Drawing;` (9/28 files)
 - `using Aspose.Page;` (4/28 files)
 - `using Aspose.Page.EPS.XMP;` (3/28 files)
@@ -34,38 +34,37 @@ Read the root [AGENTS.md](../AGENTS.md) first for repository-wide rules and anti
 
 ## Key APIs in this category
 
-`PsDocument` (28), `CropEps` (22), `ExtractEpsBoundingBox` (20), `PsSaveOptions` (4), `Units` (4), `ExtractEpsSize` (4), `XmpMetadata` (3), `XmpValue` (3), `SaveImageAsEps` (3), `PsSaveFormat` (2), `Save` (1), `Create` (1)
+`PsDocument` (28), `CropEps` (22), `ExtractEpsBoundingBox` (20), `PsSaveOptions` (4), `Units` (4), `ExtractEpsSize` (4), `XmpMetadata` (3), `XmpValue` (3), `SaveImageAsEps` (3), `PsSaveFormat` (2), `Save` (1), `Add` (1)
 
 ## Starter example
 
-The shortest verified program in this folder, [`crop-region-save-cropped-eps-document.cs`](./crop-region-save-cropped-eps-document.cs):
+The shortest verified program in this folder, [`initialize-psdocument-apply-cropeps-bounding-box.cs`](./initialize-psdocument-apply-cropeps-bounding-box.cs):
 
 ```csharp
 using System;
 using System.IO;
 using Aspose.Page.EPS;
-using Aspose.Page.EPS.Device;
 
 class Program
 {
     static void Main()
     {
-        string originalPath = "original.eps";
-        string croppedPath = "cropped.eps";
+        string inputPath = Path.Combine("data", "sample.eps");
+        string outputPath = "cleaned.eps";
 
-        // Create a simple EPS document
-        var createOptions = new PsSaveOptions();
-        createOptions.SaveFormat = PsSaveFormat.EPS;
-        var creator = new PsDocument(originalPath, createOptions);
-        creator.Save();
+        // Load the EPS document
+        PsDocument psDoc = new PsDocument(inputPath);
 
-        // Load the EPS document and crop it
-        var document = new PsDocument(originalPath);
-        // Crop rectangle: left, bottom, right, top (example values)
-        float[] cropRect = new float[] { 0f, 0f, 200f, 200f };
-        document.CropEps(croppedPath, cropRect);
+        // Get the bounding box of the EPS content
+        int[] bbox = psDoc.ExtractEpsBoundingBox(); // [llx, lly, urx, ury]
 
-        Console.WriteLine($"Saved {croppedPath}");
+        // Prepare crop box as Single[]
+        Single[] cropBox = new Single[] { bbox[0], bbox[1], bbox[2], bbox[3] };
+
+        // Crop the EPS and save the cleaned file
+        psDoc.CropEps(outputPath, cropBox);
+
+        Console.WriteLine($"Saved {outputPath}");
     }
 }
 ```
@@ -98,7 +97,7 @@ class Program
 | [initialize-psdocument-eps-file-extract-bounding](./initialize-psdocument-eps-file-extract-bounding.cs) | Initialize a PsDocument with the EPS file | `PsDocument`, `ExtractEpsBoundingBox`, `CropEps` | Windows |
 | [initialize-psdocument-extract-bounding-box-apply](./initialize-psdocument-extract-bounding-box-apply.cs) | Initialize PsDocument | `PsDocument`, `ExtractEpsBoundingBox`, `CropEps` | Windows |
 | [load-eps-apply-cropeps-bounding-box](./load-eps-apply-cropeps-bounding-box.cs) | Load EPS | `PsDocument`, `ExtractEpsBoundingBox`, `CropEps` | Windows |
-| [load-eps-define-bounding-box-isolating](./load-eps-define-bounding-box-isolating.cs) | Load EPS | `PsDocument`, `ExtractEpsBoundingBox`, `Create`, `CropEps` | Windows |
+| [load-eps-define-bounding-box-isolating](./load-eps-define-bounding-box-isolating.cs) | Load EPS | `PsDocument`, `ExtractEpsBoundingBox`, `CropEps` | Windows |
 | [load-eps-extract-bounding-box-shift](./load-eps-extract-bounding-box-shift.cs) | Load EPS | `PsDocument`, `ExtractEpsBoundingBox`, `CropEps` | Windows |
 | [load-eps-modify-xmp-metadata-add](./load-eps-modify-xmp-metadata-add.cs) | Load EPS | `PsDocument`, `XmpMetadata`, `XmpValue`, `Add` | Windows |
 | [load-eps-modify-xmp-metadata-include](./load-eps-modify-xmp-metadata-include.cs) | Load EPS | `PsDocument`, `XmpMetadata`, `XmpValue`, `ExtractEpsBoundingBox` | Windows |

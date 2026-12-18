@@ -190,8 +190,8 @@
       ],
       "apis_used": [
         "XpsDocument",
-        "ImageMode",
         "CreateRectangle",
+        "AddCanvas",
         "AddPath"
       ],
       "family": "XPS",
@@ -553,8 +553,8 @@
       "apis_used": [
         "PsSaveOptions",
         "PsDocument",
-        "AddEllipse",
-        "Save"
+        "GradientBrush",
+        "AddEllipse"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",

@@ -27,7 +27,7 @@ convert XPS, PostScript and EPS documents. In this repository:
 |---|---|---|
 | [brushes](./brushes/AGENTS.md) | 34 | XPS 34 |
 | [clipping](./clipping/AGENTS.md) | 25 | PostScript/EPS 25 |
-| [conversion](./conversion/AGENTS.md) | 289 | PostScript/EPS 235, XPS 51, XPS + PostScript/EPS 3 |
+| [conversion](./conversion/AGENTS.md) | 289 | PostScript/EPS 236, XPS 51, XPS + PostScript/EPS 2 |
 | [cropping](./cropping/AGENTS.md) | 28 | PostScript/EPS 28 |
 | [documents](./documents/AGENTS.md) | 49 | PostScript/EPS 47, XPS 2 |
 | [gradients](./gradients/AGENTS.md) | 40 | PostScript/EPS 22, XPS 18 |
@@ -214,7 +214,7 @@ Read inputs from the provided samples in the data folder; never embed a file's b
 
 ```csharp
 // WRONG
-byte[] tiff = Convert.FromBase64String("SUkqAAgAAAA..."); File.WriteAllBytes("input.tif", tiff); File.WriteAllText("input.eps", "%!PS-Adobe-3.0 ...");
+byte[] tiff = Convert.FromBase64String("SUkqAAgAAAA..."); File.WriteAllBytes("input.tif", tiff); File.WriteAllText("input.eps", "%!PS-Adobe-3.0 ..."); if (!File.Exists(input)) { new XpsDocument().Save(input); } — the samples always exist, so load one directly and keep no branch that makes an input.
 ```
 
 ```csharp
