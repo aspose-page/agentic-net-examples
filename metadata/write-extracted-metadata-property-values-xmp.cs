@@ -10,7 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
-using System.Collections.Generic;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.XMP;
 
@@ -18,48 +18,48 @@ class Program
 {
     static void Main()
     {
-        // Ensure data directory exists
-        string dataDir = "data";
-        Directory.CreateDirectory(dataDir);
-
-        // Create a minimal EPS file if it does not exist
-        string epsPath = Path.Combine(dataDir, "input.eps");
-        if (!File.Exists(epsPath))
-        {
-            File.WriteAllText(epsPath, "%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 100 100\n%%EndComments\n");
-        }
-
-        // Load EPS document
-        PsDocument document = new PsDocument(epsPath);
-
-        // Get XMP metadata (creates new if none)
-        XmpMetadata xmp = document.GetXmpMetadata();
-
-        // Write metadata to plain text file
+        string inputPath = "data/sample.xmp.eps";
         string outputPath = "metadata.txt";
-        using (StreamWriter writer = new StreamWriter(outputPath))
+
+        using (var input = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
         {
-            foreach (string key in xmp.Keys)
+            var eps = new PsDocument(input);
+            var xmp = eps.GetXmpMetadata();
+
+            using (var writer = new StreamWriter(outputPath))
             {
-                var value = xmp[key];
-                string valueString;
-
-                if (value.IsArray)
+                foreach (string key in xmp.Keys)
                 {
-                    var items = value.ToArray();
-                    List<string> parts = new List<string>();
-                    foreach (var item in items)
+                    var value = xmp[key];
+                    string valueStr;
+
+                    if (value.IsArray)
                     {
-                        parts.Add(item.ToStringValue());
+                        var items = value.ToArray();
+                        var parts = new System.Collections.Generic.List<string>();
+                        foreach (var item in items)
+                        {
+                            parts.Add(item.ToStringValue());
+                        }
+                        valueStr = string.Join(", ", parts);
                     }
-                    valueString = string.Join(", ", parts);
-                }
-                else
-                {
-                    valueString = value.ToStringValue();
-                }
+                    else if (value.IsNamedValues)
+                    {
+                        var dict = value.ToDictionary();
+                        var parts = new System.Collections.Generic.List<string>();
+                        foreach (var kv in dict)
+                        {
+                            parts.Add($"{kv.Key}={kv.Value.ToStringValue()}");
+                        }
+                        valueStr = string.Join("; ", parts);
+                    }
+                    else
+                    {
+                        valueStr = value.ToStringValue();
+                    }
 
-                writer.WriteLine($"{key}: {valueString}");
+                    writer.WriteLine($"{key}: {valueStr}");
+                }
             }
         }
 

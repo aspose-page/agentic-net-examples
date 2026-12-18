@@ -13,63 +13,64 @@ using System.IO;
 using System.Xml;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.XMP;
+using System.Drawing;
 
 class Program
 {
     static void Main()
     {
-        const string epsPath = "sample.eps";
-        const string xmlPath = "history.xml";
+        string inputPath = "data/sample.xmp.eps";
+        string outputPath = "file_history.xml";
 
-        // Create a simple EPS file if it does not exist
-        if (!File.Exists(epsPath))
+        using (FileStream inputStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
         {
-            string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n" +
-                                "%%Creator: SampleCreator\n" +
-                                "%%CreationDate: D:20231101000000\n" +
-                                "%%Title: Sample EPS\n" +
-                                "%%EndComments\n";
-            File.WriteAllText(epsPath, epsContent);
-        }
+            PsDocument psDoc = new PsDocument(inputStream);
+            XmpMetadata xmp = psDoc.GetXmpMetadata();
 
-        // Open EPS document and extract XMP metadata
-        using (FileStream psStream = new FileStream(epsPath, FileMode.Open, FileAccess.Read))
-        {
-            PsDocument document = new PsDocument(psStream);
-            XmpMetadata xmp = document.GetXmpMetadata();
-
-            // Prepare XML document
             XmlDocument xmlDoc = new XmlDocument();
             XmlElement root = xmlDoc.CreateElement("FileHistory");
             xmlDoc.AppendChild(root);
 
-            // List of common history properties to extract
-            string[] historyKeys = new string[]
+            void AddElement(string name, string value)
             {
-                "xmp:CreatorTool",
-                "xmp:CreateDate",
-                "xmp:ModifyDate",
-                "xmp:MetadataDate",
-                "xmpMM:DocumentID",
-                "xmpMM:InstanceID",
-                "xmpMM:OriginalDocumentID"
-            };
+                XmlElement elem = xmlDoc.CreateElement(name);
+                elem.InnerText = value;
+                root.AppendChild(elem);
+            }
 
-            foreach (string key in historyKeys)
+            if (xmp.Contains("xmp:CreateDate"))
+                AddElement("CreateDate", xmp["xmp:CreateDate"].ToStringValue());
+
+            if (xmp.Contains("xmp:ModifyDate"))
+                AddElement("ModifyDate", xmp["xmp:ModifyDate"].ToStringValue());
+
+            if (xmp.Contains("xmp:MetadataDate"))
+                AddElement("MetadataDate", xmp["xmp:MetadataDate"].ToStringValue());
+
+            if (xmp.Contains("xmp:CreatorTool"))
+                AddElement("CreatorTool", xmp["xmp:CreatorTool"].ToStringValue());
+
+            if (xmp.Contains("xmpTPg:NPages"))
+                AddElement("NPages", xmp["xmpTPg:NPages"].ToStringValue());
+
+            if (xmp.Contains("xmpTPg:MaxPageSize"))
             {
-                if (xmp.Contains(key))
+                var maxPageSize = xmp["xmpTPg:MaxPageSize"];
+                if (maxPageSize.IsNamedValues)
                 {
-                    var value = xmp[key];
-                    string text = value != null ? value.ToStringValue() : string.Empty;
-                    XmlElement elem = xmlDoc.CreateElement(key.Replace(':', '_'));
-                    elem.InnerText = text;
-                    root.AppendChild(elem);
+                    var dict = maxPageSize.ToDictionary();
+                    if (dict.ContainsKey("stDim:w"))
+                        AddElement("PageWidth", dict["stDim:w"].ToStringValue());
+                    if (dict.ContainsKey("stDim:h"))
+                        AddElement("PageHeight", dict["stDim:h"].ToStringValue());
+                    if (dict.ContainsKey("stDim:unit"))
+                        AddElement("PageUnit", dict["stDim:unit"].ToStringValue());
                 }
             }
 
-            // Save XML
-            xmlDoc.Save(xmlPath);
-            Console.WriteLine($"Saved {xmlPath}");
+            xmlDoc.Save(outputPath);
         }
+
+        Console.WriteLine($"Saved {outputPath}");
     }
 }
