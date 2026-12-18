@@ -4,7 +4,7 @@
   "nuget_package": "Aspose.Page",
   "nuget_version": "26.9.0",
   "tfm": "net10.0",
-  "last_updated": "2026-12-17",
+  "last_updated": "2026-12-18",
   "total_examples": 108,
   "examples": {
     "add-array-eight-eps-paths-generate": {
@@ -1409,8 +1409,7 @@
       "apis_used": [
         "PsDocument",
         "PdfSaveOptions",
-        "CreateDirectory",
-        "SaveAsPdf"
+        "MergeToPdf"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -1546,9 +1545,7 @@
       ],
       "apis_used": [
         "XpsDocument",
-        "CreateDirectory",
-        "AddPage",
-        "Save"
+        "Merge"
       ],
       "family": "XPS",
       "runs_on": "Any OS",

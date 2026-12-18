@@ -36,7 +36,7 @@ Read the root [AGENTS.md](../AGENTS.md) first for repository-wide rules and anti
 - `using Aspose.Page.XPS.XpsModel;` (16/289 files)
 - `using Aspose.Page.XPS.Presentation.Image;` (14/289 files)
 - `using Aspose.Page.Drawing;` (12/289 files)
-- `using System.Drawing.Drawing2D;` (6/289 files)
+- `using System.Drawing.Drawing2D;` (7/289 files)
 - `using System.Xml;` (3/289 files)
 - `using Aspose.Page.Drawing.Drawing2D;` (2/289 files)
 - `using System.Linq;` (2/289 files)
@@ -354,7 +354,7 @@ class Program
 | [wrap-png-image-psdocument-canvas-generate](./wrap-png-image-psdocument-canvas-generate.cs) | Wrap a PNG image in a PsDocument canvas | `PsSaveOptions`, `PsDocument`, `SaveImageAsEps` | Windows |
 | [wrap-tiff-image-psdocument-canvas-generate](./wrap-tiff-image-psdocument-canvas-generate.cs) | Wrap a TIFF image in a PsDocument canvas | `PsSaveOptions`, `PsDocument`, `SaveImageAsEps` | Windows |
 | [xps-file-convert-png-documented-image](./xps-file-convert-png-documented-image.cs) | From an XPS file | `XpsDocument`, `XpsLoadOptions`, `PngSaveOptions`, `SmoothingMode` | Any OS |
-| [xpsdocument-configure-documented-save-options-save-bmp](./xpsdocument-configure-documented-save-options-save-bmp.cs) | With XpsDocument | `XpsDocument`, `BmpSaveOptions`, `AddPage`, `Save` | Any OS |
+| [xpsdocument-configure-documented-save-options-save-bmp](./xpsdocument-configure-documented-save-options-save-bmp.cs) | With XpsDocument | `XpsDocument`, `XpsLoadOptions`, `BmpSaveOptions`, `SmoothingMode` | Any OS |
 | [xpsdocument-configure-documented-save-options-save-jpg](./xpsdocument-configure-documented-save-options-save-jpg.cs) | With XpsDocument | `XpsDocument`, `JpegSaveOptions`, `SmoothingMode`, `SaveAsImageBytes` | Any OS |
 | [xpsdocument-configure-documented-save-options-save-png](./xpsdocument-configure-documented-save-options-save-png.cs) | With XpsDocument | `XpsDocument`, `PngSaveOptions`, `SmoothingMode`, `SaveAsImage` | Any OS |
 | [xpsdocument-configure-documented-save-options-save-tiff](./xpsdocument-configure-documented-save-options-save-tiff.cs) | With XpsDocument | `XpsDocument`, `XpsLoadOptions`, `TiffSaveOptions`, `AddPage` | Any OS |
