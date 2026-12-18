@@ -13,40 +13,20 @@ using System.IO;
 using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
-using Aspose.Page.XPS;
 
 class Program
 {
     static void Main()
     {
-        // Ensure data directory exists
-        string dataDir = "data";
-        if (!Directory.Exists(dataDir))
-        {
-            Directory.CreateDirectory(dataDir);
-        }
+        string inputPath = Path.Combine("data", "sample.ps");
+        string outputPath = "output.pdf";
 
-        // Create a simple PostScript file if it does not exist
-        string psPath = Path.Combine(dataDir, "input.ps");
-        if (!File.Exists(psPath))
-        {
-            string psContent = "%!PS-Adobe-3.0\n" +
-                               "/Helvetica findfont 12 scalefont setfont\n" +
-                               "100 700 moveto (Hello, PDF!) show\n" +
-                               "showpage\n";
-            File.WriteAllText(psPath, psContent);
-        }
+        var document = new PsDocument(inputPath);
 
-        // Load the PS document
-        PsDocument document = new PsDocument(psPath);
+        var options = new PdfSaveOptions(true, new Aspose.Page.Drawing.Size(595, 842));
 
-        // Configure PDF save options (suppress errors)
-        PdfSaveOptions options = new PdfSaveOptions(true);
+        document.SaveAsPdf(outputPath, options);
 
-        // Save as PDF
-        string pdfPath = "output.pdf";
-        document.SaveAsPdf(pdfPath, options);
-
-        Console.WriteLine($"Saved {pdfPath}");
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

@@ -10,6 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 using Aspose.Page.Drawing.Imaging;
@@ -18,39 +19,19 @@ class Program
 {
     static void Main()
     {
-        string[] psFiles = { "sample1.ps", "sample2.ps" };
-
-        foreach (var psFile in psFiles)
+        string[] inputs = { "data/sample.ps", "data/sample.alt.ps" };
+        foreach (string inputPath in inputs)
         {
-            try
+            var psDoc = new PsDocument(inputPath);
+            var options = new ImageSaveOptions(Aspose.Page.Drawing.Imaging.ImageFormat.Tiff);
+            byte[][] images = psDoc.SaveAsImagesBytes(options);
+            for (int i = 0; i < images.Length; i++)
             {
-                // Ensure the PS file exists; create a simple one if not.
-                if (!File.Exists(psFile))
-                {
-                    string psContent = "%!PS-Adobe-3.0\n" +
-                                       "newpath 100 100 moveto 200 200 lineto stroke\n" +
-                                       "showpage\n";
-                    File.WriteAllText(psFile, psContent);
-                }
-
-                // Load the PostScript document.
-                PsDocument document = new PsDocument(psFile);
-
-                // Set up image save options for TIFF format.
-                ImageSaveOptions options = new ImageSaveOptions(ImageFormat.Tiff);
-                options.SupressErrors = true; // optional: suppress non‑critical errors
-
-                // Convert and save as TIFF. The library saves files with the same base name.
-                document.SaveAsImage(options);
-
-                // Determine expected output file name (same base name with .tif extension).
-                string tiffPath = Path.ChangeExtension(psFile, ".tif");
-                Console.WriteLine($"Saved {tiffPath}");
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error processing {psFile}: {ex.Message}");
-                throw;
+                string outPath = Path.Combine(
+                    Directory.GetCurrentDirectory(),
+                    $"{Path.GetFileNameWithoutExtension(inputPath)}_{i}.tiff");
+                File.WriteAllBytes(outPath, images[i]);
+                Console.WriteLine($"Saved {outPath}");
             }
         }
     }

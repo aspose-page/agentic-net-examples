@@ -10,40 +10,42 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
-using Aspose.Page.Drawing;
 using Aspose.Page.Drawing.Imaging;
 
 class Program
 {
     static void Main()
     {
-        string psPath = "sample.ps";
-        string outputFolder = ".";
-        string outputBaseName = "output";
+        string inputPath = "data/sample.ps";
+        string outputPath = "output.tiff";
 
-        // Create a simple PostScript file
-        File.WriteAllText(psPath, "%!PS-Adobe-3.0\nnewpath 100 100 moveto 200 200 lineto stroke\nshowpage");
+        // Load the PostScript document
+        PsDocument document = new PsDocument(inputPath);
 
-        try
+        // Desired image dimensions
+        int width = 800;
+        int height = 600;
+
+        // Configure image save options for TIFF output
+        var saveOptions = new ImageSaveOptions(
+            new Aspose.Page.Drawing.Size(width, height),
+            ImageFormat.Tiff);
+
+        // Convert the PS document to image bytes
+        byte[][] images = document.SaveAsImagesBytes(saveOptions);
+
+        // Write the first page image to the output file
+        if (images != null && images.Length > 0)
         {
-            // Load the PS document
-            PsDocument document = new PsDocument(psPath);
-
-            // Specify image size and format (TIFF)
-            ImageSaveOptions options = new ImageSaveOptions(new Size(800, 600), ImageFormat.Tiff);
-
-            // Save as TIFF image(s)
-            document.SaveAsImage(options, outputFolder, outputBaseName);
-
-            string outputPath = Path.Combine(outputFolder, outputBaseName + ".tif");
+            File.WriteAllBytes(outputPath, images[0]);
             Console.WriteLine($"Saved {outputPath}");
         }
-        catch (Exception ex)
+        else
         {
-            Console.WriteLine(ex.Message);
-            throw;
+            Console.WriteLine("No image data generated.");
         }
     }
 }

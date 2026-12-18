@@ -10,6 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 using Aspose.Page.Drawing.Imaging;
@@ -18,33 +19,17 @@ class Program
 {
     static void Main()
     {
-        // Prepare a simple PostScript file
-        string psPath = "sample.ps";
-        File.WriteAllText(psPath,
-            "%!PS-Adobe-3.0\nnewpath 100 100 moveto 200 200 lineto stroke\nshowpage");
+        string inputPath = "data/sample.ps";
+        string outputDirectory = Directory.GetCurrentDirectory();
+        string fileNameTemplate = "output";
 
-        // Ensure a fonts folder exists (can be empty)
-        string fontsFolder = "fonts";
-        Directory.CreateDirectory(fontsFolder);
+        PsDocument document = new PsDocument(inputPath);
 
-        // Load the PS document
-        var document = new PsDocument(psPath);
+        var options = new ImageSaveOptions(ImageFormat.Bmp);
+        options.AdditionalFontsFolders = new string[] { "data" };
 
-        // Configure image save options for BMP output
-        var options = new ImageSaveOptions(true); // suppress non‑critical errors
-        options.ImageFormat = ImageFormat.Bmp;
-        options.AdditionalFontsFolders = new[] { fontsFolder };
+        document.SaveAsImage(options, outputDirectory, fileNameTemplate);
 
-        // Convert and obtain image bytes
-        byte[][] imagesBytes = document.SaveAsImagesBytes(options);
-
-        // Save each page as a BMP file
-        for (int i = 0; i < imagesBytes.Length; i++)
-        {
-            string outPath = $"out_image{i}.bmp";
-            File.WriteAllBytes(outPath, imagesBytes[i]);
-        }
-
-        Console.WriteLine($"Saved {imagesBytes.Length} BMP file(s) from {psPath}");
+        Console.WriteLine($"Saved BMP images to {outputDirectory}");
     }
 }

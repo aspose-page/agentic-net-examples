@@ -9,7 +9,7 @@
 // Source: https://docs.aspose.com/page/net/convert/eps-to-bmp/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,27 +17,14 @@ class Program
 {
     static void Main()
     {
-        string gifPath = "input.gif";
-        string epsPath = "output.eps";
+        string inputPath = "data/sample.gif";
+        string outputPath = "output.eps";
 
-        // Create a minimal 1x1 GIF if it does not exist
-        if (!File.Exists(gifPath))
+        using (Bitmap bitmap = new Bitmap(inputPath))
         {
-            byte[] gifBytes = Convert.FromBase64String(
-                "R0lGODdhAQABAPAAAP///wAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==");
-            File.WriteAllBytes(gifPath, gifBytes);
+            PsDocument.SaveImageAsEps(bitmap, outputPath, new PsSaveOptions());
         }
 
-        try
-        {
-            PsSaveOptions options = new PsSaveOptions();
-            PsDocument.SaveImageAsEps(gifPath, epsPath, options);
-            Console.WriteLine($"Saved {epsPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

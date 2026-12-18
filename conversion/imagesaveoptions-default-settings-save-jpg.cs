@@ -17,28 +17,22 @@ class Program
 {
     static void Main()
     {
-        string epsPath = "sample.eps";
-        string jpgPath = "output.jpg";
-
-        if (!File.Exists(epsPath))
-        {
-            string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 200 200\nnewpath\n0 0 moveto\n200 0 lineto\n200 200 lineto\n0 200 lineto\nclosepath\n0.5 setgray\nfill\nshowpage\n";
-            File.WriteAllText(epsPath, epsContent);
-        }
+        string inputPath = "data/sample.eps";
+        string outputPath = "output.jpg";
 
         // Load the EPS document
-        PsDocument document = new PsDocument(epsPath);
+        PsDocument document = new PsDocument(inputPath);
 
-        // Create image save options with JPEG format
+        // Set image save options to JPEG format (default settings)
         ImageSaveOptions options = new ImageSaveOptions(ImageFormat.Jpeg);
 
-        // Convert EPS to image bytes
+        // Convert the EPS to image bytes
         byte[][] imagesBytes = document.SaveAsImagesBytes(options);
 
-        if (imagesBytes != null && imagesBytes.Length > 0)
+        if (imagesBytes.Length > 0)
         {
-            File.WriteAllBytes(jpgPath, imagesBytes[0]);
-            Console.WriteLine($"Saved {jpgPath}");
+            File.WriteAllBytes(outputPath, imagesBytes[0]);
+            Console.WriteLine($"Saved {outputPath}");
         }
         else
         {

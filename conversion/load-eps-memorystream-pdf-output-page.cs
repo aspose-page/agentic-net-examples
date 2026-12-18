@@ -10,39 +10,25 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
-using Aspose.Page;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
-using Aspose.Page.Drawing;
 
 class Program
 {
     static void Main()
     {
-        // Minimal EPS content
-        string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 200 200\nnewpath 0 0 moveto 200 0 lineto 200 200 lineto 0 200 lineto closepath stroke\n%%EOF";
-        byte[] epsBytes = System.Text.Encoding.ASCII.GetBytes(epsContent);
+        string inputPath = Path.Combine("data", "sample.eps");
+        string outputPath = "output.pdf";
 
-        // Load EPS from MemoryStream
-        using (var epsStream = new MemoryStream(epsBytes))
+        byte[] epsBytes = File.ReadAllBytes(inputPath);
+        using (var ms = new MemoryStream(epsBytes))
         {
-            var document = new PsDocument(epsStream);
-
-            // Set PDF page size (e.g., 595x842 points)
-            var pdfOptions = new PdfSaveOptions(new Size(595, 842));
-
-            string outputPath = "output.pdf";
-
-            try
-            {
-                document.SaveAsPdf(outputPath, pdfOptions);
-                Console.WriteLine($"Saved {outputPath}");
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.Message);
-                throw;
-            }
+            var document = new PsDocument(ms);
+            var options = new PdfSaveOptions(true, new Aspose.Page.Drawing.Size(595, 842));
+            document.SaveAsPdf(outputPath, options);
         }
+
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

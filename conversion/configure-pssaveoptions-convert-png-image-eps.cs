@@ -18,27 +18,17 @@ class Program
 {
     static void Main()
     {
-        // Paths for input PNG and output EPS
-        string inputPath = "input.png";
+        string inputPath = "data/sample.png";
         string outputPath = "output.eps";
 
-        // Create a minimal PNG image (1x1 pixel) if it does not exist
-        if (!File.Exists(inputPath))
-        {
-            byte[] pngBytes = Convert.FromBase64String(
-                "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/5+BAQAE/wJ/6V6ZAAAAAElFTkSuQmCC");
-            File.WriteAllBytes(inputPath, pngBytes);
-        }
+        var options = new PsSaveOptions();
+        options.PageSize = new Aspose.Page.Drawing.Size(595, 842);
+        options.BackgroundColor = Aspose.Page.Drawing.Color.FromArgb(System.Drawing.Color.White.ToArgb());
 
-        // Configure PsSaveOptions
-        PsSaveOptions options = new PsSaveOptions();
-        options.Transparent = true; // example setting
-
-        // Convert PNG to EPS and save to a FileStream
-        using (FileStream inputStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
-        using (FileStream outputStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+        using (FileStream imageStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
+        using (FileStream epsStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
         {
-            PsDocument.SaveImageAsEps(inputStream, outputStream, options);
+            PsDocument.SaveImageAsEps(imageStream, epsStream, options);
         }
 
         Console.WriteLine($"Saved {outputPath}");

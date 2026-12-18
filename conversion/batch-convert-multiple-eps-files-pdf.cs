@@ -17,38 +17,15 @@ class Program
 {
     static void Main()
     {
-        string inputDir = "eps";
-        string outputDir = "pdf";
-
-        Directory.CreateDirectory(inputDir);
-        Directory.CreateDirectory(outputDir);
-
-        // Ensure at least one EPS file exists for demonstration
-        string[] existingEps = Directory.GetFiles(inputDir, "*.eps");
-        if (existingEps.Length == 0)
-        {
-            string sampleEpsPath = Path.Combine(inputDir, "sample.eps");
-            string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 100 100\nnewpath 0 0 moveto 100 100 lineto stroke\nshowpage\n";
-            File.WriteAllText(sampleEpsPath, epsContent);
-        }
-
+        string inputDir = "data";
         string[] epsFiles = Directory.GetFiles(inputDir, "*.eps");
         foreach (string epsPath in epsFiles)
         {
-            string fileNameWithoutExt = Path.GetFileNameWithoutExtension(epsPath);
-            string pdfPath = Path.Combine(outputDir, fileNameWithoutExt + ".pdf");
-
-            try
-            {
-                PsDocument document = new PsDocument(epsPath);
-                document.SaveAsPdf(pdfPath, new PdfSaveOptions());
-                Console.WriteLine($"Saved {pdfPath}");
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error processing {epsPath}: {ex.Message}");
-                throw;
-            }
+            PsDocument document = new PsDocument(epsPath);
+            string pdfPath = Path.ChangeExtension(epsPath, ".pdf");
+            var options = new PdfSaveOptions(true);
+            document.SaveAsPdf(pdfPath, options);
+            Console.WriteLine($"Saved {pdfPath}");
         }
     }
 }

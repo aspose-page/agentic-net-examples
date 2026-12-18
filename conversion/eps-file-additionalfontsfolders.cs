@@ -19,35 +19,25 @@ class Program
 {
     static void Main()
     {
-        // Prepare a simple EPS file
-        string epsPath = "sample.eps";
-        string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 100 100\nnewpath 0 0 moveto 100 0 lineto 100 100 lineto 0 100 lineto closepath 0.5 setgray fill\nshowpage";
-        File.WriteAllText(epsPath, epsContent);
+        // Input EPS file path
+        string epsPath = Path.Combine("data", "sample.eps");
+        // Create PsDocument from EPS file
+        PsDocument document = new PsDocument(epsPath);
 
-        // Open EPS stream and create PsDocument
-        using (FileStream psStream = new FileStream(epsPath, FileMode.Open, FileAccess.Read))
+        // Configure image save options
+        ImageSaveOptions options = new ImageSaveOptions();
+        options.ImageFormat = ImageFormat.Png;
+        options.AdditionalFontsFolders = new string[] { "data" };
+
+        // Convert EPS pages to PNG byte arrays
+        byte[][] imagesBytes = document.SaveAsImagesBytes(options);
+
+        // Save each page as a PNG file
+        for (int i = 0; i < imagesBytes.Length; i++)
         {
-            PsDocument document = new PsDocument(psStream);
-
-            // Set up image save options for PNG and additional fonts folder
-            ImageSaveOptions options = new ImageSaveOptions(true); // suppress errors
-            options.ImageFormat = ImageFormat.Png;
-            options.AdditionalFontsFolders = new string[] { "." };
-
-            // Convert EPS pages to PNG byte arrays
-            byte[][] imagesBytes = document.SaveAsImagesBytes(options);
-
-            // Save the first page as PNG
-            if (imagesBytes != null && imagesBytes.Length > 0)
-            {
-                string outputPath = "output.png";
-                File.WriteAllBytes(outputPath, imagesBytes[0]);
-                Console.WriteLine($"Saved {outputPath}");
-            }
-            else
-            {
-                Console.WriteLine("No images were generated.");
-            }
+            string outputPath = $"output_page{i}.png";
+            File.WriteAllBytes(outputPath, imagesBytes[i]);
+            Console.WriteLine($"Saved {outputPath}");
         }
     }
 }

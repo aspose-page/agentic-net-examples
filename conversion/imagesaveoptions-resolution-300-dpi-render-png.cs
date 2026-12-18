@@ -12,35 +12,28 @@ using System;
 using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
-using Aspose.Page.Drawing.Imaging;
+using System.Drawing;
 
 class Program
 {
     static void Main()
     {
-        // Prepare a simple PostScript file
-        string psPath = "input.ps";
-        string psContent = "%!PS-Adobe-3.0\n" +
-                           "/Helvetica findfont 24 scalefont setfont\n" +
-                           "100 500 moveto (Hello, World!) show\n" +
-                           "showpage\n";
-        File.WriteAllText(psPath, psContent);
+        string inputPath = "data/sample.ps";
+        string outputDir = ".";
+        string fileNameTemplate = "output_page_{0}.png";
 
-        // Load the PS document
-        var document = new PsDocument(psPath);
+        // Load the PostScript document
+        PsDocument document = new PsDocument(inputPath);
 
-        // Configure image save options
-        var options = new ImageSaveOptions(ImageFormat.Png);
-        options.Resolution = 300f; // DPI
+        // Configure image save options with 300 DPI resolution
+        ImageSaveOptions options = new ImageSaveOptions();
+        options.Resolution = 300f;
 
-        // Render to PNG
-        string outputFolder = ".";      // current directory
-        string filePrefix = "output";   // will produce output_0.png, etc.
-        Directory.CreateDirectory(outputFolder);
-        document.SaveAsImage(options, outputFolder, filePrefix);
+        // Render the document pages to PNG files
+        document.SaveAsImage(options, outputDir, fileNameTemplate);
 
-        // Confirmation
-        string resultPath = Path.Combine(outputFolder, filePrefix + "_0.png");
-        Console.WriteLine($"Saved {Path.GetFullPath(resultPath)}");
+        // Confirmation output
+        string firstOutput = Path.Combine(outputDir, "output_page_0.png");
+        Console.WriteLine($"Saved {firstOutput}");
     }
 }

@@ -18,37 +18,24 @@ class Program
 {
     static void Main()
     {
-        // Prepare a simple multi-page PostScript file
-        string dataDir = "data";
-        Directory.CreateDirectory(dataDir);
-        string psPath = Path.Combine(dataDir, "sample.ps");
-        string psContent = "%!PS-Adobe-3.0\n" +
-                           "%%Pages: 2\n" +
-                           "%%BoundingBox: 0 0 200 200\n" +
-                           "%%Page: 1 1\n" +
-                           "newpath 50 50 moveto 150 150 lineto stroke\n" +
-                           "showpage\n" +
-                           "%%Page: 2 2\n" +
-                           "newpath 150 50 moveto 50 150 lineto stroke\n" +
-                           "showpage\n" +
-                           "%%EOF";
-        File.WriteAllText(psPath, psContent);
+        // Path to the multi-page PostScript file
+        string inputPath = "data/sample.ps";
 
         // Load the PS document
-        PsDocument document = new PsDocument(psPath);
+        PsDocument document = new PsDocument(inputPath);
 
-        // Set image save options for TIFF format
+        // Set up image save options for TIFF format
         ImageSaveOptions options = new ImageSaveOptions(ImageFormat.Tiff);
 
         // Convert each page to TIFF bytes
-        byte[][] imagesBytes = document.SaveAsImagesBytes(options);
+        byte[][] pageImages = document.SaveAsImagesBytes(options);
 
         // Save each page as a separate TIFF file
-        for (int i = 0; i < imagesBytes.Length; i++)
+        for (int i = 0; i < pageImages.Length; i++)
         {
-            string outPath = $"output_page_{i + 1}.tiff";
-            File.WriteAllBytes(outPath, imagesBytes[i]);
-            Console.WriteLine($"Saved {outPath}");
+            string outputPath = $"output_page_{i + 1}.tiff";
+            File.WriteAllBytes(outputPath, pageImages[i]);
+            Console.WriteLine($"Saved {outputPath}");
         }
     }
 }

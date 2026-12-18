@@ -17,29 +17,15 @@ class Program
 {
     static void Main()
     {
-        string psPath = "input.ps";
-        string pdfPath = "output.pdf";
+        string inputPath = "data/sample.ps";
+        string outputPath = "output.pdf";
 
-        // Create a simple PostScript file
-        File.WriteAllText(psPath, "%!PS-Adobe-3.0\n/Helvetica findfont 24 scalefont setfont\n100 700 moveto (Hello, PDF!) show\nshowpage");
-
-        try
+        using (FileStream psStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
         {
-            // Load the PS document
-            var document = new PsDocument(psPath);
-
-            // Configure PDF save options with default settings
-            var options = new PdfSaveOptions();
-
-            // Export to PDF
-            document.SaveAsPdf(pdfPath, options);
-
-            Console.WriteLine($"Saved {pdfPath}");
+            PsDocument document = new PsDocument(psStream);
+            document.SaveAsPdf(outputPath, new PdfSaveOptions());
         }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+
+        Console.WriteLine($"Saved {outputPath}");
     }
 }
