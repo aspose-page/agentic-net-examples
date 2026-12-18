@@ -9,8 +9,8 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-images/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
 using System.Drawing;
+using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -18,30 +18,23 @@ class Program
 {
     static void Main()
     {
-        // Prepare a simple PostScript file
-        string psPath = "sample.ps";
-        string psContent = "%!PS-Adobe-3.0\n" +
-                           "newpath\n" +
-                           "100 100 moveto\n" +
-                           "200 200 lineto\n" +
-                           "stroke\n" +
-                           "showpage\n";
-        File.WriteAllText(psPath, psContent);
-
+        // Input PostScript file
+        string inputPath = Path.Combine("data", "sample.ps");
         // Load the PS document
-        using (FileStream psStream = new FileStream(psPath, FileMode.Open, FileAccess.Read))
-        {
-            PsDocument document = new PsDocument(psStream);
+        PsDocument document = new PsDocument(inputPath);
 
-            // Configure image save options
-            ImageSaveOptions options = new ImageSaveOptions();
-            // Enable conversion of fonts to TrueType (if supported)
-            options.ConvertFontsToTTF = true;
+        // Prepare image save options with ConvertFontsToTTF enabled
+        ImageSaveOptions options = new ImageSaveOptions();
+        options.ConvertFontsToTTF = true;
 
-            // Save each page as PNG in the current directory
-            document.SaveAsImage(options, ".", "output");
+        // Output directory for PNG files
+        string outputDir = "output";
+        Directory.CreateDirectory(outputDir);
+        string fileNameTemplate = "page";
 
-            Console.WriteLine("Saved PNG images to current directory.");
-        }
+        // Save each page as PNG
+        document.SaveAsImage(options, outputDir, fileNameTemplate);
+
+        Console.WriteLine($"Saved PNG images to '{outputDir}' using ConvertFontsToTTF.");
     }
 }

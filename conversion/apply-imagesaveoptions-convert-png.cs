@@ -18,26 +18,15 @@ class Program
 {
     static void Main()
     {
-        // Prepare a simple PostScript file
-        string psPath = "input.ps";
-        string psContent = "%!PS-Adobe-3.0\nnewpath 100 100 moveto 200 200 lineto stroke\nshowpage";
-        File.WriteAllText(psPath, psContent);
-
-        // Load the PS document
-        PsDocument document = new PsDocument(psPath);
-
-        // Set image save options (PNG format)
+        string inputPath = "data/sample.ps";
+        PsDocument document = new PsDocument(inputPath);
         ImageSaveOptions options = new ImageSaveOptions(ImageFormat.Png);
-
-        // Convert PS to PNG and get image bytes for each page
         byte[][] imagesBytes = document.SaveAsImagesBytes(options);
-
-        // Save each page image to a PNG file
         for (int i = 0; i < imagesBytes.Length; i++)
         {
-            string outPath = $"output{i}.png";
-            File.WriteAllBytes(outPath, imagesBytes[i]);
-            Console.WriteLine($"Saved {outPath}");
+            string outputPath = Path.GetFullPath($"output_page{i}.png");
+            File.WriteAllBytes(outputPath, imagesBytes[i]);
+            Console.WriteLine($"Saved {outputPath}");
         }
     }
 }

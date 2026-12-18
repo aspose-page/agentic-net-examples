@@ -9,7 +9,7 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-pages/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,40 +17,25 @@ class Program
 {
     static void Main()
     {
-        // Primary PostScript file
-        string primaryPs = Path.Combine("data", "sample.ps");
-
-        // Additional PostScript/EPS files to merge
+        string firstFile = "data/sample.ps";
         string[] additionalFiles = new string[]
         {
-            Path.Combine("data", "sample.alt.ps"),
-            Path.Combine("data", "sample.eps"),
-            Path.Combine("data", "sample.alt.eps"),
-            Path.Combine("data", "sample.ps"),
-            Path.Combine("data", "sample.alt.ps")
+            "data/sample.alt.ps",
+            "data/sample.eps",
+            "data/sample.alt.eps",
+            "data/sample.xmp.eps",
+            "data/sample.type3.ps"
         };
 
-        // Create a combined PostScript file by concatenating the primary and additional files
-        string combinedPs = Path.Combine("data", "combined.ps");
-        Directory.CreateDirectory(Path.GetDirectoryName(combinedPs));
+        // Load the first PS document
+        PsDocument document = new PsDocument(firstFile);
 
-        // Write primary content
-        File.WriteAllText(combinedPs, File.ReadAllText(primaryPs));
+        // Prepare PDF save options with page size
+        PdfSaveOptions pdfOptions = new PdfSaveOptions(true, new Aspose.Page.Drawing.Size(595, 842));
 
-        // Append each additional file's content
-        foreach (var file in additionalFiles)
-        {
-            File.AppendAllText(combinedPs, Environment.NewLine + File.ReadAllText(file));
-        }
+        // Merge the additional PS files and save as PDF
+        document.MergeToPdf("merged_output.pdf", additionalFiles, pdfOptions);
 
-        // Load the combined PostScript document
-        var psDocument = new PsDocument(combinedPs);
-
-        // PDF save options (default)
-        var pdfOptions = new PdfSaveOptions();
-
-        // Save the merged document as PDF
-        string outputPdf = "merged.pdf";
-        psDocument.SaveAsPdf(outputPdf, pdfOptions);
+        Console.WriteLine("Saved merged_output.pdf");
     }
 }

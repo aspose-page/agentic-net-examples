@@ -9,7 +9,7 @@
 // Source: https://docs.aspose.com/page/net/what-is-ps-file/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,50 +17,22 @@ class Program
 {
     static void Main()
     {
-        // Prepare sample PS files
-        string dataDir = "data";
-        Directory.CreateDirectory(dataDir);
+        // Input PostScript files (must exist in the data folder)
+        string firstFile = "data/sample.ps";
+        string[] otherFiles = { "data/sample.alt.ps", "data/sample.eps" };
 
-        string[] psFiles = {
-            Path.Combine(dataDir, "input1.ps"),
-            Path.Combine(dataDir, "input2.ps"),
-            Path.Combine(dataDir, "input3.ps")
-        };
+        // Output PDF file
+        string outputPdf = "merged.pdf";
 
-        string[] pageTexts = { "Page 1", "Page 2", "Page 3" };
-        for (int i = 0; i < psFiles.Length; i++)
-        {
-            string content = "%!PS-Adobe-3.0\n" +
-                             "/Times-Roman findfont 24 scalefont setfont\n" +
-                             $"100 700 moveto ({pageTexts[i]}) show\n" +
-                             "showpage\n";
-            File.WriteAllText(psFiles[i], content);
-        }
+        // Open the first PS document
+        PsDocument document = new PsDocument(firstFile);
 
-        // Merge PS files into a temporary combined file
-        string mergedPath = Path.Combine(dataDir, "merged.ps");
-        using (var mergedStream = new FileStream(mergedPath, FileMode.Create, FileAccess.Write))
-        using (var writer = new StreamWriter(mergedStream))
-        {
-            foreach (var file in psFiles)
-            {
-                string text = File.ReadAllText(file);
-                writer.WriteLine(text);
-            }
-        }
+        // Create PDF save options (suppress errors)
+        PdfSaveOptions options = new PdfSaveOptions(true);
 
-        // Open merged PS document and save as PDF
-        try
-        {
-            var document = new PsDocument(mergedPath);
-            string outputPdf = "output.pdf";
-            document.SaveAsPdf(outputPdf, new PdfSaveOptions());
-            Console.WriteLine($"Saved {outputPdf}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+        // Merge the other PS files into the first one and save as PDF
+        document.MergeToPdf(outputPdf, otherFiles, options);
+
+        Console.WriteLine($"Saved {outputPdf}");
     }
 }

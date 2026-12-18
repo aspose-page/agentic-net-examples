@@ -27,12 +27,12 @@ Read the root [AGENTS.md](../AGENTS.md) first for repository-wide rules and anti
 - `using System;` (26/26 files)
 - `using System.Drawing;` (26/26 files)
 - `using Aspose.Page;` (25/26 files)
-- `using Aspose.Page.EPS.Device;` (10/26 files)
-- `using System.IO;` (5/26 files)
+- `using Aspose.Page.EPS.Device;` (9/26 files)
+- `using System.IO;` (4/26 files)
 
 ## Key APIs in this category
 
-`PsDocument` (26), `Units` (25), `ResizeEps` (23), `ExtractEpsSize` (18), `CreateDirectory` (1), `PsSaveOptions` (1), `SaveImageAsEps` (1)
+`PsDocument` (26), `Units` (25), `ResizeEps` (24), `ExtractEpsSize` (18), `PsSaveOptions` (1), `SaveImageAsEps` (1)
 
 ## Starter example
 
@@ -67,7 +67,7 @@ class Program
 | [create-output-stream-resize-eps-sizef](./create-output-stream-resize-eps-sizef.cs) | Create an output stream | `PsDocument`, `Units`, `ResizeEps` | Windows |
 | [extract-dimensions-extractepssize-save-dimensions-txt](./extract-dimensions-extractepssize-save-dimensions-txt.cs) | Extract its dimensions with ExtractEpsSize | `PsDocument`, `ExtractEpsSize` | Windows |
 | [extract-eps-dimensions-compute-120-percent](./extract-eps-dimensions-compute-120-percent.cs) | Extract EPS dimensions | `PsDocument`, `Units`, `ExtractEpsSize`, `ResizeEps` | Windows |
-| [extract-eps-dimensions-compute-size-0](./extract-eps-dimensions-compute-size-0.cs) | Extract EPS dimensions | `PsDocument`, `Units`, `CreateDirectory`, `ExtractEpsSize` | Windows |
+| [extract-eps-dimensions-compute-size-0](./extract-eps-dimensions-compute-size-0.cs) | Extract EPS dimensions | `PsDocument`, `Units`, `ExtractEpsSize`, `ResizeEps` | Windows |
 | [extract-eps-size-convert-dimensions-points](./extract-eps-size-convert-dimensions-points.cs) | Extract EPS size | `PsDocument`, `Units`, `ExtractEpsSize`, `ResizeEps` | Windows |
 | [extract-eps-size-increase-dimensions-10](./extract-eps-size-increase-dimensions-10.cs) | Extract EPS size | `PsDocument`, `Units`, `ExtractEpsSize`, `ResizeEps` | Windows |
 | [load-eps-calculate-dimensions-inches-based](./load-eps-calculate-dimensions-inches-based.cs) | Load EPS | `PsDocument`, `Units`, `ExtractEpsSize`, `ResizeEps` | Windows |

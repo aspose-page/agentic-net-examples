@@ -13,7 +13,7 @@ coding agents as much as for people.
 | Categories | 19 |
 | Package | [`Aspose.Page` 26.9.0](https://www.nuget.org/packages/Aspose.Page) |
 | Target framework | `net10.0` |
-| XPS / PostScript-EPS examples | 285 / 803 |
+| XPS / PostScript-EPS examples | 284 / 803 |
 | Last updated | 2026-12-18 |
 
 ## For AI coding agents
@@ -100,33 +100,27 @@ relative path `data/sample.<ext>`; copy that folder next to the project first.
 
 ### How do I convert PostScript (PS) to PDF?
 
-From [`conversion/psdocument-enable-convertfontstottf-save-options-save.cs`](./conversion/psdocument-enable-convertfontstottf-save-options-save.cs) (Windows): Load a PS file with PsDocument, enable ConvertFontsToTTF in save options, and save PDF output using PdfSaveOptions. 7 more examples cover the same operation.
+From [`conversion/batch-convert-multiple-ps-files-pdf.cs`](./conversion/batch-convert-multiple-ps-files-pdf.cs) (Windows): Batch convert multiple PS files to PDF while using default PdfSaveOptions configuration. 5 more examples cover the same operation.
 
 ```csharp
 using System;
 using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
+using System.Drawing;
 
 class Program
 {
     static void Main()
     {
-        string psPath = "sample.ps";
-        string pdfPath = "output.pdf";
-
-        if (!File.Exists(psPath))
+        string[] inputs = { "data/sample.ps", "data/sample.alt.ps" };
+        foreach (var inputPath in inputs)
         {
-            string psContent = "%!PS-Adobe-3.0\n/Helvetica findfont 12 scalefont setfont\n72 720 moveto (Hello, PDF!) show\nshowpage";
-            File.WriteAllText(psPath, psContent);
+            var document = new PsDocument(inputPath);
+            string outputPath = Path.GetFileNameWithoutExtension(inputPath) + ".pdf";
+            document.SaveAsPdf(outputPath, new PdfSaveOptions());
+            Console.WriteLine($"Saved {outputPath}");
         }
-
-        PsDocument document = new PsDocument(psPath);
-        PdfSaveOptions options = new PdfSaveOptions();
-        options.ConvertFontsToTTF = true;
-
-        document.SaveAsPdf(pdfPath, options);
-        Console.WriteLine($"Saved {pdfPath}");
     }
 }
 ```
@@ -202,7 +196,7 @@ class Program
 
 ### How do I merge several XPS files into one?
 
-From [`merging/merge-several-xps-files-save-one.cs`](./merging/merge-several-xps-files-save-one.cs) (Any OS): Merge several XPS files and save one XPS document without requesting a custom merge page size. 6 more examples cover the same operation.
+From [`merging/merge-several-xps-files-single-xps.cs`](./merging/merge-several-xps-files-single-xps.cs) (Any OS): Merge several XPS files into a single XPS document, providing an array of XPS file paths for merging. 7 more examples cover the same operation.
 
 ```csharp
 using System;
@@ -213,14 +207,13 @@ class Program
 {
     static void Main()
     {
-        string firstFile = "data/sample.xps";
-        string[] filesToMerge = { "data/sample.alt.xps" };
-        string outputFile = "merged.xps";
+        string firstInput = "data/sample.xps";
+        string[] additionalInputs = { "data/sample.alt.xps" };
+        string outputPath = "merged.xps";
 
-        XpsDocument document = new XpsDocument(firstFile);
-        document.Merge(filesToMerge, outputFile);
-
-        Console.WriteLine($"Saved {outputFile}");
+        XpsDocument document = new XpsDocument(firstInput);
+        document.Merge(additionalInputs, outputPath);
+        Console.WriteLine($"Saved {outputPath}");
     }
 }
 ```
@@ -265,7 +258,7 @@ class Program
 
 ### How do I convert an image to EPS?
 
-From [`conversion/convert-jpg-eps-only-string-parameters.cs`](./conversion/convert-jpg-eps-only-string-parameters.cs) (Windows): Convert JPG to EPS using only string parameters while applying default PsSaveOptions. 162 more examples cover the same operation.
+From [`conversion/convert-jpg-eps-only-string-parameters.cs`](./conversion/convert-jpg-eps-only-string-parameters.cs) (Windows): Convert JPG to EPS using only string parameters while applying default PsSaveOptions. 164 more examples cover the same operation.
 
 ```csharp
 using System;
@@ -287,7 +280,7 @@ class Program
 
 ### How do I read XMP metadata from an EPS file?
 
-From [`metadata/initialize-input-stream-eps-create-psdocument-change.cs`](./metadata/initialize-input-stream-eps-create-psdocument-change.cs) (Windows): Initialize input stream for EPS, create PsDocument, change array items only, and save EPS. 97 more examples cover the same operation.
+From [`metadata/initialize-input-stream-eps-create-psdocument-change.cs`](./metadata/initialize-input-stream-eps-create-psdocument-change.cs) (Windows): Initialize input stream for EPS, create PsDocument, change array items only, and save EPS. 100 more examples cover the same operation.
 
 ```csharp
 using System;

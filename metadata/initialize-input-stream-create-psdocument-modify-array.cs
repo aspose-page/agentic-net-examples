@@ -6,64 +6,49 @@
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/xmp-metadata/add-array-items/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/change-array-items/
-// Source: https://docs.aspose.com/page/net/xmp-metadata/add-properties/
+// Source: https://docs.aspose.com/page/net/xmp-metadata/change-simple-values/
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
-using Aspose.Page.EPS.Device;
 using Aspose.Page.EPS.XMP;
 
 class Program
 {
     static void Main()
     {
-        // Ensure data directory exists
-        Directory.CreateDirectory("data");
+        string inputPath = "data/sample.xmp.eps";
+        string outputPath = "output_modified.eps";
 
-        // Paths
-        string sampleImagePath = Path.Combine("data", "sample.png");
-        string inputEpsPath = Path.Combine("data", "input.eps");
-        string outputEpsPath = "output.eps";
-
-        // Create an EPS file from a sample image if it does not exist
-        if (!File.Exists(inputEpsPath))
+        using (FileStream input = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
         {
-            PsDocument.SaveImageAsEps(sampleImagePath, inputEpsPath, new PsSaveOptions());
-        }
-
-        // Open input EPS stream
-        FileStream inputStream = new FileStream(inputEpsPath, FileMode.Open, FileAccess.Read);
-        try
-        {
-            // Create PsDocument from stream
-            PsDocument document = new PsDocument(inputStream);
-
-            // Get XMP metadata (creates new if absent)
+            PsDocument document = new PsDocument(input);
             XmpMetadata xmp = document.GetXmpMetadata();
 
-            // Modify array items
-            xmp.AddArrayItem("dc:title", new XmpValue("NewTitle"));
-            xmp.AddArrayItem("dc:creator", 0, new XmpValue("NewCreator"));
+            // Add a new item to the dc:subject array
+            xmp.AddArrayItem("dc:subject", new XmpValue("AddedSubject"));
 
-            // Add simple XMP properties
-            DateTime now = DateTime.UtcNow;
-            xmp.Add("xmp:Intg1", new XmpValue(111));
-            xmp.Add("xmp:Date1", new XmpValue(now));
-            xmp.Add("xmp:Double1", new XmpValue(111.11));
-            xmp.Add("xmp:String1", new XmpValue("ABC"));
-
-            // Save modified EPS
-            using (FileStream outputStream = new FileStream(outputEpsPath, FileMode.Create, FileAccess.Write))
+            // Modify the first item of the dc:creator array if it exists, otherwise add it
+            if (xmp.Contains("dc:creator"))
             {
-                document.Save(outputStream);
+                xmp.SetArrayItem("dc:creator", 0, new XmpValue("ModifiedCreator"));
+            }
+            else
+            {
+                xmp.AddArrayItem("dc:creator", new XmpValue("ModifiedCreator"));
             }
 
-            Console.WriteLine($"Saved {outputEpsPath}");
+            // Add simple XMP properties
+            xmp.Add("xmp:Intg1", new XmpValue(123));
+            xmp.Add("xmp:String1", new XmpValue("SampleString"));
+
+            using (FileStream output = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+            {
+                document.Save(output);
+            }
         }
-        finally
-        {
-            inputStream.Close();
-        }
+
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

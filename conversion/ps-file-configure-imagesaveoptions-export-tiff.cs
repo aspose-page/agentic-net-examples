@@ -13,36 +13,28 @@ using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 using Aspose.Page.Drawing.Imaging;
+using Aspose.Page.Drawing;
 
 class Program
 {
     static void Main()
     {
-        // Create a simple PostScript file
-        string psContent = "%!PS-Adobe-3.0\nnewpath\n100 100 moveto\n200 200 lineto\nstroke\nshowpage\n";
-        string inputPath = "sample.ps";
-        File.WriteAllText(inputPath, psContent);
+        string inputPath = "data/sample.ps";
+        var document = new PsDocument(inputPath);
 
-        // Open the PS file as a stream and create PsDocument
-        using (FileStream psStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
+        var options = new ImageSaveOptions(true);
+        options.ImageFormat = ImageFormat.Tiff;
+
+        byte[][] imagesBytes = document.SaveAsImagesBytes(options);
+
+        for (int i = 0; i < imagesBytes.Length; i++)
         {
-            PsDocument document = new PsDocument(psStream);
-
-            // Configure image save options for TIFF
-            ImageSaveOptions options = new ImageSaveOptions();
-            options.ImageFormat = ImageFormat.Tiff;
-            options.Resolution = 300f; // optional resolution
-
-            // Convert each page to a TIFF byte array
-            byte[][] imagesBytes = document.SaveAsImagesBytes(options);
-
-            // Save each page as a separate TIFF file
-            for (int i = 0; i < imagesBytes.Length; i++)
+            string outputPath = $"output{i}.tiff";
+            using (var fs = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
             {
-                string outputPath = $"output_page{i + 1}.tif";
-                File.WriteAllBytes(outputPath, imagesBytes[i]);
-                Console.WriteLine($"Saved {outputPath}");
+                fs.Write(imagesBytes[i], 0, imagesBytes[i].Length);
             }
+            Console.WriteLine($"Saved {outputPath}");
         }
     }
 }

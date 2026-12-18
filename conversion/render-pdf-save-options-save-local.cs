@@ -12,30 +12,18 @@ using System;
 using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
+using System.Drawing;
 
 class Program
 {
     static void Main()
     {
-        // Prepare a simple EPS file
-        string epsPath = "input.eps";
-        string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n" +
-                            "%%BoundingBox: 0 0 100 100\n" +
-                            "newpath 0 0 moveto 100 0 lineto 100 100 lineto 0 100 lineto closepath\n" +
-                            "0.5 setgray fill\n" +
-                            "showpage\n";
-        File.WriteAllText(epsPath, epsContent);
+        string inputPath = Path.Combine("data", "sample.eps");
+        string outputPath = "output.pdf";
 
-        // Load the EPS document
-        var document = new PsDocument(epsPath);
+        var document = new PsDocument(inputPath);
+        document.SaveAsPdf(outputPath, new PdfSaveOptions());
 
-        // Set PDF save options (default options are sufficient)
-        var pdfOptions = new PdfSaveOptions();
-
-        // Save as PDF
-        string pdfPath = "output.pdf";
-        document.SaveAsPdf(pdfPath, pdfOptions);
-
-        Console.WriteLine($"Saved {pdfPath}");
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

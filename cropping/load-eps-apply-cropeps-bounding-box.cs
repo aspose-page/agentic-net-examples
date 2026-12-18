@@ -9,7 +9,6 @@
 // Source: https://docs.aspose.com/page/net/convert/eps-to-tiff/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,40 +16,24 @@ class Program
 {
     static void Main()
     {
-        // Prepare a simple EPS file if it does not exist
-        string inputPath = "input.eps";
-        if (!File.Exists(inputPath))
+        string inputPath = "data/sample.eps";
+        string outputPath = "trimmed.eps";
+
+        var document = new PsDocument(inputPath);
+        int[] bbox = document.ExtractEpsBoundingBox(); // [llx, lly, urx, ury]
+
+        if (bbox.Length != 4)
         {
-            string epsContent = @"%!PS-Adobe-3.0 EPSF-3.0
-%%BoundingBox: 0 0 100 100
-%%EndComments
-newpath
-0 0 moveto
-100 0 lineto
-100 100 lineto
-0 100 lineto
-closepath
-stroke
-showpage
-%%EOF";
-            File.WriteAllText(inputPath, epsContent);
+            Console.WriteLine("Failed to read bounding box.");
+            return;
         }
 
-        // Load the EPS document
-        PsDocument document = new PsDocument(inputPath);
+        float llx = bbox[0] + 5;
+        float lly = bbox[1] + 5;
+        float urx = bbox[2] - 5;
+        float ury = bbox[3] - 5;
 
-        // Extract original bounding box
-        int[] originalBox = document.ExtractEpsBoundingBox(); // [llx, lly, urx, ury]
-
-        // Compute new bounding box by removing 5 points from each edge
-        float[] newBox = new float[4];
-        newBox[0] = originalBox[0] + 5f; // llx
-        newBox[1] = originalBox[1] + 5f; // lly
-        newBox[2] = originalBox[2] - 5f; // urx
-        newBox[3] = originalBox[3] - 5f; // ury
-
-        // Crop and save the trimmed EPS
-        string outputPath = "trimmed.eps";
+        Single[] newBox = new Single[] { llx, lly, urx, ury };
         document.CropEps(outputPath, newBox);
 
         Console.WriteLine($"Saved {outputPath}");

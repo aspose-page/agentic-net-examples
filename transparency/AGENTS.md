@@ -25,9 +25,9 @@ Read the root [AGENTS.md](../AGENTS.md) first for repository-wide rules and anti
 
 - `using System;` (29/29 files)
 - `using System.Drawing;` (29/29 files)
-- `using System.IO;` (16/29 files)
 - `using Aspose.Page.EPS;` (15/29 files)
 - `using Aspose.Page.EPS.Device;` (15/29 files)
+- `using System.IO;` (15/29 files)
 - `using Aspose.Page.XPS;` (14/29 files)
 - `using System.Drawing.Drawing2D;` (13/29 files)
 - `using Aspose.Page.XPS.XpsModel;` (10/29 files)
@@ -37,7 +37,7 @@ Read the root [AGENTS.md](../AGENTS.md) first for repository-wide rules and anti
 
 ## Key APIs in this category
 
-`Save` (17), `PsSaveOptions` (15), `PsDocument` (15), `XpsDocument` (14), `XpsPathGeometry` (7), `CreateRectangle` (7), `XpsPath` (6), `XpsCanvas` (5), `AddPath` (4), `CreateSolidColorBrush` (2), `ImageMode` (2), `AddRectangle` (2)
+`Save` (16), `PsSaveOptions` (15), `PsDocument` (15), `XpsDocument` (14), `XpsPathGeometry` (7), `CreateRectangle` (7), `XpsPath` (6), `XpsCanvas` (5), `AddPath` (4), `CreateSolidColorBrush` (2), `GradientBrush` (2), `AddRectangle` (2)
 
 ## Starter example
 
@@ -89,7 +89,7 @@ class Program
 | [add-transparent-png-image-via-transparent](./add-transparent-png-image-via-transparent.cs) | Add a transparent PNG image via the transparent-image drawing operation | `PsSaveOptions`, `PsDocument`, `Save` | Windows |
 | [add-transparent-xpspath-geometry-cloned-polygon](./add-transparent-xpspath-geometry-cloned-polygon.cs) | Add a transparent XpsPath using geometry cloned from a polygon | `XpsDocument`, `AddPage`, `Save`, `CreateRegularInscribedNGon` | Any OS |
 | [apply-image-based-opacity-mask-rectangular](./apply-image-based-opacity-mask-rectangular.cs) | Apply an image‑based opacity mask to a rectangular path | `XpsDocument`, `XpsPathGeometry`, `XpsPath`, `XpsImageBrush` | Any OS |
-| [apply-image-opacity-mask-creating-vignette](./apply-image-opacity-mask-creating-vignette.cs) | Apply an image opacity mask creating a vignette effect on a path | `XpsDocument`, `ImageMode`, `CreateRectangle`, `AddPath` | Any OS |
+| [apply-image-opacity-mask-creating-vignette](./apply-image-opacity-mask-creating-vignette.cs) | Apply an image opacity mask creating a vignette effect on a path | `XpsDocument`, `CreateRectangle`, `AddCanvas`, `AddPath` | Any OS |
 | [apply-opacitymask-path-representing-logo-save](./apply-opacitymask-path-representing-logo-save.cs) | Apply OpacityMask to a path representing a logo | `XpsDocument`, `XpsPathGeometry`, `XpsPath`, `CreateRectangle` | Any OS |
 | [apply-opacitymask-path-texture-brush-save](./apply-opacitymask-path-texture-brush-save.cs) | Apply OpacityMask to a path containing a texture brush | `XpsDocument`, `XpsCanvas`, `XpsPathGeometry`, `XpsPath` | Any OS |
 | [apply-opacitymask-path-tiled-brush-pattern](./apply-opacitymask-path-tiled-brush-pattern.cs) | Apply OpacityMask to a path containing a tiled brush pattern | `XpsDocument`, `XpsCanvas`, `XpsPathGeometry`, `XpsPath` | Any OS |
@@ -106,7 +106,7 @@ class Program
 | [opacitymask-path-gradient-fill-save](./opacitymask-path-gradient-fill-save.cs) | Set OpacityMask on a path containing a gradient fill | `XpsDocument`, `XpsPage`, `XpsCanvas`, `XpsPathGeometry` | Any OS |
 | [opacitymask-path-solid-color-brush-save](./opacitymask-path-solid-color-brush-save.cs) | Set OpacityMask on a path containing a solid color brush | `XpsDocument`, `XpsCanvas`, `XpsPathGeometry`, `XpsPath` | Any OS |
 | [rotate-transparent-bitmap-cross-platform-drawing](./rotate-transparent-bitmap-cross-platform-drawing.cs) | Rotate a transparent bitmap using the cross-platform drawing backend matrix bef… | `PsSaveOptions`, `PsDocument`, `Save` | Windows |
-| [simulate-semi-transparent-shading-vector-ellipse](./simulate-semi-transparent-shading-vector-ellipse.cs) | Simulate semi‑transparent shading on a vector ellipse using pseudo‑transparency | `PsSaveOptions`, `PsDocument`, `AddEllipse`, `Save` | Windows |
+| [simulate-semi-transparent-shading-vector-ellipse](./simulate-semi-transparent-shading-vector-ellipse.cs) | Simulate semi‑transparent shading on a vector ellipse using pseudo‑transparency | `PsSaveOptions`, `PsDocument`, `GradientBrush`, `AddEllipse` | Windows |
 | [translate-transparent-image-cross-platform-drawing](./translate-transparent-image-cross-platform-drawing.cs) | Translate a transparent image using the cross-platform drawing backend matrix | `PsSaveOptions`, `PsDocument`, `Save` | Windows |
 | [use-blue-hue-image-opacity-mask](./use-blue-hue-image-opacity-mask.cs) | Use a blue‑hue image as opacity mask for a rectangular path | `XpsDocument`, `Save`, `CreateRectangle`, `AddPath` | Windows |
 | [use-red-tinted-image-opacity-mask](./use-red-tinted-image-opacity-mask.cs) | Use a red‑tinted image as opacity mask for a rectangular path | `ImageFormat`, `XpsDocument`, `Save`, `CreateRectangle` | Windows |

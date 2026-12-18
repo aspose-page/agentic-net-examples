@@ -355,7 +355,6 @@
       "apis_used": [
         "PsDocument",
         "PdfSaveOptions",
-        "CreateDirectory",
         "SaveAsPdf"
       ],
       "family": "PostScript/EPS",
@@ -559,7 +558,7 @@
         "PsDocument",
         "ImageSaveOptions",
         "ImageFormat",
-        "CreateDirectory"
+        "SaveAsImagesBytes"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -685,7 +684,6 @@
       "apis_used": [
         "PsDocument",
         "PdfSaveOptions",
-        "CreateDirectory",
         "SaveAsPdf"
       ],
       "family": "PostScript/EPS",
@@ -967,8 +965,7 @@
       "apis_used": [
         "XpsDocument",
         "BmpSaveOptions",
-        "Save",
-        "SaveAsImageBytes"
+        "SaveAsImage"
       ],
       "family": "XPS",
       "runs_on": "Any OS",
@@ -1452,8 +1449,8 @@
         "convert"
       ],
       "apis_used": [
-        "PsDocument",
         "PsSaveOptions",
+        "PsDocument",
         "CreateDirectory",
         "SaveImageAsEps"
       ],
@@ -1988,8 +1985,8 @@
         "convert"
       ],
       "apis_used": [
-        "PsDocument",
         "PsSaveOptions",
+        "PsDocument",
         "SaveImageAsEps"
       ],
       "family": "PostScript/EPS",
@@ -2187,7 +2184,6 @@
       ],
       "apis_used": [
         "PsDocument",
-        "PsDocumentException",
         "CreateDirectory"
       ],
       "family": "PostScript/EPS",
@@ -2506,8 +2502,8 @@
         "eps"
       ],
       "apis_used": [
-        "PsDocument",
         "PsSaveOptions",
+        "PsDocument",
         "SaveImageAsEps"
       ],
       "family": "PostScript/EPS",
@@ -3006,8 +3002,7 @@
       "apis_used": [
         "PsDocument",
         "ImageSaveOptions",
-        "ImageFormat",
-        "CreateDirectory"
+        "SaveAsImage"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -3050,7 +3045,8 @@
       "apis_used": [
         "PsDocument",
         "ImageSaveOptions",
-        "SaveAsImage"
+        "ImageFormat",
+        "SaveAsImagesBytes"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -3431,7 +3427,7 @@
         "PsDocument",
         "ImageSaveOptions",
         "ImageFormat",
-        "SaveAsImage"
+        "SaveAsImagesBytes"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -3713,8 +3709,8 @@
         "convert"
       ],
       "apis_used": [
-        "PsSaveOptions",
         "PsDocument",
+        "PsSaveOptions",
         "SaveImageAsEps"
       ],
       "family": "PostScript/EPS",
@@ -3991,7 +3987,7 @@
         "PsDocument",
         "ImageSaveOptions",
         "ImageFormat",
-        "CreateDirectory"
+        "SaveAsImagesBytes"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -4058,8 +4054,8 @@
         "convert"
       ],
       "apis_used": [
-        "PsSaveOptions",
         "PsDocument",
+        "PsSaveOptions",
         "SaveImageAsEps"
       ],
       "family": "PostScript/EPS",
@@ -4547,7 +4543,6 @@
       "apis_used": [
         "PsSaveOptions",
         "PsDocument",
-        "CreateDirectory",
         "SaveImageAsEps"
       ],
       "family": "PostScript/EPS",
@@ -4889,7 +4884,7 @@
         "PsDocument",
         "ImageSaveOptions",
         "ImageFormat",
-        "CreateDirectory"
+        "SaveAsImage"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -4953,7 +4948,7 @@
         "PsDocument",
         "ImageSaveOptions",
         "ImageFormat",
-        "SaveAsImage"
+        "SmoothingMode"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -4975,7 +4970,7 @@
         "PsDocument",
         "ImageSaveOptions",
         "ImageFormat",
-        "SaveAsImagesBytes"
+        "CreateDirectory"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -5019,7 +5014,7 @@
         "PsDocument",
         "ImageSaveOptions",
         "ImageFormat",
-        "SaveAsImagesBytes"
+        "SaveAsImage"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -5039,10 +5034,9 @@
       "apis_used": [
         "PsDocument",
         "PdfSaveOptions",
-        "CreateDirectory",
         "SaveAsPdf"
       ],
-      "family": "XPS + PostScript/EPS",
+      "family": "PostScript/EPS",
       "runs_on": "Windows",
       "status": "verified"
     },
@@ -5083,6 +5077,7 @@
       "apis_used": [
         "PsDocument",
         "ImageSaveOptions",
+        "CreateDirectory",
         "SaveAsImage"
       ],
       "family": "PostScript/EPS",
@@ -5927,7 +5922,7 @@
         "PsDocument",
         "ImageSaveOptions",
         "ImageFormat",
-        "SaveAsImage"
+        "SaveAsImagesBytes"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -5947,8 +5942,8 @@
         "page"
       ],
       "apis_used": [
-        "PsDocument",
         "PdfSaveOptions",
+        "PsDocument",
         "SaveAsPdf"
       ],
       "family": "PostScript/EPS",

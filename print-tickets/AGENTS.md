@@ -26,13 +26,13 @@ Read the root [AGENTS.md](../AGENTS.md) first for repository-wide rules and anti
 - `using Aspose.Page.XPS;` (28/28 files)
 - `using System;` (28/28 files)
 - `using Aspose.Page.XPS.XpsMetadata;` (27/28 files)
-- `using System.Drawing;` (15/28 files)
+- `using System.Drawing;` (16/28 files)
 - `using Aspose.Page.XPS.XpsModel;` (5/28 files)
-- `using System.IO;` (4/28 files)
+- `using System.IO;` (3/28 files)
 
 ## Key APIs in this category
 
-`XpsDocument` (28), `JobPrintTicket` (18), `InputBin` (11), `JobInputBin` (10), `OutputBin` (7), `JobDuplexAllDocumentsContiguously` (5), `Duplex` (5), `IJobPrintTicketItem` (4), `JobOutputBin` (4), `AddPage` (3), `Save` (3), `PageOutputColor` (3)
+`XpsDocument` (28), `JobPrintTicket` (18), `InputBin` (11), `JobInputBin` (11), `OutputBin` (7), `JobDuplexAllDocumentsContiguously` (5), `Duplex` (5), `IJobPrintTicketItem` (4), `JobOutputBin` (4), `Save` (3), `PageOutputColor` (3), `PageOrientation` (3)
 
 ## Starter example
 
@@ -70,7 +70,7 @@ class Program
 | [add-both-inputbin-outputbin-features-jobprintticket](./add-both-inputbin-outputbin-features-jobprintticket.cs) | Add both InputBin | `XpsDocument`, `InputBin`, `JobInputBin`, `OutputBin` | Any OS |
 | [add-inputbin-outputbin-pageorientation-features-jobprintticket](./add-inputbin-outputbin-pageorientation-features-jobprintticket.cs) | Add InputBin | `XpsDocument`, `InputBin`, `JobInputBin`, `OutputBin` | Any OS |
 | [add-job-input-bin-feature-automatic](./add-job-input-bin-feature-automatic.cs) | Add a job input-bin feature with automatic bin selection | `XpsDocument`, `JobPrintTicket`, `JobInputBin`, `InputBin` | Any OS |
-| [assign-job-level-print-ticket-jobprintticket](./assign-job-level-print-ticket-jobprintticket.cs) | Assign a new job-level print ticket to JobPrintTicket | `XpsDocument`, `IJobPrintTicketItem`, `JobPrintTicket`, `AddPage` | Any OS |
+| [assign-job-level-print-ticket-jobprintticket](./assign-job-level-print-ticket-jobprintticket.cs) | Assign a new job-level print ticket to JobPrintTicket | `XpsDocument`, `JobPrintTicket`, `IJobPrintTicketItem`, `JobInputBin` | Any OS |
 | [attach-document-level-print-ticket-automatic](./attach-document-level-print-ticket-automatic.cs) | Attach a document-level print ticket with automatic input-bin selection | `XpsDocument`, `DocumentInputBin`, `InputBin`, `DocumentPrintTicket` | Any OS |
 | [attach-document-level-print-ticket-input](./attach-document-level-print-ticket-input.cs) | Attach a document-level print ticket with input | `XpsDocument`, `InputBin`, `JobInputBin`, `OutputBin` | Any OS |
 | [attach-document-level-print-ticket-through](./attach-document-level-print-ticket-through.cs) | Attach a document-level print ticket through SetDocumentPrintTicket | `XpsDocument`, `DocumentPrintTicket`, `IDocumentPrintTicketItem`, `Save` | Any OS |

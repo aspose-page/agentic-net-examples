@@ -9,7 +9,7 @@
 // Source: https://docs.aspose.com/page/net/convert/eps-to-wmf/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,27 +17,13 @@ class Program
 {
     static void Main()
     {
-        string inputPath = "input.png";
+        string inputPath = "data/sample.png";
         string outputPath = "output.eps";
 
-        // Create a minimal PNG file if it does not exist
-        if (!File.Exists(inputPath))
-        {
-            const string base64Png = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+XK6cAAAAASUVORK5CYII=";
-            byte[] pngBytes = Convert.FromBase64String(base64Png);
-            File.WriteAllBytes(inputPath, pngBytes);
-        }
+        var options = new PsSaveOptions();
 
-        try
-        {
-            // Convert PNG to EPS
-            PsDocument.SaveImageAsEps(inputPath, outputPath, new PsSaveOptions());
-            Console.WriteLine($"Saved {outputPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+        PsDocument.SaveImageAsEps(inputPath, outputPath, options);
+
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

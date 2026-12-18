@@ -9,9 +9,9 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-shapes/
 // Verified: compiled and executed successfully (licensed)
 using System;
+using System.IO;
 using System.Drawing;
 using System.Drawing.Drawing2D;
-using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -19,35 +19,50 @@ class Program
 {
     static void Main()
     {
-        string outputPath = "pseudo_transparency_ellipse.ps";
-        using (FileStream outStream = new FileStream(outputPath, FileMode.Create))
-        {
-            PsSaveOptions options = new PsSaveOptions();
-            PsDocument document = new PsDocument(outStream, options, false);
+        string outputPath = "output.ps";
 
+        // Create save options with a light gray background to see the effect
+        PsSaveOptions options = new PsSaveOptions();
+        options.BackgroundColor = Aspose.Page.Drawing.Color.FromArgb(240, 240, 240);
+
+        // Create the PS document (single page)
+        using (FileStream outPsStream = new FileStream(outputPath, FileMode.Create))
+        {
+            PsDocument document = new PsDocument(outPsStream, options, false);
+
+            // Begin graphics state
             document.WriteGraphicsSave();
 
-            float x = 100f;
-            float y = 100f;
-            float width = 300f;
-            float height = 200f;
-
+            // Define an ellipse path
+            RectangleF ellipseRect = new RectangleF(100, 100, 200, 150);
             GraphicsPath path = new GraphicsPath();
-            path.AddEllipse(x, y, width, height);
+            path.AddEllipse(ellipseRect);
 
-            LinearGradientBrush brush = new LinearGradientBrush(
-                new RectangleF(0, 0, width, height),
-                Color.FromArgb(150, 0, 120, 200),
-                Color.FromArgb(150, 0, 200, 120),
-                LinearGradientMode.Horizontal);
+            // Create a semi‑transparent linear gradient brush
+            LinearGradientBrush lgBrush = new LinearGradientBrush(
+                new RectangleF(0, 0, ellipseRect.Width, ellipseRect.Height),
+                Color.FromArgb(120, 255, 0, 0),   // Red with alpha 120
+                Color.FromArgb(120, 0, 0, 255),   // Blue with alpha 120
+                0f);
 
-            Matrix brushTransform = new Matrix(width, 0, 0, height, x, y);
-            brush.Transform = brushTransform;
+            // Position the brush over the ellipse
+            Matrix brushTransform = new Matrix(
+                ellipseRect.Width, 0, 0, ellipseRect.Height,
+                ellipseRect.X, ellipseRect.Y);
+            lgBrush.Transform = brushTransform;
 
-            document.SetPaint(brush);
+            // Wrap the GDI+ brush into an Aspose gradient brush
+            GradientBrush gradientBrush = new GradientBrush(lgBrush);
+            gradientBrush.WrapMode = WrapMode.Clamp;
+
+            // Apply the brush and fill the ellipse (pseudo‑transparency)
+            document.SetPaint(gradientBrush);
             document.Fill(path);
 
+            // End graphics state
             document.WriteGraphicsRestore();
+
+            // Close the page and save the document
             document.ClosePage();
             document.Save();
         }

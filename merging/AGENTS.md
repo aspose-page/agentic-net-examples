@@ -26,21 +26,21 @@ Read the root [AGENTS.md](../AGENTS.md) first for repository-wide rules and anti
 - `using System;` (108/108 files)
 - `using Aspose.Page.EPS;` (90/108 files)
 - `using Aspose.Page.EPS.Device;` (90/108 files)
-- `using System.IO;` (88/108 files)
-- `using Aspose.Page.Drawing;` (42/108 files)
-- `using System.Collections.Generic;` (25/108 files)
-- `using System.Linq;` (21/108 files)
+- `using System.IO;` (79/108 files)
+- `using Aspose.Page.Drawing;` (37/108 files)
+- `using System.Collections.Generic;` (26/108 files)
+- `using System.Linq;` (24/108 files)
+- `using System.Drawing;` (22/108 files)
 - `using Aspose.Page.XPS;` (18/108 files)
-- `using System.Drawing;` (13/108 files)
 - `using Aspose.Page.XPS.Presentation.Pdf;` (10/108 files)
 
 ## Key APIs in this category
 
-`PdfSaveOptions` (100), `PsDocument` (90), `MergeToPdf` (80), `Add` (25), `XpsDocument` (18), `SaveAsPdf` (16), `Save` (13), `CreateDirectory` (9), `Merge` (7), `AddPage` (2), `AddRange` (1), `AddCanvas` (1)
+`PdfSaveOptions` (100), `MergeToPdf` (94), `PsDocument` (90), `Add` (26), `XpsDocument` (18), `Save` (10), `Merge` (7), `SaveAsPdf` (2), `AddPage` (2), `AddRange` (1), `AddCanvas` (1), `CreateRectangle` (1)
 
 ## Starter example
 
-The shortest verified program in this folder, [`merge-several-xps-files-save-one.cs`](./merge-several-xps-files-save-one.cs):
+The shortest verified program in this folder, [`merge-several-xps-files-single-xps.cs`](./merge-several-xps-files-single-xps.cs):
 
 ```csharp
 using System;
@@ -51,14 +51,13 @@ class Program
 {
     static void Main()
     {
-        string firstFile = "data/sample.xps";
-        string[] filesToMerge = { "data/sample.alt.xps" };
-        string outputFile = "merged.xps";
+        string firstInput = "data/sample.xps";
+        string[] additionalInputs = { "data/sample.alt.xps" };
+        string outputPath = "merged.xps";
 
-        XpsDocument document = new XpsDocument(firstFile);
-        document.Merge(filesToMerge, outputFile);
-
-        Console.WriteLine($"Saved {outputFile}");
+        XpsDocument document = new XpsDocument(firstInput);
+        document.Merge(additionalInputs, outputPath);
+        Console.WriteLine($"Saved {outputPath}");
     }
 }
 ```
@@ -77,10 +76,10 @@ class Program
 | [combine-five-eps-files-single-pdf](./combine-five-eps-files-single-pdf.cs) | Combine five EPS files into a single PDF using default dimensions | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
 | [combine-ps-files-five-eps-files](./combine-ps-files-five-eps-files.cs) | Combine PS files | `PdfSaveOptions`, `PsDocument`, `Add`, `AddRange` | Windows |
 | [combine-ps-files-three-eps-files](./combine-ps-files-three-eps-files.cs) | Combine PS files | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
-| [combine-six-ps-files-pdf-default](./combine-six-ps-files-pdf-default.cs) | Combine six PS files into a PDF using default page size without custom settings | `PsDocument`, `PdfSaveOptions`, `CreateDirectory`, `SaveAsPdf` | Windows |
+| [combine-six-ps-files-pdf-default](./combine-six-ps-files-pdf-default.cs) | Combine six PS files into a PDF using default page size without custom settings | `PdfSaveOptions`, `PsDocument`, `MergeToPdf` | Windows |
 | [combine-two-eps-files-ps-files](./combine-two-eps-files-ps-files.cs) | Combine two EPS files | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
 | [combine-two-ps-files-three-eps](./combine-two-ps-files-three-eps.cs) | Combine two PS files | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
-| [convert-array-postscript-files-single-pdf-document](./convert-array-postscript-files-single-pdf-document.cs) | Convert an array of PostScript files to a single PDF document using PdfSaveOpti… | `PsDocument`, `PdfSaveOptions`, `CreateDirectory`, `SaveAsPdf` | Windows |
+| [convert-array-postscript-files-single-pdf-document](./convert-array-postscript-files-single-pdf-document.cs) | Convert an array of PostScript files to a single PDF document using PdfSaveOpti… | `PdfSaveOptions`, `PsDocument`, `MergeToPdf` | Windows |
 | [convert-array-postscript-files-single-pdf](./convert-array-postscript-files-single-pdf.cs) | Convert an array of PostScript files to a single PDF document using PdfSaveOpti… | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
 | [convert-postscript-files-pdf-document-providing](./convert-postscript-files-pdf-document-providing.cs) | Convert PostScript files to a PDF document | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
 | [convert-xps-files-pdf-document-providing](./convert-xps-files-pdf-document-providing.cs) | Convert XPS files to a PDF document | `XpsDocument`, `PdfSaveOptions`, `MergeToPdf` | Any OS |
@@ -101,11 +100,11 @@ class Program
 | [define-array-five-eps-files-generate](./define-array-five-eps-files-generate.cs) | Define an array of five EPS files | `PsDocument`, `PdfSaveOptions`, `Add`, `MergeToPdf` | Windows |
 | [define-array-three-eps-files-save](./define-array-three-eps-files-save.cs) | Define an array of three EPS files | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
 | [define-array-two-eps-files-save](./define-array-two-eps-files-save.cs) | Define an array of two EPS files | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
-| [generate-pdf-merging-four-ps-files](./generate-pdf-merging-four-ps-files.cs) | Generate a PDF by merging four PS files | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
+| [generate-pdf-merging-four-ps-files](./generate-pdf-merging-four-ps-files.cs) | Generate a PDF by merging four PS files | `PdfSaveOptions`, `PsDocument`, `MergeToPdf` | Windows |
 | [initialize-psdocument-primary-ps-file-merge](./initialize-psdocument-primary-ps-file-merge.cs) | Initialize a PsDocument with the primary PS file | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
 | [initialize-psdocument-ps-file-merge-ps-files-save-pdf](./initialize-psdocument-ps-file-merge-ps-files-save-pdf.cs) | Initialize a PsDocument with the PS file | `PsDocument`, `PdfSaveOptions`, `SaveAsPdf` | Windows |
 | [initialize-psdocument-ps-file-merge-ps-files-save](./initialize-psdocument-ps-file-merge-ps-files-save.cs) | Initialize a PsDocument with the PS file | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
-| [initialize-psdocument-ps-file-merge-ps-files](./initialize-psdocument-ps-file-merge-ps-files.cs) | Initialize a PsDocument with the PS file | `PsDocument`, `PdfSaveOptions`, `CreateDirectory`, `SaveAsPdf` | Windows |
+| [initialize-psdocument-ps-file-merge-ps-files](./initialize-psdocument-ps-file-merge-ps-files.cs) | Initialize a PsDocument with the PS file | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
 | [initialize-psdocument-ps-file-merge-ps](./initialize-psdocument-ps-file-merge-ps.cs) | Initialize a PsDocument with the PS file | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
 | [load-first-eps-file-define-string](./load-first-eps-file-define-string.cs) | Load first EPS file | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
 | [load-first-eps-file-psdocument-add](./load-first-eps-file-psdocument-add.cs) | Load the first EPS file with PsDocument | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
@@ -117,7 +116,7 @@ class Program
 | [load-first-local-xps-file-merge](./load-first-local-xps-file-merge.cs) | Load the first local XPS file | `XpsDocument`, `AddCanvas`, `CreateRectangle`, `AddPath` | Any OS |
 | [load-first-ps-file-psdocument-add](./load-first-ps-file-psdocument-add.cs) | Load first PS file with PsDocument | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
 | [load-first-ps-file-psdocument-merge](./load-first-ps-file-psdocument-merge.cs) | Load the first PS file using PsDocument | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
-| [load-first-xps-file-merge-additional](./load-first-xps-file-merge-additional.cs) | Load the first XPS file | `XpsDocument`, `CreateDirectory`, `Save`, `Merge` | Any OS |
+| [load-first-xps-file-merge-additional](./load-first-xps-file-merge-additional.cs) | Load the first XPS file | `XpsDocument`, `Merge` | Any OS |
 | [merge-additional-files-path-array-save](./merge-additional-files-path-array-save.cs) | Merge the additional files from a path array | `XpsDocument`, `Merge`, `Save` | Any OS |
 | [merge-five-eps-files-pdf-page-size](./merge-five-eps-files-pdf-page-size.cs) | Merge five EPS files into a PDF using page size of 700x950 points | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
 | [merge-five-eps-files-pdf-page](./merge-five-eps-files-pdf-page.cs) | Merge five EPS files into a PDF with page size of 720x960 points | `PsDocument`, `PdfSaveOptions`, `Add`, `MergeToPdf` | Windows |
@@ -128,11 +127,11 @@ class Program
 | [merge-four-eps-files-pdf-page-size](./merge-four-eps-files-pdf-page-size.cs) | Merge four EPS files into a PDF with page size of 720x960 points | `PdfSaveOptions`, `PsDocument`, `MergeToPdf` | Windows |
 | [merge-four-eps-files-pdf-page](./merge-four-eps-files-pdf-page.cs) | Merge four EPS files into a PDF using page size of 650x900 points | `PsDocument`, `PdfSaveOptions`, `Add`, `MergeToPdf` | Windows |
 | [merge-four-ps-files-pdf-custom](./merge-four-ps-files-pdf-custom.cs) | Merge four PS files into a PDF | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
-| [merge-four-ps-files-pdf-save](./merge-four-ps-files-pdf-save.cs) | Merge four PS files into a PDF | `PsDocument`, `PdfSaveOptions`, `SaveAsPdf` | Windows |
-| [merge-multiple-postscript-files-single-pdf-document-default](./merge-multiple-postscript-files-single-pdf-document-default.cs) | Merge multiple PostScript files into a single PDF document | `PsDocument`, `PdfSaveOptions`, `CreateDirectory`, `SaveAsPdf` | Windows |
+| [merge-four-ps-files-pdf-save](./merge-four-ps-files-pdf-save.cs) | Merge four PS files into a PDF | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
+| [merge-multiple-postscript-files-single-pdf-document-default](./merge-multiple-postscript-files-single-pdf-document-default.cs) | Merge multiple PostScript files into a single PDF document | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
 | [merge-multiple-postscript-files-single-pdf-document-providing](./merge-multiple-postscript-files-single-pdf-document-providing.cs) | Merge multiple PostScript files into a single PDF document | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
-| [merge-multiple-postscript-files-single-pdf-document](./merge-multiple-postscript-files-single-pdf-document.cs) | Merge multiple PostScript files into a single PDF document while specifying a c… | `PsDocument`, `PdfSaveOptions`, `SaveAsPdf` | Windows |
-| [merge-multiple-postscript-files-single-pdf](./merge-multiple-postscript-files-single-pdf.cs) | Merge multiple PostScript files into a single PDF document using PdfSaveOptions… | `PsDocument`, `PdfSaveOptions`, `SaveAsPdf` | Windows |
+| [merge-multiple-postscript-files-single-pdf-document](./merge-multiple-postscript-files-single-pdf-document.cs) | Merge multiple PostScript files into a single PDF document while specifying a c… | `PdfSaveOptions`, `PsDocument`, `MergeToPdf` | Windows |
+| [merge-multiple-postscript-files-single-pdf](./merge-multiple-postscript-files-single-pdf.cs) | Merge multiple PostScript files into a single PDF document using PdfSaveOptions… | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
 | [merge-multiple-xps-files-documented-xps](./merge-multiple-xps-files-documented-xps.cs) | Merge multiple XPS files using the documented XPS merge method | `XpsDocument`, `Save`, `Merge` | Any OS |
 | [merge-multiple-xps-files-single-pdf](./merge-multiple-xps-files-single-pdf.cs) | Merge multiple XPS files into a single PDF document | `XpsDocument`, `PdfSaveOptions`, `CreateDirectory`, `Save` | Any OS |
 | [merge-nine-eps-files-pdf-page](./merge-nine-eps-files-pdf-page.cs) | Merge nine EPS files into a PDF using page size of 950x1300 points | `PdfSaveOptions`, `PsDocument`, `Add`, `MergeToPdf` | Windows |
@@ -141,23 +140,23 @@ class Program
 | [merge-several-xps-files-single-pdf-document-providing](./merge-several-xps-files-single-pdf-document-providing.cs) | Merge several XPS files into a single PDF document | `XpsDocument`, `PdfSaveOptions`, `Save`, `MergeToPdf` | Any OS |
 | [merge-several-xps-files-single-pdf-document](./merge-several-xps-files-single-pdf-document.cs) | Merge several XPS files into a single PDF document while specifying a custom pa… | `XpsDocument`, `PdfSaveOptions`, `Save`, `MergeToPdf` | Any OS |
 | [merge-several-xps-files-single-pdf](./merge-several-xps-files-single-pdf.cs) | Merge several XPS files into a single PDF document using default Flate compress… | `XpsDocument`, `PdfSaveOptions`, `Save`, `MergeToPdf` | Any OS |
-| [merge-several-xps-files-single-xps](./merge-several-xps-files-single-xps.cs) | Merge several XPS files into a single XPS document | `XpsDocument`, `Save`, `Merge` | Any OS |
+| [merge-several-xps-files-single-xps](./merge-several-xps-files-single-xps.cs) | Merge several XPS files into a single XPS document | `XpsDocument`, `Merge` | Any OS |
 | [merge-six-eps-files-pdf-default](./merge-six-eps-files-pdf-default.cs) | Merge six EPS files into a PDF using default page size | `PdfSaveOptions`, `PsDocument`, `Add`, `MergeToPdf` | Windows |
 | [merge-six-ps-files-pdf-save](./merge-six-ps-files-pdf-save.cs) | Merge six PS files into a PDF | `PsDocument`, `PdfSaveOptions`, `Add`, `MergeToPdf` | Windows |
 | [merge-three-eps-files-pdf-custom](./merge-three-eps-files-pdf-custom.cs) | Merge three EPS files into a PDF | `PdfSaveOptions`, `PsDocument`, `MergeToPdf` | Windows |
 | [merge-three-eps-files-pdf-page-size](./merge-three-eps-files-pdf-page-size.cs) | Merge three EPS files into a PDF with page size of 650x900 points | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
 | [merge-three-eps-files-pdf-page](./merge-three-eps-files-pdf-page.cs) | Merge three EPS files into a PDF with page size of 595x842 points | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
-| [merge-three-ps-files-pdf-custom](./merge-three-ps-files-pdf-custom.cs) | Merge three PS files into a PDF | `PsDocument`, `PdfSaveOptions`, `SaveAsPdf` | Windows |
+| [merge-three-ps-files-pdf-custom](./merge-three-ps-files-pdf-custom.cs) | Merge three PS files into a PDF | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
 | [merge-three-ps-files-pdf-document](./merge-three-ps-files-pdf-document.cs) | Merge three PS files into a PDF document | `PdfSaveOptions`, `PsDocument`, `MergeToPdf` | Windows |
 | [merge-three-ps-files-two-eps](./merge-three-ps-files-two-eps.cs) | Merge three PS files | `PdfSaveOptions`, `PsDocument`, `MergeToPdf` | Windows |
 | [merge-two-ps-files-pdf-explicitly](./merge-two-ps-files-pdf-explicitly.cs) | Merge two PS files into a PDF | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
-| [merge-xps-files-path-array-one](./merge-xps-files-path-array-one.cs) | Merge XPS files from a path array into one XPS output file | `XpsDocument`, `Save`, `Merge` | Any OS |
+| [merge-xps-files-path-array-one](./merge-xps-files-path-array-one.cs) | Merge XPS files from a path array into one XPS output file | `XpsDocument`, `Merge` | Any OS |
 | [provide-array-xps-file-paths-merge-them](./provide-array-xps-file-paths-merge-them.cs) | Provide an array of XPS file paths | `XpsDocument`, `PdfSaveOptions`, `MergeToPdf` | Any OS |
 | [provide-array-xps-file-paths-merge](./provide-array-xps-file-paths-merge.cs) | Provide an array of XPS file paths | `XpsDocument`, `PdfSaveOptions`, `Save`, `MergeToPdf` | Any OS |
-| [provide-postscript-file-paths-merge-them](./provide-postscript-file-paths-merge-them.cs) | Provide PostScript file paths | `PsDocument`, `PdfSaveOptions`, `CreateDirectory`, `SaveAsPdf` | Windows |
-| [psdocument-merge-eight-ps-files-defined](./psdocument-merge-eight-ps-files-defined.cs) | With PsDocument | `PsDocument`, `PdfSaveOptions`, `SaveAsPdf` | Windows |
-| [psdocument-merge-five-additional-ps-files](./psdocument-merge-five-additional-ps-files.cs) | With PsDocument | `PsDocument`, `PdfSaveOptions`, `CreateDirectory`, `SaveAsPdf` | Windows |
-| [psdocument-merge-nine-additional-ps-files](./psdocument-merge-nine-additional-ps-files.cs) | With PsDocument | `PsDocument`, `PdfSaveOptions`, `SaveAsPdf` | Windows |
+| [provide-postscript-file-paths-merge-them](./provide-postscript-file-paths-merge-them.cs) | Provide PostScript file paths | `PdfSaveOptions`, `PsDocument`, `MergeToPdf` | Windows |
+| [psdocument-merge-eight-ps-files-defined](./psdocument-merge-eight-ps-files-defined.cs) | With PsDocument | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
+| [psdocument-merge-five-additional-ps-files](./psdocument-merge-five-additional-ps-files.cs) | With PsDocument | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
+| [psdocument-merge-nine-additional-ps-files](./psdocument-merge-nine-additional-ps-files.cs) | With PsDocument | `PsDocument`, `PdfSaveOptions`, `Add`, `MergeToPdf` | Windows |
 | [psdocument-merge-seven-additional-eps-files](./psdocument-merge-seven-additional-eps-files.cs) | With PsDocument | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
 | [psdocument-merge-six-ps-files-defined](./psdocument-merge-six-ps-files-defined.cs) | With PsDocument | `PsDocument`, `PdfSaveOptions`, `SaveAsPdf` | Windows |
 | [use-pdfsaveoptions-merge-multiple-xps-files-single](./use-pdfsaveoptions-merge-multiple-xps-files-single.cs) | Use PdfSaveOptions to merge multiple XPS files into a single PDF document with… | `XpsDocument`, `PdfSaveOptions`, `AddPage`, `Save` | Any OS |
@@ -173,5 +172,5 @@ class Program
 | [use-psdocument-mergetopdf-combine-three-ps](./use-psdocument-mergetopdf-combine-three-ps.cs) | Use PsDocument | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
 | [use-psdocument-mergetopdf-combine-two-ps](./use-psdocument-mergetopdf-combine-two-ps.cs) | Use PsDocument | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
 | [use-psdocument-mergetopdf-merge-two-eps](./use-psdocument-mergetopdf-merge-two-eps.cs) | Use PsDocument | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |
-| [use-psdocument-open-ps-file-merge-four](./use-psdocument-open-ps-file-merge-four.cs) | Use PsDocument to open a PS file | `PsDocument`, `PdfSaveOptions`, `SaveAsPdf` | Windows |
-| [use-psdocument-open-ps-file-merge](./use-psdocument-open-ps-file-merge.cs) | Use PsDocument to open a PS file | `PsDocument`, `PdfSaveOptions`, `CreateDirectory`, `SaveAsPdf` | Windows |
+| [use-psdocument-open-ps-file-merge-four](./use-psdocument-open-ps-file-merge-four.cs) | Use PsDocument to open a PS file | `PdfSaveOptions`, `PsDocument`, `MergeToPdf` | Windows |
+| [use-psdocument-open-ps-file-merge](./use-psdocument-open-ps-file-merge.cs) | Use PsDocument to open a PS file | `PsDocument`, `PdfSaveOptions`, `MergeToPdf` | Windows |

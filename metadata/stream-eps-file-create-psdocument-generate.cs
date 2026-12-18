@@ -9,9 +9,9 @@
 // Source: https://docs.aspose.com/page/net/xmp-metadata/add-namespace/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Xml.Linq;
+using System.Xml;
+using System.Collections.Generic;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.XMP;
 
@@ -19,97 +19,66 @@ class Program
 {
     static void Main()
     {
-        string epsPath = "sample.eps";
-        if (!File.Exists(epsPath))
-        {
-            string[] epsContent = new[]
-            {
-                "%!PS-Adobe-3.0 EPSF-3.0",
-                "%%Creator: SampleCreator",
-                "%%Title: SampleTitle",
-                "%%CreationDate: (D:20231118000000)",
-                "%%EndComments",
-                "%%BoundingBox: 0 0 100 100",
-                "newpath 0 0 moveto 100 0 lineto 100 100 lineto 0 100 lineto closepath stroke",
-                "showpage"
-            };
-            File.WriteAllLines(epsPath, epsContent);
-        }
+        string inputPath = "data/sample.xmp.eps";
+        string outputPath = "metadata_report.xml";
 
+        FileStream inputStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read);
         try
         {
-            using (FileStream psStream = new FileStream(epsPath, FileMode.Open, FileAccess.Read))
-            {
-                PsDocument document = new PsDocument(psStream);
-                XmpMetadata xmp = document.GetXmpMetadata();
+            PsDocument document = new PsDocument(inputStream);
+            XmpMetadata xmp = document.GetXmpMetadata();
 
-                XDocument xmlDoc = new XDocument(new XElement("Metadata"));
+            XmlWriterSettings settings = new XmlWriterSettings { Indent = true };
+            using (XmlWriter writer = XmlWriter.Create(outputPath, settings))
+            {
+                writer.WriteStartDocument();
+                writer.WriteStartElement("Metadata");
+
                 foreach (string key in xmp.Keys)
                 {
-                    var value = xmp[key];
-                    string valueString = ConvertXmpValueToString(value);
-                    XElement propElement = new XElement("Property",
-                        new XAttribute("Name", key),
-                        new XAttribute("Value", valueString));
-                    xmlDoc.Root.Add(propElement);
+                    writer.WriteStartElement("Entry");
+                    writer.WriteAttributeString("key", key);
+
+                    XmpValue value = xmp[key];
+
+                    if (value.IsArray)
+                    {
+                        writer.WriteStartElement("Array");
+                        foreach (XmpValue item in value.ToArray())
+                        {
+                            writer.WriteElementString("Item", item.ToStringValue());
+                        }
+                        writer.WriteEndElement(); // Array
+                    }
+                    else if (value.IsNamedValues)
+                    {
+                        writer.WriteStartElement("Structure");
+                        foreach (KeyValuePair<string, XmpValue> kvp in value.ToDictionary())
+                        {
+                            writer.WriteStartElement("Field");
+                            writer.WriteAttributeString("name", kvp.Key);
+                            writer.WriteString(kvp.Value.ToStringValue());
+                            writer.WriteEndElement(); // Field
+                        }
+                        writer.WriteEndElement(); // Structure
+                    }
+                    else
+                    {
+                        writer.WriteString(value.ToStringValue());
+                    }
+
+                    writer.WriteEndElement(); // Entry
                 }
 
-                string xmlPath = "metadata_report.xml";
-                xmlDoc.Save(xmlPath);
-                Console.WriteLine($"Saved {xmlPath}");
+                writer.WriteEndElement(); // Metadata
+                writer.WriteEndDocument();
             }
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
-    }
 
-    static string ConvertXmpValueToString(object xmpValueObj)
-    {
-        // The actual type is Aspose.Page.EPS.XMP.XmpValue, but we treat it via reflection to avoid missing reference.
-        if (xmpValueObj == null) return string.Empty;
-
-        var type = xmpValueObj.GetType();
-
-        var isArrayProp = type.GetProperty("IsArray");
-        var isNamedValuesProp = type.GetProperty("IsNamedValues");
-        var toStringValueMethod = type.GetMethod("ToStringValue");
-        var toArrayMethod = type.GetMethod("ToArray");
-        var toDictionaryMethod = type.GetMethod("ToDictionary");
-
-        bool isArray = isArrayProp != null && (bool)isArrayProp.GetValue(xmpValueObj);
-        bool isNamed = isNamedValuesProp != null && (bool)isNamedValuesProp.GetValue(xmpValueObj);
-
-        if (isArray && toArrayMethod != null)
-        {
-            var array = (Array)toArrayMethod.Invoke(xmpValueObj, null);
-            List<string> items = new List<string>();
-            foreach (var item in array)
-            {
-                items.Add(ConvertXmpValueToString(item));
-            }
-            return string.Join(", ", items);
+            Console.WriteLine($"Saved {outputPath}");
         }
-        else if (isNamed && toDictionaryMethod != null)
+        finally
         {
-            var dict = (System.Collections.IDictionary)toDictionaryMethod.Invoke(xmpValueObj, null);
-            List<string> parts = new List<string>();
-            foreach (var key in dict.Keys)
-            {
-                var val = dict[key];
-                parts.Add($"{key}={ConvertXmpValueToString(val)}");
-            }
-            return string.Join("; ", parts);
-        }
-        else if (toStringValueMethod != null)
-        {
-            return (string)toStringValueMethod.Invoke(xmpValueObj, null);
-        }
-        else
-        {
-            return xmpValueObj.ToString();
+            inputStream.Close();
         }
     }
 }

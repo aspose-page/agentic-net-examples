@@ -10,6 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 using Aspose.Page.Drawing.Imaging;
@@ -18,35 +19,21 @@ class Program
 {
     static void Main()
     {
-        // Create a simple PostScript file
-        string psPath = "sample.ps";
-        string psContent = "%!PS-Adobe-3.0\n" +
-                           "newpath\n" +
-                           "100 100 moveto\n" +
-                           "200 200 lineto\n" +
-                           "stroke\n" +
-                           "showpage\n";
-        File.WriteAllText(psPath, psContent);
+        string inputPath = "data/sample.ps";
+        string outputDir = "output";
 
-        // Load the PS document
-        using (FileStream psStream = new FileStream(psPath, FileMode.Open, FileAccess.Read))
+        Directory.CreateDirectory(outputDir);
+
+        using (FileStream psStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
         {
-            var document = new PsDocument(psStream);
+            PsDocument document = new PsDocument(psStream);
 
-            // Configure image save options for JPEG
-            var options = new ImageSaveOptions(ImageFormat.Jpeg);
-            options.Resolution = 300f; // optional resolution setting
+            ImageSaveOptions options = new ImageSaveOptions(ImageFormat.Jpeg);
+            options.SupressErrors = true;
 
-            // Convert each page to JPEG bytes
-            byte[][] images = document.SaveAsImagesBytes(options);
-
-            // Save each page as a separate JPEG file
-            for (int i = 0; i < images.Length; i++)
-            {
-                string outPath = $"output_page{i}.jpg";
-                File.WriteAllBytes(outPath, images[i]);
-                Console.WriteLine($"Saved {outPath}");
-            }
+            document.SaveAsImage(options, outputDir, "page");
         }
+
+        Console.WriteLine($"Saved JPG images to {outputDir}");
     }
 }

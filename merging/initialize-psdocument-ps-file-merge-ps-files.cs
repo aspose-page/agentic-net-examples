@@ -9,53 +9,27 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-pages/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
-using System.Drawing;
 
 class Program
 {
     static void Main()
     {
-        // Prepare sample PostScript files
-        string dataDir = "data";
-        Directory.CreateDirectory(dataDir);
+        string[] inputs = { "data/sample.ps", "data/sample.alt.ps" };
+        var document = new PsDocument(inputs[0]);
 
-        string[] psFiles = new string[]
+        var options = new PdfSaveOptions(); // default Flate compression
+
+        try
         {
-            Path.Combine(dataDir, "first.ps"),
-            Path.Combine(dataDir, "second.ps"),
-            Path.Combine(dataDir, "third.ps")
-        };
-
-        string psContent = "%!PS-Adobe-3.0\n" +
-                           "newpath 100 100 moveto 200 200 lineto stroke\n" +
-                           "showpage\n";
-
-        foreach (var file in psFiles)
-        {
-            File.WriteAllText(file, psContent);
+            document.MergeToPdf("merged.pdf", new[] { inputs[1] }, options);
+            Console.WriteLine("Saved merged.pdf");
         }
-
-        // Concatenate PS files into a single stream
-        using (MemoryStream mergedStream = new MemoryStream())
+        catch (Exception ex)
         {
-            foreach (var file in psFiles)
-            {
-                byte[] bytes = File.ReadAllBytes(file);
-                mergedStream.Write(bytes, 0, bytes.Length);
-            }
-            mergedStream.Position = 0;
-
-            // Initialize PsDocument with the merged stream
-            PsDocument document = new PsDocument(mergedStream);
-
-            // Save as PDF using default Flate compression
-            string outputPdf = "merged.pdf";
-            document.SaveAsPdf(outputPdf, new PdfSaveOptions());
-
-            Console.WriteLine($"Saved {outputPdf}");
+            Console.WriteLine(ex.Message);
+            throw;
         }
     }
 }

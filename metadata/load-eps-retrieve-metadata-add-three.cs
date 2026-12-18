@@ -12,56 +12,44 @@ using System;
 using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.XMP;
+using Aspose.Page.EPS.Device;
 
 class Program
 {
     static void Main()
     {
-        string inputPath = "sample.eps";
-        if (!File.Exists(inputPath))
-        {
-            string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n" +
-                "%%Creator: TestCreator\n" +
-                "%%Title: Test EPS\n" +
-                "%%CreationDate: D:20231214\n" +
-                "%%EndComments\n" +
-                "%%BeginProlog\n" +
-                "%%EndProlog\n" +
-                "%%BeginSetup\n" +
-                "%%EndSetup\n" +
-                "%%Page: 1 1\n" +
-                "newpath\n" +
-                "0 0 moveto\n" +
-                "100 0 lineto\n" +
-                "100 100 lineto\n" +
-                "0 100 lineto\n" +
-                "closepath\n" +
-                "stroke\n" +
-                "%%EOF";
-            File.WriteAllText(inputPath, epsContent);
-        }
+        string inputPath = "data/sample.xmp.eps";
+        string outputPath = "output.eps";
 
-        using (FileStream inStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
+        FileStream input = new FileStream(inputPath, FileMode.Open, FileAccess.Read);
+        try
         {
-            PsDocument document = new PsDocument(inStream);
+            PsDocument document = new PsDocument(input);
             XmpMetadata xmp = document.GetXmpMetadata();
 
-            // Modify an existing simple value
-            DateTime now = DateTime.UtcNow;
-            xmp["xmp:ModifyDate"] = now;
+            // Modify existing simple values
+            xmp["xmp:ModifyDate"] = DateTime.UtcNow;
+            xmp["dc:title"] = new XmpValue("Updated Title");
+
+            // Register custom namespace if not already present
+            if (!xmp.Contains("ex:Reviewer"))
+                xmp.RegisterNamespaceUri("ex", "http://example.com/ns/1.0/");
 
             // Add three new entries
-            xmp.Add("dc:creator", new XmpValue("NewCreator"));
-            xmp.Add("dc:title", new XmpValue("NewTitle"));
-            xmp.Add("xmp:CustomProperty", new XmpValue("CustomValue"));
+            xmp.Add("ex:Reviewer", new XmpValue("QA Engineer"));
+            xmp.Add("ex:Rating", new XmpValue(5));
+            xmp.Add("ex:Comment", new XmpValue("Metadata updated by Aspose.Page example"));
 
-            string outputPath = "output.eps";
-            using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+            using (FileStream output = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
             {
-                document.Save(outStream);
+                document.Save(output);
             }
 
             Console.WriteLine($"Saved {outputPath}");
+        }
+        finally
+        {
+            input.Close();
         }
     }
 }

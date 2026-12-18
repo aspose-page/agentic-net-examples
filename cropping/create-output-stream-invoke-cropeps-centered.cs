@@ -12,40 +12,35 @@ using System;
 using System.IO;
 using System.Drawing;
 using Aspose.Page.EPS;
+using Aspose.Page.EPS.Device;
 
 class Program
 {
     static void Main()
     {
-        string inputPath = "input.eps";
+        string inputPath = "data/sample.eps";
         string outputPath = "cropped.eps";
 
-        // Create a simple EPS file if it does not exist
-        if (!File.Exists(inputPath))
-        {
-            string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n" +
-                                "%%BoundingBox: 0 0 300 300\n" +
-                                "newpath 0 0 moveto 300 0 lineto 300 300 lineto 0 300 lineto closepath stroke\n" +
-                                "showpage\n";
-            File.WriteAllText(inputPath, epsContent);
-        }
-
         // Load the EPS document
-        PsDocument document = new PsDocument(inputPath);
+        var psDoc = new PsDocument(inputPath);
 
-        // Determine a centered square bounding box
-        Size size = document.ExtractEpsSize(); // width and height in points
-        int minDim = Math.Min(size.Width, size.Height);
-        float left = (size.Width - minDim) / 2f;
-        float bottom = (size.Height - minDim) / 2f;
-        float right = left + minDim;
-        float top = bottom + minDim;
-        float[] bbox = new float[] { left, bottom, right, top };
+        // Get original size
+        Size originalSize = psDoc.ExtractEpsSize();
+        int width = originalSize.Width;
+        int height = originalSize.Height;
 
-        // Crop and save to a new EPS file using an output stream
-        using (FileStream outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
+        // Determine centered square crop box
+        int side = Math.Min(width, height);
+        float llx = (width - side) / 2f;
+        float lly = (height - side) / 2f;
+        float urx = llx + side;
+        float ury = lly + side;
+        Single[] cropBox = new Single[] { llx, lly, urx, ury };
+
+        // Crop and save to output stream
+        using (var outStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
         {
-            document.CropEps(outStream, bbox);
+            psDoc.CropEps(outStream, cropBox);
         }
 
         Console.WriteLine($"Saved {outputPath}");

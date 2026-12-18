@@ -17,34 +17,12 @@ class Program
 {
     static void Main()
     {
-        string epsPath = "input.eps";
-        string pdfPath = "output.pdf";
+        string inputPath = "data/sample.eps";
+        string outputPath = "output.pdf";
 
-        // Create a simple EPS file if it does not exist
-        if (!File.Exists(epsPath))
-        {
-            string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n" +
-                                "%%BoundingBox: 0 0 100 100\n" +
-                                "newpath 0 0 moveto 100 0 lineto 100 100 lineto 0 100 lineto closepath\n" +
-                                "0.5 setgray fill\n" +
-                                "showpage\n";
-            File.WriteAllText(epsPath, epsContent);
-        }
+        PsDocument document = new PsDocument(inputPath);
+        document.SaveAsPdf(outputPath, new PdfSaveOptions());
 
-        try
-        {
-            // Load EPS document
-            PsDocument document = new PsDocument(epsPath);
-
-            // Save as PDF
-            document.SaveAsPdf(pdfPath, new PdfSaveOptions());
-
-            Console.WriteLine($"Saved {pdfPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

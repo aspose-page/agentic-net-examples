@@ -18,27 +18,12 @@ class Program
 {
     static void Main()
     {
-        // Prepare a simple PostScript file
-        string psPath = "input.ps";
-        string psContent = "%!PS-Adobe-3.0\n/Helvetica findfont 24 scalefont setfont\n100 700 moveto (Hello, BMP!) show\nshowpage";
-        File.WriteAllText(psPath, psContent);
-
-        // Open the PS file as a stream
-        using (FileStream psStream = new FileStream(psPath, FileMode.Open, FileAccess.Read))
-        {
-            // Create PsDocument from the stream
-            PsDocument document = new PsDocument(psStream);
-
-            // Configure ImageSaveOptions for BMP output
-            ImageSaveOptions options = new ImageSaveOptions(ImageFormat.Bmp);
-            // Suppress non‑critical errors (default is true, set explicitly)
-            options.TryJoinImageFragments = false; // optional, just an example
-
-            // Save each page as BMP files in the current directory
-            // The overload with two string parameters specifies output folder and file name prefix
-            document.SaveAsImage(options, Directory.GetCurrentDirectory(), "output_page");
-
-            Console.WriteLine("Saved BMP images to current directory.");
-        }
+        string inputPath = Path.Combine("data", "sample.ps");
+        var document = new PsDocument(inputPath);
+        var options = new ImageSaveOptions(ImageFormat.Bmp);
+        string outputDir = ".";
+        string fileNameTemplate = "output_page_{0}.bmp";
+        document.SaveAsImage(options, outputDir, fileNameTemplate);
+        Console.WriteLine($"Saved BMP images to {outputDir}");
     }
 }

@@ -10,7 +10,9 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
 using System.Xml;
+using System.Collections.Generic;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.XMP;
 
@@ -18,53 +20,79 @@ class Program
 {
     static void Main()
     {
-        string epsPath = "input.eps";
-        string xmlPath = "metadata.xml";
+        string inputPath = "data/sample.xmp.eps";
+        string outputPath = "output.xml";
 
-        // Create a minimal EPS file if it does not exist
-        if (!File.Exists(epsPath))
+        using (FileStream input = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
         {
-            string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 100 100\n";
-            File.WriteAllText(epsPath, epsContent);
-        }
-
-        FileStream epsStream = null;
-        try
-        {
-            epsStream = new FileStream(epsPath, FileMode.Open, FileAccess.Read);
-            PsDocument document = new PsDocument(epsStream);
-
-            // Retrieve XMP metadata
+            PsDocument document = new PsDocument(input);
             XmpMetadata xmp = document.GetXmpMetadata();
 
-            // Build XML representation
             XmlDocument xmlDoc = new XmlDocument();
-            XmlElement root = xmlDoc.CreateElement("XmpMetadata");
+            XmlElement root = xmlDoc.CreateElement("XMPMetadata");
             xmlDoc.AppendChild(root);
 
             foreach (string key in xmp.Keys)
             {
-                var value = xmp[key]; // XmpValue
-                string valueString = value.ToStringValue();
-
-                XmlElement prop = xmlDoc.CreateElement("Property");
-                prop.SetAttribute("Name", key);
-                prop.InnerText = valueString;
-                root.AppendChild(prop);
+                XmpValue value = xmp[key];
+                XmlElement element = xmlDoc.CreateElement(SanitizeElementName(key));
+                AppendValue(xmlDoc, element, value);
+                root.AppendChild(element);
             }
 
-            xmlDoc.Save(xmlPath);
-            Console.WriteLine($"Saved {xmlPath}");
+            xmlDoc.Save(outputPath);
+            Console.WriteLine($"Saved {outputPath}");
         }
-        catch (Exception ex)
+    }
+
+    static string SanitizeElementName(string name)
+    {
+        // Replace characters not allowed in XML element names
+        return name.Replace(":", "_");
+    }
+
+    static void AppendValue(XmlDocument doc, XmlElement parent, XmpValue value)
+    {
+        if (value == null)
         {
-            Console.WriteLine(ex.Message);
-            throw;
+            parent.InnerText = "";
+            return;
         }
-        finally
+
+        // Simple scalar value
+        if (!value.IsArray && !value.IsNamedValues)
         {
-            if (epsStream != null)
-                epsStream.Close();
+            parent.InnerText = value.ToStringValue();
+            return;
         }
+
+        // Array of values
+        if (value.IsArray)
+        {
+            XmpValue[] items = value.ToArray();
+            foreach (XmpValue item in items)
+            {
+                XmlElement itemElem = doc.CreateElement("Item");
+                AppendValue(doc, itemElem, item);
+                parent.AppendChild(itemElem);
+            }
+            return;
+        }
+
+        // Named values (structure)
+        if (value.IsNamedValues)
+        {
+            IDictionary<string, XmpValue> dict = value.ToDictionary();
+            foreach (KeyValuePair<string, XmpValue> kvp in dict)
+            {
+                XmlElement child = doc.CreateElement(SanitizeElementName(kvp.Key));
+                AppendValue(doc, child, kvp.Value);
+                parent.AppendChild(child);
+            }
+            return;
+        }
+
+        // Fallback
+        parent.InnerText = value.ToStringValue();
     }
 }

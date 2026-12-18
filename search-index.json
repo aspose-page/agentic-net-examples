@@ -2026,7 +2026,6 @@
       "apis": [
         "PsDocument",
         "PdfSaveOptions",
-        "CreateDirectory",
         "SaveAsPdf"
       ],
       "keywords": [
@@ -2210,7 +2209,7 @@
         "PsDocument",
         "ImageSaveOptions",
         "ImageFormat",
-        "CreateDirectory"
+        "SaveAsImagesBytes"
       ],
       "keywords": [
         "aspose-page",
@@ -2325,7 +2324,6 @@
       "apis": [
         "PsDocument",
         "PdfSaveOptions",
-        "CreateDirectory",
         "SaveAsPdf"
       ],
       "keywords": [
@@ -2582,8 +2580,7 @@
       "apis": [
         "XpsDocument",
         "BmpSaveOptions",
-        "Save",
-        "SaveAsImageBytes"
+        "SaveAsImage"
       ],
       "keywords": [
         "aspose-page",
@@ -3022,8 +3019,8 @@
       "category": "Conversion",
       "family": "PostScript/EPS",
       "apis": [
-        "PsDocument",
         "PsSaveOptions",
+        "PsDocument",
         "CreateDirectory",
         "SaveImageAsEps"
       ],
@@ -3509,8 +3506,8 @@
       "category": "Conversion",
       "family": "PostScript/EPS",
       "apis": [
-        "PsDocument",
         "PsSaveOptions",
+        "PsDocument",
         "SaveImageAsEps"
       ],
       "keywords": [
@@ -3692,7 +3689,6 @@
       "family": "PostScript/EPS",
       "apis": [
         "PsDocument",
-        "PsDocumentException",
         "CreateDirectory"
       ],
       "keywords": [
@@ -3982,8 +3978,8 @@
       "category": "Conversion",
       "family": "PostScript/EPS",
       "apis": [
-        "PsDocument",
         "PsSaveOptions",
+        "PsDocument",
         "SaveImageAsEps"
       ],
       "keywords": [
@@ -4436,8 +4432,7 @@
       "apis": [
         "PsDocument",
         "ImageSaveOptions",
-        "ImageFormat",
-        "CreateDirectory"
+        "SaveAsImage"
       ],
       "keywords": [
         "aspose-page",
@@ -4476,7 +4471,8 @@
       "apis": [
         "PsDocument",
         "ImageSaveOptions",
-        "SaveAsImage"
+        "ImageFormat",
+        "SaveAsImagesBytes"
       ],
       "keywords": [
         "aspose-page",
@@ -4822,7 +4818,7 @@
         "PsDocument",
         "ImageSaveOptions",
         "ImageFormat",
-        "SaveAsImage"
+        "SaveAsImagesBytes"
       ],
       "keywords": [
         "aspose-page",
@@ -5077,8 +5073,8 @@
       "category": "Conversion",
       "family": "PostScript/EPS",
       "apis": [
-        "PsSaveOptions",
         "PsDocument",
+        "PsSaveOptions",
         "SaveImageAsEps"
       ],
       "keywords": [
@@ -5331,7 +5327,7 @@
         "PsDocument",
         "ImageSaveOptions",
         "ImageFormat",
-        "CreateDirectory"
+        "SaveAsImagesBytes"
       ],
       "keywords": [
         "aspose-page",
@@ -5391,8 +5387,8 @@
       "category": "Conversion",
       "family": "PostScript/EPS",
       "apis": [
-        "PsSaveOptions",
         "PsDocument",
+        "PsSaveOptions",
         "SaveImageAsEps"
       ],
       "keywords": [
@@ -5838,7 +5834,6 @@
       "apis": [
         "PsSaveOptions",
         "PsDocument",
-        "CreateDirectory",
         "SaveImageAsEps"
       ],
       "keywords": [
@@ -6149,7 +6144,7 @@
         "PsDocument",
         "ImageSaveOptions",
         "ImageFormat",
-        "CreateDirectory"
+        "SaveAsImage"
       ],
       "keywords": [
         "aspose-page",
@@ -6206,7 +6201,7 @@
         "PsDocument",
         "ImageSaveOptions",
         "ImageFormat",
-        "SaveAsImage"
+        "SmoothingMode"
       ],
       "keywords": [
         "aspose-page",
@@ -6226,7 +6221,7 @@
         "PsDocument",
         "ImageSaveOptions",
         "ImageFormat",
-        "SaveAsImagesBytes"
+        "CreateDirectory"
       ],
       "keywords": [
         "aspose-page",
@@ -6266,7 +6261,7 @@
         "PsDocument",
         "ImageSaveOptions",
         "ImageFormat",
-        "SaveAsImagesBytes"
+        "SaveAsImage"
       ],
       "keywords": [
         "aspose-page",
@@ -6281,11 +6276,10 @@
       "path": "conversion/psdocument-configure-documented-save-options-save.cs",
       "title": "With PsDocument",
       "category": "Conversion",
-      "family": "XPS + PostScript/EPS",
+      "family": "PostScript/EPS",
       "apis": [
         "PsDocument",
         "PdfSaveOptions",
-        "CreateDirectory",
         "SaveAsPdf"
       ],
       "keywords": [
@@ -6324,6 +6318,7 @@
       "apis": [
         "PsDocument",
         "ImageSaveOptions",
+        "CreateDirectory",
         "SaveAsImage"
       ],
       "keywords": [
@@ -7092,7 +7087,7 @@
         "PsDocument",
         "ImageSaveOptions",
         "ImageFormat",
-        "SaveAsImage"
+        "SaveAsImagesBytes"
       ],
       "keywords": [
         "aspose-page",
@@ -7109,8 +7104,8 @@
       "category": "Conversion",
       "family": "PostScript/EPS",
       "apis": [
-        "PsDocument",
         "PdfSaveOptions",
+        "PsDocument",
         "SaveAsPdf"
       ],
       "keywords": [
@@ -7994,7 +7989,6 @@
       "apis": [
         "PsDocument",
         "ExtractEpsBoundingBox",
-        "Create",
         "CropEps"
       ],
       "keywords": [
@@ -12216,10 +12210,9 @@
       "category": "Merging",
       "family": "PostScript/EPS",
       "apis": [
-        "PsDocument",
         "PdfSaveOptions",
-        "CreateDirectory",
-        "SaveAsPdf"
+        "PsDocument",
+        "MergeToPdf"
       ],
       "keywords": [
         "aspose-page",
@@ -12275,10 +12268,9 @@
       "category": "Merging",
       "family": "PostScript/EPS",
       "apis": [
-        "PsDocument",
         "PdfSaveOptions",
-        "CreateDirectory",
-        "SaveAsPdf"
+        "PsDocument",
+        "MergeToPdf"
       ],
       "keywords": [
         "aspose-page",
@@ -12701,8 +12693,8 @@
       "category": "Merging",
       "family": "PostScript/EPS",
       "apis": [
-        "PsDocument",
         "PdfSaveOptions",
+        "PsDocument",
         "MergeToPdf"
       ],
       "keywords": [
@@ -12780,8 +12772,7 @@
       "apis": [
         "PsDocument",
         "PdfSaveOptions",
-        "CreateDirectory",
-        "SaveAsPdf"
+        "MergeToPdf"
       ],
       "keywords": [
         "aspose-page",
@@ -13015,8 +13006,6 @@
       "family": "XPS",
       "apis": [
         "XpsDocument",
-        "CreateDirectory",
-        "Save",
         "Merge"
       ],
       "keywords": [
@@ -13243,7 +13232,7 @@
       "apis": [
         "PsDocument",
         "PdfSaveOptions",
-        "SaveAsPdf"
+        "MergeToPdf"
       ],
       "keywords": [
         "aspose-page",
@@ -13262,8 +13251,7 @@
       "apis": [
         "PsDocument",
         "PdfSaveOptions",
-        "CreateDirectory",
-        "SaveAsPdf"
+        "MergeToPdf"
       ],
       "keywords": [
         "aspose-page",
@@ -13301,9 +13289,9 @@
       "category": "Merging",
       "family": "PostScript/EPS",
       "apis": [
-        "PsDocument",
         "PdfSaveOptions",
-        "SaveAsPdf"
+        "PsDocument",
+        "MergeToPdf"
       ],
       "keywords": [
         "aspose-page",
@@ -13324,7 +13312,7 @@
       "apis": [
         "PsDocument",
         "PdfSaveOptions",
-        "SaveAsPdf"
+        "MergeToPdf"
       ],
       "keywords": [
         "aspose-page",
@@ -13513,7 +13501,6 @@
       "family": "XPS",
       "apis": [
         "XpsDocument",
-        "Save",
         "Merge"
       ],
       "keywords": [
@@ -13638,7 +13625,7 @@
       "apis": [
         "PsDocument",
         "PdfSaveOptions",
-        "SaveAsPdf"
+        "MergeToPdf"
       ],
       "keywords": [
         "aspose-page",
@@ -13717,7 +13704,6 @@
       "family": "XPS",
       "apis": [
         "XpsDocument",
-        "Save",
         "Merge"
       ],
       "keywords": [
@@ -13778,10 +13764,9 @@
       "category": "Merging",
       "family": "PostScript/EPS",
       "apis": [
-        "PsDocument",
         "PdfSaveOptions",
-        "CreateDirectory",
-        "SaveAsPdf"
+        "PsDocument",
+        "MergeToPdf"
       ],
       "keywords": [
         "aspose-page",
@@ -13802,7 +13787,7 @@
       "apis": [
         "PsDocument",
         "PdfSaveOptions",
-        "SaveAsPdf"
+        "MergeToPdf"
       ],
       "keywords": [
         "aspose-page",
@@ -13821,8 +13806,7 @@
       "apis": [
         "PsDocument",
         "PdfSaveOptions",
-        "CreateDirectory",
-        "SaveAsPdf"
+        "MergeToPdf"
       ],
       "keywords": [
         "aspose-page",
@@ -13841,7 +13825,8 @@
       "apis": [
         "PsDocument",
         "PdfSaveOptions",
-        "SaveAsPdf"
+        "Add",
+        "MergeToPdf"
       ],
       "keywords": [
         "aspose-page",
@@ -14162,9 +14147,9 @@
       "category": "Merging",
       "family": "PostScript/EPS",
       "apis": [
-        "PsDocument",
         "PdfSaveOptions",
-        "SaveAsPdf"
+        "PsDocument",
+        "MergeToPdf"
       ],
       "keywords": [
         "aspose-page",
@@ -14183,8 +14168,7 @@
       "apis": [
         "PsDocument",
         "PdfSaveOptions",
-        "CreateDirectory",
-        "SaveAsPdf"
+        "MergeToPdf"
       ],
       "keywords": [
         "aspose-page",
@@ -14419,8 +14403,8 @@
       "apis": [
         "PsDocument",
         "XmpMetadata",
-        "CreateElement",
-        "Save"
+        "XmpValue",
+        "Value"
       ],
       "keywords": [
         "aspose-page",
@@ -15006,9 +14990,9 @@
       "family": "PostScript/EPS",
       "apis": [
         "PsDocument",
-        "PsSaveOptions",
         "XmpMetadata",
-        "XmpValue"
+        "XmpValue",
+        "AddArrayItem"
       ],
       "keywords": [
         "aspose-page",
@@ -15579,8 +15563,7 @@
       "family": "PostScript/EPS",
       "apis": [
         "PsDocument",
-        "XmpMetadata",
-        "Add"
+        "XmpMetadata"
       ],
       "keywords": [
         "aspose-page",
@@ -16550,8 +16533,8 @@
       "apis": [
         "PsDocument",
         "XmpMetadata",
-        "Add",
-        "Save"
+        "XmpValue",
+        "Value"
       ],
       "keywords": [
         "aspose-page",
@@ -16663,8 +16646,6 @@
       "family": "PostScript/EPS",
       "apis": [
         "PsDocument",
-        "XmpMetadata",
-        "CreateDirectory",
         "Add"
       ],
       "keywords": [
@@ -17251,9 +17232,9 @@
       "family": "XPS",
       "apis": [
         "XpsDocument",
-        "IJobPrintTicketItem",
         "JobPrintTicket",
-        "AddPage"
+        "IJobPrintTicketItem",
+        "JobInputBin"
       ],
       "keywords": [
         "aspose-page",
@@ -17823,8 +17804,8 @@
       "apis": [
         "PsDocument",
         "Units",
-        "CreateDirectory",
-        "ExtractEpsSize"
+        "ExtractEpsSize",
+        "ResizeEps"
       ],
       "keywords": [
         "aspose-page",
@@ -21291,8 +21272,8 @@
       "family": "XPS",
       "apis": [
         "XpsDocument",
-        "ImageMode",
         "CreateRectangle",
+        "AddCanvas",
         "AddPath"
       ],
       "keywords": [
@@ -21621,8 +21602,8 @@
       "apis": [
         "PsSaveOptions",
         "PsDocument",
-        "AddEllipse",
-        "Save"
+        "GradientBrush",
+        "AddEllipse"
       ],
       "keywords": [
         "aspose-page",

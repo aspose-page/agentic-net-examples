@@ -10,51 +10,40 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
+using System.Linq;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
-using Aspose.Page.Drawing;
 
 class Program
 {
     static void Main()
     {
-        // Prepare sample PostScript files
-        string dataDir = "data";
-        Directory.CreateDirectory(dataDir);
-        string[] psFiles = new string[3];
-        for (int i = 0; i < 3; i++)
+        // Input PostScript files (explicitly listed)
+        string[] inputFiles = { "data/sample.ps", "data/sample.alt.ps" };
+        // Output PDF file
+        string outputPdf = "merged.pdf";
+
+        // Create PDF save options with custom page size (e.g., 650x900 points)
+        var pdfOptions = new PdfSaveOptions(
+            true,
+            new Aspose.Page.Drawing.Size(650, 900)
+        );
+
+        try
         {
-            string path = Path.Combine(dataDir, $"sample{i + 1}.ps");
-            File.WriteAllText(path,
-                $"%!PS-Adobe-3.0\n" +
-                $"/Helvetica findfont 24 scalefont setfont\n" +
-                $"100 500 moveto (Page {i + 1}) show\n" +
-                $"showpage\n");
-            psFiles[i] = path;
-        }
+            // Load the first document
+            var firstDoc = new PsDocument(inputFiles[0]);
 
-        // Combine the PS files into a single document
-        string combinedPath = Path.Combine(dataDir, "combined.ps");
-        using (var writer = new StreamWriter(combinedPath, false))
+            // Merge the remaining documents into a single PDF
+            firstDoc.MergeToPdf(outputPdf, inputFiles.Skip(1).ToArray(), pdfOptions);
+
+            Console.WriteLine($"Saved {outputPdf}");
+        }
+        catch (Exception ex)
         {
-            foreach (var file in psFiles)
-            {
-                writer.Write(File.ReadAllText(file));
-                writer.Write("\n");
-            }
+            Console.WriteLine(ex.Message);
+            throw;
         }
-
-        // Load the combined PostScript document
-        var document = new PsDocument(combinedPath);
-
-        // Define custom page size (width x height)
-        var customSize = new Size(600, 800);
-        var options = new PdfSaveOptions(customSize);
-
-        // Save as a single PDF
-        string outputPath = "merged.pdf";
-        document.SaveAsPdf(outputPath, options);
-
-        Console.WriteLine($"Saved {outputPath}");
     }
 }

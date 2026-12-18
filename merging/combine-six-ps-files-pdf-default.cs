@@ -9,7 +9,6 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-pages/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,43 +16,23 @@ class Program
 {
     static void Main()
     {
-        // Ensure data directory exists
-        string dataDir = "data";
-        Directory.CreateDirectory(dataDir);
+        string[] inputs = {
+            "data/sample.ps",
+            "data/sample.alt.ps",
+            "data/sample.eps",
+            "data/sample.alt.eps",
+            "data/sample.type3.ps",
+            "data/sample.xmp.eps"
+        };
 
-        // Create six simple PS files
-        string[] psFiles = new string[6];
-        for (int i = 0; i < 6; i++)
-        {
-            psFiles[i] = Path.Combine(dataDir, $"input{i + 1}.ps");
-            File.WriteAllText(psFiles[i],
-                "%!PS-Adobe-3.0\n" +
-                $"% Simple page {i + 1}\n" +
-                "72 720 moveto\n" +
-                $"({i + 1}) show\n" +
-                "showpage\n");
-        }
+        string firstFile = inputs[0];
+        string[] otherFiles = new string[inputs.Length - 1];
+        Array.Copy(inputs, 1, otherFiles, 0, otherFiles.Length);
 
-        // Combine all PS files into a single PS file
-        string combinedPs = Path.Combine(dataDir, "combined.ps");
-        using (var writer = new StreamWriter(combinedPs, false))
-        {
-            foreach (var file in psFiles)
-            {
-                writer.Write(File.ReadAllText(file));
-                writer.WriteLine(); // Ensure separation between files
-            }
-        }
+        var options = new PdfSaveOptions(); // default settings, default page size
+        var document = new PsDocument(firstFile);
+        document.MergeToPdf("merged.pdf", otherFiles, options);
 
-        // Load the combined PS file
-        PsDocument document = new PsDocument(combinedPs);
-
-        // Use default PDF save options
-        PdfSaveOptions pdfOptions = new PdfSaveOptions();
-
-        // Save the merged result as PDF
-        string outputPdf = Path.Combine(dataDir, "merged.pdf");
-        document.SaveAsPdf(outputPdf, pdfOptions);
-        Console.WriteLine($"Saved {outputPdf}");
+        Console.WriteLine("Saved merged.pdf");
     }
 }
