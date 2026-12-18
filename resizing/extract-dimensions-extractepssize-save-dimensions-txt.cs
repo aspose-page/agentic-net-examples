@@ -17,29 +17,13 @@ class Program
 {
     static void Main()
     {
-        // Create a simple EPS file if it does not exist
-        string epsPath = "sample.eps";
-        if (!File.Exists(epsPath))
-        {
-            string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n" +
-                                "%%BoundingBox: 0 0 200 100\n" +
-                                "%%EndComments\n" +
-                                "newpath 0 0 moveto 200 0 lineto 200 100 lineto 0 100 lineto closepath stroke\n" +
-                                "showpage\n";
-            File.WriteAllText(epsPath, epsContent);
-        }
-
-        // Load the EPS document
-        PsDocument document = new PsDocument(epsPath);
-
-        // Extract dimensions
+        string inputPath = "data/sample.eps";
+        PsDocument document = new PsDocument(inputPath);
         Size size = document.ExtractEpsSize();
 
-        // Save dimensions to a text file
         string outputPath = "dimensions.txt";
-        File.WriteAllText(outputPath, $"{size.Width} {size.Height}");
+        File.WriteAllText(outputPath, $"Width={size.Width}, Height={size.Height}");
 
-        // Confirmation message
         Console.WriteLine($"Saved {outputPath}");
     }
 }
