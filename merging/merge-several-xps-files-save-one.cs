@@ -16,26 +16,13 @@ class Program
 {
     static void Main()
     {
-        // Prepare sample XPS files
-        Directory.CreateDirectory("data");
-        string[] inputFiles = { "data/first.xps", "data/second.xps", "data/third.xps" };
-        foreach (string path in inputFiles)
-        {
-            XpsDocument doc = new XpsDocument();
-            doc.AddPage(true);
-            doc.Save(path);
-        }
+        string firstFile = "data/sample.xps";
+        string[] filesToMerge = { "data/sample.alt.xps" };
+        string outputFile = "merged.xps";
 
-        // Load the first document
-        XpsDocument baseDoc = new XpsDocument(inputFiles[0]);
+        XpsDocument document = new XpsDocument(firstFile);
+        document.Merge(filesToMerge, outputFile);
 
-        // Files to merge (excluding the first one)
-        string[] filesToMerge = { inputFiles[1], inputFiles[2] };
-
-        // Merge and save the result
-        string outputPath = "merged.xps";
-        baseDoc.Merge(filesToMerge, outputPath);
-
-        Console.WriteLine($"Saved {outputPath}");
+        Console.WriteLine($"Saved {outputFile}");
     }
 }
