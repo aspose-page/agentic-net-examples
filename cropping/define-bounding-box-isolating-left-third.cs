@@ -16,42 +16,35 @@ class Program
 {
     static void Main()
     {
-        // Create a simple EPS file to work with
-        string originalPath = "original.eps";
-        using (var writer = new StreamWriter(originalPath))
-        {
-            writer.WriteLine("%!PS-Adobe-3.0 EPSF-3.0");
-            writer.WriteLine("%%BoundingBox: 0 0 600 800");
-            writer.WriteLine("newpath");
-            writer.WriteLine("0 0 moveto");
-            writer.WriteLine("600 0 lineto");
-            writer.WriteLine("600 800 lineto");
-            writer.WriteLine("0 800 lineto");
-            writer.WriteLine("closepath");
-            writer.WriteLine("0.5 setgray");
-            writer.WriteLine("fill");
-            writer.WriteLine("showpage");
-        }
+        string inputPath = "data/sample.eps";
+        string outputPath = "left_third.eps";
 
         // Load the EPS document
-        PsDocument document = new PsDocument(originalPath);
+        PsDocument document = new PsDocument(inputPath);
 
-        // Extract the original bounding box
-        int[] bbox = document.ExtractEpsBoundingBox(); // [llx, lly, urx, ury]
+        // Extract the original bounding box [llx, lly, urx, ury]
+        int[] bbox = document.ExtractEpsBoundingBox();
+        if (bbox == null || bbox.Length != 4)
+        {
+            Console.WriteLine("Failed to extract bounding box.");
+            return;
+        }
 
-        // Compute left third bounding box
         float llx = bbox[0];
         float lly = bbox[1];
         float urx = bbox[2];
         float ury = bbox[3];
+
+        // Compute left third of the width
         float width = urx - llx;
-        float leftThirdUrx = llx + width / 3f;
+        float third = width / 3f;
+        float newUrx = llx + third;
 
-        float[] newBox = new float[] { llx, lly, leftThirdUrx, ury };
+        // Define crop box for the left third
+        float[] cropBox = new float[] { llx, lly, newUrx, ury };
 
-        // Crop the EPS to the left third and save
-        string outputPath = "left_third.eps";
-        document.CropEps(outputPath, newBox);
+        // Crop and save the new EPS file
+        document.CropEps(outputPath, cropBox);
 
         Console.WriteLine($"Saved {outputPath}");
     }

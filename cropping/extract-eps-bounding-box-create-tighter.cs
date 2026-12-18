@@ -11,57 +11,30 @@
 using System;
 using System.IO;
 using Aspose.Page.EPS;
-using Aspose.Page.EPS.Device;
 
 class Program
 {
     static void Main()
     {
-        string inputPath = "input.eps";
-        string outputPath = "output.eps";
+        string inputPath = "data/sample.eps";
+        string outputPath = "tighter.eps";
 
-        // Create a simple EPS file if it does not exist
-        if (!File.Exists(inputPath))
-        {
-            string epsContent = @"%!PS-Adobe-3.0 EPSF-3.0
-%%BoundingBox: 0 0 200 200
-%%HiResBoundingBox: 0 0 200 200
-newpath
-0 0 moveto
-200 0 lineto
-200 200 lineto
-0 200 lineto
-closepath
-stroke
-showpage
-";
-            File.WriteAllText(inputPath, epsContent);
-        }
+        // Load the EPS document
+        PsDocument document = new PsDocument(inputPath);
 
-        try
-        {
-            // Load the EPS document
-            PsDocument document = new PsDocument(inputPath);
+        // Extract the original bounding box [llx, lly, urx, ury]
+        int[] originalBox = document.ExtractEpsBoundingBox();
 
-            // Extract the original bounding box
-            int[] bbox = document.ExtractEpsBoundingBox(); // [llx, lly, urx, ury]
+        // Create a tighter box inset by 10 points on each side
+        float[] tighterBox = new float[4];
+        tighterBox[0] = originalBox[0] + 10f; // llx
+        tighterBox[1] = originalBox[1] + 10f; // lly
+        tighterBox[2] = originalBox[2] - 10f; // urx
+        tighterBox[3] = originalBox[3] - 10f; // ury
 
-            // Create a tighter bounding box with 10‑point insets
-            float[] newBox = new float[4];
-            newBox[0] = bbox[0] + 10f; // llx
-            newBox[1] = bbox[1] + 10f; // lly
-            newBox[2] = bbox[2] - 10f; // urx
-            newBox[3] = bbox[3] - 10f; // ury
+        // Crop the EPS to the new bounding box and save
+        document.CropEps(outputPath, tighterBox);
 
-            // Crop the EPS to the new bounding box and save
-            document.CropEps(outputPath, newBox);
-
-            Console.WriteLine($"Saved {outputPath}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

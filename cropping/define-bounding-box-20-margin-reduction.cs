@@ -9,47 +9,48 @@
 // Source: https://docs.aspose.com/page/net/aspose-page-for-net-22-4-release-notes/
 // Verified: compiled and executed successfully (licensed)
 using System;
+using System.Drawing;
 using System.IO;
 using Aspose.Page.EPS;
+using Aspose.Page.EPS.Device;
 
 class Program
 {
     static void Main()
     {
-        string inputPath = "input.eps";
-        string outputPath = "output.eps";
-
-        if (!File.Exists(inputPath))
-        {
-            File.WriteAllText(inputPath,
-                "%!PS-Adobe-3.0 EPSF-3.0\n" +
-                "%%BoundingBox: 0 0 200 200\n" +
-                "newpath\n" +
-                "0 0 moveto\n" +
-                "200 0 lineto\n" +
-                "200 200 lineto\n" +
-                "0 200 lineto\n" +
-                "closepath\n" +
-                "stroke\n" +
-                "showpage\n");
-        }
+        string inputPath = Path.Combine("data", "sample.eps");
+        string outputPath = "reduced_margin.eps";
 
         try
         {
-            var doc = new PsDocument(inputPath);
-            int[] bbox = doc.ExtractEpsBoundingBox(); // [llx, lly, urx, ury]
+            // Load the EPS document
+            var document = new PsDocument(inputPath);
 
-            float width = bbox[2] - bbox[0];
-            float height = bbox[3] - bbox[1];
-            float marginX = width * 0.2f;
-            float marginY = height * 0.2f;
+            // Extract original bounding box: [llx, lly, urx, ury]
+            int[] originalBox = document.ExtractEpsBoundingBox();
+            if (originalBox == null || originalBox.Length != 4)
+                throw new InvalidOperationException("Failed to extract bounding box.");
 
-            float newLlx = bbox[0] + marginX;
-            float newLly = bbox[1] + marginY;
-            float newUrx = bbox[2] - marginX;
-            float newUry = bbox[3] - marginY;
+            float llx = originalBox[0];
+            float lly = originalBox[1];
+            float urx = originalBox[2];
+            float ury = originalBox[3];
 
-            doc.CropEps(outputPath, new float[] { newLlx, newLly, newUrx, newUry });
+            float width = urx - llx;
+            float height = ury - lly;
+
+            // Reduce margins by 20%
+            float marginX = width * 0.20f;
+            float marginY = height * 0.20f;
+
+            float newLlx = llx + marginX;
+            float newLly = lly + marginY;
+            float newUrx = urx - marginX;
+            float newUry = ury - marginY;
+
+            // Crop the EPS with the new bounding box
+            document.CropEps(outputPath, new float[] { newLlx, newLly, newUrx, newUry });
+
             Console.WriteLine($"Saved {outputPath}");
         }
         catch (Exception ex)

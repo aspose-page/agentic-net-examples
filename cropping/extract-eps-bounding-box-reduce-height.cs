@@ -11,50 +11,46 @@
 using System;
 using System.IO;
 using Aspose.Page.EPS;
+using Aspose.Page.EPS.Device;
 
 class Program
 {
     static void Main()
     {
-        string inputPath = "input.eps";
-        string outputPath = "output.eps";
+        string inputPath = "data/sample.eps";
+        string outputPath = "output_cropped.eps";
 
-        // Create a simple EPS file with a known bounding box
-        string epsContent = @"%!PS-Adobe-3.0 EPSF-3.0
-%%BoundingBox: 0 0 200 200
-newpath
-0 0 moveto
-200 0 lineto
-200 200 lineto
-0 200 lineto
-closepath
-stroke
-showpage
-%%EOF";
-        File.WriteAllText(inputPath, epsContent);
-
-        // Load the EPS document
-        var document = new PsDocument(inputPath);
+        // Open the EPS document
+        PsDocument epsDoc = new PsDocument(inputPath);
 
         // Extract the original bounding box
-        int[] bbox = document.ExtractEpsBoundingBox(); // [llx, lly, urx, ury]
-        int llx = bbox[0];
-        int lly = bbox[1];
-        int urx = bbox[2];
-        int ury = bbox[3];
+        int[] bbox = epsDoc.ExtractEpsBoundingBox(); // [llx, lly, urx, ury]
 
-        // Reduce height by 25 points
-        int newUry = ury - 25;
-        if (newUry < lly) newUry = lly; // ensure non-negative height
+        if (bbox == null || bbox.Length != 4)
+        {
+            Console.WriteLine("Failed to extract bounding box.");
+            return;
+        }
 
-        // Prepare new bounding box
-        float[] newBox = new float[] { llx, lly, urx, newUry };
+        // Reduce height by 25 points (points are the unit used in EPS)
+        // Keep lower-left unchanged, adjust upper-right Y
+        float llx = bbox[0];
+        float lly = bbox[1];
+        float urx = bbox[2];
+        float ury = bbox[3] - 25f; // reduce height
 
-        // Copy original EPS to output path
-        File.Copy(inputPath, outputPath, true);
+        // Ensure the new upper Y is not less than lower Y
+        if (ury <= lly)
+        {
+            Console.WriteLine("Reduction would result in non-positive height.");
+            return;
+        }
 
-        // Crop the EPS to the new bounding box
-        document.CropEps(outputPath, newBox);
+        // Create crop box array
+        float[] cropBox = new float[] { llx, lly, urx, ury };
+
+        // Crop the EPS and save to output
+        epsDoc.CropEps(outputPath, cropBox);
 
         Console.WriteLine($"Saved {outputPath}");
     }
