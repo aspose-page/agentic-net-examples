@@ -17,32 +17,14 @@ class Program
 {
     static void Main()
     {
-        // Prepare a simple XPS file if it does not exist
-        string inputPath = "input.xps";
-        if (!File.Exists(inputPath))
-        {
-            var doc = new XpsDocument();
-            doc.Save(inputPath);
-        }
+        string inputPath = Path.Combine("data", "sample.xps");
+        string outputDir = ".";
+        string fileNameTemplate = "sample_page";
 
-        // Load the XPS document
-        var document = new XpsDocument(inputPath);
+        XpsDocument document = new XpsDocument(inputPath);
+        BmpSaveOptions options = new BmpSaveOptions(); // default settings
 
-        // Configure ImageSaveOptions with default settings (BMP format)
-        var options = new BmpSaveOptions();
-
-        // Save the XPS document as BMP images and get the image bytes
-        byte[][][] images = document.SaveAsImageBytes(options);
-
-        // Write each resulting BMP to a file
-        for (int i = 0; i < images.Length; i++)
-        {
-            for (int j = 0; j < images[i].Length; j++)
-            {
-                string outputPath = $"output_{i + 1}_{j + 1}.bmp";
-                File.WriteAllBytes(outputPath, images[i][j]);
-                Console.WriteLine($"Saved {outputPath}");
-            }
-        }
+        document.SaveAsImage(options, outputDir, fileNameTemplate);
+        Console.WriteLine($"Saved BMP images using template '{fileNameTemplate}' in directory '{outputDir}'.");
     }
 }

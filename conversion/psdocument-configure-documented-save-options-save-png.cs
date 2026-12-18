@@ -18,27 +18,25 @@ class Program
 {
     static void Main()
     {
-        // Prepare a simple PostScript file
-        string psPath = "sample.ps";
-        string psContent = "%!PS-Adobe-3.0\n/Helvetica findfont 24 scalefont setfont\n100 500 moveto (Hello Aspose.Page) show\nshowpage";
-        File.WriteAllText(psPath, psContent);
+        // Input PostScript file
+        string inputPath = "data/sample.ps";
 
         // Load the PS document
-        PsDocument document = new PsDocument(psPath);
+        PsDocument document = new PsDocument(inputPath);
 
-        // Configure image save options for PNG
-        ImageSaveOptions options = new ImageSaveOptions();
-        options.ImageFormat = ImageFormat.Png; // Aspose.Page.Drawing.Imaging.ImageFormat
+        // Configure image save options for PNG output
+        ImageSaveOptions options = new ImageSaveOptions(ImageFormat.Png);
+        options.SupressErrors = true;
 
-        // Save pages as PNG byte arrays
+        // Save the PS document as PNG images and get the image bytes
         byte[][] imagesBytes = document.SaveAsImagesBytes(options);
 
-        // Write each page to a PNG file
+        // Write each page image to a PNG file
         for (int i = 0; i < imagesBytes.Length; i++)
         {
-            string outPath = $"output_page{i}.png";
-            File.WriteAllBytes(outPath, imagesBytes[i]);
-            Console.WriteLine($"Saved {outPath}");
+            string outputPath = $"output_page{i}.png";
+            File.WriteAllBytes(outputPath, imagesBytes[i]);
+            Console.WriteLine($"Saved {outputPath}");
         }
     }
 }

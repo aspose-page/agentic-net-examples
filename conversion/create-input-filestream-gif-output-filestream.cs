@@ -17,21 +17,14 @@ class Program
 {
     static void Main()
     {
-        string inputPath = "input.gif";
+        string inputPath = "data/sample.gif";
         string outputPath = "output.eps";
 
-        // Create a minimal 1x1 GIF if it does not exist
-        if (!File.Exists(inputPath))
-        {
-            byte[] gifData = Convert.FromBase64String("R0lGODdhAQABAPAAAP///wAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==");
-            File.WriteAllBytes(inputPath, gifData);
-        }
-
-        // Perform conversion from GIF to EPS using default PsSaveOptions
         using (FileStream inputStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
         using (FileStream outputStream = new FileStream(outputPath, FileMode.Create, FileAccess.Write))
         {
-            PsDocument.SaveImageAsEps(inputStream, outputStream, new PsSaveOptions());
+            PsSaveOptions options = new PsSaveOptions();
+            PsDocument.SaveImageAsEps(inputStream, outputStream, options);
         }
 
         Console.WriteLine($"Saved {outputPath}");

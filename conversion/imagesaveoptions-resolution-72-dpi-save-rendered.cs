@@ -17,20 +17,25 @@ class Program
 {
     static void Main()
     {
-        // Create a simple PostScript file
-        string psPath = "sample.ps";
-        File.WriteAllText(psPath, "%!PS-Adobe-3.0\nnewpath 100 100 moveto 200 200 lineto stroke\nshowpage");
+        string inputPath = "data/sample.ps";
+        string outputPath = "output.png";
 
-        // Load the PS document
-        var document = new PsDocument(psPath);
+        PsDocument document = new PsDocument(inputPath);
 
-        // Set image save options with 72 DPI resolution
-        var options = new ImageSaveOptions();
+        ImageSaveOptions options = new ImageSaveOptions();
         options.Resolution = 72f;
+        options.ImageFormat = Aspose.Page.Drawing.Imaging.ImageFormat.Png;
 
-        // Save the document as PNG images
-        document.SaveAsImage(options);
+        byte[][] imagesBytes = document.SaveAsImagesBytes(options);
 
-        Console.WriteLine($"Saved PNG output from {psPath}");
+        if (imagesBytes.Length > 0)
+        {
+            File.WriteAllBytes(outputPath, imagesBytes[0]);
+            Console.WriteLine($"Saved {outputPath}");
+        }
+        else
+        {
+            Console.WriteLine("No images were generated.");
+        }
     }
 }

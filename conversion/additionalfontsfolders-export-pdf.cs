@@ -17,27 +17,16 @@ class Program
 {
     static void Main()
     {
-        // Prepare EPS input file
-        string epsDir = Path.Combine("data");
-        Directory.CreateDirectory(epsDir);
-        string epsPath = Path.Combine(epsDir, "sample.eps");
-        if (!File.Exists(epsPath))
-        {
-            string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 200 200\nnewpath\n0 0 moveto\n200 200 lineto\nstroke\nshowpage\n";
-            File.WriteAllText(epsPath, epsContent);
-        }
+        string inputPath = Path.Combine("data", "sample.eps");
+        string outputPath = "output.pdf";
 
-        // Load EPS document
-        PsDocument document = new PsDocument(epsPath);
+        PsDocument document = new PsDocument(inputPath);
 
-        // Configure PDF save options with additional fonts folder
-        PdfSaveOptions options = new PdfSaveOptions();
+        var options = new PdfSaveOptions();
         options.AdditionalFontsFolders = new string[] { "fonts" };
 
-        // Save as PDF
-        string pdfPath = "output.pdf";
-        document.SaveAsPdf(pdfPath, options);
+        document.SaveAsPdf(outputPath, options);
 
-        Console.WriteLine($"Saved {pdfPath}");
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

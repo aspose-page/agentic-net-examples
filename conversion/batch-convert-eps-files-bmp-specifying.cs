@@ -18,33 +18,32 @@ class Program
 {
     static void Main()
     {
-        string dataFolder = Path.Combine("data");
-        Directory.CreateDirectory(dataFolder);
+        string[] epsFiles = { "data/sample.eps", "data/sample.alt.eps" };
+        string fontsFolder = Path.Combine(Directory.GetCurrentDirectory(), "fonts");
 
-        string sampleEpsPath = Path.Combine(dataFolder, "sample.eps");
-        if (!File.Exists(sampleEpsPath))
+        foreach (string epsPath in epsFiles)
         {
-            File.WriteAllText(sampleEpsPath,
-                "%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 200 200\n/Helvetica findfont 24 scalefont setfont\n0 100 moveto (Hello EPS) show\nshowpage\n");
-        }
-
-        foreach (string epsFile in Directory.GetFiles(dataFolder, "*.eps"))
-        {
-            // PsDocument does not implement IDisposable, so we instantiate it without a using block
-            var document = new PsDocument(epsFile);
-
-            var options = new ImageSaveOptions(ImageFormat.Bmp);
-            options.AdditionalFontsFolders = new[] { "fonts" };
-            options.SupressErrors = true;
-
-            byte[][] imagesBytes = document.SaveAsImagesBytes(options);
-
-            for (int i = 0; i < imagesBytes.Length; i++)
+            using (FileStream psStream = new FileStream(epsPath, FileMode.Open, FileAccess.Read))
             {
-                string outputFileName = $"{Path.GetFileNameWithoutExtension(epsFile)}_{i}.bmp";
-                string outputPath = Path.Combine(".", outputFileName);
-                File.WriteAllBytes(outputPath, imagesBytes[i]);
-                Console.WriteLine($"Saved {outputPath}");
+                PsDocument document = new PsDocument(psStream);
+
+                var options = new ImageSaveOptions(new Aspose.Page.Drawing.Size(595, 842));
+                options.ImageFormat = Aspose.Page.Drawing.Imaging.ImageFormat.Bmp;
+                options.AdditionalFontsFolders = new[] { fontsFolder };
+
+                byte[][] imagesBytes = document.SaveAsImagesBytes(options);
+
+                for (int i = 0; i < imagesBytes.Length; i++)
+                {
+                    string outputFileName = Path.GetFileNameWithoutExtension(epsPath);
+                    if (imagesBytes.Length > 1)
+                        outputFileName += $"_page{i + 1}";
+                    string outputPath = $"{outputFileName}.bmp";
+
+                    File.WriteAllBytes(outputPath, imagesBytes[i]);
+
+                    Console.WriteLine($"Saved {outputPath}");
+                }
             }
         }
     }

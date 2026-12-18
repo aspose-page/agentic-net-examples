@@ -18,30 +18,19 @@ class Program
 {
     static void Main()
     {
-        // Prepare a simple PostScript file
-        string psPath = "sample.ps";
-        string psContent = "%!PS-Adobe-3.0\nnewpath 100 100 moveto 200 200 lineto stroke\nshowpage";
-        File.WriteAllText(psPath, psContent);
+        string inputPath = "data/sample.ps";
+        string outputDir = ".";
+        string fileNameTemplate = "output_page";
 
-        // Load the PS document
-        using (FileStream psStream = new FileStream(psPath, FileMode.Open, FileAccess.Read))
-        {
-            PsDocument document = new PsDocument(psStream);
+        // Load the PostScript document
+        PsDocument document = new PsDocument(inputPath);
 
-            // Configure image save options for TIFF
-            ImageSaveOptions options = new ImageSaveOptions(ImageFormat.Tiff);
-            options.Resolution = 300; // optional, set DPI
+        // Configure image save options for TIFF format
+        ImageSaveOptions options = new ImageSaveOptions(Aspose.Page.Drawing.Imaging.ImageFormat.Tiff);
 
-            // Convert each page to TIFF bytes
-            byte[][] imagesBytes = document.SaveAsImagesBytes(options);
+        // Save each page of the PS document as a TIFF image
+        document.SaveAsImage(options, outputDir, fileNameTemplate);
 
-            // Save each page as a TIFF file
-            for (int i = 0; i < imagesBytes.Length; i++)
-            {
-                string outPath = $"output_page{i}.tif";
-                File.WriteAllBytes(outPath, imagesBytes[i]);
-                Console.WriteLine($"Saved {outPath}");
-            }
-        }
+        Console.WriteLine($"Saved TIFF images to {Path.GetFullPath(outputDir)}");
     }
 }

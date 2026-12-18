@@ -12,22 +12,21 @@ using System;
 using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
+using System.Drawing;
 
 class Program
 {
     static void Main()
     {
-        // Ensure there is at least one EPS file; create sample files if none exist.
-        string[] epsFiles = Directory.GetFiles(Directory.GetCurrentDirectory(), "*.eps");
-        if (epsFiles.Length == 0)
+        string[] epsFiles = { "data/sample.eps", "data/sample.alt.eps", "data/sample.xmp.eps" };
+        foreach (var epsPath in epsFiles)
         {
-            CreateSampleEps("sample1.eps");
-            CreateSampleEps("sample2.eps");
-            epsFiles = Directory.GetFiles(Directory.GetCurrentDirectory(), "*.eps");
-        }
+            if (!File.Exists(epsPath))
+            {
+                Console.WriteLine($"Input file not found: {epsPath}");
+                continue;
+            }
 
-        foreach (string epsPath in epsFiles)
-        {
             string pdfPath = Path.ChangeExtension(epsPath, ".pdf");
             try
             {
@@ -41,20 +40,5 @@ class Program
                 throw;
             }
         }
-    }
-
-    static void CreateSampleEps(string fileName)
-    {
-        string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n" +
-                            "%%BoundingBox: 0 0 200 200\n" +
-                            "newpath\n" +
-                            "0 0 moveto\n" +
-                            "200 0 lineto\n" +
-                            "200 200 lineto\n" +
-                            "0 200 lineto\n" +
-                            "closepath\n" +
-                            "0.5 setgray fill\n" +
-                            "showpage\n";
-        File.WriteAllText(fileName, epsContent);
     }
 }

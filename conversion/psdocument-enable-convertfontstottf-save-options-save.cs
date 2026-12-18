@@ -9,7 +9,7 @@
 // Source: https://docs.aspose.com/page/net/convert/ps-to-tiff/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,20 +17,17 @@ class Program
 {
     static void Main()
     {
-        string psPath = "sample.ps";
-        string pdfPath = "output.pdf";
+        // Load the PostScript file
+        var document = new PsDocument("data/sample.ps");
 
-        if (!File.Exists(psPath))
-        {
-            string psContent = "%!PS-Adobe-3.0\n/Helvetica findfont 12 scalefont setfont\n72 720 moveto (Hello, PDF!) show\nshowpage";
-            File.WriteAllText(psPath, psContent);
-        }
-
-        PsDocument document = new PsDocument(psPath);
-        PdfSaveOptions options = new PdfSaveOptions();
+        // Configure PDF save options to convert fonts to TrueType
+        var options = new PdfSaveOptions();
         options.ConvertFontsToTTF = true;
 
-        document.SaveAsPdf(pdfPath, options);
-        Console.WriteLine($"Saved {pdfPath}");
+        // Save as PDF
+        string outputPath = "output.pdf";
+        document.SaveAsPdf(outputPath, options);
+
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

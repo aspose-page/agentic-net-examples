@@ -10,35 +10,32 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
-using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
+using System.Drawing;
 
 class Program
 {
     static void Main()
     {
-        // Prepare nested input folder and copy the sample EMF there
-        string nestedDir = Path.Combine("data", "nested");
-        Directory.CreateDirectory(nestedDir);
-        string sourceEmf = Path.Combine("data", "sample.emf");
-        if (!File.Exists(sourceEmf))
-        {
-            Console.WriteLine($"Source EMF not found: {sourceEmf}");
-            return;
-        }
-        string nestedEmf = Path.Combine(nestedDir, "sample.emf");
-        File.Copy(sourceEmf, nestedEmf, true);
-
-        // Prepare sibling output folder
-        string outputDir = Path.Combine("data", "converted");
-        Directory.CreateDirectory(outputDir);
-        string outputEps = Path.Combine(outputDir, "sample.eps");
-
         try
         {
-            // Convert EMF to EPS
-            PsDocument.SaveImageAsEps(nestedEmf, outputEps, new PsSaveOptions());
+            string dataDir = "data";
+            string nestedDir = Path.Combine(dataDir, "nested");
+            Directory.CreateDirectory(nestedDir);
+
+            string sourceEmf = Path.Combine(dataDir, "sample.emf");
+            string nestedEmf = Path.Combine(nestedDir, "sample.emf");
+            File.Copy(sourceEmf, nestedEmf, true);
+
+            string outputDir = Path.Combine(dataDir, "converted");
+            Directory.CreateDirectory(outputDir);
+            string outputEps = Path.Combine(outputDir, "sample.eps");
+
+            var options = new PsSaveOptions();
+
+            PsDocument.SaveImageAsEps(nestedEmf, outputEps, options);
+
             Console.WriteLine($"Saved {outputEps}");
         }
         catch (Exception ex)

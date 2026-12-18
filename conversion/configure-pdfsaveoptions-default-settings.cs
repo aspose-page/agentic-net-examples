@@ -9,7 +9,7 @@
 // Source: https://docs.aspose.com/page/net/convert/eps-to-wmf/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,18 +17,12 @@ class Program
 {
     static void Main()
     {
-        string epsPath = "sample.eps";
-        string pdfPath = "output.pdf";
+        string inputPath = "data/sample.eps";
+        string outputPath = "output.pdf";
 
-        if (!File.Exists(epsPath))
-        {
-            string epsContent = "%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 100 100\nnewpath 0 0 moveto 100 0 lineto 100 100 lineto 0 100 lineto closepath stroke\nshowpage";
-            File.WriteAllText(epsPath, epsContent);
-        }
-
-        PsDocument document = new PsDocument(epsPath);
-        document.SaveAsPdf(pdfPath, new PdfSaveOptions());
-
-        Console.WriteLine($"Saved {pdfPath}");
+        var document = new PsDocument(inputPath);
+        var options = new PdfSaveOptions();
+        document.SaveAsPdf(outputPath, options);
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

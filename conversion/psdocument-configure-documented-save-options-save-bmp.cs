@@ -9,7 +9,8 @@
 // Source: https://docs.aspose.com/page/net/ps/working-with-pages/
 // Verified: compiled and executed successfully (licensed)
 using System;
-using System.IO;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 using Aspose.Page.Drawing.Imaging;
@@ -18,21 +19,24 @@ class Program
 {
     static void Main()
     {
-        // Prepare a simple PostScript file
-        string psPath = "sample.ps";
-        string psContent = "%!PS-Adobe-3.0\nnewpath 100 100 moveto 200 200 lineto stroke\nshowpage";
-        File.WriteAllText(psPath, psContent);
+        string inputPath = "data/sample.ps";
+        string outputDir = ".";
+        string outputTemplate = "output_page";
 
-        // Load the PS document
-        PsDocument document = new PsDocument(psPath);
+        // Load the PostScript document
+        PsDocument document = new PsDocument(inputPath);
 
-        // Configure image save options for BMP format
-        ImageSaveOptions options = new ImageSaveOptions(ImageFormat.Bmp);
-        options.Resolution = 96f; // optional resolution
+        // Configure image save options for BMP output
+        var options = new ImageSaveOptions(
+            new Aspose.Page.Drawing.Size(800, 600),
+            Aspose.Page.Drawing.Imaging.ImageFormat.Bmp);
+        options.Resolution = 300;
+        options.SmoothingMode = Aspose.Page.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+        options.TryJoinImageFragments = true;
 
-        // Save each page as BMP image files in the current directory with prefix "page"
-        document.SaveAsImage(options, ".", "page");
+        // Save each page as a BMP image
+        document.SaveAsImage(options, outputDir, outputTemplate);
 
-        Console.WriteLine($"Saved BMP images from {psPath} to current directory.");
+        Console.WriteLine($"Saved BMP images to {outputDir} with template '{outputTemplate}'.");
     }
 }

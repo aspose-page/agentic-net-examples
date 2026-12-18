@@ -10,6 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,27 +18,19 @@ class Program
 {
     static void Main()
     {
-        // Create a simple PostScript file
-        string psPath = "input.ps";
-        string psContent = "%!PS-Adobe-3.0\n" +
-                           "/Helvetica findfont 24 scalefont setfont\n" +
-                           "100 700 moveto (Hello, Aspose.Page!) show\n" +
-                           "showpage\n";
-        File.WriteAllText(psPath, psContent);
+        string inputPath = "data/sample.ps";
+        string outputPath = "output.pdf";
 
-        // Output PDF path
-        string pdfPath = "output.pdf";
+        using (FileStream psStream = new FileStream(inputPath, FileMode.Open, FileAccess.Read))
+        {
+            PsDocument document = new PsDocument(psStream);
 
-        // Load the PS document
-        var document = new PsDocument(psPath);
+            PdfSaveOptions options = new PdfSaveOptions(true, new Aspose.Page.Drawing.Size(595, 842));
+            options.AdditionalFontsFolders = new string[] { "data" };
 
-        // Configure PDF save options with additional fonts folder
-        var options = new PdfSaveOptions();
-        options.AdditionalFontsFolders = new string[] { "." };
+            document.SaveAsPdf(outputPath, options);
+        }
 
-        // Convert PS to PDF
-        document.SaveAsPdf(pdfPath, options);
-
-        Console.WriteLine($"Saved {pdfPath}");
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

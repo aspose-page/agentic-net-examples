@@ -16,33 +16,13 @@ class Program
 {
     static void Main()
     {
-        string inputFontPath = Path.Combine("data", "type3font.pfb");
-        string outputDir = "ConvertedFonts";
+        string inputPath = "data/sample.type3.ps";
+        string outputDir = "ConvertedFonts" + Path.DirectorySeparatorChar;
+        Directory.CreateDirectory(outputDir);
 
-        try
-        {
-            Directory.CreateDirectory(outputDir);
+        new PsDocument().ConvertType3FontToTTF(inputPath, outputDir);
 
-            var psDoc = new PsDocument();
-            psDoc.ConvertType3FontToTTF(inputFontPath, outputDir);
-
-            string[] ttfFiles = Directory.GetFiles(outputDir, "*.ttf");
-            if (ttfFiles.Length > 0)
-            {
-                Console.WriteLine($"Saved {ttfFiles[0]}");
-            }
-            else
-            {
-                Console.WriteLine($"No TTF files generated in {outputDir}");
-            }
-        }
-        catch (PsDocumentException pde)
-        {
-            Console.WriteLine($"PsDocument error: {pde.Message}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"Error: {ex.Message}");
-        }
+        string outputPath = Path.Combine(outputDir, Path.GetFileNameWithoutExtension(inputPath) + ".ttf");
+        Console.WriteLine($"Saved {outputPath}");
     }
 }

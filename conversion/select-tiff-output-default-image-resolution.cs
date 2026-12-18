@@ -18,46 +18,18 @@ class Program
 {
     static void Main()
     {
-        try
+        string inputPath = Path.Combine("data", "sample.ps");
+        var document = new PsDocument(inputPath);
+
+        var options = new ImageSaveOptions(ImageFormat.Tiff);
+
+        byte[][] images = document.SaveAsImagesBytes(options);
+
+        for (int i = 0; i < images.Length; i++)
         {
-            string psPath = "sample.ps";
-
-            if (!File.Exists(psPath))
-            {
-                string psContent = "%!PS-Adobe-3.0\n" +
-                                   "%%BoundingBox: 0 0 200 200\n" +
-                                   "newpath\n" +
-                                   "0 0 moveto\n" +
-                                   "200 0 lineto\n" +
-                                   "200 200 lineto\n" +
-                                   "0 200 lineto\n" +
-                                   "closepath\n" +
-                                   "0.5 setgray fill\n" +
-                                   "showpage\n";
-                File.WriteAllText(psPath, psContent);
-            }
-
-            using (FileStream psStream = new FileStream(psPath, FileMode.Open, FileAccess.Read))
-            {
-                PsDocument document = new PsDocument(psStream);
-
-                // Use Aspose.Page's ImageFormat enum; default resolution is applied.
-                ImageSaveOptions options = new ImageSaveOptions(ImageFormat.Tiff);
-
-                byte[][] imagesBytes = document.SaveAsImagesBytes(options);
-
-                for (int i = 0; i < imagesBytes.Length; i++)
-                {
-                    string outPath = $"output_page_{i}.tiff";
-                    File.WriteAllBytes(outPath, imagesBytes[i]);
-                    Console.WriteLine($"Saved {outPath}");
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
+            string outputPath = $"output_page{i}.tiff";
+            File.WriteAllBytes(outputPath, images[i]);
+            Console.WriteLine($"Saved {outputPath}");
         }
     }
 }

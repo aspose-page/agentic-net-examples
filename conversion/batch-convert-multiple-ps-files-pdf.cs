@@ -12,28 +12,19 @@ using System;
 using System.IO;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
+using System.Drawing;
 
 class Program
 {
     static void Main()
     {
-        string[] psFiles = { "input1.ps", "input2.ps" };
-        string psContent = "%!PS-Adobe-3.0\n" +
-                           "/Helvetica findfont 24 scalefont setfont\n" +
-                           "100 500 moveto (Hello from PS) show\n" +
-                           "showpage\n";
-
-        foreach (var psPath in psFiles)
+        string[] inputs = { "data/sample.ps", "data/sample.alt.ps" };
+        foreach (var inputPath in inputs)
         {
-            File.WriteAllText(psPath, psContent);
-        }
-
-        foreach (var psPath in psFiles)
-        {
-            string pdfPath = Path.ChangeExtension(psPath, ".pdf");
-            var document = new PsDocument(psPath);
-            document.SaveAsPdf(pdfPath, new PdfSaveOptions());
-            Console.WriteLine($"Saved {pdfPath}");
+            var document = new PsDocument(inputPath);
+            string outputPath = Path.GetFileNameWithoutExtension(inputPath) + ".pdf";
+            document.SaveAsPdf(outputPath, new PdfSaveOptions());
+            Console.WriteLine($"Saved {outputPath}");
         }
     }
 }

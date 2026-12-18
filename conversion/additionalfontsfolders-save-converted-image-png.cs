@@ -10,6 +10,7 @@
 // Verified: compiled and executed successfully (licensed)
 using System;
 using System.IO;
+using System.Drawing;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
 
@@ -17,24 +18,22 @@ class Program
 {
     static void Main()
     {
-        // Prepare a simple PostScript file
-        string psPath = "sample.ps";
-        File.WriteAllText(psPath, "%!PS-Adobe-3.0\n/Helvetica findfont 24 scalefont setfont\n100 700 moveto (Hello, Aspose!) show\nshowpage");
+        string inputPath = Path.Combine("data", "sample.ps");
+        string outputDir = ".";
+        string fileTemplate = "output";
 
-        // Load the PS document
-        var document = new PsDocument(psPath);
+        // Load the PostScript document
+        PsDocument document = new PsDocument(inputPath);
 
-        // Set up image save options with additional fonts folder
-        var options = new ImageSaveOptions();
-        options.AdditionalFontsFolders = new string[] { "fonts" }; // ensure this folder exists if needed
+        // Configure image save options and set additional fonts folder
+        ImageSaveOptions options = new ImageSaveOptions();
+        options.AdditionalFontsFolders = new string[] { "." };
 
-        // Convert to PNG images (saved to current directory with prefix "output")
-        string outputFolder = ".";
-        string outputPrefix = "output";
-        document.SaveAsImage(options, outputFolder, outputPrefix);
+        // Convert PS to PNG images
+        document.SaveAsImage(options, outputDir, fileTemplate);
 
-        // Assuming a single-page document, the output file will be output_0.png
-        string outputPath = Path.Combine(outputFolder, $"{outputPrefix}_0.png");
-        Console.WriteLine($"Saved {outputPath}");
+        // Assume at least one page was converted; first page file name follows the template with a page index
+        string savedPath = Path.Combine(outputDir, fileTemplate + "0.png");
+        Console.WriteLine($"Saved {savedPath}");
     }
 }
