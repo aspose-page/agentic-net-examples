@@ -17,6 +17,11 @@ throws on the fifth. A run stopped only by that cap is reported as
 A build error or any other runtime error still fails. Set REQUIRE_LICENSE=1 to
 refuse to run at all without a licence.
 
+A licence that Aspose.Page rejects -- typically one whose subscription ended
+before this package version was released -- is not a crash: the example goes
+on in evaluation mode, exactly as without a licence, and the run is reported
+as *evaluation mode (licence rejected)*.
+
 With --base/--head only the .cs files the pull request adds or modifies are
 checked, unless the PR changes the build environment (index.json, data/, this
 script or the workflow), in which case every example is checked.
@@ -73,7 +78,11 @@ CSPROJ = """<Project Sdk="Microsoft.NET.Sdk">
 
 # Applies the licence ASPOSE_LICENSE_PATH points at, the same way the generator
 # verified the examples. Without one the example runs in evaluation mode; see
-# EVALUATION_LIMITS.
+# EVALUATION_LIMITS. A rejected licence is caught and announced on stderr with
+# LICENSE_REJECTED: left uncaught it would fail the module initialiser, and so
+# every example, before the example's own code ran.
+LICENSE_REJECTED = "[license-bootstrap] licence rejected:"
+
 BOOTSTRAP = """using System;
 using System.IO;
 using System.Runtime.CompilerServices;
@@ -84,11 +93,22 @@ internal static class LicenseBootstrap
     internal static void Initialize()
     {
         var path = Environment.GetEnvironmentVariable("ASPOSE_LICENSE_PATH");
-        if (!string.IsNullOrWhiteSpace(path) && File.Exists(path))
+        if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
+            return;
+        try
+        {
             new Aspose.Page.License().SetLicense(path);
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine("LICENSE_REJECTED " + ex.Message);
+        }
     }
 }
-"""
+""".replace("LICENSE_REJECTED", LICENSE_REJECTED)
+
+# Set once any run reports a rejected licence; the summary then says so.
+licence_rejected = False
 
 
 def git(*args: str) -> str:
@@ -155,6 +175,7 @@ def classify(returncode: int, output: str, licensed: bool) -> str:
 
 
 def run(licensed: bool) -> tuple[str, str]:
+    global licence_rejected
     workdir = BUILD / "run"
     shutil.rmtree(workdir, ignore_errors=True)
     workdir.mkdir()
@@ -173,6 +194,9 @@ def run(licensed: bool) -> tuple[str, str]:
     except subprocess.TimeoutExpired:
         return FAILED, f"did not finish within {RUN_TIMEOUT}s"
     output = f"{result.stdout}\n{result.stderr}"
+    if licensed and LICENSE_REJECTED in result.stderr:
+        licence_rejected = True
+        licensed = False
     status = classify(result.returncode, output, licensed)
     if status == PASSED:
         return status, ""
@@ -253,6 +277,12 @@ def main(argv: list[str] | None = None) -> int:
             if detail:
                 print(detail)
 
+    if licence_rejected:
+        mode = "evaluation mode (licence rejected)"
+        print(
+            f"::warning::The Aspose licence was rejected by {package} {version}: "
+            "examples ran in evaluation mode."
+        )
     passed = len(files) - len(failures) - len(limited)
     minutes = (time.monotonic() - started) / 60
     print(
@@ -290,6 +320,11 @@ def main(argv: list[str] | None = None) -> int:
                 "</details>",
                 "",
             ]
+    if licence_rejected and os.environ.get("REQUIRE_LICENSE") == "1":
+        rejected = f"REQUIRE_LICENSE=1 and {package} {version} rejected the licence."
+        lines += ["", f"**Failed:** {rejected}"]
+        summary(lines)
+        return 1
     summary(lines)
     return 1 if failures else 0
 
