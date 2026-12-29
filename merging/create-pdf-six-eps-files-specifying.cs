@@ -2,12 +2,12 @@
 // Description: Create a PDF from six EPS files, specifying custom page size of 800x1100 points via SaveOptions.
 // Category: Merging
 // Tags: aspose-page, dotnet, csharp, merging, eps, pdf, page
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/merge/eps/
 // Source: https://docs.aspose.com/page/net/ps/working-with-document/
 // Source: https://docs.aspose.com/page/net/convert/eps-to-pdf/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using Aspose.Page.EPS;

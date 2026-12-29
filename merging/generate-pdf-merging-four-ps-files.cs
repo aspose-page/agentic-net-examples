@@ -2,12 +2,12 @@
 // Description: Generate a PDF by merging four PS files, specifying custom page size of 1024x768 points.
 // Category: Merging
 // Tags: aspose-page, dotnet, csharp, merging, pdf, page
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/merge/ps/
 // Source: https://docs.aspose.com/page/net/ps/working-with-document/
 // Source: https://docs.aspose.com/page/net/what-is-ps-file/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using System.IO;

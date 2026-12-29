@@ -2,12 +2,12 @@
 // Description: Load the first local XPS file, merge two additional XPS files, and save the combined XPS document.
 // Category: Merging
 // Tags: aspose-page, dotnet, csharp, merging, xps, merge
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/net/merge/xps/
 // Source: https://docs.aspose.com/net/aspose-page-for-net-19-6-release-notes/
 // Source: https://docs.aspose.com/net/working-with-xps/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using Aspose.Page.XPS;
