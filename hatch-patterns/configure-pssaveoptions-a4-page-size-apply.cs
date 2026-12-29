@@ -2,12 +2,12 @@
 // Description: Configure PsSaveOptions with A4 page size, apply it when saving a PsDocument containing hatch‑filled text, and output file.
 // Category: Hatch Patterns
 // Tags: aspose-page, dotnet, csharp, hatch-patterns, text, page
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/ps/working-with-hatch-patterns/
 // Source: https://docs.aspose.com/page/net/ps/working-with-text/
 // Source: https://docs.aspose.com/page/net/ps/working-with-pages/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
