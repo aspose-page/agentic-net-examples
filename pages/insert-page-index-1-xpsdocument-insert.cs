@@ -2,12 +2,12 @@
 // Description: Insert a page at index 1 in XpsDocument, then insert another page at the same index, and save.
 // Category: Pages
 // Tags: aspose-page, dotnet, csharp, pages, page
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/aspose-page-for-net-19-6-release-notes/
 // Source: https://docs.aspose.com/page/net/xps/working-with-pages/
 // Source: https://docs.aspose.com/page/net/xps/working-with-images/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using Aspose.Page.XPS;
 

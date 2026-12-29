@@ -2,12 +2,12 @@
 // Description: Create a new XpsDocument, insert pages at indices 1 and 2, then persist the XPS document.
 // Category: Pages
 // Tags: aspose-page, dotnet, csharp, pages, xps
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/xps/working-with-pages/
 // Source: https://docs.aspose.com/page/net/merge/xps/
 // Source: https://docs.aspose.com/page/net/xps/working-with-images/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using Aspose.Page.XPS;
 
