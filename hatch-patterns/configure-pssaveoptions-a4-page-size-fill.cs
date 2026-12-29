@@ -2,12 +2,12 @@
 // Description: Create a PsDocument, configure PsSaveOptions for A4 page size, fill star shape using a predefined HatchBrush, and save.
 // Category: Hatch Patterns
 // Tags: aspose-page, dotnet, csharp, hatch-patterns, page, shape
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/ps/working-with-hatch-patterns/
 // Source: https://docs.aspose.com/page/net/ps/working-with-shapes/
 // Source: https://docs.aspose.com/page/net/ps/working-with-textures/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
