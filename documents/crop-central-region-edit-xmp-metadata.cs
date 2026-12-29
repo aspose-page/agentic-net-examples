@@ -2,12 +2,12 @@
 // Description: Load an EPS file, crop central region, edit XMP metadata, and save final EPS.
 // Category: Documents
 // Tags: aspose-page, dotnet, csharp, documents, eps, metadata, xmp, crop
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/xmp-metadata/change-simple-values/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/change-array-items/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/add/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using System.IO;
