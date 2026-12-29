@@ -2,12 +2,12 @@
 // Description: Load a locally created EPS file, add a custom XMP property, and save the updated EPS file.
 // Category: Metadata
 // Tags: aspose-page, dotnet, csharp, metadata, eps, xmp
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/xmp-metadata/add-properties/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/add-namespace/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/add/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using Aspose.Page.EPS;

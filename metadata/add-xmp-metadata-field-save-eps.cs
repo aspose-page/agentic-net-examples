@@ -2,12 +2,12 @@
 // Description: Open an EPS document, add a new XMP metadata field, and save the EPS to a specified path.
 // Category: Metadata
 // Tags: aspose-page, dotnet, csharp, metadata, eps, xmp
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/xmp-metadata/add/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/add-properties/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/add-named-value/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using Aspose.Page.EPS;
