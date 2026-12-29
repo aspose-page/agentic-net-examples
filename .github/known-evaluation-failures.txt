@@ -1,0 +1,49 @@
+# Examples that fail in Aspose.Page evaluation mode with an error that does not
+# name evaluation mode, so the validator cannot recognise it from the output.
+#
+# Every one built and ran with a licence on Aspose.Page 26.9.0. On 26.10.0, with
+# the licence rejected (its subscription ended before 26.10.0 was released),
+# each throws NullReferenceException from inside Aspose.Page (33 of them in
+# PsDocument's merge to PDF), the same error seen when 26.9.0 ran without a
+# licence. Measured 2026-12-28 on the agent's
+# Windows VM and on this repository's CI.
+#
+# The list applies only when there is no licence or it is rejected: such a run
+# is reported as a known evaluation-mode failure, under its own heading. With a
+# licence in effect these examples must pass like any other.
+#
+# Remove an entry once a licensed run passes it.
+merging/add-array-eight-eps-paths-generate.cs
+merging/add-string-array-four-eps-paths.cs
+merging/combine-five-eps-files-single-pdf.cs
+merging/combine-six-ps-files-pdf-default.cs
+merging/convert-array-postscript-files-single-pdf.cs
+merging/convert-postscript-files-pdf-document-providing.cs
+merging/create-pdf-five-eps-files-explicitly.cs
+merging/create-pdf-nine-eps-files-explicitly.cs
+merging/create-pdf-six-ps-files-specifying.cs
+merging/initialize-psdocument-primary-ps-file-merge.cs
+merging/initialize-psdocument-ps-file-merge-ps-files-save.cs
+merging/initialize-psdocument-ps-file-merge-ps-files.cs
+merging/load-first-eps-file-define-string.cs
+merging/load-first-eps-file-psdocument-add.cs
+merging/load-first-eps-file-psdocument-merge-fourteen.cs
+merging/load-first-eps-file-psdocument-merge-twelve.cs
+merging/load-first-eps-file-psdocument-merge.cs
+merging/load-first-ps-file-psdocument-merge.cs
+merging/merge-five-eps-files-pdf-save.cs
+merging/merge-five-ps-files-pdf-custom.cs
+merging/merge-four-eps-files-pdf-default.cs
+merging/merge-four-eps-files-pdf-page.cs
+merging/merge-multiple-postscript-files-single-pdf.cs
+merging/merge-six-eps-files-pdf-default.cs
+merging/merge-six-ps-files-pdf-save.cs
+merging/merge-three-eps-files-pdf-page-size.cs
+merging/merge-three-ps-files-pdf-document.cs
+merging/merge-two-ps-files-pdf-explicitly.cs
+merging/psdocument-merge-seven-additional-eps-files.cs
+merging/use-psdocument-mergetopdf-combine-five-ps.cs
+merging/use-psdocument-mergetopdf-combine-three-ps-files-three.cs
+merging/use-psdocument-mergetopdf-combine-three-ps-files.cs
+merging/use-psdocument-mergetopdf-combine-two-ps.cs
+shapes/create-output-stream-configure-pssaveoptions-custom.cs

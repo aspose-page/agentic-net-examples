@@ -17,6 +17,17 @@ throws on the fifth. A run stopped only by that cap is reported as
 A build error or any other runtime error still fails. Set REQUIRE_LICENSE=1 to
 refuse to run at all without a licence.
 
+A licence that Aspose.Page rejects -- typically one whose subscription ended
+before this package version was released -- is not a crash: the example goes
+on in evaluation mode, exactly as without a licence, and the run is reported
+as *evaluation mode (licence rejected)*.
+
+Some examples fail in evaluation mode with an error that does not name it.
+They are listed in .github/known-evaluation-failures.txt. Without a licence in
+effect, a run of a listed example that fails is reported as a *known
+evaluation-mode failure*, under its own heading, not as a failure. With a
+licence in effect the list is ignored.
+
 With --base/--head only the .cs files the pull request adds or modifies are
 checked, unless the PR changes the build environment (index.json, data/, this
 script or the workflow), in which case every example is checked.
@@ -42,6 +53,8 @@ PROJECT = "Example"
 RUN_TIMEOUT = int(os.environ.get("RUN_TIMEOUT", "120"))
 # A change to any of these can change the result of every example.
 ENVIRONMENT = ("index.json", "data/", ".github/")
+KNOWN_FAILURES = ".github/known-evaluation-failures.txt"
+
 # Aspose.Page's evaluation-mode limit, as 26.9.0 words it:
 #   System.IndexOutOfRangeException: 4 elements maximum (for any page or
 #   composite element children collection) can be added or accessed in
@@ -54,6 +67,7 @@ ENVIRONMENT = ("index.json", "data/", ".github/")
 EVALUATION_LIMITS = ("in evaluation mode", "Unlicensed product doesn't allow")
 
 PASSED, LIMITED, FAILED = "ok", "evaluation-limited", "failed"
+KNOWN = "known evaluation-mode failure"
 
 CSPROJ = """<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
@@ -73,7 +87,11 @@ CSPROJ = """<Project Sdk="Microsoft.NET.Sdk">
 
 # Applies the licence ASPOSE_LICENSE_PATH points at, the same way the generator
 # verified the examples. Without one the example runs in evaluation mode; see
-# EVALUATION_LIMITS.
+# EVALUATION_LIMITS. A rejected licence is caught and announced on stderr with
+# LICENSE_REJECTED: left uncaught it would fail the module initialiser, and so
+# every example, before the example's own code ran.
+LICENSE_REJECTED = "[license-bootstrap] licence rejected:"
+
 BOOTSTRAP = """using System;
 using System.IO;
 using System.Runtime.CompilerServices;
@@ -84,11 +102,31 @@ internal static class LicenseBootstrap
     internal static void Initialize()
     {
         var path = Environment.GetEnvironmentVariable("ASPOSE_LICENSE_PATH");
-        if (!string.IsNullOrWhiteSpace(path) && File.Exists(path))
+        if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
+            return;
+        try
+        {
             new Aspose.Page.License().SetLicense(path);
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine("LICENSE_REJECTED " + ex.Message);
+        }
     }
 }
-"""
+""".replace("LICENSE_REJECTED", LICENSE_REJECTED)
+
+# Set once any run reports a rejected licence; the summary then says so.
+licence_rejected = False
+
+
+def known_failures() -> frozenset[str]:
+    """Examples listed as failing in evaluation mode for a reason it does not name."""
+    path = ROOT / KNOWN_FAILURES
+    if not path.is_file():
+        return frozenset()
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return frozenset(s for line in lines if (s := line.strip()) and not s.startswith("#"))
 
 
 def git(*args: str) -> str:
@@ -155,6 +193,7 @@ def classify(returncode: int, output: str, licensed: bool) -> str:
 
 
 def run(licensed: bool) -> tuple[str, str]:
+    global licence_rejected
     workdir = BUILD / "run"
     shutil.rmtree(workdir, ignore_errors=True)
     workdir.mkdir()
@@ -173,6 +212,9 @@ def run(licensed: bool) -> tuple[str, str]:
     except subprocess.TimeoutExpired:
         return FAILED, f"did not finish within {RUN_TIMEOUT}s"
     output = f"{result.stdout}\n{result.stderr}"
+    if licensed and LICENSE_REJECTED in result.stderr:
+        licence_rejected = True
+        licensed = False
     status = classify(result.returncode, output, licensed)
     if status == PASSED:
         return status, ""
@@ -234,6 +276,8 @@ def main(argv: list[str] | None = None) -> int:
 
     failures: list[tuple[str, str, str]] = []
     limited: list[tuple[str, str]] = []
+    known: list[tuple[str, str]] = []
+    listed = known_failures()
     started = time.monotonic()
     for n, name in enumerate(files, 1):
         built, detail = build(ROOT / name)
@@ -241,11 +285,18 @@ def main(argv: list[str] | None = None) -> int:
         if built:
             stage = "run"
             status, detail = run(licensed)
-        mark = {PASSED: "ok  ", LIMITED: "EVAL", FAILED: "FAIL"}[status]
+            in_effect = licensed and not licence_rejected
+            if status == FAILED and name in listed and not in_effect:
+                status = KNOWN
+        mark = {PASSED: "ok  ", LIMITED: "EVAL", KNOWN: "KNWN", FAILED: "FAIL"}[status]
         print(f"[{n}/{len(files)}] {mark} {name}" + ("" if status == PASSED else f" ({stage})"))
         if status == LIMITED:
             limited.append((name, detail))
             print(f"::warning file={name}::evaluation-limited: {detail}")
+        elif status == KNOWN:
+            error = next((ln for ln in detail.splitlines() if "Exception" in ln), "")
+            known.append((name, error.strip()))
+            print(f"::warning file={name}::known evaluation-mode failure: {error.strip()}")
         elif status == FAILED:
             failures.append((name, stage, detail))
             first = detail.splitlines()[0] if detail else ""
@@ -253,10 +304,17 @@ def main(argv: list[str] | None = None) -> int:
             if detail:
                 print(detail)
 
-    passed = len(files) - len(failures) - len(limited)
+    if licence_rejected:
+        mode = "evaluation mode (licence rejected)"
+        print(
+            f"::warning::The Aspose licence was rejected by {package} {version}: "
+            "examples ran in evaluation mode."
+        )
+    passed = len(files) - len(failures) - len(limited) - len(known)
     minutes = (time.monotonic() - started) / 60
     print(
-        f"\n{passed} passed, {len(limited)} evaluation-limited, {len(failures)} failed "
+        f"\n{passed} passed, {len(limited)} evaluation-limited, "
+        f"{len(known)} known evaluation-mode failures, {len(failures)} failed "
         f"of {len(files)} in {minutes:.1f} min, {mode}"
     )
     lines = [
@@ -265,6 +323,7 @@ def main(argv: list[str] | None = None) -> int:
         f"**Aspose.Page {version}** on `{sys.platform}`, **{mode}**: "
         f"**{passed}/{len(files)}** built and ran"
         + (f", **{len(limited)}** stopped by the evaluation limit" if limited else "")
+        + (f", **{len(known)}** known evaluation-mode failures" if known else "")
         + (f", **{len(failures)}** failed" if failures else "")
         + f" ({minutes:.1f} min).",
     ]
@@ -278,6 +337,17 @@ def main(argv: list[str] | None = None) -> int:
             "",
             *[f"- `{name}`" for name, _ in limited],
         ]
+    if known:
+        lines += [
+            "",
+            f"### Known evaluation-mode failures ({len(known)})",
+            "",
+            "Listed in `.github/known-evaluation-failures.txt`: they fail in evaluation mode "
+            "with an error that does not name it, and pass with a licence. Not verified by "
+            "this run.",
+            "",
+            *[f"- `{name}`: {error}" for name, error in known],
+        ]
     if failures:
         lines += ["", f"### Failures ({len(failures)})", ""]
         for name, stage, detail in failures:
@@ -290,6 +360,11 @@ def main(argv: list[str] | None = None) -> int:
                 "</details>",
                 "",
             ]
+    if licence_rejected and os.environ.get("REQUIRE_LICENSE") == "1":
+        rejected = f"REQUIRE_LICENSE=1 and {package} {version} rejected the licence."
+        lines += ["", f"**Failed:** {rejected}"]
+        summary(lines)
+        return 1
     summary(lines)
     return 1 if failures else 0
 
