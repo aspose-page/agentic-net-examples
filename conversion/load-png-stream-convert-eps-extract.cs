@@ -2,12 +2,12 @@
 // Description: Load a PNG stream, convert to EPS, extract XMP metadata, and save the metadata as an XML file.
 // Category: Conversion
 // Tags: aspose-page, dotnet, csharp, conversion, eps, png, convert, metadata
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/xmp-metadata/get/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/add/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/add-namespace/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using System.Xml;

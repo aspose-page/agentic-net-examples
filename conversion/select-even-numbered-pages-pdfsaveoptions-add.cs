@@ -2,12 +2,12 @@
 // Description: Select even-numbered pages with PdfSaveOptions and add a watermark to each via a BeforePageSavingEventHandler, then save PDF.
 // Category: Conversion
 // Tags: aspose-page, dotnet, csharp, conversion, pdf
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/ps/working-with-pages/
 // Source: https://docs.aspose.com/page/net/convert/xps-to-pdf/
 // Source: https://docs.aspose.com/page/net/convert/ps-to-pdf/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using System.IO;

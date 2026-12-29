@@ -2,12 +2,12 @@
 // Description: Use XpsDocument to open an XPS file and render directly to PDF with default options.
 // Category: Conversion
 // Tags: aspose-page, dotnet, csharp, conversion, xps, pdf
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/convert/xps-to-pdf/
 // Source: https://docs.aspose.com/page/net/merge/xps/
 // Source: https://docs.aspose.com/page/net/convert/xps-to-png/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using Aspose.Page.XPS;

@@ -2,12 +2,12 @@
 // Description: Use PdfSaveOptions.PageNumbers to convert pages 2‑5, add navigation hyperlinks via a BeforePageSavingEventHandler, then save the PDF.
 // Category: Conversion
 // Tags: aspose-page, dotnet, csharp, conversion, pdf, convert
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/convert/xps-to-pdf/
 // Source: https://docs.aspose.com/page/net/ps/working-with-pages/
 // Source: https://docs.aspose.com/page/net/aspose-page-for-net-19-6-release-notes/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using Aspose.Page.XPS;
