@@ -2,12 +2,12 @@
 // Description: Create a PsDocument, add text, then set custom fonts folder in PsSaveOptions, and save PS file.
 // Category: Text
 // Tags: aspose-page, dotnet, csharp, text
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/ps/working-with-text/
 // Source: https://docs.aspose.com/page/net/ps/working-with-document/
 // Source: https://docs.aspose.com/page/net/ps/working-with-pages/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using System.IO;
