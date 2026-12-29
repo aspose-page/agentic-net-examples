@@ -2,12 +2,12 @@
 // Description: Initialize PsDocument, apply CropEps with bounding box matching half original height, and save half‑height EPS file.
 // Category: Cropping
 // Tags: aspose-page, dotnet, csharp, cropping, eps
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/working-with-ps/
 // Source: https://docs.aspose.com/page/net/ps/working-with-document/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/change-simple-values/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using Aspose.Page.EPS;

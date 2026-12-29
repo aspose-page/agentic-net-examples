@@ -2,12 +2,12 @@
 // Description: After cropping, use Resize EPS to enlarge the output to 150% of original size and save the EPS.
 // Category: Cropping
 // Tags: aspose-page, dotnet, csharp, cropping, eps, resize
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/convert/eps-to-png/
 // Source: https://docs.aspose.com/page/net/convert/eps-to-jpg/
 // Source: https://docs.aspose.com/page/net/convert/eps-to-bmp/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using Aspose.Page;

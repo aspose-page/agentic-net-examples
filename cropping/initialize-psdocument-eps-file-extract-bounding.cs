@@ -2,12 +2,12 @@
 // Description: Initialize a PsDocument with the EPS file, extract its bounding box, and crop to produce a new EPS file.
 // Category: Cropping
 // Tags: aspose-page, dotnet, csharp, cropping, eps, crop
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/working-with-ps/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/get/
 // Source: https://docs.aspose.com/page/net/what-is-eps-file/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using Aspose.Page.EPS;

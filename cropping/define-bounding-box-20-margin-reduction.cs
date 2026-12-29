@@ -2,12 +2,12 @@
 // Description: Define bounding box with 20% margin reduction from original, then crop EPS to produce reduced‑margin EPS file.
 // Category: Cropping
 // Tags: aspose-page, dotnet, csharp, cropping, eps, crop
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/what-is-eps-file/
 // Source: https://docs.aspose.com/page/net/aspose-page-for-net-21-10-release-notes/
 // Source: https://docs.aspose.com/page/net/aspose-page-for-net-22-4-release-notes/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using System.IO;

@@ -2,12 +2,12 @@
 // Description: Extract EPS bounding box, calculate box reducing width by 15 points, and crop to produce narrower EPS file.
 // Category: Cropping
 // Tags: aspose-page, dotnet, csharp, cropping, eps, crop
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/what-is-eps-file/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/get/
 // Source: https://docs.aspose.com/page/net/aspose-page-for-net-21-10-release-notes/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;
