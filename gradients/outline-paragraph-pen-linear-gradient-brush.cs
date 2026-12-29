@@ -2,12 +2,12 @@
 // Description: Generate a PsDocument, outline a paragraph using a Pen with a linear gradient brush, and save.
 // Category: Gradients
 // Tags: aspose-page, dotnet, csharp, gradients, gradient, brush
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/ps/working-with-gradient/
 // Source: https://docs.aspose.com/page/net/ps/working-with-textures/
 // Source: https://docs.aspose.com/page/net/ps/working-with-transparency/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
