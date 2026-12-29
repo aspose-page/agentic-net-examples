@@ -8,7 +8,7 @@ parent: ../AGENTS.md
 
 # AGENTS -- Shapes
 
-> **Shapes** with Aspose.Page for .NET in C# -- **29** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Shapes** with Aspose.Page for .NET in C# -- **28** verified examples for `Aspose.Page` 26.10.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 ## Persona
 
@@ -17,23 +17,23 @@ Read the root [AGENTS.md](../AGENTS.md) first for repository-wide rules and anti
 
 ## Scope
 
-- 29 standalone `.cs` examples, stored directly in this folder.
-- API families: PostScript/EPS (29).
-- 29 of 29 need Windows (PostScript/EPS rendering or `System.Drawing.Common`).
+- 28 standalone `.cs` examples, stored directly in this folder.
+- API families: PostScript/EPS (28).
+- 28 of 28 need Windows (PostScript/EPS rendering or `System.Drawing.Common`).
 
 ## Namespaces used
 
-- `using Aspose.Page.EPS;` (29/29 files)
-- `using Aspose.Page.EPS.Device;` (29/29 files)
-- `using System;` (29/29 files)
-- `using System.Drawing;` (27/29 files)
-- `using System.IO;` (27/29 files)
-- `using System.Drawing.Drawing2D;` (20/29 files)
-- `using Aspose.Page.Drawing;` (1/29 files)
+- `using Aspose.Page.EPS;` (28/28 files)
+- `using Aspose.Page.EPS.Device;` (28/28 files)
+- `using System;` (28/28 files)
+- `using System.Drawing;` (26/28 files)
+- `using System.IO;` (26/28 files)
+- `using System.Drawing.Drawing2D;` (19/28 files)
+- `using Aspose.Page.Drawing;` (1/28 files)
 
 ## Key APIs in this category
 
-`PsSaveOptions` (29), `PsDocument` (29), `Save` (24), `AddRectangle` (19), `AddEllipse` (14), `PageConstants` (1)
+`PsSaveOptions` (28), `PsDocument` (28), `Save` (23), `AddRectangle` (18), `AddEllipse` (14), `PageConstants` (1)
 
 ## Starter example
 
@@ -90,7 +90,6 @@ class Program
 | [create-one-page-psdocument-draw-rectangle](./create-one-page-psdocument-draw-rectangle.cs) | Create a one‑page PsDocument | `PsSaveOptions`, `PageConstants`, `PsDocument`, `AddRectangle` | Windows |
 | [create-one-paged-psdocument-add-both](./create-one-paged-psdocument-add-both.cs) | Create a one‑paged PsDocument | `PsSaveOptions`, `PsDocument`, `AddRectangle`, `AddEllipse` | Windows |
 | [create-output-stream-build-ps-document](./create-output-stream-build-ps-document.cs) | Create an output stream | `PsSaveOptions`, `PsDocument`, `AddEllipse`, `Save` | Windows |
-| [create-output-stream-configure-pssaveoptions-custom](./create-output-stream-configure-pssaveoptions-custom.cs) | Create an output stream | `PsSaveOptions`, `PsDocument`, `AddRectangle`, `Save` | Windows |
 | [create-output-stream-initialize-psdocument-add](./create-output-stream-initialize-psdocument-add.cs) | Create an output stream | `PsSaveOptions`, `PsDocument`, `AddEllipse`, `Save` | Windows |
 | [create-output-stream-instantiate-psdocument-add](./create-output-stream-instantiate-psdocument-add.cs) | Create an output stream | `PsSaveOptions`, `PsDocument`, `AddRectangle`, `Save` | Windows |
 | [create-output-stream-instantiate-pssaveoptions-a4](./create-output-stream-instantiate-pssaveoptions-a4.cs) | Create an output stream | `PsSaveOptions`, `PsDocument`, `AddEllipse`, `Save` | Windows |

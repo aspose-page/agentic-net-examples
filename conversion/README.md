@@ -1,10 +1,10 @@
 # Conversion
 
-> **Conversion** with Aspose.Page for .NET in C# -- **289** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Conversion** with Aspose.Page for .NET in C# -- **268** verified examples for `Aspose.Page` 26.10.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 - Category folder: `conversion/`
-- Examples: 289
-- NuGet: `Aspose.Page 26.9.0`, target `net10.0`
+- Examples: 268
+- NuGet: `Aspose.Page 26.10.0`, target `net10.0`
 - Agent guide: [AGENTS.md](./AGENTS.md)
 
 ## Examples
@@ -23,7 +23,6 @@
 | [Add a watermark to each page by overriding Handle in a BeforePageSavingEventHandler](./add-watermark-each-page-overriding-handle.cs) | Add a watermark to each page by overriding Handle in a BeforePageSavingEventHandler, then convert XPS to PDF and save. | Windows |
 | [Add a watermark containing the page number in a BeforePageSavingEventHandler](./add-watermark-page-number-beforepagesavingeventhandler-convert.cs) | Add a watermark containing the page number in a BeforePageSavingEventHandler, then convert XPS to PDF and save. | Windows |
 | [Add a watermark page number to even pages via a BeforePageSavingEventHandler](./add-watermark-page-number-even-pages.cs) | Add a watermark page number to even pages via a BeforePageSavingEventHandler, then convert XPS to PDF and store. | Windows |
-| [Add a watermark to pages 3‑5 using a BeforePageSavingEventHandler](./add-watermark-pages-3-5-beforepagesavingeventhandler.cs) | Add a watermark to pages 3‑5 using a BeforePageSavingEventHandler, then convert XPS to PDF and save. | Windows |
 | [Set AdditionalFontsFolders](./additionalfontsfolders-export-document-png.cs) | Load an XPS file, set AdditionalFontsFolders, and export the document as PNG. | Any OS |
 | [Set AdditionalFontsFolders](./additionalfontsfolders-export-pdf.cs) | Load an EPS file, set AdditionalFontsFolders, and export to PDF. | Windows |
 | [Set AdditionalFontsFolders for missing fonts](./additionalfontsfolders-missing-fonts.cs) | Load an EPS file, set AdditionalFontsFolders for missing fonts, and save as PNG. | Windows |
@@ -38,14 +37,11 @@
 | [Batch convert EPS files to PDF while applying PdfSaveOptions with default configuration](./batch-convert-eps-files-pdf-applying.cs) | Batch convert EPS files to PDF while applying PdfSaveOptions with default configuration. | Windows |
 | [Batch convert EPS files to PNG while applying AdditionalFontsFolders for missing fonts](./batch-convert-eps-files-png-applying.cs) | Batch convert EPS files to PNG while applying AdditionalFontsFolders for missing fonts. | Windows |
 | [Batch convert GIF files using one PsSaveOptions configuration](./batch-convert-gif-files-one-pssaveoptions.cs) | Batch convert GIF files using one PsSaveOptions configuration and the stream overload of SaveImageToEps for all files. | Windows |
-| [Batch convert local outline](./batch-convert-local-outline-bitmap-type3.cs) | Batch convert local outline and bitmap Type3 font files to TTF and save the converted fonts. | Windows |
-| [Batch convert local Type1 PFB files to TTF](./batch-convert-local-type1-pfb-files.cs) | Batch convert local Type1 PFB files to TTF and save the converted fonts in an output directory. | Windows |
 | [Batch convert multiple EPS files to PDF by iterating through a directory](./batch-convert-multiple-eps-files-pdf.cs) | Batch convert multiple EPS files to PDF by iterating through a directory and invoking Save. | Windows |
 | [Batch convert multiple PS files to JPG while using default ImageSaveOptions configuration](./batch-convert-multiple-ps-files-jpg.cs) | Batch convert multiple PS files to JPG while using default ImageSaveOptions configuration. | Windows |
 | [Batch convert multiple PS files to PDF while using default PdfSaveOptions configuration](./batch-convert-multiple-ps-files-pdf.cs) | Batch convert multiple PS files to PDF while using default PdfSaveOptions configuration. | Windows |
 | [Batch convert multiple PS files to PNG while using default ImageSaveOptions settings](./batch-convert-multiple-ps-files-png.cs) | Batch convert multiple PS files to PNG while using default ImageSaveOptions settings. | Windows |
 | [Batch convert multiple XPS files to BMP while using default ImageSaveOptions](./batch-convert-multiple-xps-files-bmp.cs) | Batch convert multiple XPS files to BMP while using default ImageSaveOptions. | Any OS |
-| [Batch convert Type1 fonts from a subdirectory to TTF](./batch-convert-type1-fonts-subdirectory-ttf.cs) | Batch convert Type1 fonts from a subdirectory to TTF and save each result in an output directory. | Windows |
 | [Batch load local XPS files with XpsDocument](./batch-load-local-xps-files-xpsdocument.cs) | Batch load local XPS files with XpsDocument, render each to BMP using image save options, and save the BMP files. | Any OS |
 | [Batch process EMF files by creating a single PsSaveOptions object](./batch-process-emf-files-creating-single.cs) | Batch process EMF files by creating a single PsSaveOptions object and reusing it for each SaveImageToEps call. | Windows |
 | [Call SaveImageToEps using a Bitmap](./call-saveimagetoeps-bitmap-output-stream-convert.cs) | Call SaveImageToEps using a Bitmap and output stream to convert a TIFF image to EPS. | Windows |
@@ -62,7 +58,6 @@
 | [Configure PsSaveOptions](./configure-pssaveoptions-convert-jpg-image-eps.cs) | Configure PsSaveOptions and convert a JPG image to EPS, saving result to a string path. | Windows |
 | [Configure PsSaveOptions](./configure-pssaveoptions-convert-png-image-eps.cs) | Configure PsSaveOptions and convert a PNG image to EPS, saving result to a FileStream. | Windows |
 | [Configure PsSaveOptions](./configure-pssaveoptions-convert-tiff-image-eps.cs) | Configure PsSaveOptions and convert a TIFF image to EPS, saving via Bitmap and stream. | Windows |
-| [Convert a bitmap-based Type3 font from a local source path to TTF](./convert-bitmap-based-type3-font-local.cs) | Convert a bitmap-based Type3 font from a local source path to TTF and save it in an output directory. | Windows |
 | [Convert BMP to EPS using only string parameters while applying default PsSaveOptions](./convert-bmp-eps-only-string-parameters.cs) | Convert BMP to EPS using only string parameters while applying default PsSaveOptions. | Windows |
 | [Convert a BMP image to EPS using a Bitmap object as source](./convert-bmp-image-eps-bitmap-object.cs) | Convert a BMP image to EPS using a Bitmap object as source and a string path for output. | Windows |
 | [Convert a BMP image to EPS](./convert-bmp-image-eps-calculating-point.cs) | Convert a BMP image to EPS, calculating its point dimensions from pixel size and source DPI. | Windows |
@@ -90,9 +85,6 @@
 | [Convert a JPG image to EPS](./convert-jpg-image-eps-deriving-physical.cs) | Convert a JPG image to EPS, deriving its physical dimensions from pixel dimensions and resolution. | Windows |
 | [Convert a JPG image to EPS by loading from a stream](./convert-jpg-image-eps-loading-stream.cs) | Convert a JPG image to EPS by loading from a stream and saving to a stream. | Windows |
 | [Convert a JPG image file to EPS using string paths for input](./convert-jpg-image-file-eps-string.cs) | Convert a JPG image file to EPS using string paths for input and output. | Windows |
-| [Convert a local Type1 font file to TTF](./convert-local-type1-font-file-ttf.cs) | Convert a local Type1 font file to TTF and save the converted font in an output directory. | Windows |
-| [Convert a local Type1 font to TTF](./convert-local-type1-font-ttf-rename.cs) | Convert a local Type1 font to TTF, then rename the saved file by appending '_converted' to its base name. | Windows |
-| [Convert a local Type3 font to TTF](./convert-local-type3-font-ttf-rename.cs) | Convert a local Type3 font to TTF, then rename the saved file by appending '_ttf' to its base name. | Windows |
 | [Convert PNG to EPS using only string parameters while applying default PsSaveOptions](./convert-png-eps-only-string-parameters.cs) | Convert PNG to EPS using only string parameters while applying default PsSaveOptions. | Windows |
 | [Convert a PNG image to EPS using a Bitmap object as source](./convert-png-image-eps-bitmap-object.cs) | Convert a PNG image to EPS using a Bitmap object as source and a string path for output. | Windows |
 | [Convert a PNG image to EPS using default PsSaveOptions with FileStream input](./convert-png-image-eps-default-pssaveoptions.cs) | Convert a PNG image to EPS using default PsSaveOptions with FileStream input and output. | Windows |
@@ -106,12 +98,6 @@
 | [Convert a TIFF image to EPS by loading from a file path](./convert-tiff-image-eps-loading-file.cs) | Convert a TIFF image to EPS by loading from a file path and saving using default PsSaveOptions. | Windows |
 | [Convert a TIFF image to EPS by loading from a stream](./convert-tiff-image-eps-loading-stream.cs) | Convert a TIFF image to EPS by loading from a stream and saving to a stream. | Windows |
 | [Convert a TIFF image file to EPS using string paths for input](./convert-tiff-image-file-eps-string.cs) | Convert a TIFF image file to EPS using string paths for input and output. | Windows |
-| [Convert a Type1 font using C#](./convert-type1-font-c-net-api.cs) | Convert a Type1 font using C# .NET API and output the TTF file to a folder named 'ConvertedFonts'. | Windows |
-| [Convert a Type1 font from a local source path](./convert-type1-font-local-source-path.cs) | Convert a Type1 font from a local source path and save the TTF in the selected output directory. | Windows |
-| [Convert a Type3 font using C#](./convert-type3-font-c-net-api.cs) | Convert a Type3 font using C# .NET API and save the resulting TTF into a directory called 'ConvertedFonts'. | Windows |
-| [Convert a Type3 font from a local path](./convert-type3-font-local-path-write.cs) | Convert a Type3 font from a local path and write the resulting TTF to an output FileStream. | Windows |
-| [Convert a Type3 font from a local source path](./convert-type3-font-local-source-path.cs) | Convert a Type3 font from a local source path and save the TTF in the selected output directory. | Windows |
-| [Convert a vector-based Type3 font from a local source path to TTF](./convert-vector-based-type3-font-local.cs) | Convert a vector-based Type3 font from a local source path to TTF and save it in an output directory. | Windows |
 | [Create a Bitmap from a BMP file](./create-bitmap-bmp-file-save-eps.cs) | Create a Bitmap from a BMP file and save EPS output using a string destination. | Windows |
 | [Create a Bitmap from an EMF file](./create-bitmap-emf-file-generate-eps.cs) | Create a Bitmap from an EMF file and generate EPS output using default PsSaveOptions and a file path. | Windows |
 | [Create a Bitmap from a JPG file](./create-bitmap-jpg-file-convert-eps-store.cs) | Create a Bitmap from a JPG file, convert to EPS, and store the EPS using a FileStream. | Windows |
@@ -208,11 +194,6 @@
 | [Load a TIFF image from a FileStream](./load-tiff-image-filestream-convert-eps.cs) | Load a TIFF image from a FileStream and convert to EPS using default PsSaveOptions. | Windows |
 | [Load a TIFF image from a stream](./load-tiff-image-stream-map-dimensions.cs) | Load a TIFF image from a stream, map dimensions, and save to EPS using default PsSaveOptions. | Windows |
 | [Load a TIFF stream](./load-tiff-stream-convert-eps-extract.cs) | Load a TIFF stream, convert to EPS, extract XMP metadata, and save the metadata as an XML file. | Windows |
-| [Load a Type1 font file](./load-type1-font-file-convert-truetype.cs) | Load a Type1 font file, convert to TrueType TTF, and save the TTF using a file path. | Windows |
-| [Load a Type1 font used in a PostScript document](./load-type1-font-used-postscript-document.cs) | Load a Type1 font used in a PostScript document, convert to TTF, and save alongside the PS file. | Windows |
-| [Load a Type1](./load-type1-pfb-file-convert-truetype.cs) | Load a Type1 .PFB file, convert it to TrueType TTF, and save the TTF output. | Windows |
-| [Load a Type3 font file](./load-type3-font-file-convert-truetype.cs) | Load a Type3 font file, convert to TrueType TTF, and store the TTF using a FileStream. | Windows |
-| [Load a Type3 font from a path](./load-type3-font-path-convert-ttf.cs) | Load a Type3 font from a path, convert to TTF, and save the TTF using a string file path. | Windows |
 | [Load XPS from an input stream](./load-xps-input-stream-render-pdf.cs) | Load XPS from an input stream, render it to a PDF output stream, and save the PDF bytes locally. | Windows |
 | [Load XPS from a MemoryStream](./load-xps-memorystream-rotate-page-content.cs) | Load XPS from a MemoryStream, rotate page content using XPS element transforms, and save PDF output. | Windows |
 | [Loop through GIF images in a directory](./loop-through-gif-images-directory-convert.cs) | Loop through GIF images in a directory, convert to EPS using a custom PsSaveOptions instance, and store results. | Windows |
@@ -224,8 +205,6 @@
 | [Open a JPG image stream](./open-jpg-image-stream-convert-eps.cs) | Open a JPG image stream, convert to EPS using PsSaveOptions, and save EPS to a specified file path. | Windows |
 | [Open a PNG image stream](./open-png-image-stream-convert-eps.cs) | Open a PNG image stream, convert to EPS using PsSaveOptions, and save EPS to a specified file path. | Windows |
 | [Set PdfSaveOptions](./pdfsaveoptions-pagenumbers-list-annotate-selected-pages.cs) | Set PdfSaveOptions.PageNumbers to a list and annotate selected pages with a label using a BeforePageSavingEventHandler,… | Windows |
-| [Perform Type1 to TTF conversion using C#](./perform-type1-ttf-conversion-c-net.cs) | Perform Type1 to TTF conversion using C# .NET API and output the resulting TTF to a user‑specified folder. | Windows |
-| [Perform Type3 to TTF conversion using C#](./perform-type3-ttf-conversion-c-net.cs) | Perform Type3 to TTF conversion using C# .NET API and store the TTF in a designated output directory. | Windows |
 | [Set PngSaveOptions](./pngsaveoptions-resolution-72-dpi-save-rendered.cs) | Load an XPS file, set PngSaveOptions.Resolution to 72 DPI, and save the rendered PNG files. | Any OS |
 | [Prefix each page title with the document number in a BeforePageSavingEventHandler](./prefix-each-page-title-document-number.cs) | Prefix each page title with the document number in a BeforePageSavingEventHandler, then convert XPS to PDF and output. | Windows |
 | [Produce EPS file from a GIF Bitmap](./produce-eps-file-gif-bitmap-ensuring.cs) | Produce EPS file from a GIF Bitmap, ensuring color fidelity by applying default PsSaveOptions. | Windows |

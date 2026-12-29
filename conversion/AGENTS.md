@@ -8,7 +8,7 @@ parent: ../AGENTS.md
 
 # AGENTS -- Conversion
 
-> **Conversion** with Aspose.Page for .NET in C# -- **289** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Conversion** with Aspose.Page for .NET in C# -- **268** verified examples for `Aspose.Page` 26.10.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 ## Persona
 
@@ -17,34 +17,34 @@ Read the root [AGENTS.md](../AGENTS.md) first for repository-wide rules and anti
 
 ## Scope
 
-- 289 standalone `.cs` examples, stored directly in this folder.
-- API families: PostScript/EPS (236), XPS (51), XPS + PostScript/EPS (2).
-- 275 of 289 need Windows (PostScript/EPS rendering or `System.Drawing.Common`).
+- 268 standalone `.cs` examples, stored directly in this folder.
+- API families: PostScript/EPS (216), XPS (50), XPS + PostScript/EPS (2).
+- 254 of 268 need Windows (PostScript/EPS rendering or `System.Drawing.Common`).
 
 ## Namespaces used
 
-- `using System;` (289/289 files)
-- `using Aspose.Page.EPS;` (238/289 files)
-- `using System.IO;` (222/289 files)
-- `using Aspose.Page.EPS.Device;` (217/289 files)
-- `using System.Drawing;` (125/289 files)
-- `using Aspose.Page.XPS;` (53/289 files)
-- `using Aspose.Page.XPS.Presentation.Pdf;` (38/289 files)
-- `using Aspose.Page.XPS.Features.EventBasedModifications;` (28/289 files)
-- `using Aspose.Page.Drawing.Imaging;` (26/289 files)
-- `using Aspose.Page.EPS.XMP;` (17/289 files)
-- `using Aspose.Page.XPS.XpsModel;` (16/289 files)
-- `using Aspose.Page.XPS.Presentation.Image;` (14/289 files)
-- `using Aspose.Page.Drawing;` (9/289 files)
-- `using System.Drawing.Drawing2D;` (8/289 files)
-- `using System.Xml;` (3/289 files)
-- `using Aspose.Page.Drawing.Drawing2D;` (2/289 files)
-- `using System.Linq;` (2/289 files)
-- `using System.Text;` (1/289 files)
+- `using System;` (268/268 files)
+- `using Aspose.Page.EPS;` (218/268 files)
+- `using Aspose.Page.EPS.Device;` (217/268 files)
+- `using System.IO;` (202/268 files)
+- `using System.Drawing;` (122/268 files)
+- `using Aspose.Page.XPS;` (52/268 files)
+- `using Aspose.Page.XPS.Presentation.Pdf;` (37/268 files)
+- `using Aspose.Page.XPS.Features.EventBasedModifications;` (27/268 files)
+- `using Aspose.Page.Drawing.Imaging;` (26/268 files)
+- `using Aspose.Page.EPS.XMP;` (17/268 files)
+- `using Aspose.Page.XPS.XpsModel;` (16/268 files)
+- `using Aspose.Page.XPS.Presentation.Image;` (14/268 files)
+- `using Aspose.Page.Drawing;` (9/268 files)
+- `using System.Drawing.Drawing2D;` (8/268 files)
+- `using System.Xml;` (3/268 files)
+- `using Aspose.Page.Drawing.Drawing2D;` (2/268 files)
+- `using System.Linq;` (1/268 files)
+- `using System.Text;` (1/268 files)
 
 ## Key APIs in this category
 
-`PsDocument` (236), `PsSaveOptions` (171), `SaveImageAsEps` (154), `XpsDocument` (49), `PdfSaveOptions` (41), `CreateDirectory` (34), `ImageSaveOptions` (32), `BeforePageSavingEventHandler` (28), `PageAPI` (28), `ImageFormat` (28), `SaveAsImagesBytes` (17), `XmpMetadata` (17)
+`PsDocument` (216), `PsSaveOptions` (171), `SaveImageAsEps` (154), `XpsDocument` (48), `PdfSaveOptions` (40), `ImageSaveOptions` (32), `ImageFormat` (28), `BeforePageSavingEventHandler` (27), `PageAPI` (27), `SaveAsImagesBytes` (17), `CreateDirectory` (17), `XmpMetadata` (17)
 
 ## Starter example
 
@@ -84,7 +84,6 @@ class Program
 | [add-watermark-each-page-overriding-handle](./add-watermark-each-page-overriding-handle.cs) | Add a watermark to each page by overriding Handle in a BeforePageSavingEventHan… | `BeforePageSavingEventHandler`, `PageAPI`, `XpsDocument`, `PdfSaveOptions` | Windows |
 | [add-watermark-page-number-beforepagesavingeventhandler-convert](./add-watermark-page-number-beforepagesavingeventhandler-convert.cs) | Add a watermark containing the page number in a BeforePageSavingEventHandler | `XpsDocument`, `PdfSaveOptions`, `BeforePageSavingEventHandler`, `PageAPI` | Windows |
 | [add-watermark-page-number-even-pages](./add-watermark-page-number-even-pages.cs) | Add a watermark page number to even pages via a BeforePageSavingEventHandler | `BeforePageSavingEventHandler`, `PageAPI`, `XpsDocument`, `PdfSaveOptions` | Windows |
-| [add-watermark-pages-3-5-beforepagesavingeventhandler](./add-watermark-pages-3-5-beforepagesavingeventhandler.cs) | Add a watermark to pages 3‑5 using a BeforePageSavingEventHandler | `BeforePageSavingEventHandler`, `PageAPI`, `XpsDocument`, `PdfSaveOptions` | Windows |
 | [additionalfontsfolders-export-document-png](./additionalfontsfolders-export-document-png.cs) | Set AdditionalFontsFolders | `XpsDocument`, `XpsLoadOptions`, `PngSaveOptions`, `SmoothingMode` | Any OS |
 | [additionalfontsfolders-export-pdf](./additionalfontsfolders-export-pdf.cs) | Set AdditionalFontsFolders | `PsDocument`, `PdfSaveOptions`, `SaveAsPdf` | Windows |
 | [additionalfontsfolders-missing-fonts](./additionalfontsfolders-missing-fonts.cs) | Set AdditionalFontsFolders for missing fonts | `PsDocument`, `ImageSaveOptions`, `ImageFormat`, `SaveAsImagesBytes` | Windows |
@@ -99,14 +98,11 @@ class Program
 | [batch-convert-eps-files-pdf-applying](./batch-convert-eps-files-pdf-applying.cs) | Batch convert EPS files to PDF while applying PdfSaveOptions with default confi… | `PsDocument`, `PdfSaveOptions`, `SaveAsPdf` | Windows |
 | [batch-convert-eps-files-png-applying](./batch-convert-eps-files-png-applying.cs) | Batch convert EPS files to PNG while applying AdditionalFontsFolders for missin… | `PsDocument`, `ImageSaveOptions`, `ImageFormat`, `CreateDirectory` | Windows |
 | [batch-convert-gif-files-one-pssaveoptions](./batch-convert-gif-files-one-pssaveoptions.cs) | Batch convert GIF files using one PsSaveOptions configuration | `PsSaveOptions`, `PsDocument`, `SaveImageAsEps` | Windows |
-| [batch-convert-local-outline-bitmap-type3](./batch-convert-local-outline-bitmap-type3.cs) | Batch convert local outline | `PsDocument`, `CreateDirectory` | Windows |
-| [batch-convert-local-type1-pfb-files](./batch-convert-local-type1-pfb-files.cs) | Batch convert local Type1 PFB files to TTF | `PsDocument`, `CreateDirectory` | Windows |
 | [batch-convert-multiple-eps-files-pdf](./batch-convert-multiple-eps-files-pdf.cs) | Batch convert multiple EPS files to PDF by iterating through a directory | `PsDocument`, `PdfSaveOptions`, `SaveAsPdf` | Windows |
 | [batch-convert-multiple-ps-files-jpg](./batch-convert-multiple-ps-files-jpg.cs) | Batch convert multiple PS files to JPG while using default ImageSaveOptions con… | `PsDocument`, `ImageSaveOptions`, `ImageFormat`, `SaveAsImagesBytes` | Windows |
 | [batch-convert-multiple-ps-files-pdf](./batch-convert-multiple-ps-files-pdf.cs) | Batch convert multiple PS files to PDF while using default PdfSaveOptions confi… | `PsDocument`, `PdfSaveOptions`, `SaveAsPdf` | Windows |
 | [batch-convert-multiple-ps-files-png](./batch-convert-multiple-ps-files-png.cs) | Batch convert multiple PS files to PNG while using default ImageSaveOptions set… | `PsDocument`, `ImageSaveOptions`, `SaveAsImagesBytes` | Windows |
 | [batch-convert-multiple-xps-files-bmp](./batch-convert-multiple-xps-files-bmp.cs) | Batch convert multiple XPS files to BMP while using default ImageSaveOptions | `XpsDocument`, `BmpSaveOptions`, `CreateDirectory`, `SaveAsImage` | Any OS |
-| [batch-convert-type1-fonts-subdirectory-ttf](./batch-convert-type1-fonts-subdirectory-ttf.cs) | Batch convert Type1 fonts from a subdirectory to TTF | `PsDocument`, `CreateDirectory` | Windows |
 | [batch-load-local-xps-files-xpsdocument](./batch-load-local-xps-files-xpsdocument.cs) | Batch load local XPS files with XpsDocument | `XpsDocument`, `XpsLoadOptions`, `BmpSaveOptions`, `SaveAsImageBytes` | Any OS |
 | [batch-process-emf-files-creating-single](./batch-process-emf-files-creating-single.cs) | Batch process EMF files by creating a single PsSaveOptions object | `PsSaveOptions`, `PsDocument`, `SaveImageAsEps` | Windows |
 | [call-saveimagetoeps-bitmap-output-stream-convert](./call-saveimagetoeps-bitmap-output-stream-convert.cs) | Call SaveImageToEps using a Bitmap | `PsSaveOptions`, `PsDocument`, `SaveImageAsEps` | Windows |
@@ -123,7 +119,6 @@ class Program
 | [configure-pssaveoptions-convert-jpg-image-eps](./configure-pssaveoptions-convert-jpg-image-eps.cs) | Configure PsSaveOptions | `PsSaveOptions`, `PsDocument`, `SaveImageAsEps` | Windows |
 | [configure-pssaveoptions-convert-png-image-eps](./configure-pssaveoptions-convert-png-image-eps.cs) | Configure PsSaveOptions | `PsSaveOptions`, `PsDocument`, `SaveImageAsEps` | Windows |
 | [configure-pssaveoptions-convert-tiff-image-eps](./configure-pssaveoptions-convert-tiff-image-eps.cs) | Configure PsSaveOptions | `PsSaveOptions`, `PsDocument`, `SaveImageAsEps` | Windows |
-| [convert-bitmap-based-type3-font-local](./convert-bitmap-based-type3-font-local.cs) | Convert a bitmap-based Type3 font from a local source path to TTF | `PsDocument`, `CreateDirectory` | Windows |
 | [convert-bmp-eps-only-string-parameters](./convert-bmp-eps-only-string-parameters.cs) | Convert BMP to EPS using only string parameters while applying default PsSaveOp… | `PsDocument`, `PsSaveOptions`, `SaveImageAsEps` | Windows |
 | [convert-bmp-image-eps-bitmap-object](./convert-bmp-image-eps-bitmap-object.cs) | Convert a BMP image to EPS using a Bitmap object as source | `PsDocument`, `PsSaveOptions`, `SaveImageAsEps` | Windows |
 | [convert-bmp-image-eps-calculating-point](./convert-bmp-image-eps-calculating-point.cs) | Convert a BMP image to EPS | `PsSaveOptions`, `PsDocument`, `SaveImageAsEps` | Windows |
@@ -151,9 +146,6 @@ class Program
 | [convert-jpg-image-eps-deriving-physical](./convert-jpg-image-eps-deriving-physical.cs) | Convert a JPG image to EPS | `PsSaveOptions`, `PsDocument`, `SaveImageAsEps` | Windows |
 | [convert-jpg-image-eps-loading-stream](./convert-jpg-image-eps-loading-stream.cs) | Convert a JPG image to EPS by loading from a stream | `PsDocument`, `PsSaveOptions`, `SaveImageAsEps` | Windows |
 | [convert-jpg-image-file-eps-string](./convert-jpg-image-file-eps-string.cs) | Convert a JPG image file to EPS using string paths for input | `PsDocument`, `PsSaveOptions`, `SaveImageAsEps` | Windows |
-| [convert-local-type1-font-file-ttf](./convert-local-type1-font-file-ttf.cs) | Convert a local Type1 font file to TTF | `PsDocument`, `CreateDirectory` | Windows |
-| [convert-local-type1-font-ttf-rename](./convert-local-type1-font-ttf-rename.cs) | Convert a local Type1 font to TTF | `PsDocument`, `CreateDirectory` | Windows |
-| [convert-local-type3-font-ttf-rename](./convert-local-type3-font-ttf-rename.cs) | Convert a local Type3 font to TTF | `PsDocument`, `CreateDirectory` | Windows |
 | [convert-png-eps-only-string-parameters](./convert-png-eps-only-string-parameters.cs) | Convert PNG to EPS using only string parameters while applying default PsSaveOp… | `PsSaveOptions`, `PsDocument`, `SaveImageAsEps` | Windows |
 | [convert-png-image-eps-bitmap-object](./convert-png-image-eps-bitmap-object.cs) | Convert a PNG image to EPS using a Bitmap object as source | `PsSaveOptions`, `PsDocument`, `SaveImageAsEps` | Windows |
 | [convert-png-image-eps-default-pssaveoptions](./convert-png-image-eps-default-pssaveoptions.cs) | Convert a PNG image to EPS using default PsSaveOptions with FileStream input | `PsDocument`, `PsSaveOptions`, `SaveImageAsEps` | Windows |
@@ -167,12 +159,6 @@ class Program
 | [convert-tiff-image-eps-loading-file](./convert-tiff-image-eps-loading-file.cs) | Convert a TIFF image to EPS by loading from a file path | `PsDocument`, `PsSaveOptions`, `SaveImageAsEps` | Windows |
 | [convert-tiff-image-eps-loading-stream](./convert-tiff-image-eps-loading-stream.cs) | Convert a TIFF image to EPS by loading from a stream | `PsDocument`, `PsSaveOptions`, `SaveImageAsEps` | Windows |
 | [convert-tiff-image-file-eps-string](./convert-tiff-image-file-eps-string.cs) | Convert a TIFF image file to EPS using string paths for input | `PsDocument`, `PsSaveOptions`, `SaveImageAsEps` | Windows |
-| [convert-type1-font-c-net-api](./convert-type1-font-c-net-api.cs) | Convert a Type1 font using C# | `PsDocument`, `CreateDirectory` | Windows |
-| [convert-type1-font-local-source-path](./convert-type1-font-local-source-path.cs) | Convert a Type1 font from a local source path | `PsDocument`, `CreateDirectory` | Windows |
-| [convert-type3-font-c-net-api](./convert-type3-font-c-net-api.cs) | Convert a Type3 font using C# | `PsDocument`, `CreateDirectory` | Windows |
-| [convert-type3-font-local-path-write](./convert-type3-font-local-path-write.cs) | Convert a Type3 font from a local path | `PsDocument` | Windows |
-| [convert-type3-font-local-source-path](./convert-type3-font-local-source-path.cs) | Convert a Type3 font from a local source path | `PsDocument`, `CreateDirectory` | Windows |
-| [convert-vector-based-type3-font-local](./convert-vector-based-type3-font-local.cs) | Convert a vector-based Type3 font from a local source path to TTF | `PsDocument`, `CreateDirectory` | Windows |
 | [create-bitmap-bmp-file-save-eps](./create-bitmap-bmp-file-save-eps.cs) | Create a Bitmap from a BMP file | `PsSaveOptions`, `PsDocument`, `Save` | Windows |
 | [create-bitmap-emf-file-generate-eps](./create-bitmap-emf-file-generate-eps.cs) | Create a Bitmap from an EMF file | `PsDocument`, `PsSaveOptions`, `SaveImageAsEps` | Windows |
 | [create-bitmap-jpg-file-convert-eps-store](./create-bitmap-jpg-file-convert-eps-store.cs) | Create a Bitmap from a JPG file | `PsSaveOptions`, `PsDocument`, `SaveImageAsEps` | Windows |
@@ -269,11 +255,6 @@ class Program
 | [load-tiff-image-filestream-convert-eps](./load-tiff-image-filestream-convert-eps.cs) | Load a TIFF image from a FileStream | `PsDocument`, `PsSaveOptions`, `SaveImageAsEps` | Windows |
 | [load-tiff-image-stream-map-dimensions](./load-tiff-image-stream-map-dimensions.cs) | Load a TIFF image from a stream | `PsSaveOptions`, `PsDocument`, `SaveImageAsEps` | Windows |
 | [load-tiff-stream-convert-eps-extract](./load-tiff-stream-convert-eps-extract.cs) | Load a TIFF stream | `PsDocument`, `PsSaveOptions`, `XmpMetadata`, `XmpValue` | Windows |
-| [load-type1-font-file-convert-truetype](./load-type1-font-file-convert-truetype.cs) | Load a Type1 font file | `PsDocument`, `CreateDirectory` | Windows |
-| [load-type1-font-used-postscript-document](./load-type1-font-used-postscript-document.cs) | Load a Type1 font used in a PostScript document | `PsDocument`, `CreateDirectory` | Windows |
-| [load-type1-pfb-file-convert-truetype](./load-type1-pfb-file-convert-truetype.cs) | Load a Type1 | `PsDocument`, `CreateDirectory` | Windows |
-| [load-type3-font-file-convert-truetype](./load-type3-font-file-convert-truetype.cs) | Load a Type3 font file | `PsDocument` | Windows |
-| [load-type3-font-path-convert-ttf](./load-type3-font-path-convert-ttf.cs) | Load a Type3 font from a path | `PsDocument` | Windows |
 | [load-xps-input-stream-render-pdf](./load-xps-input-stream-render-pdf.cs) | Load XPS from an input stream | `XpsDocument`, `XpsLoadOptions`, `PdfSaveOptions`, `AddPage` | Windows |
 | [load-xps-memorystream-rotate-page-content](./load-xps-memorystream-rotate-page-content.cs) | Load XPS from a MemoryStream | `XpsDocument`, `XpsLoadOptions`, `XpsPage`, `PdfSaveOptions` | Windows |
 | [loop-through-gif-images-directory-convert](./loop-through-gif-images-directory-convert.cs) | Loop through GIF images in a directory | `PsSaveOptions`, `PsDocument`, `SaveImageAsEps` | Windows |
@@ -285,8 +266,6 @@ class Program
 | [open-jpg-image-stream-convert-eps](./open-jpg-image-stream-convert-eps.cs) | Open a JPG image stream | `PsSaveOptions`, `PsDocument`, `SaveImageAsEps` | Windows |
 | [open-png-image-stream-convert-eps](./open-png-image-stream-convert-eps.cs) | Open a PNG image stream | `PsSaveOptions`, `PsDocument`, `SaveImageAsEps` | Windows |
 | [pdfsaveoptions-pagenumbers-list-annotate-selected-pages](./pdfsaveoptions-pagenumbers-list-annotate-selected-pages.cs) | Set PdfSaveOptions | `BeforePageSavingEventHandler`, `PageAPI`, `PdfSaveOptions`, `XpsDocument` | Windows |
-| [perform-type1-ttf-conversion-c-net](./perform-type1-ttf-conversion-c-net.cs) | Perform Type1 to TTF conversion using C# | `PsDocument`, `CreateDirectory` | Windows |
-| [perform-type3-ttf-conversion-c-net](./perform-type3-ttf-conversion-c-net.cs) | Perform Type3 to TTF conversion using C# | `PsDocument`, `CreateDirectory` | Windows |
 | [pngsaveoptions-resolution-72-dpi-save-rendered](./pngsaveoptions-resolution-72-dpi-save-rendered.cs) | Set PngSaveOptions | `XpsDocument`, `PngSaveOptions`, `AddPage`, `Save` | Any OS |
 | [prefix-each-page-title-document-number](./prefix-each-page-title-document-number.cs) | Prefix each page title with the document number in a BeforePageSavingEventHandl… | `BeforePageSavingEventHandler`, `PageAPI`, `XpsGlyphs`, `XpsDocument` | Windows |
 | [produce-eps-file-gif-bitmap-ensuring](./produce-eps-file-gif-bitmap-ensuring.cs) | Produce EPS file from a GIF Bitmap | `PsSaveOptions`, `PsDocument`, `SaveImageAsEps` | Windows |

@@ -8,7 +8,7 @@ parent: ../AGENTS.md
 
 # AGENTS -- Gradients
 
-> **Gradients** with Aspose.Page for .NET in C# -- **40** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Gradients** with Aspose.Page for .NET in C# -- **39** verified examples for `Aspose.Page` 26.10.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 ## Persona
 
@@ -17,25 +17,25 @@ Read the root [AGENTS.md](../AGENTS.md) first for repository-wide rules and anti
 
 ## Scope
 
-- 40 standalone `.cs` examples, stored directly in this folder.
-- API families: PostScript/EPS (22), XPS (18).
-- 22 of 40 need Windows (PostScript/EPS rendering or `System.Drawing.Common`).
+- 39 standalone `.cs` examples, stored directly in this folder.
+- API families: PostScript/EPS (22), XPS (17).
+- 22 of 39 need Windows (PostScript/EPS rendering or `System.Drawing.Common`).
 
 ## Namespaces used
 
-- `using System;` (40/40 files)
-- `using System.Drawing;` (40/40 files)
-- `using Aspose.Page.EPS;` (22/40 files)
-- `using Aspose.Page.EPS.Device;` (22/40 files)
-- `using System.Drawing.Drawing2D;` (19/40 files)
-- `using Aspose.Page.XPS;` (18/40 files)
-- `using Aspose.Page.XPS.XpsModel;` (18/40 files)
-- `using System.IO;` (18/40 files)
-- `using System.Collections.Generic;` (17/40 files)
+- `using System;` (39/39 files)
+- `using System.Drawing;` (39/39 files)
+- `using Aspose.Page.EPS;` (22/39 files)
+- `using Aspose.Page.EPS.Device;` (22/39 files)
+- `using System.Drawing.Drawing2D;` (19/39 files)
+- `using System.IO;` (18/39 files)
+- `using Aspose.Page.XPS;` (17/39 files)
+- `using Aspose.Page.XPS.XpsModel;` (17/39 files)
+- `using System.Collections.Generic;` (16/39 files)
 
 ## Key APIs in this category
 
-`PsSaveOptions` (22), `PsDocument` (22), `XpsDocument` (18), `Save` (16), `XpsGradientStop` (15), `AddRectangle` (11), `CreateGradientStop` (8), `AddPolygon` (6), `XpsPathGeometry` (5), `XpsPath` (4), `AddRange` (4), `AddEllipse` (3)
+`PsSaveOptions` (22), `PsDocument` (22), `XpsDocument` (17), `Save` (16), `XpsGradientStop` (14), `AddRectangle` (11), `CreateGradientStop` (7), `AddPolygon` (6), `XpsPathGeometry` (5), `XpsPath` (4), `AddRange` (4), `AddEllipse` (3)
 
 ## Starter example
 
@@ -90,7 +90,6 @@ class Program
 | [assign-diagonal-xpsgradientbrush-xpspath-save](./assign-diagonal-xpsgradientbrush-xpspath-save.cs) | Assign a diagonal XpsGradientBrush to an XpsPath | `XpsDocument`, `XpsGradientStop`, `CreateRectangle`, `CreatePath` | Any OS |
 | [combine-five-xpsgradientstop-objects-via-addrange](./combine-five-xpsgradientstop-objects-via-addrange.cs) | Combine five XpsGradientStop objects via AddRange | `XpsDocument`, `XpsGradientStop`, `CreateGradientStop`, `AddRange` | Any OS |
 | [define-cyan-magenta-gradient-stops-add](./define-cyan-magenta-gradient-stops-add.cs) | Define cyan | `XpsDocument`, `XpsGradientStop`, `CreateRectangle`, `CreatePath` | Any OS |
-| [define-diagonal-gradient-stops-assign-xpspath](./define-diagonal-gradient-stops-assign-xpspath.cs) | Define diagonal gradient stops | `XpsDocument`, `XpsGradientStop`, `AddPage`, `CreateGradientStop` | Any OS |
 | [define-green-yellow-gradient-stops-add](./define-green-yellow-gradient-stops-add.cs) | Define green | `XpsDocument`, `XpsGradientStop`, `AddRange`, `CreateGradientStop` | Any OS |
 | [define-orange-purple-gradient-stops-add](./define-orange-purple-gradient-stops-add.cs) | Define orange | `XpsDocument`, `XpsGradientStop`, `CreateGradientStop`, `AddRange` | Any OS |
 | [define-red-blue-xpsgradientstop-objects-add](./define-red-blue-xpsgradientstop-objects-add.cs) | Define red | `XpsDocument`, `XpsGradientStop`, `AddPage`, `AddCanvas` | Any OS |

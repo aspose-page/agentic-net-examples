@@ -2,10 +2,10 @@
   "category": "Text",
   "folder": "text",
   "nuget_package": "Aspose.Page",
-  "nuget_version": "26.9.0",
+  "nuget_version": "26.10.0",
   "tfm": "net10.0",
-  "last_updated": "2026-12-18",
-  "total_examples": 70,
+  "last_updated": "2026-12-29",
+  "total_examples": 69,
   "examples": {
     "add-custom-drfont-text-fill-default": {
       "title": "Add custom DrFont text",
@@ -1385,27 +1385,6 @@
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
-      "status": "verified"
-    },
-    "place-individual-glyph-runs-origins-calculated": {
-      "title": "Place individual glyph runs at origins calculated from custom advances",
-      "filename": "place-individual-glyph-runs-origins-calculated.cs",
-      "description": "Create an XPS document, place individual glyph runs at origins calculated from custom advances, and save the XPS file.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "text",
-        "xps"
-      ],
-      "apis_used": [
-        "XpsDocument",
-        "CreateSolidColorBrush",
-        "CreateGlyphs",
-        "Add"
-      ],
-      "family": "XPS",
-      "runs_on": "Any OS",
       "status": "verified"
     },
     "position-system-font-text-chosen-origin": {

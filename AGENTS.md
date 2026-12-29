@@ -3,14 +3,14 @@ name: aspose-page-examples
 description: Verified C# examples for Aspose.Page for .NET (XPS, PostScript, EPS)
 language: csharp
 framework: net10.0
-package: Aspose.Page 26.9.0
+package: Aspose.Page 26.10.0
 ---
 
 # Aspose.Page for .NET Examples -- Agent Guide
 
 ## Persona
 
-You are a C# developer working with **Aspose.Page for .NET** 26.9.0 to create, edit and
+You are a C# developer working with **Aspose.Page for .NET** 26.10.0 to create, edit and
 convert XPS, PostScript and EPS documents. In this repository:
 
 - Each `.cs` file is a **standalone console application** (`class Program`,
@@ -21,36 +21,36 @@ convert XPS, PostScript and EPS documents. In this repository:
 
 ## Repository overview
 
-**1084** examples in **19** categories (as of 2026-12-18).
+**1010** examples in **19** categories (as of 2026-12-29).
 
 | Category | Examples | API families |
 |---|---|---|
-| [brushes](./brushes/AGENTS.md) | 34 | XPS 34 |
+| [brushes](./brushes/AGENTS.md) | 19 | XPS 19 |
 | [clipping](./clipping/AGENTS.md) | 25 | PostScript/EPS 25 |
-| [conversion](./conversion/AGENTS.md) | 289 | PostScript/EPS 236, XPS 51, XPS + PostScript/EPS 2 |
+| [conversion](./conversion/AGENTS.md) | 268 | PostScript/EPS 216, XPS 50, XPS + PostScript/EPS 2 |
 | [cropping](./cropping/AGENTS.md) | 28 | PostScript/EPS 28 |
 | [documents](./documents/AGENTS.md) | 49 | PostScript/EPS 47, XPS 2 |
-| [gradients](./gradients/AGENTS.md) | 40 | PostScript/EPS 22, XPS 18 |
+| [gradients](./gradients/AGENTS.md) | 39 | PostScript/EPS 22, XPS 17 |
 | [graphics](./graphics/AGENTS.md) | 30 | XPS 30 |
 | [hatch-patterns](./hatch-patterns/AGENTS.md) | 33 | PostScript/EPS 33 |
 | [images](./images/AGENTS.md) | 56 | XPS 34, PostScript/EPS 22 |
-| [merging](./merging/AGENTS.md) | 108 | PostScript/EPS 90, XPS 18 |
+| [merging](./merging/AGENTS.md) | 75 | PostScript/EPS 57, XPS 18 |
 | [metadata](./metadata/AGENTS.md) | 126 | PostScript/EPS 125, XPS + PostScript/EPS 1 |
 | [pages](./pages/AGENTS.md) | 29 | PostScript/EPS 19, XPS 10 |
 | [print-tickets](./print-tickets/AGENTS.md) | 28 | XPS 28 |
 | [resizing](./resizing/AGENTS.md) | 26 | PostScript/EPS 26 |
-| [shapes](./shapes/AGENTS.md) | 29 | PostScript/EPS 29 |
-| [text](./text/AGENTS.md) | 70 | XPS 38, PostScript/EPS 32 |
+| [shapes](./shapes/AGENTS.md) | 28 | PostScript/EPS 28 |
+| [text](./text/AGENTS.md) | 69 | XPS 37, PostScript/EPS 32 |
 | [textures](./textures/AGENTS.md) | 27 | PostScript/EPS 27 |
 | [transformations](./transformations/AGENTS.md) | 28 | PostScript/EPS 24, XPS 4 |
-| [transparency](./transparency/AGENTS.md) | 29 | PostScript/EPS 15, XPS 14 |
+| [transparency](./transparency/AGENTS.md) | 27 | PostScript/EPS 15, XPS 12 |
 
 ## Command reference
 
 ```bash
 dotnet new console -n PageExample
 cd PageExample
-dotnet add package Aspose.Page --version 26.9.0
+dotnet add package Aspose.Page --version 26.10.0
 # Replace Program.cs with any example from this repository, then:
 dotnet run
 ```
@@ -73,7 +73,7 @@ relative path `data/sample.<ext>`; copy that folder next to the project first.
   `Aspose.Page.EPS.Device` and XMP metadata in `Aspose.Page.EPS.XMP`. `PsDocument` is not
   `IDisposable`.
 - **Trust the assembly over the documentation.** Some published Aspose pages show types
-  that do not exist in 26.9.0 (for example `PdfDevice`; use `SaveAsPdf`).
+  that do not exist in 26.10.0 (for example `PdfDevice`; use `SaveAsPdf`).
 
 ## Boundaries
 
