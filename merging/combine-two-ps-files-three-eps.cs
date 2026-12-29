@@ -2,12 +2,12 @@
 // Description: Combine two PS files and three EPS files into a single PDF using PsDocument.MergeToPdf without custom page size.
 // Category: Merging
 // Tags: aspose-page, dotnet, csharp, merging, eps, pdf, page
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/what-is-ps-file/
 // Source: https://docs.aspose.com/page/net/merge/eps/
 // Source: https://docs.aspose.com/page/net/merge/ps/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using Aspose.Page.EPS;

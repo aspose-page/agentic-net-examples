@@ -2,12 +2,12 @@
 // Description: Load an XPS file, merge the additional files from a path array, and save the merged XPS document.
 // Category: Merging
 // Tags: aspose-page, dotnet, csharp, merging, xps, merge
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/merge/xps/
 // Source: https://docs.aspose.com/page/net/convert/xps-to-jpg/
 // Source: https://docs.aspose.com/page/net/merge/ps/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using Aspose.Page.XPS;

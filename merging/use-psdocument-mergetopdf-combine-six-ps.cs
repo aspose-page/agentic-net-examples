@@ -2,12 +2,12 @@
 // Description: Use PsDocument.MergeToPdf to combine six PS files into a PDF, specifying custom page size of 850x1100 points.
 // Category: Merging
 // Tags: aspose-page, dotnet, csharp, merging, pdf, page
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/what-is-ps-file/
 // Source: https://docs.aspose.com/page/net/merge/ps/
 // Source: https://docs.aspose.com/page/net/ps/working-with-document/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using System.Collections.Generic;
