@@ -2,12 +2,12 @@
 // Description: Define a PS document with A3 landscape size using PageSize and PageConstants, then save as PS.
 // Category: Documents
 // Tags: aspose-page, dotnet, csharp, documents
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/ps/working-with-document/
 // Source: https://docs.aspose.com/page/net/ps/working-with-pages/
 // Source: https://docs.aspose.com/page/net/working-with-ps/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using System.Drawing;

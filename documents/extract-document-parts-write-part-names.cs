@@ -2,12 +2,12 @@
 // Description: Load an XPS file, extract document parts, and write part names to a plain text report.
 // Category: Documents
 // Tags: aspose-page, dotnet, csharp, documents, xps, text
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/what-is-xps-file/
 // Source: https://docs.aspose.com/page/net/working-with-xps/
 // Source: https://docs.aspose.com/page/net/convert/xps-to-png/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using System.IO.Compression;

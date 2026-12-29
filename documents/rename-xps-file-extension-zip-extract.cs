@@ -2,12 +2,12 @@
 // Description: Rename an XPS file extension to .zip, extract its contents, and list entries in a manifest text file.
 // Category: Documents
 // Tags: aspose-page, dotnet, csharp, documents, xps, text
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/working-with-xps/
 // Source: https://docs.aspose.com/page/net/what-is-xps-file/
 // Source: https://docs.aspose.com/page/net/convert/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using System.IO.Compression;

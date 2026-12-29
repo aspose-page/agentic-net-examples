@@ -2,12 +2,12 @@
 // Description: Load an EPS file, edit structural comments to include revision number, and save.
 // Category: Documents
 // Tags: aspose-page, dotnet, csharp, documents, eps
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/what-is-eps-file/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/change-simple-values/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/change-array-items/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using Aspose.Page.EPS;
