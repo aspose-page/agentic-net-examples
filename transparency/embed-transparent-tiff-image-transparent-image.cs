@@ -3,12 +3,12 @@
 // Prompt: Create a PS document, embed a transparent TIFF image using the transparent-image drawing operation and align to page margin, close the page, and save the PS file.
 // Category: Transparency
 // Tags: aspose-page, dotnet, csharp, transparency, image, tiff, page
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/ps/working-with-images/
 // Source: https://docs.aspose.com/page/net/ps/working-with-transparency/
 // Source: https://docs.aspose.com/page/net/convert/ps-to-tiff/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using System.Drawing;

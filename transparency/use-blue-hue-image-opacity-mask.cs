@@ -2,12 +2,12 @@
 // Description: Load an XPS document, use a blue‑hue image as opacity mask for a rectangular path, then save.
 // Category: Transparency
 // Tags: aspose-page, dotnet, csharp, transparency, xps, image
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/xps/working-with-transparency/
 // Source: https://docs.aspose.com/page/net/ps/working-with-clips/
 // Source: https://docs.aspose.com/page/net/xps/working-with-images/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using Aspose.Page.XPS;

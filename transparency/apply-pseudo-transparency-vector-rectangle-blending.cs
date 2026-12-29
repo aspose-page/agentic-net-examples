@@ -2,12 +2,12 @@
 // Description: Create a PS document, apply pseudo‑transparency to a vector rectangle by blending RGB with Alpha, close the page, and save the PS file.
 // Category: Transparency
 // Tags: aspose-page, dotnet, csharp, transparency, page
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/ps/working-with-transparency/
 // Source: https://docs.aspose.com/page/net/ps/working-with-images/
 // Source: https://docs.aspose.com/page/net/ps/working-with-shapes/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using System.Drawing;
