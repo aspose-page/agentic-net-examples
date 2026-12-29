@@ -2,12 +2,12 @@
 // Description: Configure PsSaveOptions and convert a TIFF image to EPS, saving via Bitmap and stream.
 // Category: Conversion
 // Tags: aspose-page, dotnet, csharp, conversion, eps, image, tiff, convert
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/convert/eps-to-tiff/
 // Source: https://docs.aspose.com/page/net/convert/eps-to-bmp/
 // Source: https://docs.aspose.com/page/net/convert/eps-to-png/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using System.Drawing;

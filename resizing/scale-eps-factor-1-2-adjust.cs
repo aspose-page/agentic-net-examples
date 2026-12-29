@@ -2,12 +2,12 @@
 // Description: Scale EPS by factor 1.2, adjust both width and height proportionally, and save as scaled_1point2.eps.
 // Category: Resizing
 // Tags: aspose-page, dotnet, csharp, resizing, eps
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/what-is-eps-file/
 // Source: https://docs.aspose.com/page/net/working-with-ps/
 // Source: https://docs.aspose.com/page/net/convert/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using Aspose.Page;

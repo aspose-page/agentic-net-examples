@@ -2,12 +2,12 @@
 // Description: Iterate through a collection of PS files, load each, and batch convert to TIFF.
 // Category: Conversion
 // Tags: aspose-page, dotnet, csharp, conversion, tiff, convert
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/convert/ps-to-tiff/
 // Source: https://docs.aspose.com/page/net/what-is-ps-file/
 // Source: https://docs.aspose.com/page/net/convert/xps-to-tiff/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using System.Drawing;

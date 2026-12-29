@@ -2,12 +2,12 @@
 // Description: Load an XPS file, set AdditionalFontsFolders, and export the document as PNG.
 // Category: Conversion
 // Tags: aspose-page, dotnet, csharp, conversion, xps, png
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/convert/xps-to-png/
 // Source: https://docs.aspose.com/page/net/supported-file-formats/
 // Source: https://docs.aspose.com/page/net/what-is-xps-file/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using System.Drawing;

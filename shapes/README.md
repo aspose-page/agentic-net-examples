@@ -1,10 +1,10 @@
 # Shapes
 
-> **Shapes** with Aspose.Page for .NET in C# -- **29** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Shapes** with Aspose.Page for .NET in C# -- **28** verified examples for `Aspose.Page` 26.10.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 - Category folder: `shapes/`
-- Examples: 29
-- NuGet: `Aspose.Page 26.9.0`, target `net10.0`
+- Examples: 28
+- NuGet: `Aspose.Page 26.10.0`, target `net10.0`
 - Agent guide: [AGENTS.md](./AGENTS.md)
 
 ## Examples
@@ -26,7 +26,6 @@
 | [Create a one‑page PsDocument](./create-one-page-psdocument-draw-rectangle.cs) | Create a one‑page PsDocument, draw a rectangle with custom fill, then save using A4 size options. | Windows |
 | [Create a one‑paged PsDocument](./create-one-paged-psdocument-add-both.cs) | Create a one‑paged PsDocument, add both rectangle and ellipse shapes, then close page and save. | Windows |
 | [Create an output stream](./create-output-stream-build-ps-document.cs) | Create an output stream, build a PS document with an ellipse, set its stroke, and save. | Windows |
-| [Create an output stream](./create-output-stream-configure-pssaveoptions-custom.cs) | Create an output stream, configure PsSaveOptions with custom settings, add a rectangle, and save file. | Windows |
 | [Create an output stream](./create-output-stream-initialize-psdocument-add.cs) | Create an output stream, initialize PsDocument, add an ellipse with stroke, close page, and save file. | Windows |
 | [Create an output stream](./create-output-stream-instantiate-psdocument-add.cs) | Create an output stream, instantiate a PsDocument, add a rectangle with stroke, and write the PS file. | Windows |
 | [Create an output stream](./create-output-stream-instantiate-pssaveoptions-a4.cs) | Create an output stream, instantiate PsSaveOptions with A4 size, and save a document containing an ellipse. | Windows |

@@ -2,12 +2,12 @@
 // Description: Read a JPG stream, convert to EPS with PsSaveOptions, add XMP metadata, and write EPS to a memory stream.
 // Category: Conversion
 // Tags: aspose-page, dotnet, csharp, conversion, eps, jpg, convert, metadata
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/xmp-metadata/add/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/change-simple-values/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/add-properties/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using Aspose.Page.EPS;

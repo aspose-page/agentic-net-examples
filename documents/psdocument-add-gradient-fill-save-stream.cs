@@ -2,11 +2,11 @@
 // Description: Create a PS document using PsDocument, add a gradient fill, and save to a stream.
 // Category: Documents
 // Tags: aspose-page, dotnet, csharp, documents, gradient
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/ps/working-with-transparency/
 // Source: https://docs.aspose.com/page/net/ps/working-with-gradient/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using System.Drawing;

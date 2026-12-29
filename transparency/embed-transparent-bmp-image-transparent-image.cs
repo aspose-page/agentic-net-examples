@@ -3,12 +3,12 @@
 // Prompt: Create a PS document, embed a transparent BMP image using the transparent-image drawing operation and set its position, close the page, and save the PS file.
 // Category: Transparency
 // Tags: aspose-page, dotnet, csharp, transparency, image, bmp, page
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/ps/working-with-images/
 // Source: https://docs.aspose.com/page/net/ps/working-with-transparency/
 // Source: https://docs.aspose.com/page/net/ps/working-with-textures/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using System.Drawing.Imaging;

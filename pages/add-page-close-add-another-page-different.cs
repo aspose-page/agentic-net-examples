@@ -2,12 +2,12 @@
 // Description: Create a PsDocument, add a page, close it, add another page of different size, and persist file.
 // Category: Pages
 // Tags: aspose-page, dotnet, csharp, pages, page
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/ps/working-with-pages/
 // Source: https://docs.aspose.com/page/net/ps/working-with-document/
 // Source: https://docs.aspose.com/page/net/ps/working-with-shapes/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using System.Drawing;

@@ -2,12 +2,12 @@
 // Description: Create a PsDocument from an EPS file, set AdditionalFontsFolders, and save as PNG.
 // Category: Conversion
 // Tags: aspose-page, dotnet, csharp, conversion, eps, png
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/convert/eps-to-png/
 // Source: https://docs.aspose.com/page/net/merge/eps/
 // Source: https://docs.aspose.com/page/net/working-with-ps/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using System.Drawing;

@@ -2,33 +2,11 @@
   "category": "Merging",
   "folder": "merging",
   "nuget_package": "Aspose.Page",
-  "nuget_version": "26.9.0",
+  "nuget_version": "26.10.0",
   "tfm": "net10.0",
-  "last_updated": "2026-12-18",
-  "total_examples": 108,
+  "last_updated": "2026-12-29",
+  "total_examples": 75,
   "examples": {
-    "add-array-eight-eps-paths-generate": {
-      "title": "Add an array of eight EPS paths",
-      "filename": "add-array-eight-eps-paths-generate.cs",
-      "description": "Load an EPS file, add an array of eight EPS paths, and generate merged PDF.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "eps",
-        "pdf"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
-        "Add",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
     "add-array-six-eps-paths-generate": {
       "title": "Add an array of six EPS paths",
       "filename": "add-array-six-eps-paths-generate.cs",
@@ -55,27 +33,6 @@
       "title": "Add an array of three EPS paths",
       "filename": "add-array-three-eps-paths-save.cs",
       "description": "Load an EPS file, add an array of three EPS paths, and save merged PDF with documented PDF save options.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "eps",
-        "pdf"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "add-string-array-four-eps-paths": {
-      "title": "Add a string array of four EPS paths",
-      "filename": "add-string-array-four-eps-paths.cs",
-      "description": "Load an EPS file, add a string array of four EPS paths, and generate merged PDF.",
       "tags": [
         "aspose-page",
         "dotnet",
@@ -158,27 +115,6 @@
       "runs_on": "Windows",
       "status": "verified"
     },
-    "combine-five-eps-files-single-pdf": {
-      "title": "Combine five EPS files into a single PDF using default dimensions",
-      "filename": "combine-five-eps-files-single-pdf.cs",
-      "description": "Combine five EPS files into a single PDF using default dimensions, and save the merged PDF file.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "eps",
-        "pdf"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
     "combine-ps-files-five-eps-files": {
       "title": "Combine PS files",
       "filename": "combine-ps-files-five-eps-files.cs",
@@ -216,27 +152,6 @@
       "apis_used": [
         "PsDocument",
         "PdfSaveOptions",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "combine-six-ps-files-pdf-default": {
-      "title": "Combine six PS files into a PDF using default page size without custom settings",
-      "filename": "combine-six-ps-files-pdf-default.cs",
-      "description": "Combine six PS files into a PDF using default page size without custom settings.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "pdf",
-        "page"
-      ],
-      "apis_used": [
-        "PdfSaveOptions",
-        "PsDocument",
         "MergeToPdf"
       ],
       "family": "PostScript/EPS",
@@ -303,52 +218,6 @@
       "apis_used": [
         "PdfSaveOptions",
         "PsDocument",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "convert-array-postscript-files-single-pdf": {
-      "title": "Convert an array of PostScript files to a single PDF document using PdfSaveOptions without",
-      "filename": "convert-array-postscript-files-single-pdf.cs",
-      "description": "Convert an array of PostScript files to a single PDF document using PdfSaveOptions without specifying a page size.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "postscript",
-        "pdf",
-        "convert",
-        "page"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "convert-postscript-files-pdf-document-providing": {
-      "title": "Convert PostScript files to a PDF document",
-      "filename": "convert-postscript-files-pdf-document-providing.cs",
-      "description": "Convert PostScript files to a PDF document, providing an array of file paths and using default page size.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "postscript",
-        "pdf",
-        "convert",
-        "page"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
         "MergeToPdf"
       ],
       "family": "PostScript/EPS",
@@ -423,29 +292,6 @@
       "runs_on": "Windows",
       "status": "verified"
     },
-    "create-pdf-five-eps-files-explicitly": {
-      "title": "Create a PDF from five EPS files",
-      "filename": "create-pdf-five-eps-files-explicitly.cs",
-      "description": "Create a PDF from five EPS files, explicitly setting custom page size to 720x960 points before saving.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "eps",
-        "pdf",
-        "page"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
-        "Add",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
     "create-pdf-four-eps-files-explicitly-custom": {
       "title": "Create a PDF from four EPS files",
       "filename": "create-pdf-four-eps-files-explicitly-custom.cs",
@@ -484,29 +330,6 @@
       "apis_used": [
         "PdfSaveOptions",
         "PsDocument",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "create-pdf-nine-eps-files-explicitly": {
-      "title": "Create a PDF from nine EPS files",
-      "filename": "create-pdf-nine-eps-files-explicitly.cs",
-      "description": "Create a PDF from nine EPS files, explicitly setting custom page size to 850x1100 points before saving.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "eps",
-        "pdf",
-        "page"
-      ],
-      "apis_used": [
-        "PdfSaveOptions",
-        "PsDocument",
-        "Add",
         "MergeToPdf"
       ],
       "family": "PostScript/EPS",
@@ -562,28 +385,6 @@
       "title": "Create a PDF from six PS files",
       "filename": "create-pdf-six-ps-files-explicitly.cs",
       "description": "Create a PDF from six PS files, explicitly setting custom page size to 720x960 points before saving.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "pdf",
-        "page"
-      ],
-      "apis_used": [
-        "PdfSaveOptions",
-        "PsDocument",
-        "Add",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "create-pdf-six-ps-files-specifying": {
-      "title": "Create a PDF from six PS files",
-      "filename": "create-pdf-six-ps-files-specifying.cs",
-      "description": "Create a PDF from six PS files, specifying custom page size of 900x1200 points via SaveOptions.",
       "tags": [
         "aspose-page",
         "dotnet",
@@ -774,27 +575,6 @@
       "runs_on": "Windows",
       "status": "verified"
     },
-    "initialize-psdocument-primary-ps-file-merge": {
-      "title": "Initialize a PsDocument with the primary PS file",
-      "filename": "initialize-psdocument-primary-ps-file-merge.cs",
-      "description": "Initialize a PsDocument with the primary PS file and merge PS files into one PDF using default settings.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "pdf",
-        "merge"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
     "initialize-psdocument-ps-file-merge-ps-files-save-pdf": {
       "title": "Initialize a PsDocument with the PS file",
       "filename": "initialize-psdocument-ps-file-merge-ps-files-save-pdf.cs",
@@ -812,48 +592,6 @@
         "PsDocument",
         "PdfSaveOptions",
         "SaveAsPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "initialize-psdocument-ps-file-merge-ps-files-save": {
-      "title": "Initialize a PsDocument with the PS file",
-      "filename": "initialize-psdocument-ps-file-merge-ps-files-save.cs",
-      "description": "Initialize a PsDocument with the PS file, merge PS files, and save result as PDF with default settings.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "pdf",
-        "merge"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "initialize-psdocument-ps-file-merge-ps-files": {
-      "title": "Initialize a PsDocument with the PS file",
-      "filename": "initialize-psdocument-ps-file-merge-ps-files.cs",
-      "description": "Initialize a PsDocument with the PS file, merge PS files, and use default Flate compression for PDF output.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "pdf",
-        "merge"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
-        "MergeToPdf"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -881,120 +619,10 @@
       "runs_on": "Windows",
       "status": "verified"
     },
-    "load-first-eps-file-define-string": {
-      "title": "Load first EPS file",
-      "filename": "load-first-eps-file-define-string.cs",
-      "description": "Load first EPS file, define a string array of three additional EPS files, and save merged PDF.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "eps",
-        "pdf"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "load-first-eps-file-psdocument-add": {
-      "title": "Load the first EPS file with PsDocument",
-      "filename": "load-first-eps-file-psdocument-add.cs",
-      "description": "Load the first EPS file with PsDocument, add four additional EPS paths, and save merged PDF.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "eps",
-        "pdf"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "load-first-eps-file-psdocument-merge-fourteen": {
-      "title": "Load first EPS file with PsDocument",
-      "filename": "load-first-eps-file-psdocument-merge-fourteen.cs",
-      "description": "Load first EPS file with PsDocument, merge fourteen additional EPS files from a string array, and save PDF.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "eps",
-        "pdf",
-        "merge"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
-        "Add",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
     "load-first-eps-file-psdocument-merge-thirteen": {
       "title": "Load first EPS file with PsDocument",
       "filename": "load-first-eps-file-psdocument-merge-thirteen.cs",
       "description": "Load first EPS file with PsDocument, merge thirteen additional EPS files from a string array, and save PDF.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "eps",
-        "pdf",
-        "merge"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "load-first-eps-file-psdocument-merge-twelve": {
-      "title": "Load first EPS file with PsDocument",
-      "filename": "load-first-eps-file-psdocument-merge-twelve.cs",
-      "description": "Load first EPS file with PsDocument, merge twelve additional EPS files from a string array, and save PDF.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "eps",
-        "pdf",
-        "merge"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
-        "Add",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "load-first-eps-file-psdocument-merge": {
-      "title": "Load first EPS file with PsDocument",
-      "filename": "load-first-eps-file-psdocument-merge.cs",
-      "description": "Load first EPS file with PsDocument, merge nine additional EPS files from a string array, and save PDF.",
       "tags": [
         "aspose-page",
         "dotnet",
@@ -1066,27 +694,6 @@
         "csharp",
         "merging",
         "pdf"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "load-first-ps-file-psdocument-merge": {
-      "title": "Load the first PS file using PsDocument",
-      "filename": "load-first-ps-file-psdocument-merge.cs",
-      "description": "Load the first PS file using PsDocument, merge three more PS files, and save the PDF with PdfSaveOptions.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "pdf",
-        "merge"
       ],
       "apis_used": [
         "PsDocument",
@@ -1186,50 +793,6 @@
       "runs_on": "Windows",
       "status": "verified"
     },
-    "merge-five-eps-files-pdf-save": {
-      "title": "Merge five EPS files into a PDF",
-      "filename": "merge-five-eps-files-pdf-save.cs",
-      "description": "Merge five EPS files into a PDF, and save the merged PDF file.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "eps",
-        "pdf",
-        "merge"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "merge-five-ps-files-pdf-custom": {
-      "title": "Merge five PS files into a PDF",
-      "filename": "merge-five-ps-files-pdf-custom.cs",
-      "description": "Merge five PS files into a PDF, setting custom page size to 560x800 points via SaveOptions before saving.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "pdf",
-        "merge",
-        "page"
-      ],
-      "apis_used": [
-        "PdfSaveOptions",
-        "PsDocument",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
     "merge-five-ps-files-pdf-save": {
       "title": "Merge five PS files into a PDF",
       "filename": "merge-five-ps-files-pdf-save.cs",
@@ -1245,30 +808,6 @@
       "apis_used": [
         "PdfSaveOptions",
         "PsDocument",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "merge-four-eps-files-pdf-default": {
-      "title": "Merge four EPS files into a PDF using default page dimensions",
-      "filename": "merge-four-eps-files-pdf-default.cs",
-      "description": "Merge four EPS files into a PDF using default page dimensions, and save the merged PDF file.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "eps",
-        "pdf",
-        "merge",
-        "page"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
-        "Add",
         "MergeToPdf"
       ],
       "family": "PostScript/EPS",
@@ -1292,30 +831,6 @@
       "apis_used": [
         "PdfSaveOptions",
         "PsDocument",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "merge-four-eps-files-pdf-page": {
-      "title": "Merge four EPS files into a PDF using page size of 650x900 points",
-      "filename": "merge-four-eps-files-pdf-page.cs",
-      "description": "Merge four EPS files into a PDF using page size of 650x900 points, and save the merged PDF file.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "eps",
-        "pdf",
-        "merge",
-        "page"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
-        "Add",
         "MergeToPdf"
       ],
       "family": "PostScript/EPS",
@@ -1426,29 +941,6 @@
       "apis_used": [
         "PdfSaveOptions",
         "PsDocument",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "merge-multiple-postscript-files-single-pdf": {
-      "title": "Merge multiple PostScript files into a single PDF document using PdfSaveOptions with the d",
-      "filename": "merge-multiple-postscript-files-single-pdf.cs",
-      "description": "Merge multiple PostScript files into a single PDF document using PdfSaveOptions with the default page size.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "postscript",
-        "pdf",
-        "merge",
-        "page"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
         "MergeToPdf"
       ],
       "family": "PostScript/EPS",
@@ -1660,52 +1152,6 @@
       "runs_on": "Any OS",
       "status": "verified"
     },
-    "merge-six-eps-files-pdf-default": {
-      "title": "Merge six EPS files into a PDF using default page size",
-      "filename": "merge-six-eps-files-pdf-default.cs",
-      "description": "Merge six EPS files into a PDF using default page size, and save the merged PDF file.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "eps",
-        "pdf",
-        "merge",
-        "page"
-      ],
-      "apis_used": [
-        "PdfSaveOptions",
-        "PsDocument",
-        "Add",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "merge-six-ps-files-pdf-save": {
-      "title": "Merge six PS files into a PDF",
-      "filename": "merge-six-ps-files-pdf-save.cs",
-      "description": "Merge six PS files into a PDF, and save the merged PDF file.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "pdf",
-        "merge"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
-        "Add",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
     "merge-three-eps-files-pdf-custom": {
       "title": "Merge three EPS files into a PDF",
       "filename": "merge-three-eps-files-pdf-custom.cs",
@@ -1723,29 +1169,6 @@
       "apis_used": [
         "PdfSaveOptions",
         "PsDocument",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "merge-three-eps-files-pdf-page-size": {
-      "title": "Merge three EPS files into a PDF with page size of 650x900 points",
-      "filename": "merge-three-eps-files-pdf-page-size.cs",
-      "description": "Merge three EPS files into a PDF with page size of 650x900 points, and save the merged PDF file.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "eps",
-        "pdf",
-        "merge",
-        "page"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
         "MergeToPdf"
       ],
       "family": "PostScript/EPS",
@@ -1797,28 +1220,6 @@
       "runs_on": "Windows",
       "status": "verified"
     },
-    "merge-three-ps-files-pdf-document": {
-      "title": "Merge three PS files into a PDF document",
-      "filename": "merge-three-ps-files-pdf-document.cs",
-      "description": "Merge three PS files into a PDF document, setting custom page size to 550x750 points via SaveOptions.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "pdf",
-        "merge",
-        "page"
-      ],
-      "apis_used": [
-        "PdfSaveOptions",
-        "PsDocument",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
     "merge-three-ps-files-two-eps": {
       "title": "Merge three PS files",
       "filename": "merge-three-ps-files-two-eps.cs",
@@ -1835,28 +1236,6 @@
       "apis_used": [
         "PdfSaveOptions",
         "PsDocument",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "merge-two-ps-files-pdf-explicitly": {
-      "title": "Merge two PS files into a PDF",
-      "filename": "merge-two-ps-files-pdf-explicitly.cs",
-      "description": "Merge two PS files into a PDF, explicitly setting custom page size to 650x900 points via SaveOptions.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "pdf",
-        "merge",
-        "page"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
         "MergeToPdf"
       ],
       "family": "PostScript/EPS",
@@ -2017,28 +1396,6 @@
       "runs_on": "Windows",
       "status": "verified"
     },
-    "psdocument-merge-seven-additional-eps-files": {
-      "title": "With PsDocument",
-      "filename": "psdocument-merge-seven-additional-eps-files.cs",
-      "description": "Load EPS file with PsDocument, merge seven additional EPS files listed in a string array, and save PDF.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "eps",
-        "pdf",
-        "merge"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
     "psdocument-merge-six-ps-files-defined": {
       "title": "With PsDocument",
       "filename": "psdocument-merge-six-ps-files-defined.cs",
@@ -2153,29 +1510,6 @@
       "runs_on": "Windows",
       "status": "verified"
     },
-    "use-psdocument-mergetopdf-combine-five-ps": {
-      "title": "Use PsDocument",
-      "filename": "use-psdocument-mergetopdf-combine-five-ps.cs",
-      "description": "Use PsDocument.MergeToPdf to combine five PS files and two EPS files into a PDF, using default page size.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "eps",
-        "pdf",
-        "page"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
-        "Add",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
     "use-psdocument-mergetopdf-combine-seven-eps": {
       "title": "Use PsDocument",
       "filename": "use-psdocument-mergetopdf-combine-seven-eps.cs",
@@ -2242,50 +1576,6 @@
       "runs_on": "Windows",
       "status": "verified"
     },
-    "use-psdocument-mergetopdf-combine-three-ps-files-three": {
-      "title": "Use PsDocument",
-      "filename": "use-psdocument-mergetopdf-combine-three-ps-files-three.cs",
-      "description": "Use PsDocument.MergeToPdf to combine three PS files and three EPS files into a PDF, using default page size.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "eps",
-        "pdf",
-        "page"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "use-psdocument-mergetopdf-combine-three-ps-files": {
-      "title": "Use PsDocument",
-      "filename": "use-psdocument-mergetopdf-combine-three-ps-files.cs",
-      "description": "Use PsDocument.MergeToPdf to combine three PS files and one EPS file into a PDF with default page size.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "eps",
-        "pdf",
-        "page"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
     "use-psdocument-mergetopdf-combine-three-ps": {
       "title": "Use PsDocument",
       "filename": "use-psdocument-mergetopdf-combine-three-ps.cs",
@@ -2297,28 +1587,6 @@
         "merging",
         "eps",
         "pdf"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "PdfSaveOptions",
-        "MergeToPdf"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "use-psdocument-mergetopdf-combine-two-ps": {
-      "title": "Use PsDocument",
-      "filename": "use-psdocument-mergetopdf-combine-two-ps.cs",
-      "description": "Use PsDocument.MergeToPdf to combine two PS files and five EPS files into a PDF, using default page size.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "merging",
-        "eps",
-        "pdf",
-        "page"
       ],
       "apis_used": [
         "PsDocument",

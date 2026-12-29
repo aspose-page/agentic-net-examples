@@ -2,12 +2,12 @@
 // Description: Load an XPS file, create an OutputBin feature, set OutputBin.BinType, add it to JobPrintTicket, and save XPS.
 // Category: Print Tickets
 // Tags: aspose-page, dotnet, csharp, print-tickets, xps
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/aspose-page-for-net-19-6-release-notes/
 // Source: https://docs.aspose.com/page/net/feature-list/
 // Source: https://docs.aspose.com/page/net/merge/xps/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using Aspose.Page.XPS;

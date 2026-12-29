@@ -2,12 +2,12 @@
 // Description: Load a fully transparent bitmap using System.Drawing.Bitmap, add it to a PS document, and save with default options.
 // Category: Images
 // Tags: aspose-page, dotnet, csharp, images
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/ps/working-with-images/
 // Source: https://docs.aspose.com/page/net/ps/working-with-transparency/
 // Source: https://docs.aspose.com/page/net/ps/working-with-textures/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using System.Drawing;

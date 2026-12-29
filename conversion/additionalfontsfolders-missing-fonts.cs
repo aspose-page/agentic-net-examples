@@ -2,12 +2,12 @@
 // Description: Load an EPS file, set AdditionalFontsFolders for missing fonts, and save as PNG.
 // Category: Conversion
 // Tags: aspose-page, dotnet, csharp, conversion, eps, png
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/convert/eps-to-png/
 // Source: https://docs.aspose.com/page/net/merge/eps/
 // Source: https://docs.aspose.com/page/net/convert/eps-to-bmp/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using Aspose.Page.EPS;

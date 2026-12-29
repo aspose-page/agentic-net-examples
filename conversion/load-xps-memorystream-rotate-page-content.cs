@@ -2,12 +2,12 @@
 // Description: Load XPS from a MemoryStream, rotate page content using XPS element transforms, and save PDF output.
 // Category: Conversion
 // Tags: aspose-page, dotnet, csharp, conversion, xps, pdf, page
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/convert/xps-to-pdf/
 // Source: https://docs.aspose.com/page/net/aspose-page-for-net-19-6-release-notes/
 // Source: https://docs.aspose.com/page/net/merge/xps/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using System.Drawing;

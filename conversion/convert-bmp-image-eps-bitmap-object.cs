@@ -2,12 +2,12 @@
 // Description: Convert a BMP image to EPS using a Bitmap object as source and a string path for output.
 // Category: Conversion
 // Tags: aspose-page, dotnet, csharp, conversion, eps, image, bmp, convert
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/convert/eps-to-bmp/
 // Source: https://docs.aspose.com/page/net/what-is-eps-file/
 // Source: https://docs.aspose.com/page/net/convert/eps-to-png/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using System.IO;

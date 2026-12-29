@@ -2,12 +2,12 @@
 // Description: Convert a PNG image to EPS format and save the resulting EPS file.
 // Category: Conversion
 // Tags: aspose-page, dotnet, csharp, conversion, eps, image, png, convert
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/convert/eps-to-png/
 // Source: https://docs.aspose.com/page/net/what-is-eps-file/
 // Source: https://docs.aspose.com/page/net/convert/eps-to-bmp/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using Aspose.Page.EPS;

@@ -2,12 +2,12 @@
 // Description: Create an output stream, invoke CropEps with a centered square bounding box, and save the resulting EPS file.
 // Category: Cropping
 // Tags: aspose-page, dotnet, csharp, cropping, eps
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/convert/eps-to-png/
 // Source: https://docs.aspose.com/page/net/convert/eps-to-wmf/
 // Source: https://docs.aspose.com/page/net/convert/eps-to-jpg/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using System.Drawing;

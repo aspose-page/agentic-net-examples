@@ -7,7 +7,7 @@ repository are maintained.
 
 | Version | Supported |
 |---|---|
-| 26.9.0 | :white_check_mark: |
+| 26.10.0 | :white_check_mark: |
 | older | :x: |
 
 ## Reporting a vulnerability

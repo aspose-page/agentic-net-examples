@@ -2,12 +2,12 @@
 // Description: Create an EPS document using PsDocument, draw text with a custom font, and save.
 // Category: Documents
 // Tags: aspose-page, dotnet, csharp, documents, eps, text, font
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/ps/working-with-text/
 // Source: https://docs.aspose.com/page/net/working-with-ps/
 // Source: https://docs.aspose.com/page/net/ps/working-with-textures/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using Aspose.Page.EPS;

@@ -2,10 +2,10 @@
 // Description: Create a PsDocument, set gradient brush as current stroke, draw a bezier curve, and save.
 // Category: Gradients
 // Tags: aspose-page, dotnet, csharp, gradients, gradient, brush
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/ps/working-with-gradient/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using System.Drawing;

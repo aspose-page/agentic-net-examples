@@ -2,12 +2,12 @@
 // Description: Resize EPS by specifying width in points and height as 80 percent of original, then save output.
 // Category: Resizing
 // Tags: aspose-page, dotnet, csharp, resizing, eps, resize
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/convert/eps-to-wmf/
 // Source: https://docs.aspose.com/page/net/convert/eps-to-tiff/
 // Source: https://docs.aspose.com/page/net/aspose-page-for-net-19-8-release-notes/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using Aspose.Page;

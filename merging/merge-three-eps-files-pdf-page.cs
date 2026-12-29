@@ -2,12 +2,12 @@
 // Description: Merge three EPS files into a PDF with page size of 595x842 points, and save the merged PDF file.
 // Category: Merging
 // Tags: aspose-page, dotnet, csharp, merging, eps, pdf, merge, page
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/merge/eps/
 // Source: https://docs.aspose.com/page/net/merge/ps/
 // Source: https://docs.aspose.com/page/net/merge/xps/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using Aspose.Page.EPS;

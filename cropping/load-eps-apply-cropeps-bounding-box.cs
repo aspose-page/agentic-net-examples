@@ -2,12 +2,12 @@
 // Description: Load EPS, apply CropEps with bounding box removing 5 points from each edge, and save trimmed EPS file.
 // Category: Cropping
 // Tags: aspose-page, dotnet, csharp, cropping, eps
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/what-is-eps-file/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/change-simple-values/
 // Source: https://docs.aspose.com/page/net/convert/eps-to-tiff/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using Aspose.Page.EPS;
 using Aspose.Page.EPS.Device;

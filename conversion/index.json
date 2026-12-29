@@ -2,10 +2,10 @@
   "category": "Conversion",
   "folder": "conversion",
   "nuget_package": "Aspose.Page",
-  "nuget_version": "26.9.0",
+  "nuget_version": "26.10.0",
   "tfm": "net10.0",
-  "last_updated": "2026-12-18",
-  "total_examples": 289,
+  "last_updated": "2026-12-29",
+  "total_examples": 268,
   "examples": {
     "add-comment-document-number-page-via": {
       "title": "Add a comment document number to page via a BeforePageSavingEventHandler",
@@ -284,29 +284,6 @@
         "pdf",
         "convert",
         "page"
-      ],
-      "apis_used": [
-        "BeforePageSavingEventHandler",
-        "PageAPI",
-        "XpsDocument",
-        "PdfSaveOptions"
-      ],
-      "family": "XPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "add-watermark-pages-3-5-beforepagesavingeventhandler": {
-      "title": "Add a watermark to pages 3‑5 using a BeforePageSavingEventHandler",
-      "filename": "add-watermark-pages-3-5-beforepagesavingeventhandler.cs",
-      "description": "Add a watermark to pages 3‑5 using a BeforePageSavingEventHandler, then convert XPS to PDF and save.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "conversion",
-        "xps",
-        "pdf",
-        "convert"
       ],
       "apis_used": [
         "BeforePageSavingEventHandler",
@@ -629,45 +606,6 @@
       "runs_on": "Windows",
       "status": "verified"
     },
-    "batch-convert-local-outline-bitmap-type3": {
-      "title": "Batch convert local outline",
-      "filename": "batch-convert-local-outline-bitmap-type3.cs",
-      "description": "Batch convert local outline and bitmap Type3 font files to TTF and save the converted fonts.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "conversion",
-        "convert",
-        "font"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "CreateDirectory"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "batch-convert-local-type1-pfb-files": {
-      "title": "Batch convert local Type1 PFB files to TTF",
-      "filename": "batch-convert-local-type1-pfb-files.cs",
-      "description": "Batch convert local Type1 PFB files to TTF and save the converted fonts in an output directory.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "conversion",
-        "convert"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "CreateDirectory"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
     "batch-convert-multiple-eps-files-pdf": {
       "title": "Batch convert multiple EPS files to PDF by iterating through a directory",
       "filename": "batch-convert-multiple-eps-files-pdf.cs",
@@ -775,25 +713,6 @@
       ],
       "family": "XPS",
       "runs_on": "Any OS",
-      "status": "verified"
-    },
-    "batch-convert-type1-fonts-subdirectory-ttf": {
-      "title": "Batch convert Type1 fonts from a subdirectory to TTF",
-      "filename": "batch-convert-type1-fonts-subdirectory-ttf.cs",
-      "description": "Batch convert Type1 fonts from a subdirectory to TTF and save each result in an output directory.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "conversion",
-        "convert"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "CreateDirectory"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
       "status": "verified"
     },
     "batch-load-local-xps-files-xpsdocument": {
@@ -1141,26 +1060,6 @@
         "PsSaveOptions",
         "PsDocument",
         "SaveImageAsEps"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "convert-bitmap-based-type3-font-local": {
-      "title": "Convert a bitmap-based Type3 font from a local source path to TTF",
-      "filename": "convert-bitmap-based-type3-font-local.cs",
-      "description": "Convert a bitmap-based Type3 font from a local source path to TTF and save it in an output directory.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "conversion",
-        "convert",
-        "font"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "CreateDirectory"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -1773,66 +1672,6 @@
       "runs_on": "Windows",
       "status": "verified"
     },
-    "convert-local-type1-font-file-ttf": {
-      "title": "Convert a local Type1 font file to TTF",
-      "filename": "convert-local-type1-font-file-ttf.cs",
-      "description": "Convert a local Type1 font file to TTF and save the converted font in an output directory.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "conversion",
-        "convert",
-        "font"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "CreateDirectory"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "convert-local-type1-font-ttf-rename": {
-      "title": "Convert a local Type1 font to TTF",
-      "filename": "convert-local-type1-font-ttf-rename.cs",
-      "description": "Convert a local Type1 font to TTF, then rename the saved file by appending '_converted' to its base name.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "conversion",
-        "convert",
-        "font"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "CreateDirectory"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "convert-local-type3-font-ttf-rename": {
-      "title": "Convert a local Type3 font to TTF",
-      "filename": "convert-local-type3-font-ttf-rename.cs",
-      "description": "Convert a local Type3 font to TTF, then rename the saved file by appending '_ttf' to its base name.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "conversion",
-        "convert",
-        "font"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "CreateDirectory"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
     "convert-png-eps-only-string-parameters": {
       "title": "Convert PNG to EPS using only string parameters while applying default PsSaveOptions",
       "filename": "convert-png-eps-only-string-parameters.cs",
@@ -2125,125 +1964,6 @@
         "PsDocument",
         "PsSaveOptions",
         "SaveImageAsEps"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "convert-type1-font-c-net-api": {
-      "title": "Convert a Type1 font using C#",
-      "filename": "convert-type1-font-c-net-api.cs",
-      "description": "Convert a Type1 font using C# .NET API and output the TTF file to a folder named 'ConvertedFonts'.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "conversion",
-        "convert",
-        "font"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "CreateDirectory"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "convert-type1-font-local-source-path": {
-      "title": "Convert a Type1 font from a local source path",
-      "filename": "convert-type1-font-local-source-path.cs",
-      "description": "Convert a Type1 font from a local source path and save the TTF in the selected output directory.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "conversion",
-        "convert",
-        "font"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "CreateDirectory"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "convert-type3-font-c-net-api": {
-      "title": "Convert a Type3 font using C#",
-      "filename": "convert-type3-font-c-net-api.cs",
-      "description": "Convert a Type3 font using C# .NET API and save the resulting TTF into a directory called 'ConvertedFonts'.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "conversion",
-        "convert",
-        "font"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "CreateDirectory"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "convert-type3-font-local-path-write": {
-      "title": "Convert a Type3 font from a local path",
-      "filename": "convert-type3-font-local-path-write.cs",
-      "description": "Convert a Type3 font from a local path and write the resulting TTF to an output FileStream.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "conversion",
-        "convert",
-        "font"
-      ],
-      "apis_used": [
-        "PsDocument"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "convert-type3-font-local-source-path": {
-      "title": "Convert a Type3 font from a local source path",
-      "filename": "convert-type3-font-local-source-path.cs",
-      "description": "Convert a Type3 font from a local source path and save the TTF in the selected output directory.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "conversion",
-        "convert",
-        "font"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "CreateDirectory"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "convert-vector-based-type3-font-local": {
-      "title": "Convert a vector-based Type3 font from a local source path to TTF",
-      "filename": "convert-vector-based-type3-font-local.cs",
-      "description": "Convert a vector-based Type3 font from a local source path to TTF and save it in an output directory.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "conversion",
-        "convert",
-        "font"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "CreateDirectory"
       ],
       "family": "PostScript/EPS",
       "runs_on": "Windows",
@@ -4385,104 +4105,6 @@
       "runs_on": "Windows",
       "status": "verified"
     },
-    "load-type1-font-file-convert-truetype": {
-      "title": "Load a Type1 font file",
-      "filename": "load-type1-font-file-convert-truetype.cs",
-      "description": "Load a Type1 font file, convert to TrueType TTF, and save the TTF using a file path.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "conversion",
-        "convert",
-        "font"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "CreateDirectory"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "load-type1-font-used-postscript-document": {
-      "title": "Load a Type1 font used in a PostScript document",
-      "filename": "load-type1-font-used-postscript-document.cs",
-      "description": "Load a Type1 font used in a PostScript document, convert to TTF, and save alongside the PS file.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "conversion",
-        "postscript",
-        "convert",
-        "font"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "CreateDirectory"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "load-type1-pfb-file-convert-truetype": {
-      "title": "Load a Type1",
-      "filename": "load-type1-pfb-file-convert-truetype.cs",
-      "description": "Load a Type1 .PFB file, convert it to TrueType TTF, and save the TTF output.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "conversion",
-        "convert"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "CreateDirectory"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "load-type3-font-file-convert-truetype": {
-      "title": "Load a Type3 font file",
-      "filename": "load-type3-font-file-convert-truetype.cs",
-      "description": "Load a Type3 font file, convert to TrueType TTF, and store the TTF using a FileStream.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "conversion",
-        "convert",
-        "font"
-      ],
-      "apis_used": [
-        "PsDocument"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "load-type3-font-path-convert-ttf": {
-      "title": "Load a Type3 font from a path",
-      "filename": "load-type3-font-path-convert-ttf.cs",
-      "description": "Load a Type3 font from a path, convert to TTF, and save the TTF using a string file path.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "conversion",
-        "convert",
-        "font"
-      ],
-      "apis_used": [
-        "PsDocument"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
     "load-xps-input-stream-render-pdf": {
       "title": "Load XPS from an input stream",
       "filename": "load-xps-input-stream-render-pdf.cs",
@@ -4722,42 +4344,6 @@
         "XpsDocument"
       ],
       "family": "XPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "perform-type1-ttf-conversion-c-net": {
-      "title": "Perform Type1 to TTF conversion using C#",
-      "filename": "perform-type1-ttf-conversion-c-net.cs",
-      "description": "Perform Type1 to TTF conversion using C# .NET API and output the resulting TTF to a user‑specified folder.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "conversion"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "CreateDirectory"
-      ],
-      "family": "PostScript/EPS",
-      "runs_on": "Windows",
-      "status": "verified"
-    },
-    "perform-type3-ttf-conversion-c-net": {
-      "title": "Perform Type3 to TTF conversion using C#",
-      "filename": "perform-type3-ttf-conversion-c-net.cs",
-      "description": "Perform Type3 to TTF conversion using C# .NET API and store the TTF in a designated output directory.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "conversion"
-      ],
-      "apis_used": [
-        "PsDocument",
-        "CreateDirectory"
-      ],
-      "family": "PostScript/EPS",
       "runs_on": "Windows",
       "status": "verified"
     },

@@ -2,12 +2,12 @@
 // Description: Create an XpsDocument, add text using XpsGlyphs, set BidiLevel to 1 for right‑to‑left script, and save XPS file.
 // Category: Text
 // Tags: aspose-page, dotnet, csharp, text, xps
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/xps/working-with-text/
 // Source: https://docs.aspose.com/page/net/aspose-page-for-net-19-6-release-notes/
 // Source: https://docs.aspose.com/page/net/xps/working-with-gradient/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using Aspose.Page.XPS;

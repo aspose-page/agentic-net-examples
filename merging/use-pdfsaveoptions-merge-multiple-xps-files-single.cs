@@ -2,12 +2,12 @@
 // Description: Use PdfSaveOptions to merge multiple XPS files into a single PDF document with a custom page size defined.
 // Category: Merging
 // Tags: aspose-page, dotnet, csharp, merging, xps, pdf, merge, page
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/merge/xps/
 // Source: https://docs.aspose.com/page/net/merge/ps/
 // Source: https://docs.aspose.com/page/net/merge/eps/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using Aspose.Page.XPS;
 using Aspose.Page.XPS.Presentation.Pdf;

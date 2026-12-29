@@ -1,10 +1,10 @@
 # Textures
 
-> **Textures** with Aspose.Page for .NET in C# -- **27** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Textures** with Aspose.Page for .NET in C# -- **27** verified examples for `Aspose.Page` 26.10.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 - Category folder: `textures/`
 - Examples: 27
-- NuGet: `Aspose.Page 26.9.0`, target `net10.0`
+- NuGet: `Aspose.Page 26.10.0`, target `net10.0`
 - Agent guide: [AGENTS.md](./AGENTS.md)
 
 ## Examples

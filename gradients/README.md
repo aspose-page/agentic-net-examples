@@ -1,10 +1,10 @@
 # Gradients
 
-> **Gradients** with Aspose.Page for .NET in C# -- **40** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Gradients** with Aspose.Page for .NET in C# -- **39** verified examples for `Aspose.Page` 26.10.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 - Category folder: `gradients/`
-- Examples: 40
-- NuGet: `Aspose.Page 26.9.0`, target `net10.0`
+- Examples: 39
+- NuGet: `Aspose.Page 26.10.0`, target `net10.0`
 - Agent guide: [AGENTS.md](./AGENTS.md)
 
 ## Examples
@@ -20,7 +20,6 @@
 | [Assign a diagonal XpsGradientBrush to an XpsPath](./assign-diagonal-xpsgradientbrush-xpspath-save.cs) | Generate an XpsDocument, assign a diagonal XpsGradientBrush to an XpsPath, and save. | Any OS |
 | [Combine five XpsGradientStop objects via AddRange](./combine-five-xpsgradientstop-objects-via-addrange.cs) | Generate an XpsDocument, combine five XpsGradientStop objects via AddRange, apply to rectangle, and save. | Any OS |
 | [Define cyan](./define-cyan-magenta-gradient-stops-add.cs) | Generate an XpsDocument, define cyan and magenta gradient stops, add them, fill a polygon, and save. | Any OS |
-| [Define diagonal gradient stops](./define-diagonal-gradient-stops-assign-xpspath.cs) | Create an XpsDocument, define diagonal gradient stops, assign to XpsPath, fill a star shape, and save. | Any OS |
 | [Define green](./define-green-yellow-gradient-stops-add.cs) | Create an XpsDocument, define green and yellow gradient stops, add via AddRange, fill rectangle, save. | Any OS |
 | [Define orange](./define-orange-purple-gradient-stops-add.cs) | Generate an XpsDocument, define orange and purple gradient stops, add via AddRange, fill ellipse, and save. | Any OS |
 | [Define red](./define-red-blue-xpsgradientstop-objects-add.cs) | Create a new XpsDocument, define red and blue XpsGradientStop objects, add them, and save. | Any OS |

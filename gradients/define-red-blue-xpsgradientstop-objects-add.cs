@@ -2,12 +2,12 @@
 // Description: Create a new XpsDocument, define red and blue XpsGradientStop objects, add them, and save.
 // Category: Gradients
 // Tags: aspose-page, dotnet, csharp, gradients
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/xps/working-with-gradient/
 // Source: https://docs.aspose.com/page/net/xps/working-with-images/
 // Source: https://docs.aspose.com/page/net/xps/working-with-text/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Collections.Generic;
 using System.Drawing;

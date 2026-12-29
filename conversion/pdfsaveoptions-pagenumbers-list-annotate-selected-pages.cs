@@ -2,12 +2,12 @@
 // Description: Set PdfSaveOptions.PageNumbers to a list and annotate selected pages with a label using a BeforePageSavingEventHandler, then generate PDF.
 // Category: Conversion
 // Tags: aspose-page, dotnet, csharp, conversion, pdf
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/ps/working-with-pages/
 // Source: https://docs.aspose.com/page/net/product-overview/
 // Source: https://docs.aspose.com/page/net/what-is-pdf-file/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using Aspose.Page.XPS;

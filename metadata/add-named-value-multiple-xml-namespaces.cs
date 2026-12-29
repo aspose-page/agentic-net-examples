@@ -2,12 +2,12 @@
 // Description: Add a named value and multiple XML namespaces, then save the updated EPS for enhanced metadata.
 // Category: Metadata
 // Tags: aspose-page, dotnet, csharp, metadata, eps
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/xmp-metadata/add-named-value/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/add-namespace/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/change-named-value/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using Aspose.Page.EPS;

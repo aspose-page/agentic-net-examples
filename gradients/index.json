@@ -2,10 +2,10 @@
   "category": "Gradients",
   "folder": "gradients",
   "nuget_package": "Aspose.Page",
-  "nuget_version": "26.9.0",
+  "nuget_version": "26.10.0",
   "tfm": "net10.0",
-  "last_updated": "2026-12-18",
-  "total_examples": 40,
+  "last_updated": "2026-12-29",
+  "total_examples": 39,
   "examples": {
     "apply-diagonal-xpsgradientbrush-rectangle": {
       "title": "Apply a diagonal XpsGradientBrush to a rectangle",
@@ -186,28 +186,6 @@
         "XpsGradientStop",
         "CreateRectangle",
         "CreatePath"
-      ],
-      "family": "XPS",
-      "runs_on": "Any OS",
-      "status": "verified"
-    },
-    "define-diagonal-gradient-stops-assign-xpspath": {
-      "title": "Define diagonal gradient stops",
-      "filename": "define-diagonal-gradient-stops-assign-xpspath.cs",
-      "description": "Create an XpsDocument, define diagonal gradient stops, assign to XpsPath, fill a star shape, and save.",
-      "tags": [
-        "aspose-page",
-        "dotnet",
-        "csharp",
-        "gradients",
-        "gradient",
-        "shape"
-      ],
-      "apis_used": [
-        "XpsDocument",
-        "XpsGradientStop",
-        "AddPage",
-        "CreateGradientStop"
       ],
       "family": "XPS",
       "runs_on": "Any OS",

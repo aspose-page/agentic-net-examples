@@ -2,12 +2,12 @@
 // Description: Load a PNG image, convert to EPS, embed XMP metadata, and save the EPS to a different location.
 // Category: Conversion
 // Tags: aspose-page, dotnet, csharp, conversion, eps, image, png, convert
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/xmp-metadata/add/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/change-simple-values/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/add-properties/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using System.IO;

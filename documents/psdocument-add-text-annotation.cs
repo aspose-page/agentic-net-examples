@@ -2,12 +2,12 @@
 // Description: Create an EPS document using PsDocument, add a text annotation, and save the EPS file.
 // Category: Documents
 // Tags: aspose-page, dotnet, csharp, documents, eps, text
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/working-with-ps/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/add/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/add-properties/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using Aspose.Page.EPS;

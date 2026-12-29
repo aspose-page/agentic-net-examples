@@ -2,12 +2,12 @@
 // Description: Load an EPS file, render it with PDF save options, and save a local PDF document.
 // Category: Conversion
 // Tags: aspose-page, dotnet, csharp, conversion, eps, pdf
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/merge/eps/
 // Source: https://docs.aspose.com/page/net/convert/eps-to-pdf/
 // Source: https://docs.aspose.com/page/net/supported-file-formats/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using Aspose.Page.EPS;
