@@ -2,12 +2,12 @@
 // Description: XpsDocument, draw a rectangle at (50,50) 300x200, apply stroke, overlay an image with fit width, and save rectWithImage.xps.
 // Category: Graphics
 // Tags: aspose-page, dotnet, csharp, graphics, xps, image
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/xps/working-with-images/
 // Source: https://docs.aspose.com/page/net/ps/working-with-shapes/
 // Source: https://docs.aspose.com/page/net/ps/working-with-textures/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using Aspose.Page.XPS;
