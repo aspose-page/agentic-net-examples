@@ -3,12 +3,12 @@
 // Prompt: Create a PS document, apply a translation to the graphics state, then render two rectangles using different System.Drawing.Brush subclasses, then close the page and save the PS file.
 // Category: Textures
 // Tags: aspose-page, dotnet, csharp, textures, page, brush
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/ps/working-with-gradient/
 // Source: https://docs.aspose.com/page/net/ps/working-with-shapes/
 // Source: https://docs.aspose.com/page/net/ps/working-with-transformations/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;

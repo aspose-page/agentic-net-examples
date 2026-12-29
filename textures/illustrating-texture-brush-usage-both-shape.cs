@@ -2,12 +2,12 @@
 // Description: Generate a PS file illustrating texture brush usage for both shape filling and text outlining.
 // Category: Textures
 // Tags: aspose-page, dotnet, csharp, textures, text, shape, brush, texture
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/ps/working-with-textures/
 // Source: https://docs.aspose.com/page/net/ps/working-with-hatch-patterns/
 // Source: https://docs.aspose.com/page/net/ps/working-with-gradient/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using System.Drawing;
