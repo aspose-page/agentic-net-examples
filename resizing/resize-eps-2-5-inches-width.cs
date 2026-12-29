@@ -2,12 +2,12 @@
 // Description: Resize EPS to 2.5 inches width and 3 inches height using SizeF, then save as resized_inches.eps.
 // Category: Resizing
 // Tags: aspose-page, dotnet, csharp, resizing, eps, resize
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/xmp-metadata/change-named-value/
 // Source: https://docs.aspose.com/page/net/convert/eps-to-png/
 // Source: https://docs.aspose.com/page/net/convert/eps-to-wmf/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using Aspose.Page;

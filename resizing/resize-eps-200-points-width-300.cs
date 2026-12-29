@@ -2,12 +2,12 @@
 // Description: Resize EPS to 200 points width and 300 points height using SizeF, then save as resized_points.eps.
 // Category: Resizing
 // Tags: aspose-page, dotnet, csharp, resizing, eps, resize
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/aspose-page-for-net-23-1-release-notes/
 // Source: https://docs.aspose.com/page/net/convert/eps-to-wmf/
 // Source: https://docs.aspose.com/page/net/convert/eps-to-png/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using Aspose.Page;

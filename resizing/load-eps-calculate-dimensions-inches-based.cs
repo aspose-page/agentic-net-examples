@@ -2,12 +2,12 @@
 // Description: Load EPS, calculate new dimensions in inches based on 2x scaling, apply SizeF, and save result.
 // Category: Resizing
 // Tags: aspose-page, dotnet, csharp, resizing, eps
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/xmp-metadata/change-named-value/
 // Source: https://docs.aspose.com/page/net/convert/eps-to-png/
 // Source: https://docs.aspose.com/page/net/supported-file-formats/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using Aspose.Page;
