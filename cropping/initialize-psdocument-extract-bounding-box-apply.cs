@@ -2,12 +2,12 @@
 // Description: Initialize PsDocument, extract bounding box, apply 30‑point inset on all sides, and crop to generate inset EPS file.
 // Category: Cropping
 // Tags: aspose-page, dotnet, csharp, cropping, eps, crop
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/what-is-eps-file/
 // Source: https://docs.aspose.com/page/net/working-with-ps/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/get/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using Aspose.Page.EPS;
