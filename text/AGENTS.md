@@ -8,7 +8,7 @@ parent: ../AGENTS.md
 
 # AGENTS -- Text
 
-> **Text** with Aspose.Page for .NET in C# -- **70** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Text** with Aspose.Page for .NET in C# -- **69** verified examples for `Aspose.Page` 26.10.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 ## Persona
 
@@ -17,26 +17,26 @@ Read the root [AGENTS.md](../AGENTS.md) first for repository-wide rules and anti
 
 ## Scope
 
-- 70 standalone `.cs` examples, stored directly in this folder.
-- API families: XPS (38), PostScript/EPS (32).
-- 32 of 70 need Windows (PostScript/EPS rendering or `System.Drawing.Common`).
+- 69 standalone `.cs` examples, stored directly in this folder.
+- API families: XPS (37), PostScript/EPS (32).
+- 32 of 69 need Windows (PostScript/EPS rendering or `System.Drawing.Common`).
 
 ## Namespaces used
 
-- `using System;` (70/70 files)
-- `using System.Drawing;` (70/70 files)
-- `using Aspose.Page.XPS;` (38/70 files)
-- `using Aspose.Page.XPS.XpsModel;` (36/70 files)
-- `using Aspose.Page.EPS;` (32/70 files)
-- `using Aspose.Page.EPS.Device;` (32/70 files)
-- `using System.IO;` (22/70 files)
-- `using Aspose.Page;` (11/70 files)
-- `using Aspose.Page.Font;` (10/70 files)
-- `using Aspose.Page.Drawing;` (2/70 files)
+- `using System;` (69/69 files)
+- `using System.Drawing;` (69/69 files)
+- `using Aspose.Page.XPS;` (37/69 files)
+- `using Aspose.Page.XPS.XpsModel;` (35/69 files)
+- `using Aspose.Page.EPS;` (32/69 files)
+- `using Aspose.Page.EPS.Device;` (32/69 files)
+- `using System.IO;` (22/69 files)
+- `using Aspose.Page;` (11/69 files)
+- `using Aspose.Page.Font;` (10/69 files)
+- `using Aspose.Page.Drawing;` (2/69 files)
 
 ## Key APIs in this category
 
-`XpsDocument` (38), `PsSaveOptions` (32), `PsDocument` (32), `CreateSolidColorBrush` (26), `Save` (23), `CreateGlyphs` (19), `CreateFont` (13), `XpsGlyphs` (11), `ExternalFontCache` (10), `XpsFont` (10), `AddPage` (10), `DrFont` (9)
+`XpsDocument` (37), `PsSaveOptions` (32), `PsDocument` (32), `CreateSolidColorBrush` (25), `Save` (23), `CreateGlyphs` (18), `CreateFont` (13), `XpsGlyphs` (11), `ExternalFontCache` (10), `XpsFont` (10), `AddPage` (10), `DrFont` (9)
 
 ## Starter example
 
@@ -138,7 +138,6 @@ class Program
 | [linux-replace-system-drawing-fontstyle-fontstyle](./linux-replace-system-drawing-fontstyle-fontstyle.cs) | On Linux | `PsSaveOptions`, `PsDocument`, `Save` | Windows |
 | [macos-replace-system-drawing-fontstyle-fontstyle](./macos-replace-system-drawing-fontstyle-fontstyle.cs) | On macOS | `XpsDocument`, `CreateSolidColorBrush`, `CreateGlyphs`, `Add` | Any OS |
 | [page-size-a4-pssaveoptions-add-system](./page-size-a4-pssaveoptions-add-system.cs) | Set page size A4 using PsSaveOptions | `PsSaveOptions`, `PsDocument`, `Save` | Windows |
-| [place-individual-glyph-runs-origins-calculated](./place-individual-glyph-runs-origins-calculated.cs) | Place individual glyph runs at origins calculated from custom advances | `XpsDocument`, `CreateSolidColorBrush`, `CreateGlyphs`, `Add` | Any OS |
 | [position-system-font-text-chosen-origin](./position-system-font-text-chosen-origin.cs) | Position system-font text at chosen origin coordinates | `PsSaveOptions`, `PsDocument`, `Save` | Windows |
 | [write-glyphs-custom-advances-fill-default](./write-glyphs-custom-advances-fill-default.cs) | Write glyphs with custom advances | `PsSaveOptions`, `PsDocument`, `Save` | Windows |
 | [write-glyphs-custom-advances-fill-orange](./write-glyphs-custom-advances-fill-orange.cs) | Write glyphs with custom advances | `PsSaveOptions`, `PsDocument`, `DrFont`, `ExternalFontCache` | Windows |

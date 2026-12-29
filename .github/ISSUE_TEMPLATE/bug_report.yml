@@ -23,6 +23,6 @@ body:
     attributes:
       label: Environment
       description: OS, .NET SDK version, Aspose.Page version, licensed or evaluation mode.
-      placeholder: Windows 11, .NET 10.0.100, Aspose.Page 26.9.0, licensed
+      placeholder: Windows 11, .NET 10.0.100, Aspose.Page 26.10.0, licensed
     validations:
       required: true

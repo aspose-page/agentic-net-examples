@@ -3,11 +3,11 @@
 > Verified, self-contained C# examples for Aspose.Page for .NET: XPS, PostScript and EPS
 > creation, editing and conversion. Every example was built and executed before publishing.
 
-- Examples: 1084
+- Examples: 1010
 - Categories: 19
-- NuGet: Aspose.Page 26.9.0
+- NuGet: Aspose.Page 26.10.0
 - Framework: net10.0
-- Last updated: 2026-12-18
+- Last updated: 2026-12-29
 - Structured index: ./index.json
 - Task index: ./examples-index.md
 - Agent instructions: ./AGENTS.md
@@ -17,37 +17,37 @@
 
 ## What makes these examples different
 
-- Each example is compiled **and executed** with a licensed Aspose.Page before it is published,
-  and must produce the output its task asks for.
+- Each example is compiled **and executed** in evaluation mode with Aspose.Page before it is
+  published, and must produce the output its task asks for.
 - Each example is one standalone console program; no shared project or hidden dependency.
 - Generated against the API reflected from the shipped assembly, so it uses only types and
-  members that exist in 26.9.0.
+  members that exist in 26.10.0.
 - Every category ships an `AGENTS.md` so coding agents pick up the conventions and pitfalls.
 
 ## How to use
 
 1. Pick a category below and open its `README.md`.
 2. Copy any `.cs` file into a new `dotnet new console` project.
-3. `dotnet add package Aspose.Page --version 26.9.0`, then `dotnet run`.
+3. `dotnet add package Aspose.Page --version 26.10.0`, then `dotnet run`.
 
 ## Categories
 
-- [Brushes](./brushes/README.md): 34 verified examples; agent guide [AGENTS.md](./brushes/AGENTS.md)
+- [Brushes](./brushes/README.md): 19 verified examples; agent guide [AGENTS.md](./brushes/AGENTS.md)
 - [Clipping](./clipping/README.md): 25 verified examples; agent guide [AGENTS.md](./clipping/AGENTS.md)
-- [Conversion](./conversion/README.md): 289 verified examples; agent guide [AGENTS.md](./conversion/AGENTS.md)
+- [Conversion](./conversion/README.md): 268 verified examples; agent guide [AGENTS.md](./conversion/AGENTS.md)
 - [Cropping](./cropping/README.md): 28 verified examples; agent guide [AGENTS.md](./cropping/AGENTS.md)
 - [Documents](./documents/README.md): 49 verified examples; agent guide [AGENTS.md](./documents/AGENTS.md)
-- [Gradients](./gradients/README.md): 40 verified examples; agent guide [AGENTS.md](./gradients/AGENTS.md)
+- [Gradients](./gradients/README.md): 39 verified examples; agent guide [AGENTS.md](./gradients/AGENTS.md)
 - [Graphics](./graphics/README.md): 30 verified examples; agent guide [AGENTS.md](./graphics/AGENTS.md)
 - [Hatch Patterns](./hatch-patterns/README.md): 33 verified examples; agent guide [AGENTS.md](./hatch-patterns/AGENTS.md)
 - [Images](./images/README.md): 56 verified examples; agent guide [AGENTS.md](./images/AGENTS.md)
-- [Merging](./merging/README.md): 108 verified examples; agent guide [AGENTS.md](./merging/AGENTS.md)
+- [Merging](./merging/README.md): 75 verified examples; agent guide [AGENTS.md](./merging/AGENTS.md)
 - [Metadata](./metadata/README.md): 126 verified examples; agent guide [AGENTS.md](./metadata/AGENTS.md)
 - [Pages](./pages/README.md): 29 verified examples; agent guide [AGENTS.md](./pages/AGENTS.md)
 - [Print Tickets](./print-tickets/README.md): 28 verified examples; agent guide [AGENTS.md](./print-tickets/AGENTS.md)
 - [Resizing](./resizing/README.md): 26 verified examples; agent guide [AGENTS.md](./resizing/AGENTS.md)
-- [Shapes](./shapes/README.md): 29 verified examples; agent guide [AGENTS.md](./shapes/AGENTS.md)
-- [Text](./text/README.md): 70 verified examples; agent guide [AGENTS.md](./text/AGENTS.md)
+- [Shapes](./shapes/README.md): 28 verified examples; agent guide [AGENTS.md](./shapes/AGENTS.md)
+- [Text](./text/README.md): 69 verified examples; agent guide [AGENTS.md](./text/AGENTS.md)
 - [Textures](./textures/README.md): 27 verified examples; agent guide [AGENTS.md](./textures/AGENTS.md)
 - [Transformations](./transformations/README.md): 28 verified examples; agent guide [AGENTS.md](./transformations/AGENTS.md)
-- [Transparency](./transparency/README.md): 29 verified examples; agent guide [AGENTS.md](./transparency/AGENTS.md)
+- [Transparency](./transparency/README.md): 27 verified examples; agent guide [AGENTS.md](./transparency/AGENTS.md)

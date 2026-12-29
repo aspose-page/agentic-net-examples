@@ -1,10 +1,10 @@
 # Pages
 
-> **Pages** with Aspose.Page for .NET in C# -- **29** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Pages** with Aspose.Page for .NET in C# -- **29** verified examples for `Aspose.Page` 26.10.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 - Category folder: `pages/`
 - Examples: 29
-- NuGet: `Aspose.Page 26.9.0`, target `net10.0`
+- NuGet: `Aspose.Page 26.10.0`, target `net10.0`
 - Agent guide: [AGENTS.md](./AGENTS.md)
 
 ## Examples

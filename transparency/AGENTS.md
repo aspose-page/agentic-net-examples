@@ -8,7 +8,7 @@ parent: ../AGENTS.md
 
 # AGENTS -- Transparency
 
-> **Transparency** with Aspose.Page for .NET in C# -- **29** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Transparency** with Aspose.Page for .NET in C# -- **27** verified examples for `Aspose.Page` 26.10.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 ## Persona
 
@@ -17,27 +17,26 @@ Read the root [AGENTS.md](../AGENTS.md) first for repository-wide rules and anti
 
 ## Scope
 
-- 29 standalone `.cs` examples, stored directly in this folder.
-- API families: PostScript/EPS (15), XPS (14).
-- 17 of 29 need Windows (PostScript/EPS rendering or `System.Drawing.Common`).
+- 27 standalone `.cs` examples, stored directly in this folder.
+- API families: PostScript/EPS (15), XPS (12).
+- 17 of 27 need Windows (PostScript/EPS rendering or `System.Drawing.Common`).
 
 ## Namespaces used
 
-- `using System;` (29/29 files)
-- `using System.Drawing;` (29/29 files)
-- `using Aspose.Page.EPS;` (15/29 files)
-- `using Aspose.Page.EPS.Device;` (15/29 files)
-- `using System.IO;` (15/29 files)
-- `using Aspose.Page.XPS;` (14/29 files)
-- `using System.Drawing.Drawing2D;` (13/29 files)
-- `using Aspose.Page.XPS.XpsModel;` (10/29 files)
-- `using Aspose.Page.Drawing;` (4/29 files)
-- `using System.Drawing.Imaging;` (3/29 files)
-- `using Aspose.Page.XPS.Presentation.Image;` (1/29 files)
+- `using System;` (27/27 files)
+- `using System.Drawing;` (27/27 files)
+- `using Aspose.Page.EPS;` (15/27 files)
+- `using Aspose.Page.EPS.Device;` (15/27 files)
+- `using System.IO;` (15/27 files)
+- `using System.Drawing.Drawing2D;` (13/27 files)
+- `using Aspose.Page.XPS;` (12/27 files)
+- `using Aspose.Page.XPS.XpsModel;` (10/27 files)
+- `using Aspose.Page.Drawing;` (4/27 files)
+- `using System.Drawing.Imaging;` (3/27 files)
 
 ## Key APIs in this category
 
-`Save` (16), `PsSaveOptions` (15), `PsDocument` (15), `XpsDocument` (14), `XpsPathGeometry` (7), `CreateRectangle` (7), `XpsPath` (6), `XpsCanvas` (5), `AddPath` (4), `CreateSolidColorBrush` (2), `GradientBrush` (2), `AddRectangle` (2)
+`Save` (16), `PsSaveOptions` (15), `PsDocument` (15), `XpsDocument` (12), `XpsPathGeometry` (7), `XpsPath` (6), `XpsCanvas` (5), `CreateRectangle` (5), `AddPath` (3), `GradientBrush` (2), `AddRectangle` (2), `CreateSolidColorBrush` (1)
 
 ## Starter example
 
@@ -95,9 +94,7 @@ class Program
 | [apply-opacitymask-path-tiled-brush-pattern](./apply-opacitymask-path-tiled-brush-pattern.cs) | Apply OpacityMask to a path containing a tiled brush pattern | `XpsDocument`, `XpsCanvas`, `XpsPathGeometry`, `XpsPath` | Any OS |
 | [apply-pseudo-transparency-several-vector-shapes](./apply-pseudo-transparency-several-vector-shapes.cs) | Apply pseudo‑transparency to several vector shapes | `PsSaveOptions`, `PsDocument`, `GradientBrush`, `AddRectangle` | Windows |
 | [apply-pseudo-transparency-vector-rectangle-blending](./apply-pseudo-transparency-vector-rectangle-blending.cs) | Apply pseudo‑transparency to a vector rectangle by blending RGB with Alpha | `PsSaveOptions`, `PsDocument`, `AddRectangle`, `Save` | Windows |
-| [clone-geometry-existing-xpspath-create-transparent](./clone-geometry-existing-xpspath-create-transparent.cs) | Clone geometry from an existing XpsPath to create a transparent path | `XpsDocument`, `CreateRectangle`, `AddPath`, `CreateSolidColorBrush` | Any OS |
 | [create-alpha-capable-bitmap-add-transparent](./create-alpha-capable-bitmap-add-transparent.cs) | Create an alpha-capable bitmap | `PsSaveOptions`, `PsDocument`, `Save` | Windows |
-| [create-xpspath-geometry-opacitymask-property-image](./create-xpspath-geometry-opacitymask-property-image.cs) | Create an XpsPath with geometry | `XpsDocument`, `ImageMode`, `CreateRectangle`, `CreatePath` | Any OS |
 | [draw-images-omitting-fully-transparent-source](./draw-images-omitting-fully-transparent-source.cs) | Draw images while omitting fully transparent source bitmaps | `PsSaveOptions`, `PsDocument`, `Save` | Windows |
 | [embed-transparent-bmp-image-transparent-image](./embed-transparent-bmp-image-transparent-image.cs) | Embed a transparent BMP image using the transparent-image drawing operation | `PsSaveOptions`, `PsDocument`, `Save` | Windows |
 | [embed-transparent-image-transparent-image-drawing](./embed-transparent-image-transparent-image-drawing.cs) | Embed a transparent image using the transparent-image drawing operation | `PsSaveOptions`, `PsDocument`, `Save` | Windows |

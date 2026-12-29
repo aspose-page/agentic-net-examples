@@ -1,7 +1,7 @@
 {
   "name": "Aspose.Page for .NET Examples",
-  "description": "Verified C# examples for Aspose.Page for .NET 26.9.0: 1084 standalone programs across 19 categories for XPS, PostScript and EPS.",
-  "version": "26.9.0",
+  "description": "Verified C# examples for Aspose.Page for .NET 26.10.0: 1010 standalone programs across 19 categories for XPS, PostScript and EPS.",
+  "version": "26.10.0",
   "url": "https://github.com/aspose-page/agentic-net-examples",
   "capabilities": [
     "Browse built-and-executed examples by category (XPS, PostScript, EPS)",
@@ -12,7 +12,7 @@
     {
       "name": "Brushes",
       "folder": "brushes",
-      "examples": 34
+      "examples": 19
     },
     {
       "name": "Clipping",
@@ -22,7 +22,7 @@
     {
       "name": "Conversion",
       "folder": "conversion",
-      "examples": 289
+      "examples": 268
     },
     {
       "name": "Cropping",
@@ -37,7 +37,7 @@
     {
       "name": "Gradients",
       "folder": "gradients",
-      "examples": 40
+      "examples": 39
     },
     {
       "name": "Graphics",
@@ -57,7 +57,7 @@
     {
       "name": "Merging",
       "folder": "merging",
-      "examples": 108
+      "examples": 75
     },
     {
       "name": "Metadata",
@@ -82,12 +82,12 @@
     {
       "name": "Shapes",
       "folder": "shapes",
-      "examples": 29
+      "examples": 28
     },
     {
       "name": "Text",
       "folder": "text",
-      "examples": 70
+      "examples": 69
     },
     {
       "name": "Textures",
@@ -102,13 +102,13 @@
     {
       "name": "Transparency",
       "folder": "transparency",
-      "examples": 29
+      "examples": 27
     }
   ],
   "product": {
     "name": "Aspose.Page for .NET",
     "nuget_package": "Aspose.Page",
-    "nuget_version": "26.9.0",
+    "nuget_version": "26.10.0",
     "target_framework": "net10.0"
   },
   "links": {

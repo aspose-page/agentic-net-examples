@@ -29,7 +29,7 @@ next release, so please change examples rather than generated documentation.
 
    ```bash
    dotnet new console -n Check && cd Check
-   dotnet add package Aspose.Page --version 26.9.0
+   dotnet add package Aspose.Page --version 26.10.0
    # copy your file over Program.cs, and data/ next to it if it reads a sample
    dotnet run
    ```
@@ -40,7 +40,7 @@ next release, so please change examples rather than generated documentation.
 ## Pull requests
 
 - Open the pull request against the release branch (named after the package
-  version, for example `26.9.0`), not `main`.
+  version, for example `26.10.0`), not `main`.
 - CI builds **and runs** every added or changed example on Windows. A failing
   example blocks the merge.
 - **Never rename or delete an existing example.** Every path is a published URL;

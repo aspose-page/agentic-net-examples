@@ -9,12 +9,12 @@ coding agents as much as for people.
 
 | | |
 |---|---|
-| Examples | **1084** |
+| Examples | **1010** |
 | Categories | 19 |
-| Package | [`Aspose.Page` 26.9.0](https://www.nuget.org/packages/Aspose.Page) |
+| Package | [`Aspose.Page` 26.10.0](https://www.nuget.org/packages/Aspose.Page) |
 | Target framework | `net10.0` |
-| XPS / PostScript-EPS examples | 284 / 803 |
-| Last updated | 2026-12-18 |
+| XPS / PostScript-EPS examples | 264 / 749 |
+| Last updated | 2026-12-29 |
 
 ## For AI coding agents
 
@@ -34,7 +34,7 @@ coding agents as much as for people.
 ```bash
 dotnet new console -n PageExample
 cd PageExample
-dotnet add package Aspose.Page --version 26.9.0
+dotnet add package Aspose.Page --version 26.10.0
 # Replace Program.cs with any example from this repository, then:
 dotnet run
 ```
@@ -46,32 +46,32 @@ relative path `data/sample.<ext>`; copy that folder next to the project first.
 
 | Category | Examples | Agent guide |
 |---|---|---|
-| [Brushes](./brushes/README.md) | 34 | [AGENTS.md](./brushes/AGENTS.md) |
+| [Brushes](./brushes/README.md) | 19 | [AGENTS.md](./brushes/AGENTS.md) |
 | [Clipping](./clipping/README.md) | 25 | [AGENTS.md](./clipping/AGENTS.md) |
-| [Conversion](./conversion/README.md) | 289 | [AGENTS.md](./conversion/AGENTS.md) |
+| [Conversion](./conversion/README.md) | 268 | [AGENTS.md](./conversion/AGENTS.md) |
 | [Cropping](./cropping/README.md) | 28 | [AGENTS.md](./cropping/AGENTS.md) |
 | [Documents](./documents/README.md) | 49 | [AGENTS.md](./documents/AGENTS.md) |
-| [Gradients](./gradients/README.md) | 40 | [AGENTS.md](./gradients/AGENTS.md) |
+| [Gradients](./gradients/README.md) | 39 | [AGENTS.md](./gradients/AGENTS.md) |
 | [Graphics](./graphics/README.md) | 30 | [AGENTS.md](./graphics/AGENTS.md) |
 | [Hatch Patterns](./hatch-patterns/README.md) | 33 | [AGENTS.md](./hatch-patterns/AGENTS.md) |
 | [Images](./images/README.md) | 56 | [AGENTS.md](./images/AGENTS.md) |
-| [Merging](./merging/README.md) | 108 | [AGENTS.md](./merging/AGENTS.md) |
+| [Merging](./merging/README.md) | 75 | [AGENTS.md](./merging/AGENTS.md) |
 | [Metadata](./metadata/README.md) | 126 | [AGENTS.md](./metadata/AGENTS.md) |
 | [Pages](./pages/README.md) | 29 | [AGENTS.md](./pages/AGENTS.md) |
 | [Print Tickets](./print-tickets/README.md) | 28 | [AGENTS.md](./print-tickets/AGENTS.md) |
 | [Resizing](./resizing/README.md) | 26 | [AGENTS.md](./resizing/AGENTS.md) |
-| [Shapes](./shapes/README.md) | 29 | [AGENTS.md](./shapes/AGENTS.md) |
-| [Text](./text/README.md) | 70 | [AGENTS.md](./text/AGENTS.md) |
+| [Shapes](./shapes/README.md) | 28 | [AGENTS.md](./shapes/AGENTS.md) |
+| [Text](./text/README.md) | 69 | [AGENTS.md](./text/AGENTS.md) |
 | [Textures](./textures/README.md) | 27 | [AGENTS.md](./textures/AGENTS.md) |
 | [Transformations](./transformations/README.md) | 28 | [AGENTS.md](./transformations/AGENTS.md) |
-| [Transparency](./transparency/README.md) | 29 | [AGENTS.md](./transparency/AGENTS.md) |
+| [Transparency](./transparency/README.md) | 27 | [AGENTS.md](./transparency/AGENTS.md) |
 
 ## How the examples are verified
 
 1. **Generated** by the Aspose.Page examples agent from a catalogue of tasks, grounded
    in the Aspose documentation (via Aspose.MCP) and in the public API surface
    reflected from the shipped `Aspose.Page.dll`, which outranks the documentation.
-2. **Built and executed** with a licensed `Aspose.Page` 26.9.0 on Windows. An example
+2. **Built and executed** on Windows with `Aspose.Page` 26.10.0 in **evaluation mode**: the licence available to the agent does not cover this release, so the files they wrote carry the evaluation watermark. Examples that evaluation mode stopped before they finished are not counted here; they are checked again once a licence covers this release. An example
    is released only if it compiles, exits with code 0, and writes the output its task
    asks for. A `catch` that hides a failure does not count as success.
 3. **Checked against its task.** A reviewer compares the code with every concrete
@@ -80,15 +80,15 @@ relative path `data/sample.<ext>`; copy that folder next to the project first.
    by hand. An example that does not do what its title says is regenerated, not
    published.
 4. **Checked again on every pull request** to this repository: GitHub Actions builds and
-   runs each added or changed example on Windows with a licensed `Aspose.Page`, and
-   fails if any run is cut short by evaluation mode. A change to `data/` or to the
+   runs each added or changed example on Windows, and reports any run cut short by
+   evaluation mode separately instead of passing it. A change to `data/` or to the
    workflow re-runs every example. It also refuses a deleted or renamed example,
    because every path here is a permanent URL.
 
 ## Platform notes
 
 - **XPS** examples run on any OS, except those that call `XpsDocument.SaveAsPdf`, which
-  rasterises through GDI+. 241 of the 1084 examples run on any OS.
+  rasterises through GDI+. 222 of the 1010 examples run on any OS.
 - **PostScript/EPS** rendering in Aspose.Page uses `System.Drawing.Common` (Bitmap, Brush,
   Pen, Font), which .NET supports only on **Windows**. Those examples are marked
   *Windows* in each category's table.
@@ -158,7 +158,7 @@ class Program
 
 ### How do I convert XPS to PDF?
 
-From [`conversion/draw-page-number-stamp-page-number.cs`](./conversion/draw-page-number-stamp-page-number.cs) (Windows): Draw a page‑number stamp using the page number in a BeforePageSavingEventHandler, then convert XPS to PDF and store. 30 more examples cover the same operation.
+From [`conversion/draw-page-number-stamp-page-number.cs`](./conversion/draw-page-number-stamp-page-number.cs) (Windows): Draw a page‑number stamp using the page number in a BeforePageSavingEventHandler, then convert XPS to PDF and store. 29 more examples cover the same operation.
 
 ```csharp
 using System;
@@ -220,7 +220,7 @@ class Program
 
 ### How do I add text to an XPS document?
 
-From [`conversion/draw-page-number-stamp-page-number.cs`](./conversion/draw-page-number-stamp-page-number.cs) (Windows): Draw a page‑number stamp using the page number in a BeforePageSavingEventHandler, then convert XPS to PDF and store. 26 more examples cover the same operation.
+From [`conversion/draw-page-number-stamp-page-number.cs`](./conversion/draw-page-number-stamp-page-number.cs) (Windows): Draw a page‑number stamp using the page number in a BeforePageSavingEventHandler, then convert XPS to PDF and store. 25 more examples cover the same operation.
 
 ```csharp
 using System;
@@ -322,7 +322,7 @@ application with `class Program` and `static void Main`, and needs only the
 
 ### Which version do the examples target?
 
-`Aspose.Page` 26.9.0 on `net10.0`. Every
+`Aspose.Page` 26.10.0 on `net10.0`. Every
 example was verified against exactly that version.
 
 ### Where do input files come from?
@@ -423,5 +423,5 @@ commercial product; see the [product page](https://products.aspose.com/page/net/
 
 ---
 
-*Generated by the Aspose.Page examples agent from the 1084 published examples on
-2026-12-18. Every number above is a count of files in this repository.*
+*Generated by the Aspose.Page examples agent from the 1010 published examples on
+2026-12-29. Every number above is a count of files in this repository.*

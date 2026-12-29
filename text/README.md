@@ -1,10 +1,10 @@
 # Text
 
-> **Text** with Aspose.Page for .NET in C# -- **70** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Text** with Aspose.Page for .NET in C# -- **69** verified examples for `Aspose.Page` 26.10.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 - Category folder: `text/`
-- Examples: 70
-- NuGet: `Aspose.Page 26.9.0`, target `net10.0`
+- Examples: 69
+- NuGet: `Aspose.Page 26.10.0`, target `net10.0`
 - Agent guide: [AGENTS.md](./AGENTS.md)
 
 ## Examples
@@ -77,7 +77,6 @@
 | [On Linux](./linux-replace-system-drawing-fontstyle-fontstyle.cs) | Create a PsDocument on Linux, replace System.Drawing.FontStyle with FontStyle, add text, and save PS file. | Windows |
 | [On macOS](./macos-replace-system-drawing-fontstyle-fontstyle.cs) | Create an XpsDocument on macOS, replace System.Drawing.FontStyle with FontStyle, add text, and save XPS file. | Any OS |
 | [Set page size A4 using PsSaveOptions](./page-size-a4-pssaveoptions-add-system.cs) | Create a PsDocument, set page size A4 using PsSaveOptions, add system font text, and save PS file. | Windows |
-| [Place individual glyph runs at origins calculated from custom advances](./place-individual-glyph-runs-origins-calculated.cs) | Create an XPS document, place individual glyph runs at origins calculated from custom advances, and save the XPS file. | Any OS |
 | [Position system-font text at chosen origin coordinates](./position-system-font-text-chosen-origin.cs) | Create a PS document, position system-font text at chosen origin coordinates, and save the PS file. | Windows |
 | [Write glyphs with custom advances](./write-glyphs-custom-advances-fill-default.cs) | Create a PsDocument, write glyphs with custom advances, fill default color, and save PS file. | Windows |
 | [Write glyphs with custom advances](./write-glyphs-custom-advances-fill-orange.cs) | Create a PsDocument, write glyphs with custom advances, fill orange and outline using custom DrFont, and save PS file. | Windows |

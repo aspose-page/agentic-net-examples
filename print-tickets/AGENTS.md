@@ -8,7 +8,7 @@ parent: ../AGENTS.md
 
 # AGENTS -- Print Tickets
 
-> **Print Tickets** with Aspose.Page for .NET in C# -- **28** verified examples for `Aspose.Page` 26.9.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
+> **Print Tickets** with Aspose.Page for .NET in C# -- **28** verified examples for `Aspose.Page` 26.10.0. Each `.cs` file is a standalone console program that was built and executed by the Aspose.Page examples agent before it was published.
 
 ## Persona
 
