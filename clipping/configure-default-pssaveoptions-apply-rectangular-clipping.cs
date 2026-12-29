@@ -3,12 +3,12 @@
 // Prompt: Create a PsDocument, configure default PsSaveOptions, apply a rectangular clipping path, draw a diagonal line, then close the page and save the PS file.
 // Category: Clipping
 // Tags: aspose-page, dotnet, csharp, clipping, page
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/ps/working-with-clips/
 // Source: https://docs.aspose.com/page/net/ps/working-with-shapes/
 // Source: https://docs.aspose.com/page/net/ps/working-with-pages/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
