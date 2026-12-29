@@ -2,12 +2,12 @@
 // Description: Load an EPS input stream, retrieve XMP property values, and save those values in a local text report.
 // Category: Metadata
 // Tags: aspose-page, dotnet, csharp, metadata, eps, xmp, text
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/xmp-metadata/get/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/add/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/change-simple-values/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using System.Drawing;

@@ -2,12 +2,12 @@
 // Description: Create PsDocument from stream, modify XMP metadata by adding items and updating named values, save EPS.
 // Category: Metadata
 // Tags: aspose-page, dotnet, csharp, metadata, eps, xmp
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/xmp-metadata/add-array-items/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/add-named-value/
 // Source: https://docs.aspose.com/page/net/xmp-metadata/change-array-items/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using System.IO;
