@@ -2,12 +2,12 @@
 // Description: Create an XPS document, paint a path with a visual brush sourced from a canvas containing circular-grid paths, and save XPS output.
 // Category: Brushes
 // Tags: aspose-page, dotnet, csharp, brushes, xps, brush
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/net/xps/working-with-visual-brush/
 // Source: https://docs.aspose.com/net/feature-list/
 // Source: https://docs.aspose.com/net/aspose-page-for-net-19-6-release-notes/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using Aspose.Page.XPS;
