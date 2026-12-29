@@ -2,12 +2,12 @@
 // Description: Use RectangleF to define rectangle, apply rotation, set current paint color to green, fill rectangle, and save document.
 // Category: Transformations
 // Tags: aspose-page, dotnet, csharp, transformations
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/ps/working-with-transformations/
 // Source: https://docs.aspose.com/page/net/ps/working-with-transparency/
 // Source: https://docs.aspose.com/page/net/ps/working-with-shapes/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using Aspose.Page.XPS;

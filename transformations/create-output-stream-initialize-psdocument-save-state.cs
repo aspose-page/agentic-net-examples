@@ -2,12 +2,12 @@
 // Description: Create output stream, initialize PsDocument, save state, apply rotation, set paint to green, fill rectangle, close page, save document.
 // Category: Transformations
 // Tags: aspose-page, dotnet, csharp, transformations, page
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/ps/working-with-shapes/
 // Source: https://docs.aspose.com/page/net/ps/working-with-transformations/
 // Source: https://docs.aspose.com/page/net/ps/working-with-textures/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using Aspose.Page.EPS;
