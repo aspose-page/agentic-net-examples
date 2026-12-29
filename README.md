@@ -71,7 +71,7 @@ relative path `data/sample.<ext>`; copy that folder next to the project first.
 1. **Generated** by the Aspose.Page examples agent from a catalogue of tasks, grounded
    in the Aspose documentation (via Aspose.MCP) and in the public API surface
    reflected from the shipped `Aspose.Page.dll`, which outranks the documentation.
-2. **Built and executed** with `Aspose.Page` 26.10.0 in **evaluation mode**: the licence available to the agent does not cover this release, so the files they wrote carry the evaluation watermark. Examples that evaluation mode stopped before they finished are not published on Windows. An example
+2. **Built and executed** on Windows with `Aspose.Page` 26.10.0 in **evaluation mode**: the licence available to the agent does not cover this release, so the files they wrote carry the evaluation watermark. Examples that evaluation mode stopped before they finished are not counted here; they are checked again once a licence covers this release. An example
    is released only if it compiles, exits with code 0, and writes the output its task
    asks for. A `catch` that hides a failure does not count as success.
 3. **Checked against its task.** A reviewer compares the code with every concrete
