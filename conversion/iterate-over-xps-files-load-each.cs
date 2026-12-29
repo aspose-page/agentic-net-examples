@@ -2,12 +2,12 @@
 // Description: Iterate over XPS files, load each with XpsDocument, and batch convert to PNG while using default settings.
 // Category: Conversion
 // Tags: aspose-page, dotnet, csharp, conversion, xps, png, convert
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/convert/xps-to-png/
 // Source: https://docs.aspose.com/page/net/convert/xps-to-bmp/
 // Source: https://docs.aspose.com/page/net/convert/xps-to-jpg/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using Aspose.Page.XPS;

@@ -2,12 +2,12 @@
 // Description: Read a GIF image via FileStream and pipe the resulting EPS bytes into another FileStream for storage.
 // Category: Conversion
 // Tags: aspose-page, dotnet, csharp, conversion, eps, image
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/convert/eps-to-tiff/
 // Source: https://docs.aspose.com/page/net/convert/eps-to-wmf/
 // Source: https://docs.aspose.com/page/net/convert/eps-to-bmp/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using Aspose.Page.EPS;

@@ -2,12 +2,12 @@
 // Description: Load a PS file, select TIFF output with default image resolution, and save the rendered TIFF files.
 // Category: Conversion
 // Tags: aspose-page, dotnet, csharp, conversion, image, tiff
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/convert/ps-to-tiff/
 // Source: https://docs.aspose.com/page/net/convert/xps-to-tiff/
 // Source: https://docs.aspose.com/page/net/supported-file-formats/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using Aspose.Page.EPS;

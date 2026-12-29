@@ -2,12 +2,12 @@
 // Description: Load a TIFF image from a file path, convert to EPS, and save to a file path.
 // Category: Conversion
 // Tags: aspose-page, dotnet, csharp, conversion, eps, image, tiff, convert
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/convert/eps-to-tiff/
 // Source: https://docs.aspose.com/page/net/what-is-eps-file/
 // Source: https://docs.aspose.com/page/net/convert/eps-to-png/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.IO;
 using Aspose.Page.EPS;

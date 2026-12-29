@@ -2,12 +2,12 @@
 // Description: Add a footer with the absolute page number in Handle, then convert XPS to PDF and save.
 // Category: Conversion
 // Tags: aspose-page, dotnet, csharp, conversion, xps, pdf, convert, page
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/convert/xps-to-pdf/
 // Source: https://docs.aspose.com/page/net/aspose-page-for-net-19-6-release-notes/
 // Source: https://docs.aspose.com/page/net/product-overview/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using Aspose.Page.XPS;

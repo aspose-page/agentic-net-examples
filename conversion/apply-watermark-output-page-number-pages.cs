@@ -2,12 +2,12 @@
 // Description: Apply a watermark output page number to pages via a BeforePageSavingEventHandler, then convert XPS to PDF and store.
 // Category: Conversion
 // Tags: aspose-page, dotnet, csharp, conversion, xps, pdf, convert, page
-// Product: Aspose.Page for .NET 26.9.0
+// Product: Aspose.Page for .NET 26.10.0
 // Target: net10.0
 // Source: https://docs.aspose.com/page/net/convert/xps-to-pdf/
 // Source: https://docs.aspose.com/page/net/convert/xps-to-png/
 // Source: https://docs.aspose.com/page/net/convert/xps-to-bmp/
-// Verified: compiled and executed successfully (licensed)
+// Verified: compiled and executed successfully (evaluation)
 using System;
 using System.Drawing;
 using Aspose.Page.XPS;
